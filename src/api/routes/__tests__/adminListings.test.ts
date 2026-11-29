@@ -3,6 +3,11 @@ process.env.JWT_SECRET = 'test-secret-at-least-this-long';
 import request from 'supertest';
 import express from 'express';
 import jwt from 'jsonwebtoken';
+import { createHash } from 'node:crypto';
+import { listingTrainingFeed } from '../listingTrainingFeed';
+import { initialQueue } from '../../../shared/listingQueue';
+import { TRAINING_INTERVALS } from '../../../shared/trainingListings';
+import expected from '../../../../docs/qa/listing-queue/replay-manifest.json';
 import { adminListingsRouter } from '../adminListings';
 import { ListingStoreError, CloudflareListingStore, type ListingStore } from '../../../services/listings/store';
 import type { ListingConfig } from '../../../services/listings/listingConfig';
@@ -69,6 +74,46 @@ describe('Admin → Listings routes', () => {
     expect((await request(server).get('/api/v1/admin/listings')).status).toBe(401);
     expect((await request(server).get('/api/v1/admin/listings').set('Authorization', auth('u1'))).status).toBe(403);
     expect((await request(server).post('/api/v1/admin/listings').set('Authorization', auth('u1')).send({ config: form() })).status).toBe(403);
+    expect(store.calls).toEqual([]);
+  });
+
+  test('Q16 queue read and mutation require ADMIN; actor and commands cannot be forged', async () => {
+    const queue = jest.fn().mockResolvedValue({ revision:0, slots:[] });
+    const store = Object.assign(fakeStore(), {queue});
+    const {server} = app('USER',store);
+    for (const method of ['get','post'] as const) {
+      const endpoint = '/api/v1/admin/listings/queue';
+      expect((await request(server)[method](endpoint)).status).toBe(401);
+      expect((await request(server)[method](endpoint).set('Authorization',auth('u1')).set('X-Voltex-Admin-Id','forged')).status).toBe(403);
+    }
+    const owner=app('ADMIN',store).server;
+    expect((await request(owner).post('/api/v1/admin/listings/queue').set('Authorization',auth('admin-1'))
+      .send({action:'enable',revision:0,approved:true})).status).toBe(422);
+    expect(queue).not.toHaveBeenCalled();
+    expect((await request(owner).post('/api/v1/admin/listings/queue').set('Authorization',auth('admin-1'))
+      .set('X-Voltex-Admin-Id','forged').send({action:'pause',revision:0})).status).toBe(200);
+    expect(queue).toHaveBeenCalledWith('admin-1',{action:'pause',revision:0});
+  });
+
+  test('training charts are admin-only; session cannot look ahead; explicit preview uses simulated data',async()=>{
+    const slot={id:'LQ-01',at:Date.parse('2026-10-01T09:00:00Z'),startedAt:null as number|null};
+    const queue=jest.fn().mockResolvedValue({slots:[slot]});
+    const store=Object.assign(fakeStore(),{queue}), endpoint='/api/v1/admin/listings/queue/LQ-01/candles?interval=5m';
+    const customer=app('USER',store).server, server=app('ADMIN',store).server;
+    expect((await request(customer).get(endpoint)).status).toBe(401);
+    expect((await request(customer).get(endpoint+'&view=preview').set('Authorization',auth('u1'))).status).toBe(403);
+    expect(queue).not.toHaveBeenCalled();
+    const get=(path:string)=>request(server).get(path).set('Authorization',auth('admin-1'));
+    expect((await get(endpoint+'&asOf=9999999999999')).body.candles).toEqual([]);
+    const preview=await get(endpoint+'&view=preview');
+    expect(preview.status).toBe(200);expect(preview.body.source).toBe('SYNTHETIC_BOT_TRAINING');
+    expect(preview.body.tradable).toBe(false);expect(preview.body.candles.length).toBeGreaterThan(0);
+    slot.startedAt=slot.at;
+    const session=await get(endpoint);
+    expect(session.body.candles).toHaveLength(12);
+    expect(session.body.candles.at(-1).time).toBe(Date.parse('2026-10-01T09:55:00Z')/1000);
+    expect((await get(endpoint.replace('5m','3h'))).status).toBe(400);
+    expect((await get(endpoint.replace('LQ-01','LQ-21'))).status).toBe(404);
     expect(store.calls).toEqual([]);
   });
 
@@ -368,4 +413,113 @@ describe('Admin → Listings: historical growth window drafts', () => {
     expect(allocated.status).toBe(201);
     expect(allocated.body.draft.ownerAllocation).toBe('5');
   });
+});
+
+describe('Private bot training reader', () => {
+  const token = 'isolated-fixture-only-training-reader-key';
+  const path = '/private/training/listings/';
+  const oldToken = process.env.LISTING_TRAINING_READER_TOKEN;
+  const oldGate = process.env.LISTING_QUEUE_TRAINING;
+
+  beforeEach(() => {
+    process.env.LISTING_TRAINING_READER_TOKEN = token;
+    process.env.LISTING_QUEUE_TRAINING = 'isolated';
+  });
+  afterEach(() => {
+    for (const [name, value] of Object.entries({
+      LISTING_TRAINING_READER_TOKEN: oldToken, LISTING_QUEUE_TRAINING: oldGate,
+    })) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+  function fixture() {
+    const state = initialQueue();
+    const clock = { now: state.slots[0].at };
+    const read = jest.fn(async () => state);
+    const app = express().use(path, listingTrainingFeed(read, () => clock.now));
+    const get = (slot: string, query = '') => request(app).get(path + slot + '/market-data' + query).set('Authorization', 'Bearer ' + token);
+    return { state, clock, read, app, get };
+  }
+
+  test('reader is disabled by default, authenticated, cannot select future/preview, mutate or reach other markets', async () => {
+    const { app, get, read } = fixture();
+    const url = path + 'LQ-01/market-data';
+    delete process.env.LISTING_QUEUE_TRAINING;
+    expect((await get('LQ-01')).status).toBe(404);
+    process.env.LISTING_QUEUE_TRAINING = 'isolated';
+    delete process.env.LISTING_TRAINING_READER_TOKEN;
+    expect((await get('LQ-01')).status).toBe(404);
+    process.env.LISTING_TRAINING_READER_TOKEN = token;
+    expect((await request(app).get(url)).status).toBe(401);
+    expect((await request(app).get(url).set('Authorization','Bearer fixture-other')).status).toBe(401);
+    expect((await request(app).post(url).set('Authorization','Bearer '+token)).status).toBe(404);
+    expect((await get('BTC')).status).toBe(404);
+    for (const query of ['?view=preview','?beforeMs=9999999999999','?beforeMs=-1','?interval=1s','?limit=1001','?limit=0']) {
+      expect((await get('LQ-01',query)).status).toBe(400);
+    }
+    expect(read).not.toHaveBeenCalled();
+    read.mockRejectedValueOnce(new Error('simulated worker outage'));
+    expect((await get('LQ-01')).status).toBe(503);
+  });
+
+  test('pending, opening price and first closed quote respect the actual start including subsecond offsets', async () => {
+    const { clock, state, get } = fixture();
+    const slot = state.slots[0];
+    const start = slot.at + 317;
+    clock.now = start + 100000;
+    expect((await get(slot.id)).body).toMatchObject({phase:'pending', quote:null, candles:[]});
+    slot.startedAt = start;
+    slot.status = 'ACTIVE';
+    clock.now = start + 59999;
+    expect((await get(slot.id)).body).toMatchObject({phase:'running', quote:{atMs:start,basis:'opening_price',price:Number(slot.training.initialPrice)}, candles:[]});
+    clock.now = start + 120000;
+    const { body, headers } = await get(slot.id,'?limit=1');
+    expect(headers['cache-control']).toContain('no-store');
+    expect(body.nextBeforeMs).toBe(start+60000);
+    expect(body.quote).toEqual({basis:'minute_close', price:body.candles[0].close, atMs:clock.now});
+    const older = (await get(slot.id,'?limit=1&beforeMs='+body.nextBeforeMs)).body;
+    expect(older.candles[0].open).toBe(Number(slot.training.initialPrice));
+    expect(older.quote.atMs).toBe(start+60000);
+    expect(older.nextBeforeMs).toBeNull();
+    expect((await get(slot.id,'?interval=1d')).body).toMatchObject({candles:[],quote:body.quote});
+  });
+
+  test('bot reads all 120 histories over HTTP, paginates without gaps and receives the verified final minute quote', async () => {
+    const { clock, state, get } = fixture();
+    for (const [i, slot] of state.slots.entries()) {
+      slot.startedAt = slot.at;
+      slot.status = 'ACTIVE';
+      const end = slot.at + slot.training.hours * 3600000;
+      clock.now = end + 100000;
+      let lastPrice = 0;
+      for (const interval of TRAINING_INTERVALS) {
+        let cursor: number | null = null;
+        const pages: string[] = [];
+        let count = 0;
+        do {
+          const res = await get(slot.id, '?interval='+interval+'&limit=1000'+(cursor===null?'':'&beforeMs='+cursor));
+          expect(res.status).toBe(200);
+          const page = res.body;
+          expect(page).toMatchObject({ slot:slot.id, pair:slot.pair, source:'SYNTHETIC_BOT_TRAINING', tradable:false });
+          if (cursor === null) {
+            if (interval==='1m') lastPrice = page.candles[page.candles.length-1].close;
+            expect(page.quote).toEqual({basis:'minute_close',price:lastPrice,atMs:end});
+            expect(page.phase).toBe('complete');
+          }
+          expect(page.candles.length).toBeGreaterThan(0);
+          expect(page.candles.length).toBeLessThanOrEqual(1000);
+          count += page.candles.length;
+          pages.push(page.candles.map((bar:unknown) => JSON.stringify(bar)+'\n').join(''));
+          if (page.nextBeforeMs !== null) expect(page.nextBeforeMs).toBeLessThan(cursor ?? clock.now);
+          cursor = page.nextBeforeMs;
+        } while (cursor !== null);
+        const digest = createHash('sha256').update(pages.reverse().join('')).digest('hex');
+        expect({count,sha256:digest}).toEqual(expect.objectContaining({
+          count:expected.episodes[i].series[interval].count,
+          sha256:expected.episodes[i].series[interval].sha256,
+        }));
+      }
+    }
+  }, 300000);
 });

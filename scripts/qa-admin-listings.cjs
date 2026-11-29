@@ -25,6 +25,9 @@ const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
 process.env.JWT_SECRET = 'local-qa-only-listings-jwt-secret-not-for-production';
+process.env.LISTING_QUEUE_TRAINING = 'isolated';
+const trainingReader = 'local-qa-only-bot-read-permission-729';
+process.env.LISTING_TRAINING_READER_TOKEN = trainingReader;
 process.env.NODE_ENV = 'test';
 delete process.env.LISTINGS_STORE_URL;
 delete process.env.LISTINGS_STORE_TOKEN;
@@ -65,7 +68,7 @@ async function startEdge() {
     workerOptions = { ...convertV4MiniflareOptions({ durableObjectsPersist: persist, workers: [{ name: 'market-edge', modules: true,
       script: bundle.outputFiles[0].text, compatibilityDate: '2026-09-01',
       // Minimum lead lowered to the 5 s floor so the QA can watch the opening; production keeps 60 s.
-      bindings: { LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_MIN_LEAD_MS: '5000', LISTINGS_PUBLIC_CACHE_MS: '1000' },
+      bindings: { LISTING_QUEUE_TRAINING: 'isolated', LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_MIN_LEAD_MS: '5000', LISTINGS_PUBLIC_CACHE_MS: '1000' },
       durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true } },
       outboundService: () => { report.outbound++; throw new Error('QA: the Worker may not call out'); },
     }] }), isolatedResourcePersistencePath: persist, resourcePersistencePath: persist, telemetry: { enabled: false }, host: '127.0.0.1', port: EDGE_PORT };
@@ -228,6 +231,78 @@ async function run() {
     assert.equal(fs.readFileSync(path.join(root, 'src/services/testMarkets/testAssetConfig.ts'), 'utf8').includes(symbol), false);
     // Leave one complete discovery interval for the already-open, future-only
     // Markets tab below before this first listing switches to live.
+    const queuePage=await newPage('admin',1440,'queue');
+    await queuePage.goto(origin+'/admin/listings');
+    await queuePage.getByText('Очередь листингов',{exact:true}).click();
+    const panel=queuePage.locator('.listing-queue');
+    await panel.locator('li').last().waitFor();
+    assert.equal(await panel.locator('li').count(),20);
+    assert.equal(await panel.getByText('Готов к тренировке',{exact:true}).count(),20);
+    assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
+    for(const width of [1440,390]){
+      await queuePage.setViewportSize({width,height:width===390?844:1000});
+      assert.equal(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+      await panel.locator('summary').scrollIntoViewIfNeeded();
+      await shot(queuePage,'listing-queue-'+width+'.png');
+      if(width===390){
+        await panel.locator('li').first().scrollIntoViewIfNeeded();
+        await shot(queuePage,'listing-queue-mobile-slots.png');
+      }
+    }
+    await queuePage.setViewportSize({width:1440,height:1000});
+    await panel.getByRole('button',{name:'Открыть график'}).click();
+    const chart=panel.getByRole('region',{name:'График тренировочного листинга'});
+    const digests=new Set();
+    for(let n=1;n<=20;n++){
+      const id='LQ-'+String(n).padStart(2,'0');await panel.getByLabel('Слот',{exact:true}).selectOption(id);
+      for(const interval of ['1m','5m','15m','1h','1d','4h']){
+        await chart.getByRole('button',{name:interval,exact:true}).click();
+        const series=chart.locator('[data-training-series="'+id+'-'+interval+'"]');
+        await series.locator('svg').first().waitFor();
+        assert.ok(await series.getByRole('img',{name:'Объём по свечам'}).locator('rect').count()>0);
+      }
+      assert.equal(await chart.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0),true);
+      const png=await chart.screenshot({path:path.join(output,'training-'+id+'.png'),animations:'disabled'});
+      digests.add(require('node:crypto').createHash('sha256').update(png).digest('hex'));
+    }
+    assert.equal(digests.size,20);
+    const phone=await newPage('admin',390,'training-phone');
+    await phone.goto(origin+'/admin/listings');await phone.getByText('Очередь листингов',{exact:true}).click();
+    const mobilePanel=phone.locator('.listing-queue');
+    await mobilePanel.getByLabel('Слот',{exact:true}).selectOption('LQ-20');
+    await mobilePanel.getByRole('button',{name:'Открыть график'}).click();
+    const mobileChart=mobilePanel.getByRole('region',{name:'График тренировочного листинга'});
+    await mobileChart.locator('[data-training-series="LQ-20-4h"] svg').first().waitFor();
+    await mobileChart.evaluate(el=>el.scrollIntoView({block:'start'}));
+    await phone.waitForFunction(()=>document.querySelector('.admin-mobile-sidebar').getBoundingClientRect().right<=1);
+    await noOverflow(phone,'training chart 390');
+    assert.ok((await mobileChart.boundingBox()).width<=390);
+    await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
+    await phone.context().close();
+    await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
+    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
+    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
+    await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
+    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
+    await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
+    await panel.locator('li').first().waitFor();
+    assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
+    await queuePage.context().close();
+    check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
+    const queueUrl = '/admin/listings/queue';
+    const feedUrl = '/private/training/listings/LQ-01/market-data';
+    let queueState = (await render(queueUrl)).body;
+    const trainingDue = Date.now() + 10000;
+    for (const command of [{action:'reschedule',slot:'LQ-01',at:trainingDue},{action:'approve'},{action:'enable'}]) {
+      const reply = await render(queueUrl, {method:'POST',body:{...command,revision:queueState.revision}});
+      assert.equal(reply.status,200);
+      queueState = reply.body;
+    }
+    assert.deepEqual((await render(feedUrl, {token:trainingReader})).body.candles, []);
+    assert.equal((await render(queueUrl, {token:trainingReader})).status,401);
     const listingAt = Math.ceil((Date.now() + 150_000) / 60_000) * 60_000;
     // Existing executable listings retain their original controls/history.
     // New UI drafts use the non-executable bounded program and are exercised
@@ -519,6 +594,17 @@ async function run() {
     assert.deepEqual(renderCalls.filter((c) => !c.includes('/admin/listings') && /QRB|QDL/i.test(c)), []);
     check(`open terminal (two tabs) made ${window30.length} Cloudflare edge requests in 30 s and no Render request about QRB/QDL; admin work used ${renderCalls.filter((c) => c.includes('/admin/listings')).length} Render calls`);
 
+    const bot = await render(feedUrl + '?interval=1m&limit=2', {token:trainingReader});
+    assert.equal(bot.status,200);
+    assert.equal(bot.body.phase,'running');
+    assert.equal(bot.body.tradable,false);
+    assert.equal(bot.body.source,'SYNTHETIC_BOT_TRAINING');
+    assert.ok(bot.body.candles.length > 0);
+    assert.equal(bot.body.quote.price,bot.body.candles.at(-1).close);
+    assert.ok(bot.body.quote.atMs <= Date.now());
+    assert.equal(bot.body.quote.atMs,bot.body.candles.at(-1).time*1000 + trainingDue%1000 + 60000);
+    assert.ok(!(await edgeJson('/market/listings')).body.assets.some(asset => asset.symbol === queueState.slots[0].market));
+    check('isolated bot reads a closed quote and history through HTTP after automatic start and Worker restart; its credential cannot read the admin queue');
     assert.equal(report.outbound, 0, 'the Worker called out for a managed listing');
     check('the Worker made zero outbound (venue) calls during the whole run');
     assert.deepEqual(report.pageErrors.filter((e) => !e.startsWith('probe@')), []);

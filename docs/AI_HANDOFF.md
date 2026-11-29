@@ -7881,3 +7881,17 @@ Implementation `346fa509` projects the bound account's public name in strategyOw
   - `spot-7d` and `publication-and-layout` died in `playwright install --with-deps` on Ubuntu mirror 503s before any test ran — not this PR's. The fix that already exists for exactly these two workflows on PR #696 (Codex's `verify-ci-browser.cjs` in `download` mode on `ubuntu-24.04`, green there) is ported here unchanged; it becomes a no-op once the base carries it.
 - Reproduced red and then green here: `qa-native-demo-browser.cjs` with `NATIVE_QA_PNL_ONLY=1`, `qa-large-numbers-browser.cjs`, `qa-order-ticket-691.cjs` (built with the workflow's `VITE_*`), plus the three phone checks (133/0, 103/0, 71/0). `qa-vta-demo.cjs` needs PostgreSQL and was not run here.
 - Second CI run on `45963ca1`: `private-demo` red again, now one step further — `qa-vta-demo.cjs` compares the Spot ticket's geometry on VTA/USDT with BTC/USDT for every side and order type at 390px, and on the sell side VTA's long eight-decimal balance wrapped under «Доступно» (row 20 → 32px), moving everything below it. The row is now «Доступно» over its figure at a constant 30px, as the earlier Spot phone sheet kept it constant for the same reason. `qa-spot-mobile-terminal.cjs` carries the case (a long balance on the sell side: same row height, same action position; red before the fix, green after — 107/0). `qa-vta-demo.cjs` itself was run here against a disposable local PostgreSQL 16 after `prisma migrate deploy`: exit 0 at 1440 and 390.
+
+
+## 2026-11-29 — Codex, Listing Queue 20
+
+Implementation 45033b7fdb39338502eaabdb25d5614f40693060 adds queue scheduling to the listings API, Worker, authenticated admin panel and isolated QA. The existing publishing and financial paths are retained. All 20 slots await real assets and a verified admitting authority. See docs/qa/listing-queue for calendar, screenshots, checks and rollback.
+
+
+## 2026-11-29 — Codex, private training revision of PR #729
+
+Implementation 22e93ba4780ef5c7ae0f59c009168808007601a5 replaces real-asset admission with 20 pinned G01–G20 training episodes. The existing queue keeps its approval, pause, date preview, transactional alarm and revision journal. Training uses private storage, closed canonical minute candles, and a separate bounded generator cache. Existing published market configurations and financial services were preserved. The calendar, 20 desktop chart captures, phone capture and stream checksums are in docs/qa/listing-queue. No production activation is requested.
+
+## 2026-11-29 — Codex, private training release for PR #729
+
+Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bot reader in src/api/routes/listingTrainingFeed.ts and checked forward/reverse source packaging in scripts/ops/package-training-queue.cjs. Existing scheduler, all 20 approved configurations, market generator and financial paths are preserved. Admin Listings QA reads the bot feed after a runtime alarm and Worker restart. The existing adminListings Jest suite covers all 120 history checksums through HTTP. See docs/qa/listing-queue/RELEASE.md for isolated activation and recovery after owner authorization.

@@ -14,6 +14,10 @@ import { randomBytes, randomUUID } from 'crypto';
 import { Router, type Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { requireAuth, type AuthedRequest } from '../middleware/auth';
+import { queueCommand, slotId } from '../../shared/listingQueue';
+import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
+import { trainingCandles } from '../../services/listings/trainingCandles';
+import { listingTrainingFeed } from './listingTrainingFeed';
 import { requireAdmin } from '../middleware/admin';
 import {
   ListingValidationError, LISTING_COUNTDOWN_ACTIONS, LISTING_SCHEMA_VERSION, generateSeed, listingPair, listingPreviewAssetConfig, parseListingConfig,
@@ -76,12 +80,58 @@ export function adminListingsRouter(
   clock: () => number = Date.now,
 ): Router {
   const router = Router();
+  router.use('/private/training/listings', listingTrainingFeed(async () => {
+    if (!store.queue) throw new Error('Training queue unavailable');
+    return store.queue('training-reader');
+  }, clock));
   const guard = [requireAuth(prisma), requireAdmin(prisma)];
   const noStore = (res: Response) => res.set('Cache-Control', 'no-store');
   // A small per-router LRU, populated only by explicit admin preview requests.
   // Revision AND complete configuration are in the key; editing a draft can
   // never show a previously generated, incorrectly labelled history.
   const previewCache = new Map<string, ReturnType<typeof listingScenarioPreview>>();
+
+  router.get('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await store.queue(req.userId!)); } catch (error) { failure(res, error); }
+  });
+  router.post('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    const result = queueCommand.safeParse(req.body);
+    if (!result.success) return res.status(422).json({ error: 'INVALID_QUEUE_COMMAND' });
+    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await store.queue(req.userId!, result.data)); } catch (error) { failure(res, error); }
+  });
+
+  const trainingPreviewCache = new Map<string,ReturnType<typeof trainingCandles>>();
+  router.get('/admin/listings/queue/:slot/candles', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    const id = req.params.slot, interval = req.query.interval as TrainingInterval;
+    const mode = req.query.view ?? 'session';
+    const definition = trainingListings.find(item => item.slot === id);
+    if (!slotId.safeParse(id).success || !definition) return res.status(404).json({error:'not_found'});
+    if (!TRAINING_INTERVALS.includes(interval) || (mode !== 'session' && mode !== 'preview'))
+      return res.status(400).json({error:'invalid_training_request'});
+    if (!store.queue) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
+    try {
+      const state = await store.queue(req.userId!) as {slots:{id:string;at:number;startedAt:number|null}[]};
+      const slot = state.slots.find(item => item.id === id);
+      if (!slot || !Number.isSafeInteger(slot.at)) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
+      const start = slot.startedAt ?? slot.at;
+      const asOf = mode === 'preview' ? start + definition.hours*3600000 : clock();
+      const cacheKey = [definition.version,id,start,interval].join('/');
+      let candles = mode === 'preview' ? trainingPreviewCache.get(cacheKey) : undefined;
+      if (!candles) {
+        candles = mode === 'session' && slot.startedAt === null ? [] : trainingCandles(id,start,asOf,interval);
+        if (mode === 'preview') {
+          trainingPreviewCache.set(cacheKey,candles);
+          if (trainingPreviewCache.size>24) trainingPreviewCache.delete(trainingPreviewCache.keys().next().value!);
+        }
+      }
+      return res.json({slot:id,interval,view:mode,source:'SYNTHETIC_BOT_TRAINING',tradable:false,candles});
+    } catch(error) {return failure(res,error);}
+  });
 
   router.get('/admin/listings', ...guard, async (_req, res) => {
     noStore(res);

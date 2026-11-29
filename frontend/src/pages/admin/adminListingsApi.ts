@@ -123,7 +123,14 @@ async function call<T>(path: string, init: { method?: string; body?: unknown; if
   const countdownShape = (value: unknown) => value === null || value === undefined
     || (object(value) && LISTING_COUNTDOWN_STATES.includes(value.state as ListingCountdownState) && typeof value.updatedAt === 'number');
   let valid = object(body);
-  if (valid && path.endsWith('/publish')) {
+  if (valid && path === '/admin/listings/queue') {
+    valid = (body!.revision === 0 || revision(body!.revision)) && typeof body!.enabled === 'boolean' &&
+      typeof body!.approved === 'boolean' && Array.isArray(body!.slots) && body!.slots.length === 20 &&
+      body!.slots.every((s,i) => object(s) && s.id === 'LQ-' + String(i + 1).padStart(2,'0') &&
+        object(s.training) && typeof s.training.name==='string' && typeof s.training.logo==='string' && Number.isSafeInteger(s.at) && typeof s.status === 'string' && (s.startedAt === null || Number.isSafeInteger(s.startedAt)));
+  } else if(valid && path.startsWith('/admin/listings/queue/') && path.includes('/candles?')) {
+    valid = body!.source==='SYNTHETIC_BOT_TRAINING' && body!.tradable===false && Array.isArray(body!.candles);
+  } else if (valid && path.endsWith('/publish')) {
     valid = typeof body!.id === 'string' && path === `/admin/listings/${encodeURIComponent(body!.id)}/publish`
       && revision(body!.version) && typeof body!.replayed === 'boolean' && instant(body!.publishedAt) && countdownShape(body!.countdown);
   } else if (valid && path.endsWith('/delete')) {
@@ -158,7 +165,18 @@ async function call<T>(path: string, init: { method?: string; body?: unknown; if
   return body as T;
 }
 
+export interface ListingQueueSlot {
+  id:string; at:number; market:string; pair:string; training:{name:string;ticker:string;logo:string;regime:string;title:string;initialPrice:string;hours:number;seed:string};
+  status: string; startedAt: number | null; reason: string | null;
+}
+export interface ListingQueueView {
+  revision: number; approved: boolean; enabled: boolean; reason: string | null; slots: ListingQueueSlot[];
+}
 export const adminListingsApi = {
+  queue: (signal?: AbortSignal) => call<ListingQueueView>('/admin/listings/queue', { signal }),
+  trainingChart: (slot:string,interval:string,signal:AbortSignal) => call<{slot:string;interval:string;candles:ListingPreview['candles']}>(`/admin/listings/queue/${encodeURIComponent(slot)}/candles?interval=${encodeURIComponent(interval)}&view=preview`, {signal}),
+  queueAction: (body: {action:string; revision:number; slot?:string; at?:number; market?:string}) =>
+    call<ListingQueueView>('/admin/listings/queue', { method:'POST', body }),
   reschedule: (listing: Pick<AdminListing, 'id' | 'draftRevision' | 'activeVersion'>, days: 1 | 2 | 3, operationKey: string) =>
     call<{ id: string; draftRevision: number; activeVersion: number | null; listingAt: string; previousListingAt: string; replayed: boolean; operationKey: string }>(
       `/admin/listings/${encodeURIComponent(listing.id)}/reschedule`, { method: 'POST', body: { days, operationKey, draftRevision: listing.draftRevision, activeVersion: listing.activeVersion } }),

@@ -1,0 +1,827 @@
+{
+  "source": "SYNTHETIC_BOT_TRAINING",
+  "tradable": false,
+  "version": "voltex-original-regimes-v1",
+  "episodes": [
+    {
+      "slot": "LQ-01",
+      "name": "Miravelle",
+      "pair": "LQMIR/SIMUSDT",
+      "seed": "lq20-v1-miravelle-01",
+      "regime": "G01",
+      "start": "2026-12-20T13:00:00.000Z",
+      "hours": 168,
+      "series": {
+        "1m": {
+          "filename": "LQ-01-1m.jsonl",
+          "count": 10080,
+          "sha256": "57cadf5f580edc60438cd4ebc4cbf33affafa9427b72c8e089e38bb2a2bef83c"
+        },
+        "5m": {
+          "filename": "LQ-01-5m.jsonl",
+          "count": 2016,
+          "sha256": "1bad4c25244243f090d27f87abec390e2f8a357c5e03ea75e7931a6677536b7f"
+        },
+        "15m": {
+          "filename": "LQ-01-15m.jsonl",
+          "count": 672,
+          "sha256": "b1ff9930bf180c94d184216fa0991ecfa3bd81bf96d341636ab2c267f775dd6f"
+        },
+        "1h": {
+          "filename": "LQ-01-1h.jsonl",
+          "count": 168,
+          "sha256": "5a572e8fe312f124866c10b8b01a47cd2e299c2d99c9ba590d25002204faacb5"
+        },
+        "4h": {
+          "filename": "LQ-01-4h.jsonl",
+          "count": 43,
+          "sha256": "266d213efb907a5e99c2eab4e43a1cd34051d6d5bb8a575e4a11df5975efe926"
+        },
+        "1d": {
+          "filename": "LQ-01-1d.jsonl",
+          "count": 8,
+          "sha256": "e06c70ae7fa11107d2f93eacfda13fc63ff77c9a2a16d753bfd284c18bb9a6b0"
+        }
+      }
+    },
+    {
+      "slot": "LQ-02",
+      "name": "Velkora",
+      "pair": "LQVKR/SIMUSDT",
+      "seed": "lq20-v1-velkora-02",
+      "regime": "G02",
+      "start": "2027-01-09T13:00:00.000Z",
+      "hours": 96,
+      "series": {
+        "1m": {
+          "filename": "LQ-02-1m.jsonl",
+          "count": 5760,
+          "sha256": "0828080c4f3410af119fef4b2ef99bb364512a2a2c6f561d610c81e7361f3e8c"
+        },
+        "5m": {
+          "filename": "LQ-02-5m.jsonl",
+          "count": 1152,
+          "sha256": "c460819caf6fbf525cf1feb2eaa6dbeb3b3554338ffa39048c99ca276e7c3034"
+        },
+        "15m": {
+          "filename": "LQ-02-15m.jsonl",
+          "count": 384,
+          "sha256": "debcd297e83f17efde55eb4c180385d528b764f91516f4f3f472ad0ec5803d98"
+        },
+        "1h": {
+          "filename": "LQ-02-1h.jsonl",
+          "count": 96,
+          "sha256": "fdcc7245782d8de18132e5506b85807c1a9097e2cb06e1c9886758b34da87490"
+        },
+        "4h": {
+          "filename": "LQ-02-4h.jsonl",
+          "count": 25,
+          "sha256": "b278fc67d6ad554d7c397ef7074a20db06578e8792310c34bb885abcd65d7e63"
+        },
+        "1d": {
+          "filename": "LQ-02-1d.jsonl",
+          "count": 5,
+          "sha256": "b1ff5b91256fe3f2db05cd13a858eafec0f17b0eda3d29f1937b7f4525065179"
+        }
+      }
+    },
+    {
+      "slot": "LQ-03",
+      "name": "Orbinth",
+      "pair": "LQORB/SIMUSDT",
+      "seed": "lq20-v1-orbinth-03",
+      "regime": "G03",
+      "start": "2027-01-29T13:00:00.000Z",
+      "hours": 120,
+      "series": {
+        "1m": {
+          "filename": "LQ-03-1m.jsonl",
+          "count": 7200,
+          "sha256": "ae8525486eb562bb5ddb28e82ad13f226dd6ed8d737685dc2092c49fb175d18a"
+        },
+        "5m": {
+          "filename": "LQ-03-5m.jsonl",
+          "count": 1440,
+          "sha256": "d4c1587186ec5b8ee0928f585b36e5d6b8c8f759f1339378adae048241129520"
+        },
+        "15m": {
+          "filename": "LQ-03-15m.jsonl",
+          "count": 480,
+          "sha256": "6d9b596fa39c7af36e54aac4c9b0be7785bbec14950bba7cfc6793311b2f8f3c"
+        },
+        "1h": {
+          "filename": "LQ-03-1h.jsonl",
+          "count": 120,
+          "sha256": "8796fde300687301cfad9f358e57ca39ed8a536ab6b50029b89a72bd4b30b50f"
+        },
+        "4h": {
+          "filename": "LQ-03-4h.jsonl",
+          "count": 31,
+          "sha256": "3d2efafc4ce16ba738b61c050616ea3f0becdff49c0273212a6853584e661c83"
+        },
+        "1d": {
+          "filename": "LQ-03-1d.jsonl",
+          "count": 6,
+          "sha256": "cb7a96319f3affcd78e03ced2a19cb95d26c169249e6819b8d9b18efca166aad"
+        }
+      }
+    },
+    {
+      "slot": "LQ-04",
+      "name": "Tessavon",
+      "pair": "LQTSV/SIMUSDT",
+      "seed": "lq20-v1-tessavon-04",
+      "regime": "G04",
+      "start": "2027-02-18T13:00:00.000Z",
+      "hours": 72,
+      "series": {
+        "1m": {
+          "filename": "LQ-04-1m.jsonl",
+          "count": 4320,
+          "sha256": "87e69f6e21904d47bc82bb43ca6ae2b8e5899274cb05111cf8e7520f1c26cf9c"
+        },
+        "5m": {
+          "filename": "LQ-04-5m.jsonl",
+          "count": 864,
+          "sha256": "6075f9ccf966937a5c8287c206737785657727606520f8472c58e9ff7ae96654"
+        },
+        "15m": {
+          "filename": "LQ-04-15m.jsonl",
+          "count": 288,
+          "sha256": "548e022d058d6a6f62e30f9c77a0c88c95a2f1b86762914a853b61faa267c036"
+        },
+        "1h": {
+          "filename": "LQ-04-1h.jsonl",
+          "count": 72,
+          "sha256": "a672acd0228f44a84934a45d1069ee64c4d608823900cbfedb76a53ecc3c994c"
+        },
+        "4h": {
+          "filename": "LQ-04-4h.jsonl",
+          "count": 19,
+          "sha256": "f073447b57262f15de27c79bed8905860db388c43d583dd73b4605c3eb41da02"
+        },
+        "1d": {
+          "filename": "LQ-04-1d.jsonl",
+          "count": 4,
+          "sha256": "1afaa33afff019843ab83ab4d5f90dd9a4b327998675fafc505686dc73da9392"
+        }
+      }
+    },
+    {
+      "slot": "LQ-05",
+      "name": "Caelvexa",
+      "pair": "LQCVX/SIMUSDT",
+      "seed": "lq20-v1-caelvexa-05",
+      "regime": "G05",
+      "start": "2027-03-10T13:00:00.000Z",
+      "hours": 192,
+      "series": {
+        "1m": {
+          "filename": "LQ-05-1m.jsonl",
+          "count": 11520,
+          "sha256": "18791610427f433dda8098cd7d93ba82c42b9f0321aa62c724dd02cbcf61f6d7"
+        },
+        "5m": {
+          "filename": "LQ-05-5m.jsonl",
+          "count": 2304,
+          "sha256": "2714f17fcc0f41ad161c15626783cab7423c015442d68865f3b58e65dbadde5f"
+        },
+        "15m": {
+          "filename": "LQ-05-15m.jsonl",
+          "count": 768,
+          "sha256": "bf167f866dad4a1ebe1bb7e5720c95c1ec0ba4e30ae54c066fae98c938a1e12a"
+        },
+        "1h": {
+          "filename": "LQ-05-1h.jsonl",
+          "count": 192,
+          "sha256": "f4e566fa5fcd62e21cbc9994183a497b741c23c19326d1236f00240bc96ef2f1"
+        },
+        "4h": {
+          "filename": "LQ-05-4h.jsonl",
+          "count": 49,
+          "sha256": "ec220b7f196c45c58a67b9d6c657aa1ea30cc24f462a1c992a34a2a1fa697789"
+        },
+        "1d": {
+          "filename": "LQ-05-1d.jsonl",
+          "count": 9,
+          "sha256": "aea96a7e6bb1b6e2aed0ea9c87a2e022e298700d4a4aa1b95e55895adde3c925"
+        }
+      }
+    },
+    {
+      "slot": "LQ-06",
+      "name": "Ravodel",
+      "pair": "LQRVD/SIMUSDT",
+      "seed": "lq20-v1-ravodel-06",
+      "regime": "G06",
+      "start": "2027-03-30T13:00:00.000Z",
+      "hours": 144,
+      "series": {
+        "1m": {
+          "filename": "LQ-06-1m.jsonl",
+          "count": 8640,
+          "sha256": "2cfc147b0405dea2e7a27fdeb6049c074b91b39abe6d00d4dea23e2f8536fb4e"
+        },
+        "5m": {
+          "filename": "LQ-06-5m.jsonl",
+          "count": 1728,
+          "sha256": "72480ce112fcc41328139d8c9bfea493bdce7d315a5a8f72da19d0396c0cdd7c"
+        },
+        "15m": {
+          "filename": "LQ-06-15m.jsonl",
+          "count": 576,
+          "sha256": "3a74871d54481da1dcdd6fcd51846f7a3e94590e1e0c5f1746a7b8d89c2e19dc"
+        },
+        "1h": {
+          "filename": "LQ-06-1h.jsonl",
+          "count": 144,
+          "sha256": "e6d3194cd971f0bd4e094c6a4414faff6e95b1d04793875a62505dbe81b00e29"
+        },
+        "4h": {
+          "filename": "LQ-06-4h.jsonl",
+          "count": 37,
+          "sha256": "1905f9aba51643e12267a624f0b9066492e839ddc953a2bfab908074290eb49a"
+        },
+        "1d": {
+          "filename": "LQ-06-1d.jsonl",
+          "count": 7,
+          "sha256": "ea13c8c7390b526109f1d80b7f9457e55e56c3528f418c4cd9dd59f79c3e102e"
+        }
+      }
+    },
+    {
+      "slot": "LQ-07",
+      "name": "Marnyx",
+      "pair": "LQMNY/SIMUSDT",
+      "seed": "lq20-v1-marnyx-07",
+      "regime": "G07",
+      "start": "2027-04-19T13:00:00.000Z",
+      "hours": 96,
+      "series": {
+        "1m": {
+          "filename": "LQ-07-1m.jsonl",
+          "count": 5760,
+          "sha256": "4ebdf66f3a05065242fb11835ef9c25f148502c21418e3ecdccafc3e9b416a75"
+        },
+        "5m": {
+          "filename": "LQ-07-5m.jsonl",
+          "count": 1152,
+          "sha256": "38912840ca3ca35402b2dc17124804598a1c186ec2fc9bcf1de770f00636ec2c"
+        },
+        "15m": {
+          "filename": "LQ-07-15m.jsonl",
+          "count": 384,
+          "sha256": "14573e9b9935a1fc57d5e5094cb80b2cdd40231f8bc641fdd95fbffc944168da"
+        },
+        "1h": {
+          "filename": "LQ-07-1h.jsonl",
+          "count": 96,
+          "sha256": "11e41fbbe6f00ec02341abca1abb744315ab03712813062a4448c1ae7fcb0460"
+        },
+        "4h": {
+          "filename": "LQ-07-4h.jsonl",
+          "count": 25,
+          "sha256": "f10b7964d6822e83c44546c2751e56e3c8795addc86f947d86abdbef0e697837"
+        },
+        "1d": {
+          "filename": "LQ-07-1d.jsonl",
+          "count": 5,
+          "sha256": "49c04688f3c154b52acf245607c67830ec32beaca777495a958ee371451fb510"
+        }
+      }
+    },
+    {
+      "slot": "LQ-08",
+      "name": "Orelune",
+      "pair": "LQORL/SIMUSDT",
+      "seed": "lq20-v1-orelune-08",
+      "regime": "G08",
+      "start": "2027-05-09T13:00:00.000Z",
+      "hours": 240,
+      "series": {
+        "1m": {
+          "filename": "LQ-08-1m.jsonl",
+          "count": 14400,
+          "sha256": "1aa59f79798539ed99eade7205a12a5a0744bdfaeee9c3e27190d0b49b83e737"
+        },
+        "5m": {
+          "filename": "LQ-08-5m.jsonl",
+          "count": 2880,
+          "sha256": "bc011cd8662d878d5475eb33d9ef37e552e7dd53ad9319143d327add99bf37b4"
+        },
+        "15m": {
+          "filename": "LQ-08-15m.jsonl",
+          "count": 960,
+          "sha256": "cfe184fded9b2dc9309e50102b840e7b0a0baf6b9e8c2b0e07ff2b9ed3711fba"
+        },
+        "1h": {
+          "filename": "LQ-08-1h.jsonl",
+          "count": 240,
+          "sha256": "490d29596e5df182f1fbe7bc9fd64b308232d0c32a18522aa8f5280da39ca71d"
+        },
+        "4h": {
+          "filename": "LQ-08-4h.jsonl",
+          "count": 61,
+          "sha256": "70c0fc381bd7a7e2d41b4addb052c6a94addef23da313f8bc1c1704bf835b5dc"
+        },
+        "1d": {
+          "filename": "LQ-08-1d.jsonl",
+          "count": 11,
+          "sha256": "b1310aa379fc0d54c5b095a9ec16d24a500f700840d11084f7dde030a3c7f609"
+        }
+      }
+    },
+    {
+      "slot": "LQ-09",
+      "name": "Solveth",
+      "pair": "LQSVT/SIMUSDT",
+      "seed": "lq20-v1-solveth-09",
+      "regime": "G09",
+      "start": "2027-05-29T13:00:00.000Z",
+      "hours": 216,
+      "series": {
+        "1m": {
+          "filename": "LQ-09-1m.jsonl",
+          "count": 12960,
+          "sha256": "4ab8dc4081126e99f257305d053880390a8b55673f2bc74e922dac72f7be293a"
+        },
+        "5m": {
+          "filename": "LQ-09-5m.jsonl",
+          "count": 2592,
+          "sha256": "6bc3e5cda0807e64c330211bf6be3c65657cf969770a23a2716faa50029faf48"
+        },
+        "15m": {
+          "filename": "LQ-09-15m.jsonl",
+          "count": 864,
+          "sha256": "6d3027ae563f52d6cb170ab46de9e0126d6b845090a5cffcdbb2ab700d3f52f4"
+        },
+        "1h": {
+          "filename": "LQ-09-1h.jsonl",
+          "count": 216,
+          "sha256": "fb252152654cff546b7dab15b1eb474cf8cae5540df52a6aac333096303d13be"
+        },
+        "4h": {
+          "filename": "LQ-09-4h.jsonl",
+          "count": 55,
+          "sha256": "e29099736f3e0c07121da116ab9553dee3ca6f12bb06ba60d8518695df702ae5"
+        },
+        "1d": {
+          "filename": "LQ-09-1d.jsonl",
+          "count": 10,
+          "sha256": "31003df09619dd1aeb120d2c5c27a68fe0e7e45c2a87c203f142e87b501cc981"
+        }
+      }
+    },
+    {
+      "slot": "LQ-10",
+      "name": "Veyrith",
+      "pair": "LQVYR/SIMUSDT",
+      "seed": "lq20-v1-veyrith-10",
+      "regime": "G10",
+      "start": "2027-06-18T13:00:00.000Z",
+      "hours": 168,
+      "series": {
+        "1m": {
+          "filename": "LQ-10-1m.jsonl",
+          "count": 10080,
+          "sha256": "b52fadb038cdf2604c39551ed7eda67ead6ad16acfc18f93f0d220105cc730cd"
+        },
+        "5m": {
+          "filename": "LQ-10-5m.jsonl",
+          "count": 2016,
+          "sha256": "9c2534130cced61cc443fe1506e663ed5789bed3003784a66ede08239ebbfad7"
+        },
+        "15m": {
+          "filename": "LQ-10-15m.jsonl",
+          "count": 672,
+          "sha256": "0b5274edf19c895a19650d9821cf590ecf82278624e599d774474c55f72beb00"
+        },
+        "1h": {
+          "filename": "LQ-10-1h.jsonl",
+          "count": 168,
+          "sha256": "c460332994dbff2e03739b2ae1625eba0920b793b9c5f2c87e54fa39d1703533"
+        },
+        "4h": {
+          "filename": "LQ-10-4h.jsonl",
+          "count": 43,
+          "sha256": "e706f9147fdcade49ce71427d2c2ee0af0e888ffd63bffab1bb677e5f4117513"
+        },
+        "1d": {
+          "filename": "LQ-10-1d.jsonl",
+          "count": 8,
+          "sha256": "b0c83c7804f5d5667e83c259758b7e0d147cdc20cd0d838353c23f7f300b9a3e"
+        }
+      }
+    },
+    {
+      "slot": "LQ-11",
+      "name": "Ithravox",
+      "pair": "LQIVX/SIMUSDT",
+      "seed": "lq20-v1-ithravox-11",
+      "regime": "G11",
+      "start": "2027-07-08T13:00:00.000Z",
+      "hours": 120,
+      "series": {
+        "1m": {
+          "filename": "LQ-11-1m.jsonl",
+          "count": 7200,
+          "sha256": "76a418b5c51b515fc2a470ff6da7dfbf0eb14e8c67acd11a5c1930aab1b72c1f"
+        },
+        "5m": {
+          "filename": "LQ-11-5m.jsonl",
+          "count": 1440,
+          "sha256": "f9ed67a0cd895adbc13aea0012dd36ed6008e8c71db637bca6d1bd0240107c11"
+        },
+        "15m": {
+          "filename": "LQ-11-15m.jsonl",
+          "count": 480,
+          "sha256": "c9ce65cf94dda824ea5a3b00ed3d940183d8365679269cf7847a250dce9318b7"
+        },
+        "1h": {
+          "filename": "LQ-11-1h.jsonl",
+          "count": 120,
+          "sha256": "a9834fd5f1a25947ed197188bfa6ab82bcfa7cf0469999d2392467ffa8e0b016"
+        },
+        "4h": {
+          "filename": "LQ-11-4h.jsonl",
+          "count": 31,
+          "sha256": "2b505e1a70c8eb5f2c78c1d132862d512fb28362707d9453b48f19441e1480f4"
+        },
+        "1d": {
+          "filename": "LQ-11-1d.jsonl",
+          "count": 6,
+          "sha256": "82a2de1db806d6a7a2c0dfda390b85d1f6facba0d0852f72b2a007adad49f2ba"
+        }
+      }
+    },
+    {
+      "slot": "LQ-12",
+      "name": "Esmoryn",
+      "pair": "LQESM/SIMUSDT",
+      "seed": "lq20-v1-esmoryn-12",
+      "regime": "G12",
+      "start": "2027-07-28T13:00:00.000Z",
+      "hours": 144,
+      "series": {
+        "1m": {
+          "filename": "LQ-12-1m.jsonl",
+          "count": 8640,
+          "sha256": "36e4c33dace26d8384cf075e8d1a269dbf3d83af7c3ce5aefabfeea3c4aa79dd"
+        },
+        "5m": {
+          "filename": "LQ-12-5m.jsonl",
+          "count": 1728,
+          "sha256": "24315137500ec588d600a38279ab72473f99cb8d227211a58d1b33e7e13a844e"
+        },
+        "15m": {
+          "filename": "LQ-12-15m.jsonl",
+          "count": 576,
+          "sha256": "1023d91e1e9c90110a69e9166d2529649a9ad602ea35cfe2ad3ff6ee73918a35"
+        },
+        "1h": {
+          "filename": "LQ-12-1h.jsonl",
+          "count": 144,
+          "sha256": "463898b0b1b55118f18a141fb464abfab45e5be2e81307e1d7b1f465935934a7"
+        },
+        "4h": {
+          "filename": "LQ-12-4h.jsonl",
+          "count": 37,
+          "sha256": "43e3b5002041c3f8c6eba9545467c48356dbba77ab7df83395fc697e821912a1"
+        },
+        "1d": {
+          "filename": "LQ-12-1d.jsonl",
+          "count": 7,
+          "sha256": "9b4ce0114ef92e6f53f53efae3c4c29bb6ff7e0676fd2151b160d47620e8fb51"
+        }
+      }
+    },
+    {
+      "slot": "LQ-13",
+      "name": "Kinaltre",
+      "pair": "LQKNT/SIMUSDT",
+      "seed": "lq20-v1-kinaltre-13",
+      "regime": "G13",
+      "start": "2027-08-17T13:00:00.000Z",
+      "hours": 96,
+      "series": {
+        "1m": {
+          "filename": "LQ-13-1m.jsonl",
+          "count": 5760,
+          "sha256": "76fd24faea73031c9a3dce379ff56484268d4489d1e636b148c62a8d5d648f63"
+        },
+        "5m": {
+          "filename": "LQ-13-5m.jsonl",
+          "count": 1152,
+          "sha256": "f03bf87e0d1cdb649f6b3af969bc246148af80bad0080babfe3f0f5329e7dd1c"
+        },
+        "15m": {
+          "filename": "LQ-13-15m.jsonl",
+          "count": 384,
+          "sha256": "c6d7ead81bf875d0ba0b06c146c62cc9cd888e17fc57bf55b9d9e95517cd187d"
+        },
+        "1h": {
+          "filename": "LQ-13-1h.jsonl",
+          "count": 96,
+          "sha256": "be0fdb23c2e1aae7732e17f86d1b640be82f9f0faa30c5499162fe37f808a62c"
+        },
+        "4h": {
+          "filename": "LQ-13-4h.jsonl",
+          "count": 25,
+          "sha256": "b18b51c7d701a8f907411b0c8f72a1b053b488625516f83fe293995aba59e112"
+        },
+        "1d": {
+          "filename": "LQ-13-1d.jsonl",
+          "count": 5,
+          "sha256": "ec8706afbc6aa9be967273f0a7c9a4fcf7b0983487ebe3717c3a54473c7207e1"
+        }
+      }
+    },
+    {
+      "slot": "LQ-14",
+      "name": "Drelphor",
+      "pair": "LQDRP/SIMUSDT",
+      "seed": "lq20-v1-drelphor-14",
+      "regime": "G14",
+      "start": "2027-09-06T13:00:00.000Z",
+      "hours": 72,
+      "series": {
+        "1m": {
+          "filename": "LQ-14-1m.jsonl",
+          "count": 4320,
+          "sha256": "e48d0bb8a4607789de0d84d3a76ab33f2c53bb2fd3818846479df0944d017f4f"
+        },
+        "5m": {
+          "filename": "LQ-14-5m.jsonl",
+          "count": 864,
+          "sha256": "af5d52a9ef240503fa9b175f66edd29b0f873121e4759f1c749f699ecd22ef55"
+        },
+        "15m": {
+          "filename": "LQ-14-15m.jsonl",
+          "count": 288,
+          "sha256": "1a8d98cfa52865116b052aba9c446b237b77eb867474ac255e87252d41e9e7e4"
+        },
+        "1h": {
+          "filename": "LQ-14-1h.jsonl",
+          "count": 72,
+          "sha256": "88db5500654406e2a97b524846ce3cf8ad508ba0baa89acda6cbd0bcfc7bd82b"
+        },
+        "4h": {
+          "filename": "LQ-14-4h.jsonl",
+          "count": 19,
+          "sha256": "38fc9dc23359a896d992af46db1eda5f42f377e8b074e5e836337b096121b9bd"
+        },
+        "1d": {
+          "filename": "LQ-14-1d.jsonl",
+          "count": 4,
+          "sha256": "f1e0a51707885170559b2ffb9769de3076ae43a6de8fc392c0c446aad1cd601c"
+        }
+      }
+    },
+    {
+      "slot": "LQ-15",
+      "name": "Nivessa",
+      "pair": "LQNVS/SIMUSDT",
+      "seed": "lq20-v1-nivessa-15",
+      "regime": "G15",
+      "start": "2027-09-26T13:00:00.000Z",
+      "hours": 288,
+      "series": {
+        "1m": {
+          "filename": "LQ-15-1m.jsonl",
+          "count": 17280,
+          "sha256": "3a922e98dc42cf94bad9bd16b8159bbb04580cc81ad5d6844d35723d0486c448"
+        },
+        "5m": {
+          "filename": "LQ-15-5m.jsonl",
+          "count": 3456,
+          "sha256": "bb4adfdb41a3e3ee9ac6c19491949d11a943dca271a604f9adf749cc66dfb108"
+        },
+        "15m": {
+          "filename": "LQ-15-15m.jsonl",
+          "count": 1152,
+          "sha256": "3c5b2af5806ce469135bed2900a9602cbcdeb15e3037ed99e302fc0fe5e28b66"
+        },
+        "1h": {
+          "filename": "LQ-15-1h.jsonl",
+          "count": 288,
+          "sha256": "3294cbd37004a2f225d5d8b1ead67b9652aa97fb75e2a45abaed0b5f7ec41e5b"
+        },
+        "4h": {
+          "filename": "LQ-15-4h.jsonl",
+          "count": 73,
+          "sha256": "efd28536af825f6b8eae2d56ce4c40e19fdba04c62a1edb2f27c166f256aef11"
+        },
+        "1d": {
+          "filename": "LQ-15-1d.jsonl",
+          "count": 13,
+          "sha256": "340b4edbbbd4036c91d62a79a059194507277b7dc8b77f7525ac90cb5c85ae2f"
+        }
+      }
+    },
+    {
+      "slot": "LQ-16",
+      "name": "Auvrion",
+      "pair": "LQAVR/SIMUSDT",
+      "seed": "lq20-v1-auvrion-16",
+      "regime": "G16",
+      "start": "2027-10-16T13:00:00.000Z",
+      "hours": 48,
+      "series": {
+        "1m": {
+          "filename": "LQ-16-1m.jsonl",
+          "count": 2880,
+          "sha256": "7f95b3484aa4995d72a45dcd2eca18e6a7ef99a5940bca75097e7283781c227e"
+        },
+        "5m": {
+          "filename": "LQ-16-5m.jsonl",
+          "count": 576,
+          "sha256": "90079f99ddd4600da98e9369836397187df267e9981c6d28dda16658a240e589"
+        },
+        "15m": {
+          "filename": "LQ-16-15m.jsonl",
+          "count": 192,
+          "sha256": "b86857d766d5bf5dae20c0c8dfc45da6b2d1b0f9b11cc2bfc9b332a5b5fbdf37"
+        },
+        "1h": {
+          "filename": "LQ-16-1h.jsonl",
+          "count": 48,
+          "sha256": "be93a4d6be453e8fa1d970d8aacfcfae44fbcb1c5336b465c22cf0a0a9a36377"
+        },
+        "4h": {
+          "filename": "LQ-16-4h.jsonl",
+          "count": 13,
+          "sha256": "d1b988189eff15939b93959018d2c31530fd82dcf22f578dd6e457dcc584ad02"
+        },
+        "1d": {
+          "filename": "LQ-16-1d.jsonl",
+          "count": 3,
+          "sha256": "c6b34ea1faf78c7c543f33dd945a2f28150847c61cb8a8ccd58e1ec8f903da92"
+        }
+      }
+    },
+    {
+      "slot": "LQ-17",
+      "name": "Helythra",
+      "pair": "LQHLT/SIMUSDT",
+      "seed": "lq20-v1-helythra-17",
+      "regime": "G17",
+      "start": "2027-11-05T13:00:00.000Z",
+      "hours": 192,
+      "series": {
+        "1m": {
+          "filename": "LQ-17-1m.jsonl",
+          "count": 11520,
+          "sha256": "fce62a3282dc11405e6fe0baa5654b25caf8b9f7e9771d05837fefeb1576e0ef"
+        },
+        "5m": {
+          "filename": "LQ-17-5m.jsonl",
+          "count": 2304,
+          "sha256": "5006f8d11434457c4af8854ef1ab31f22062cf88f197be05ad57383603e34a08"
+        },
+        "15m": {
+          "filename": "LQ-17-15m.jsonl",
+          "count": 768,
+          "sha256": "6a771d569b1c14a7b709caf80efb6a9fb99452a68982484c482c51e8561186e6"
+        },
+        "1h": {
+          "filename": "LQ-17-1h.jsonl",
+          "count": 192,
+          "sha256": "6d082496652a798503272f88e335d7d0bb81593d257a7ac3c66e35828919d6cc"
+        },
+        "4h": {
+          "filename": "LQ-17-4h.jsonl",
+          "count": 49,
+          "sha256": "56267dd013258543faf3472e1ee0ea0bae02d4df66e0997b956b33f1bb3accd4"
+        },
+        "1d": {
+          "filename": "LQ-17-1d.jsonl",
+          "count": 9,
+          "sha256": "966304373dc9d810ff245be5dec04fedd41717d2b9554b06472f3e02a4c3bec8"
+        }
+      }
+    },
+    {
+      "slot": "LQ-18",
+      "name": "Pelvaris",
+      "pair": "LQPLV/SIMUSDT",
+      "seed": "lq20-v1-pelvaris-18",
+      "regime": "G18",
+      "start": "2027-11-25T13:00:00.000Z",
+      "hours": 144,
+      "series": {
+        "1m": {
+          "filename": "LQ-18-1m.jsonl",
+          "count": 8640,
+          "sha256": "f5fe6b005dbc8859cdbf4d014fadc4dce4554cdf99e32025b08c093ab74ea3b8"
+        },
+        "5m": {
+          "filename": "LQ-18-5m.jsonl",
+          "count": 1728,
+          "sha256": "3695caebc5293c8375eb14a1bdb23dc86e449b8c8af70f3e372cf5b59b3b4f11"
+        },
+        "15m": {
+          "filename": "LQ-18-15m.jsonl",
+          "count": 576,
+          "sha256": "a90e517b90ed8344752d6863f3910d8c99ded85058a9982badc0f2332e2faf2c"
+        },
+        "1h": {
+          "filename": "LQ-18-1h.jsonl",
+          "count": 144,
+          "sha256": "a24f8e2986b5cefb0575abb9f9d824e1b56e2f89f93ed2e4da7062afa417228c"
+        },
+        "4h": {
+          "filename": "LQ-18-4h.jsonl",
+          "count": 37,
+          "sha256": "f99aef78bd5085574784cf8be3dd43a44b3e542175aaea53d99910a4676027a8"
+        },
+        "1d": {
+          "filename": "LQ-18-1d.jsonl",
+          "count": 7,
+          "sha256": "4e7ca9cce3abd9e241625ee177238e940a54610a9c676faad4113775ab9d8c4b"
+        }
+      }
+    },
+    {
+      "slot": "LQ-19",
+      "name": "Skeloria",
+      "pair": "LQSKL/SIMUSDT",
+      "seed": "lq20-v1-skeloria-19",
+      "regime": "G19",
+      "start": "2027-12-15T13:00:00.000Z",
+      "hours": 240,
+      "series": {
+        "1m": {
+          "filename": "LQ-19-1m.jsonl",
+          "count": 14400,
+          "sha256": "260c70c2dc61afdb51d1f3f5918a33f822b011690060ffa23f07b6c822439a16"
+        },
+        "5m": {
+          "filename": "LQ-19-5m.jsonl",
+          "count": 2880,
+          "sha256": "185352059838052b28f416525fa8e2b5ea4264e161a942dc76622e863e138cfe"
+        },
+        "15m": {
+          "filename": "LQ-19-15m.jsonl",
+          "count": 960,
+          "sha256": "a0023249b55ae6c82c4c174c5eec307261e2aebc34c8e8e607459cb50c03463d"
+        },
+        "1h": {
+          "filename": "LQ-19-1h.jsonl",
+          "count": 240,
+          "sha256": "24d3cc73f2f05005ebb4177750d2676cf268759d6487be78b6c81a88d5b314da"
+        },
+        "4h": {
+          "filename": "LQ-19-4h.jsonl",
+          "count": 61,
+          "sha256": "d2399b344ae2bf254b3fd8d74a9d15ca504e9e9538ba40f51ccbd38f38144992"
+        },
+        "1d": {
+          "filename": "LQ-19-1d.jsonl",
+          "count": 11,
+          "sha256": "57ecfa4befb8bc8510b0b06502deaa55c902aa5b774ff9ca1d37b2d715b28307"
+        }
+      }
+    },
+    {
+      "slot": "LQ-20",
+      "name": "Vordalis",
+      "pair": "LQVDS/SIMUSDT",
+      "seed": "lq20-v1-vordalis-20",
+      "regime": "G20",
+      "start": "2028-01-04T13:00:00.000Z",
+      "hours": 120,
+      "series": {
+        "1m": {
+          "filename": "LQ-20-1m.jsonl",
+          "count": 7200,
+          "sha256": "780928a19787574714943fb159555a07e24ab4be86a5e52d8e95a8ee0a8caff3"
+        },
+        "5m": {
+          "filename": "LQ-20-5m.jsonl",
+          "count": 1440,
+          "sha256": "82ceebd6c868e2edf2f9c4476ca601dfc706854f82deec0b9a68c0a3844f33e2"
+        },
+        "15m": {
+          "filename": "LQ-20-15m.jsonl",
+          "count": 480,
+          "sha256": "dabcb87b83d1895b76bb2074f3cdb48a5e6eca0f37e4e3d95d0a2457595399fc"
+        },
+        "1h": {
+          "filename": "LQ-20-1h.jsonl",
+          "count": 120,
+          "sha256": "2db326c2670eac73936095023b4076b3102dcee59118a00f5a4a2edc2069f5f7"
+        },
+        "4h": {
+          "filename": "LQ-20-4h.jsonl",
+          "count": 31,
+          "sha256": "ee688a5fbbafb973b231ff4d58ecb1765b800b1f98d3a55c9e6e7669e42e6aad"
+        },
+        "1d": {
+          "filename": "LQ-20-1d.jsonl",
+          "count": 6,
+          "sha256": "318ba5fe7b7ea0f89730261457db6591fb1e7e29b6c5e6ac4720188ffa106450"
+        }
+      }
+    }
+  ]
+}
