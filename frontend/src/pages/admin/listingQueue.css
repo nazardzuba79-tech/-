@@ -1,0 +1,70 @@
+.admin-listings .listing-queue {
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.listing-queue summary {
+  padding: 13px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.listing-queue-content {
+  padding: 0 16px 14px;
+}
+.listing-queue-actions,
+.listing-queue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.listing-queue-content button,
+.listing-queue-controls input,
+.listing-queue-controls select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font: inherit;
+  background: var(--panel);
+  color: inherit;
+}
+.listing-queue-controls {
+  min-width: 0;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+.listing-queue-controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.listing-queue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.listing-queue-list li {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+.listing-queue-list small {
+  display: block;
+  color: var(--text-secondary);
+}
+@media (max-width: 650px) {
+  .listing-queue-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .listing-queue-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}

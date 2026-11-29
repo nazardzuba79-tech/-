@@ -4,7 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -537,4 +537,112 @@ test('delete one published market and draft, reject stale identity, preserve sib
   await mf.dispose();mf=new Miniflare(options);
   assert.equal((await(await admin('/internal/listings')).json()).listings.some(x=>x.symbol==='ZTY'),false);
   assert.equal((await catalogue()).assets.some(x=>x.pair==='ZTY/USDT'),false);
+});
+
+test('Q21 queue writes and restart preserve existing listing versions, countdowns and public catalogue', async () => {
+  const before=await (await admin('/internal/listings')).json();
+  const publications=async()=>{
+    const snapshot=await (await admin('/internal/listings/published')).json();
+    // Leases are reissued at read time. Preserve their generation, protocol and duration.
+    for(const item of snapshot.listings) if(item.readLease) {
+      const {issuedAt,expiresAt,...identity}=item.readLease;
+      item.readLease={...identity,duration:expiresAt-issuedAt};
+    }
+    return snapshot;
+  };
+  const publicBefore=await publications();
+  const endpoint='/internal/listings/queue';
+  const initial=await (await admin(endpoint)).json();
+  assert.equal(initial.slots.length,20);
+  assert.equal(initial.enabled,false);
+  assert.equal((await pub(endpoint)).status,401);
+  const changed=await admin(endpoint,{method:'POST',body:{action:'reschedule',revision:initial.revision,
+    slot:'LQ-01',at:Math.max(initial.slots[0].at,Date.now())+86400000}});
+  assert.equal(changed.status,200,await changed.clone().text());
+  const stored=await changed.json();
+  await mf.dispose();mf=new Miniflare(options);
+  assert.deepEqual(await (await admin(endpoint)).json(),stored);
+  const after=await (await admin('/internal/listings')).json();
+  assert.equal(after.revision,before.revision);
+  assert.deepEqual(after.listings,before.listings);
+  assert.deepEqual(await publications(),publicBefore);
+  if (process.env.QA_PRE_QUEUE_WORKER) {
+    const script = await readFile(process.env.QA_PRE_QUEUE_WORKER,'utf8');
+    const persist = options.resourcePersistencePath;
+    await mf.dispose();
+    mf = new Miniflare({...convertV4MiniflareOptions({durableObjectsPersist:persist,workers:[{
+      name:'market-edge', modules:true, script, compatibilityDate:'2026-09-01',
+      bindings:{LISTINGS_STORE_TOKEN:token,LISTINGS_PUBLIC_CACHE_MS:'0'},
+      durableObjects:{LISTINGS:{className:'ManagedListingsDO',useSQLite:true}},
+      outboundService:()=>{throw Error('Rollback fixture forbids network');}
+    }]}),isolatedResourcePersistencePath:persist,resourcePersistencePath:persist,telemetry:{enabled:false}});
+    assert.deepEqual((await (await admin('/internal/listings')).json()).listings,before.listings);
+    assert.deepEqual(await publications(),publicBefore);
+    assert.notEqual((await admin(endpoint)).status,200);
+    await mf.dispose();mf=new Miniflare(options);
+    assert.deepEqual(await (await admin(endpoint)).json(),stored);
+  }
+  assert.ok(!(await catalogue()).assets.some(a=>String(a.listingId??'').startsWith('LQ-')));
+});
+
+
+test('runtime alarm dispatches one authorized slot through the private binding without a scheduler request', async () => {
+  const tempPath = await mkdtemp(join(tmpdir(), 'voltex-queue-alarm-'));
+  let activations = 0;
+  const ledger = new Map();
+  const service = async (req) => {
+    const url = new URL(req.url);
+    assert.equal(url.host, 'verified-markets.internal');
+    if (url.pathname === '/reviews/qaasset') {
+      const now = Date.now();
+      const checks = ['identity','network','issuer','rights','quotes','liquidity','security','custody','tradingParameters','disclosure'];
+      return Response.json({ market:'qaasset', pair:'QAASSET/USDT', review:'fixture-reviewed-v1',
+        kind:'REAL', approved:true, ready:true, existsOnVoltex:false, approvedBy:'isolated-fixture',
+        authorityTime:now, checkedAt:now-1000, expiresAt:now+60000,
+        evidence:Object.fromEntries(checks.map(name=>[name,'fixture-'+name])) });
+    }
+    assert.equal(req.method,'POST');
+    assert.equal(url.pathname,'/activations');
+    const request = await req.json();
+    const now = Date.now();
+    assert.ok(now >= request.notBefore && now <= request.notAfter);
+    activations++;
+    assert.ok(!ledger.has(request.key));
+    ledger.set(request.key, {...request, status:'ACTIVE', startedAt:now});
+    return Response.json(ledger.get(request.key));
+  };
+  const bundle = await build({entryPoints:[new URL('./src/worker.ts', import.meta.url).pathname.replace(/^\/(\w:)/,'$1')],
+    bundle:true, write:false, format:'esm', platform:'browser', target:'es2022', external:['cloudflare:*']});
+  const isol = new Miniflare({...convertV4MiniflareOptions({durableObjectsPersist:tempPath, workers:[{
+    name:'market-edge', modules:true, script:bundle.outputFiles[0].text, compatibilityDate:'2026-09-01',
+    bindings:{LISTINGS_STORE_TOKEN:token, LISTING_QUEUE_RELEASE:'enabled'},
+    serviceBindings:{VERIFIED_MARKETS:service}, durableObjects:{LISTINGS:{className:'ManagedListingsDO',useSQLite:true}},
+    outboundService:()=>{throw Error('External network forbidden');}
+  }]}),isolatedResourcePersistencePath:tempPath,resourcePersistencePath:tempPath,telemetry:{enabled:false}});
+  try {
+    const read = async (body) => {
+      const resp = await isol.dispatchFetch(base+'/internal/listings/queue',{method:body?'POST':'GET',
+        headers:{Authorization:'Bearer '+token,'X-Voltex-Admin-Id':'fixture-admin','Content-Type':'application/json'},
+        ...(body && {body:JSON.stringify(body)})});
+      assert.equal(resp.status,200,await resp.clone().text());
+      return resp.json();
+    };
+    let state = await read();
+    const due = Date.now()+3500;
+    for(const command of [{action:'reschedule',slot:'LQ-01',at:due},{action:'assign',slot:'LQ-01',market:'qaasset'},{action:'approve'},{action:'enable'}]) {
+      state = await read({...command,revision:state.revision});
+      if (command.action === 'assign') assert.equal(state.slots[0].status,'READY',JSON.stringify(state.slots[0]));
+    }
+    assert.equal(state.enabled,true);
+    assert.equal(activations,0);
+    for(const deadline=Date.now()+16000;Date.now()<deadline && state.slots[0].status!=='ACTIVE';){
+      await new Promise(resolve=>setTimeout(resolve,200));
+      state = await read();
+      if(state.reason && !state.enabled) break;
+    }
+    assert.equal(state.slots[0].status,'ACTIVE',JSON.stringify({reason:state.reason,slot:state.slots[0]}));
+    assert.equal(state.slots[0].startedAt,ledger.get('LQ-01').startedAt);
+    assert.equal(activations,1);
+    assert.equal(state.enabled,false);
+  } finally {await isol.dispose();}
 });

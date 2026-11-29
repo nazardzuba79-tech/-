@@ -41,6 +41,7 @@ export type ListingPublishReceipt = z.infer<typeof publishReceiptSchema>;
 export type ListingCountdownReceipt = z.infer<typeof countdownReceiptSchema>;
 
 export interface ListingStore {
+  queue?(actor: string, command?: import('../../shared/listingQueue').QueueCommand): Promise<unknown>;
   list(): Promise<z.infer<typeof adminListSchema>>;
   published(): Promise<{ revision: string; listings: PublishedListing[] }>;
   saveDraft(id: string, config: ListingConfig, ifMatch: number, actor: string): Promise<{ id: string; draftRevision: number; draft: ListingConfig }>;
@@ -83,6 +84,10 @@ export class CloudflareListingStore implements ListingStore {
   constructor(base: string, private readonly token: string, private readonly transport: typeof fetch = fetch, production = process.env.NODE_ENV === 'production') {
     if (!token || token.length < 32) throw new Error('Invalid listing storage token');
     this.base = validStoreBase(base, production).toString().replace(/\/$/, '');
+  }
+
+  queue(actor: string, command?: import('../../shared/listingQueue').QueueCommand) {
+    return this.call('/queue', z.unknown(), { actor, method: command ? 'POST' : 'GET', body: command });
   }
 
   private async call<T>(path: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>, init: { method?: string; body?: unknown; ifMatch?: number; actor?: string } = {}): Promise<T> {

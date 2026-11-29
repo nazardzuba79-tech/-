@@ -228,6 +228,39 @@ async function run() {
     assert.equal(fs.readFileSync(path.join(root, 'src/services/testMarkets/testAssetConfig.ts'), 'utf8').includes(symbol), false);
     // Leave one complete discovery interval for the already-open, future-only
     // Markets tab below before this first listing switches to live.
+    const queuePage=await newPage('admin',1440,'queue');
+    await queuePage.goto(origin+'/admin/listings');
+    await queuePage.getByText('Очередь листингов',{exact:true}).click();
+    const panel=queuePage.locator('.listing-queue');
+    await panel.locator('li').last().waitFor();
+    assert.equal(await panel.locator('li').count(),20);
+    assert.equal(await panel.getByText('Не назначен',{exact:true}).count(),20);
+    assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
+    for(const width of [1440,390]){
+      await queuePage.setViewportSize({width,height:width===390?844:1000});
+      assert.equal(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+      await panel.locator('summary').scrollIntoViewIfNeeded();
+      await shot(queuePage,'listing-queue-'+width+'.png');
+      if(width===390){
+        await panel.locator('li').first().scrollIntoViewIfNeeded();
+        await shot(queuePage,'listing-queue-mobile-slots.png');
+      }
+    }
+    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
+    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
+    await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
+    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
+    await panel.getByLabel('ID актива в реестре').fill('isolated-no-provider');
+    await panel.getByRole('button',{name:'Проверить и назначить'}).click();
+    await panel.getByText(/Не назначен.*Нет связи/).waitFor();
+    await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
+    await panel.getByText(/Не назначен.*Нет связи/).waitFor();
+    assert.ok(await panel.locator('li').first().innerText().then(s=>s.includes('Киев')&&s.includes('UTC')));
+    await queuePage.context().close();
+    check('Q20 authenticated queue: 20 slots, 1440/390, preview, confirm, blocked review and persistence');
     const listingAt = Math.ceil((Date.now() + 150_000) / 60_000) * 60_000;
     // Existing executable listings retain their original controls/history.
     // New UI drafts use the non-executable bounded program and are exercised

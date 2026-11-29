@@ -72,6 +72,24 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
+  test('Q16 queue read and mutation require ADMIN; actor and commands cannot be forged', async () => {
+    const queue = jest.fn().mockResolvedValue({ revision:0, slots:[] });
+    const store = Object.assign(fakeStore(), {queue});
+    const {server} = app('USER',store);
+    for (const method of ['get','post'] as const) {
+      const endpoint = '/api/v1/admin/listings/queue';
+      expect((await request(server)[method](endpoint)).status).toBe(401);
+      expect((await request(server)[method](endpoint).set('Authorization',auth('u1')).set('X-Voltex-Admin-Id','forged')).status).toBe(403);
+    }
+    const owner=app('ADMIN',store).server;
+    expect((await request(owner).post('/api/v1/admin/listings/queue').set('Authorization',auth('admin-1'))
+      .send({action:'enable',revision:0,approved:true})).status).toBe(422);
+    expect(queue).not.toHaveBeenCalled();
+    expect((await request(owner).post('/api/v1/admin/listings/queue').set('Authorization',auth('admin-1'))
+      .set('X-Voltex-Admin-Id','forged').send({action:'pause',revision:0})).status).toBe(200);
+    expect(queue).toHaveBeenCalledWith('admin-1',{action:'pause',revision:0});
+  });
+
   test('create: server fills an automatic seed, the admin id is the actor, If-Match 0', async () => {
     const { server, store } = app();
     const res = await request(server).post('/api/v1/admin/listings').set('Authorization', auth('admin-1')).send({ config: form() });

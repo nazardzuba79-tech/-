@@ -18,6 +18,10 @@ import {
   type ListingConfig, type ListingCountdown, type ListingCountdownAction, type PublishedListing,
 } from '../../../src/services/listings/listingConfig';
 import { aithReplacementConfig } from '../../../src/services/listings/aithReplacement';
+import { ListingQueueController, type QueueEnv, type QueueStorage } from './listingQueue';
+import { queueCommand, QueueError } from '../../../src/shared/listingQueue';
+import { RESERVED_LISTING_SYMBOLS } from '../../../src/services/listings/listingConfig';
+import { isHistory20PrivateSymbol } from '../../../src/shared/history20PrivateSymbol';
 import { shiftListingDate } from '../../../src/shared/listingSchedule';
 import { AITH_READ_LEASE_MS, AITH_LEASE_SAFETY_MS, AITH_PUBLICATION_PROTOCOL, isAith, validAithLease } from '../../../src/shared/aithPublication';
 
@@ -27,9 +31,9 @@ const ACTOR = /^[A-Za-z0-9_-]{1,64}$/;
 const PUBLISH_KEY = /^[A-Za-z0-9-]{16,64}$/;
 
 interface SqlStorage { exec(query: string, ...bindings: unknown[]): { toArray(): Record<string, unknown>[] } }
-interface DurableState { storage: { sql: SqlStorage; transactionSync<T>(fn: () => T): T } }
+interface DurableState { storage: QueueStorage & { sql: SqlStorage; transactionSync<T>(fn: () => T): T } }
 interface Namespace { idFromName(name: string): unknown; get(id: unknown): { fetch(request: Request): Promise<Response> } }
-export interface ListingsEnv {
+export interface ListingsEnv extends QueueEnv {
   LISTINGS?: Namespace;
   LISTINGS_STORE_TOKEN?: string;
   /** Test environments only: a shorter minimum lead before a first listing (floor 5 s). Unset in production = 60 s. */
@@ -103,6 +107,17 @@ export class ManagedListingsDO {
       PRIMARY KEY (listing_id, version), UNIQUE (listing_id, publish_key))`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
   }
+
+  private queue() {
+    return new ListingQueueController(this.state.storage, this.env,
+      pair => {
+        const [base, quote] = pair.split('/');
+        return RESERVED_LISTING_SYMBOLS.has(base) || isHistory20PrivateSymbol(base) || quote === 'SIMUSDT'
+          || this.sql.exec('SELECT id FROM listing WHERE symbol = ?', base).toArray().length > 0;
+      });
+  }
+
+  async alarm() { await this.queue().alarm(); }
 
   private catalogueRevision(): string {
     return String(this.sql.exec("SELECT v FROM meta WHERE k = 'catalogue_revision'").toArray()[0]?.v ?? '0');
@@ -448,6 +463,20 @@ export class ManagedListingsDO {
       const denied = await authorizeListingsAdmin(request, this.env);
       if (denied) return denied;
       const actor = request.headers.get('X-Voltex-Admin-Id') ?? '';
+      if (url.pathname === '/internal/listings/queue') {
+        if (!ACTOR.test(actor)) return reply({ error: 'actor_required' }, 403);
+        if (request.method === 'GET') return reply(await this.queue().view());
+        if (request.method !== 'POST') return reply({ error: 'method_not_allowed' }, 405);
+        const body = await readJson(request);
+        if (body.error) return body.error;
+        const command = queueCommand.safeParse(body.value);
+        if (!command.success) return reply({error:'invalid_queue_command'},422);
+        try { return reply(await this.queue().command(command.data, actor)); }
+        catch (error) {
+          if (error instanceof QueueError) return reply({error:error.code}, error.status);
+          throw error;
+        }
+      }
       if (url.pathname === '/internal/listings' && request.method === 'GET') return reply(this.adminList());
       // Render's trading registry: published configurations INCLUDING the seed (never served publicly) and staged listings.
       if (url.pathname === '/internal/listings/published' && request.method === 'GET') return reply(this.published(true));

@@ -14,6 +14,7 @@ import { randomBytes, randomUUID } from 'crypto';
 import { Router, type Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { requireAuth, type AuthedRequest } from '../middleware/auth';
+import { queueCommand } from '../../shared/listingQueue';
 import { requireAdmin } from '../middleware/admin';
 import {
   ListingValidationError, LISTING_COUNTDOWN_ACTIONS, LISTING_SCHEMA_VERSION, generateSeed, listingPair, listingPreviewAssetConfig, parseListingConfig,
@@ -82,6 +83,19 @@ export function adminListingsRouter(
   // Revision AND complete configuration are in the key; editing a draft can
   // never show a previously generated, incorrectly labelled history.
   const previewCache = new Map<string, ReturnType<typeof listingScenarioPreview>>();
+
+  router.get('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await store.queue(req.userId!)); } catch (error) { failure(res, error); }
+  });
+  router.post('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    const result = queueCommand.safeParse(req.body);
+    if (!result.success) return res.status(422).json({ error: 'INVALID_QUEUE_COMMAND' });
+    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await store.queue(req.userId!, result.data)); } catch (error) { failure(res, error); }
+  });
 
   router.get('/admin/listings', ...guard, async (_req, res) => {
     noStore(res);
