@@ -7895,3 +7895,7 @@ Implementation 22e93ba4780ef5c7ae0f59c009168808007601a5 replaces real-asset admi
 ## 2026-11-29 — Codex, private training release for PR #729
 
 Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bot reader in src/api/routes/listingTrainingFeed.ts and checked forward/reverse source packaging in scripts/ops/package-training-queue.cjs. Existing scheduler, all 20 approved configurations, market generator and financial paths are preserved. Admin Listings QA reads the bot feed after a runtime alarm and Worker restart. The existing adminListings Jest suite covers all 120 history checksums through HTTP. See docs/qa/listing-queue/RELEASE.md for isolated activation and recovery after owner authorization.
+
+## 2026-11-29 — Codex — existing #729 calendar inside VOLTEX
+
+Implementation c58faa05673e1974606ca78995eef1f122b1e5b8 connects the listing routes to the private queue, independently of the normal listing store. The existing Markets strip and admin panel open the session chart under the same origin. Only authenticated admins can browse the closed markets. The bot retains its existing reader key. Material paths are trainingQueueStore.ts, adminListings.ts, the admin and Markets listing components and scripts/qa-admin-listings.cjs. Source definitions, generator, public catalogue, financial execution and the already armed calendar are preserved. Integration PR only. Runtime configuration and deployment require separate approval.
