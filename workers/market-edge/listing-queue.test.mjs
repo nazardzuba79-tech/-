@@ -274,3 +274,26 @@ test('offline replay: 20 complete episodes, 120 deterministic streams, six timef
   }
   assert.equal(distinct.size, 20);
 });
+
+test('persisted slots keep their execution state across a branding update', async () => {
+  const saved = structuredClone(initialQueue());
+  Object.assign(saved, { revision: 9, enabled: true, approved: true });
+  const expected = structuredClone(saved);
+  for (const slot of saved.slots) {
+    slot.market = slot.training.ticker = 'OLD';
+    slot.pair = slot.training.pair = 'OLD/SIMUSDT';
+    slot.training.name = 'Former name';
+    slot.training.logo = '/old.png';
+    assert.match(expected.slots.find(s => s.id === slot.id).market, /^[A-Z]{4,5}$/);
+  }
+  const contents = new Map([['listing-queue:bot-training:v1', saved]]);
+  const tx = { get: key => contents.get(key), put: (key, value) => contents.set(key, value),
+    deleteAlarm() {}, setAlarm() {} };
+  const controller = new ListingQueueController({ ...tx, transaction: run => run(tx) },
+    { LISTING_QUEUE_TRAINING: 'isolated' }, () => false);
+  assert.deepEqual(await controller.view(), expected);
+  assert.equal(contents.get('listing-queue:bot-training:v1').slots[0].market, 'OLD');
+  const paused = await controller.command({ action: 'pause', revision: 9 }, 'test');
+  assert.deepEqual(paused.slots, expected.slots);
+  assert.deepEqual(contents.get('listing-queue:bot-training:v1:audit:10').changes, []);
+});

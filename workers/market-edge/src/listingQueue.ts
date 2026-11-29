@@ -1,3 +1,4 @@
+import { trainingListings } from '../../../src/shared/trainingListings';
 import {
   initialQueue,
   previewDates,
@@ -25,6 +26,22 @@ const KEY = 'listing-queue:bot-training:v1';
 const DISPATCH_WINDOW = 60_000;
 const pending = (q: ListingQueue) => q.slots.find((s) => s.status !== 'ACTIVE');
 
+// The durable queue owns timing and execution state. Display identity follows the
+// catalogue by permanent slot ID, including for already-approved calendars.
+async function readQueue(storage: Pick<QueueTransaction, 'get'>): Promise<ListingQueue> {
+  const stored = await storage.get<ListingQueue>(KEY);
+  if (!stored) return initialQueue();
+  return {
+    ...stored,
+    slots: stored.slots.map(slot => {
+      const brand = trainingListings.find(entry => entry.slot === slot.id);
+      if (!brand) return slot;
+      const { name, ticker, logo, pair } = brand;
+      return { ...slot, market: ticker, pair, training: { ...slot.training, name, ticker, logo, pair } };
+    }),
+  };
+}
+
 export class ListingQueueController {
   constructor(
     private storage: QueueStorage,
@@ -33,7 +50,7 @@ export class ListingQueueController {
     private clock = Date.now,
   ) {}
   async view() {
-    return (await this.storage.get<ListingQueue>(KEY)) ?? initialQueue();
+    return readQueue(this.storage);
   }
 
   private async update(
@@ -44,7 +61,7 @@ export class ListingQueueController {
     edit: (q: ListingQueue) => void,
   ) {
     return this.storage.transaction(async (tx) => {
-      const q = (await tx.get<ListingQueue>(KEY)) ?? initialQueue();
+      const q = await readQueue(tx);
       if (q.revision !== revision) throw new QueueError('REVISION_CONFLICT');
       const previousSlots = q.slots.map((slot) => ({ ...slot }));
       edit(q);
