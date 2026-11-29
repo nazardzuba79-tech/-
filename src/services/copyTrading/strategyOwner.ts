@@ -17,9 +17,9 @@ export async function resolveStrategyOwner(db: Pick<PrismaClient, 'copyStrategyO
   const strategy = await db.copyStrategyOwner.findUnique({ where: { traderId } });
   if (!strategy) return null;
   const owner = strategy.ownerUserId
-    ? await db.user.findUnique({ where: { id: strategy.ownerUserId }, select: { avatarUrl: true, kycStatus: true, ...(traderId === 'VX-001' && { displayName: true }) } })
+    ? await db.user.findUnique({ where: { id: strategy.ownerUserId }, select: { avatarUrl: true, kycStatus: true, displayName: true } })
     : null;
-  const name = traderId === 'VX-001' && typeof owner?.displayName === 'string' ? owner.displayName.trim() : '';
+  const name = typeof owner?.displayName === 'string' ? owner.displayName.trim() : '';
   const displayName = name && name.length <= 80 && !/[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(name) ? name : strategy.publicName;
   const stored = owner?.avatarUrl;
   const avatarUrl = stored && stored.length <= 300_000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(stored) ? stored : null;

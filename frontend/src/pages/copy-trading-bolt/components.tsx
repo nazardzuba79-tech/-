@@ -747,7 +747,7 @@ function FollowersPanel({ trader, metrics, synthetic, period }: { trader: Trader
       </div>}
       {synthetic?.economics && <p className="daily-note">Gross PnL после расходов на исполнение, до комиссии за результат. Чистый PnL = Gross PnL − начисленные комиссии. Доход {trader.name} рассчитан из событий начисления комиссии на новую прибыль выше high-water mark; убыток и повторное восстановление прежней прибыли не облагаются повторно.</p>}
       {period === 'ALL' && synthetic && synthetic.economics?.methodology !== 'CASH_FLOW_ADJUSTED_SIMPLE_RETURN' && <FollowerHistory history={synthetic.aumHistory} />}
-      {trader.id === 'VX-KSENIA' && synthetic?.traderEarnings365 !== undefined && <div className="followers-summary"><div><span>Доход Ksenia · последние 365 дней</span><strong>{signedUsd(synthetic.traderEarnings365)}</strong></div></div>}
+      {trader.id === 'VX-KSENIA' && synthetic?.traderEarnings365 !== undefined && <div className="followers-summary"><div><span>Доход {trader.name} · последние 365 дней</span><strong>{signedUsd(synthetic.traderEarnings365)}</strong></div></div>}
       {followers.length > 0 && <p className="follower-list-note">Активные подписчики · индивидуальный PnL и ROI с даты начала копирования</p>}
       {followers.length > 0 && <div className="follower-list">{(showAll ? followers : followers.slice(0, 8)).map((follower) => {
         const pnl = follower.netPnl ?? follower.realizedPnl + follower.unrealizedPnl;
