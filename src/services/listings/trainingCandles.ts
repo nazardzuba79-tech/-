@@ -1,0 +1,55 @@
+import { trainingAsset, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
+import {
+  aggregateCandles,
+  MINUTE_MS,
+  SIM_INTERVALS,
+  TestMarketSimulation,
+} from '../testMarkets/testMarketSimulation';
+
+// Separate from the live market cache. A preview cannot evict a trading pair.
+const episodes = new Map<string, TestMarketSimulation>();
+
+/** Completed bars only. The episode end closes its final partial UTC bucket. */
+export function trainingCandles(
+  slot: string,
+  start: number,
+  asOf: number,
+  interval: TrainingInterval,
+  limit = 160,
+) {
+  const listing = trainingListings.find((item) => item.slot === slot);
+  if (
+    !listing ||
+    !Number.isSafeInteger(start) ||
+    !Number.isSafeInteger(asOf) ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 1000
+  )
+    throw new Error('Invalid training coordinates');
+  const size = SIM_INTERVALS[interval],
+    offset = start % MINUTE_MS;
+  const bucket = (t: number) => Math.floor((t - offset) / size) * size + offset;
+  const end = start + listing.hours * 3600000;
+  const cutoff = asOf >= end ? end : bucket(asOf);
+  if (cutoff <= start) return [];
+  const from = Math.max(start, bucket(cutoff - 1) - (limit - 1) * size);
+  const key = listing.version + ':' + slot + ':' + start;
+  let simulation = episodes.get(key);
+  if (!simulation) {
+    simulation = new TestMarketSimulation(trainingAsset(slot, start));
+    episodes.set(key, simulation);
+    if (episodes.size > 4) episodes.delete(episodes.keys().next().value!);
+  }
+  const minutes = simulation.candles1m(cutoff, from).filter((bar) => bar.openTime < cutoff);
+  return aggregateCandles(minutes, size, offset, MINUTE_MS).map(
+    ({ openTime, open, high, low, close, volume }) => ({
+      time: Math.floor(openTime / 1000),
+      open,
+      high,
+      low,
+      close,
+      volume,
+    }),
+  );
+}

@@ -1,31 +1,42 @@
-# Listing Queue 20
+# Черга синтетичних лістингів для бота
 
-All 20 slots start unassigned with execution off. On 2026-11-29 the [public catalogue](https://market.voltextech.net/market/listings) returned AELRI/USDT with listingAt 2026-11-30T13:00:00.000Z, consistent with [#711](https://github.com/nazardzuba79-tech/-/issues/711). The draft file has the earlier November 27 date. AELRI provides the calendar reference only. The first slot is December 20, 2026 and the last is January 4, 2028 at 13:00 UTC. [All twenty dates in UTC and Kyiv](schedule.csv).
+Усі 20 ринків ізольовані. Ціни й обсяги генерує VOLTEX, умовна одиниця котирування — **SIMUSDT**. Активи не реєструються в публічному каталозі або торговому рушії. Усі старти в таблиці о **13:00 UTC**, інтервал — **480 годин**. Посилання в колонці режиму відкриває знімок відповідного графіка в адмінпанелі на 4h.
 
-## Administrator workflow
+| Слот | Логотип і назва | Тикер | Ціна, SIMUSDT | Режим генератора | Години | Дата UTC | Seed |
+|---|---|---|---:|---|---:|---|---|
+| LQ-01 | <img alt="LQMIR" src="../../../frontend/public/listing-training/lqmir.png" width="32" height="32"> Miravelle | LQMIR | 0.48 | [G01 · Плавный тренд с остановками](charts/LQ-01.png) | 168 | 2026-12-20 | lq20-v1-miravelle-01 |
+| LQ-02 | <img alt="LQVKR" src="../../../frontend/public/listing-training/lqvkr.png" width="32" height="32"> Velkora | LQVKR | 1.75 | [G02 · Диапазон с ложными выходами](charts/LQ-02.png) | 96 | 2027-01-09 | lq20-v1-velkora-02 |
+| LQ-03 | <img alt="LQORB" src="../../../frontend/public/listing-training/lqorb.png" width="32" height="32"> Orbinth | LQORB | 0.092 | [G03 · Сжатие и прорыв](charts/LQ-03.png) | 120 | 2027-01-29 | lq20-v1-orbinth-03 |
+| LQ-04 | <img alt="LQTSV" src="../../../frontend/public/listing-training/lqtsv.png" width="32" height="32"> Tessavon | LQTSV | 3.24 | [G04 · Импульс и повторная проверка уровня](charts/LQ-04.png) | 72 | 2027-02-18 | lq20-v1-tessavon-04 |
+| LQ-05 | <img alt="LQCVX" src="../../../frontend/public/listing-training/lqcvx.png" width="32" height="32"> Caelvexa | LQCVX | 0.65 | [G05 · Ступени с глубокими откатами](charts/LQ-05.png) | 192 | 2027-03-10 | lq20-v1-caelvexa-05 |
+| LQ-06 | <img alt="LQRVD" src="../../../frontend/public/listing-training/lqrvd.png" width="32" height="32"> Ravodel | LQRVD | 2.83 | [G06 · Снижение с отскоками](charts/LQ-06.png) | 144 | 2027-03-30 | lq20-v1-ravodel-06 |
+| LQ-07 | <img alt="LQMNY" src="../../../frontend/public/listing-training/lqmny.png" width="32" height="32"> Marnyx | LQMNY | 5.16 | [G07 · Капитуляция и стабилизация](charts/LQ-07.png) | 96 | 2027-04-19 | lq20-v1-marnyx-07 |
+| LQ-08 | <img alt="LQORL" src="../../../frontend/public/listing-training/lqorl.png" width="32" height="32"> Orelune | LQORL | 0.38 | [G08 · Восстановление через основание](charts/LQ-08.png) | 240 | 2027-05-09 | lq20-v1-orelune-08 |
+| LQ-09 | <img alt="LQSVT" src="../../../frontend/public/listing-training/lqsvt.png" width="32" height="32"> Solveth | LQSVT | 7.42 | [G09 · Распределение и разворот](charts/LQ-09.png) | 216 | 2027-05-29 | lq20-v1-solveth-09 |
+| LQ-10 | <img alt="LQVYR" src="../../../frontend/public/listing-training/lqvyr.png" width="32" height="32"> Veyrith | LQVYR | 0.815 | [G10 · Двойная проверка поддержки](charts/LQ-10.png) | 168 | 2027-06-18 | lq20-v1-veyrith-10 |
+| LQ-11 | <img alt="LQIVX" src="../../../frontend/public/listing-training/lqivx.png" width="32" height="32"> Ithravox | LQIVX | 1.36 | [G11 · Расширяющийся диапазон](charts/LQ-11.png) | 120 | 2027-07-08 | lq20-v1-ithravox-11 |
+| LQ-12 | <img alt="LQESM" src="../../../frontend/public/listing-training/lqesm.png" width="32" height="32"> Esmoryn | LQESM | 0.164 | [G12 · Затухающие колебания](charts/LQ-12.png) | 144 | 2027-07-28 | lq20-v1-esmoryn-12 |
+| LQ-13 | <img alt="LQKNT" src="../../../frontend/public/listing-training/lqknt.png" width="32" height="32"> Kinaltre | LQKNT | 4.28 | [G13 · Ускорение и охлаждение](charts/LQ-13.png) | 96 | 2027-08-17 | lq20-v1-kinaltre-13 |
+| LQ-14 | <img alt="LQDRP" src="../../../frontend/public/listing-training/lqdrp.png" width="32" height="32"> Drelphor | LQDRP | 9.35 | [G14 · Резкое снижение и частичный выкуп](charts/LQ-14.png) | 72 | 2027-09-06 | lq20-v1-drelphor-14 |
+| LQ-15 | <img alt="LQNVS" src="../../../frontend/public/listing-training/lqnvs.png" width="32" height="32"> Nivessa | LQNVS | 0.725 | [G15 · Длительная консолидация](charts/LQ-15.png) | 288 | 2027-09-26 | lq20-v1-nivessa-15 |
+| LQ-16 | <img alt="LQAVR" src="../../../frontend/public/listing-training/lqavr.png" width="32" height="32"> Auvrion | LQAVR | 2.18 | [G16 · Короткие всплески в боковике](charts/LQ-16.png) | 48 | 2027-10-16 | lq20-v1-auvrion-16 |
+| LQ-17 | <img alt="LQHLT" src="../../../frontend/public/listing-training/lqhlt.png" width="32" height="32"> Helythra | LQHLT | 0.057 | [G17 · Возрастающие волны](charts/LQ-17.png) | 192 | 2027-11-05 | lq20-v1-helythra-17 |
+| LQ-18 | <img alt="LQPLV" src="../../../frontend/public/listing-training/lqplv.png" width="32" height="32"> Pelvaris | LQPLV | 6.48 | [G18 · Серия неудачных пробоев](charts/LQ-18.png) | 144 | 2027-11-25 | lq20-v1-pelvaris-18 |
+| LQ-19 | <img alt="LQSKL" src="../../../frontend/public/listing-training/lqskl.png" width="32" height="32"> Skeloria | LQSKL | 1.925 | [G19 · Тихий рынок со сменой волатильности](charts/LQ-19.png) | 240 | 2027-12-15 | lq20-v1-skeloria-19 |
+| LQ-20 | <img alt="LQVDS" src="../../../frontend/public/listing-training/lqvds.png" width="32" height="32"> Vordalis | LQVDS | 0.312 | [G20 · Чередование направленных импульсов](charts/LQ-20.png) | 120 | 2028-01-04 | lq20-v1-vordalis-20 |
 
-Open **Очередь листингов** on the existing Listings page. Assign reviewed registry IDs, inspect the dates, approve the calendar and then enable automatic starts. Both operations require the existing admin authorization. The separate release switch defaults off. Assignments and date changes pause the queue and invalidate approval. Preview is read-only. A recalculation from the last actual start requires explicit confirmation. Pause leaves previously opened markets running.
+[Календар CSV](schedule.csv) · [Конфігурації](../../../src/shared/trainingListingDefinitions.json) · [Маніфест OHLCV з SHA-256 кожного файлу](replay-manifest.json) · [Мобільний графік](charts/mobile.png)
 
-The existing listings Durable Object commits its alarm, state revision and audit together under separate queue keys. It retains the actor, time, slot, market, changes and reason. A read of an empty store returns the proposed calendar without importing it. No SQL migration is needed.
+## Робота з чергою
 
-## Real-market admission
+У розділі **Листинги → Очередь листингов** виберіть слот і натисніть **Открыть график**. Доступні 1m, 5m, 15m, 1h, 4h та 1d. Адмінський попередній перегляд показує завершений епізод. Штатний режим читання повертає лише завершені свічки станом на серверний час після старту слота.
 
-The managed-market publisher generates model markets. A venue feed establishes prices but cannot certify that VOLTEX opened a reviewed market. This candidate integrates through a private service binding, VERIFIED_MARKETS. A production admitting authority, approved assets and evidence are outstanding dependencies. No production binding or release switch is configured here. [Evidence required per asset](ASSET_REVIEW.md).
+Попереднє погодження черги й увімкнення — окремі дії адміністратора. Автозапуск вимкнено за замовчуванням. Лише в ізольованому середовищі його дозволяє налаштування LISTING_QUEUE_TRAINING=isolated. Власний простір ключів не успадковує згоду зі старого кандидата. Стан слота, запис аудиту та наступний системний alarm фіксуються однією транзакцією. Плановий час моделі залишається точним при доставці в межах 60 секунд, фактичний час обробки зберігається в аудиті. Більше запізнення зупиняє чергу до погодження майбутніх дат. Пауза не змінює вже відкриті епізоди.
 
-- GET /reviews/{market} returns immutable review and market IDs, pair, reviewer, server time, expiry and current readiness with references for all ten evidence checks. Ineligible candidates have no assigned market.
-- POST /activations carries the slot key, reviewed pair and admission window. The authority must atomically enforce uniqueness, idempotency, readiness and the time window at the actual opening. The queue records the actual timestamp only from a matching receipt.
-- GET /activations/{slot} reconciles uncertain outcomes. An ACTIVE receipt confirms the actual start. A definitive NOT_STARTED receipt must certify that the entire expired intent window is closed. Anything else keeps the queue paused.
-- Normal on-time starts have 480 hours between confirmed openings. A dispatch more than 60 seconds late pauses immediately. Even a small late confirmed opening stops the next scheduled admission if the interval would be shorter than 480 hours. The operator can preview and approve the adjusted calendar.
+## Прискорене тренування
 
-## Acceptance and rollback
+У checkout з установленими залежностями Worker запустіть `node scripts/replay-training-listings.cjs --out ./private-training-run` із Node 22.13+ або 24. Каталог виведення має бути новим. Команда запускає той самий контролер черги з віртуальним годинником та SQLite у пам'яті. Вона генерує 120 файлів JSONL і manifest.json. Кожен рядок — завершена свічка з часом відкриття в секундах UTC, OHLC та обсягом. Маніфест містить порядок епізодів, час старту, seed, версію, кількість свічок і SHA-256 кожної серії. Прогін виконується офлайн. Для послідовної подачі боту використовуйте файли в порядку маніфесту й передавайте свічку після закриття її інтервалу. Наприкінці епізоду останній неповний календарний інтервал закривається в момент його завершення.
 
-| Cases | Executable evidence |
-| --- | --- |
-| Q01–Q15, Q17–Q19, Q22–Q24 | listing-queue.test.mjs runs controlled-clock scheduling against transactional SQLite and an isolated market authority. Q09 runs all twenty starts. |
-| Q09, Q21, Q23, Q24 | listings.integration.test.mjs exercises an actual workerd alarm, a private fixture service, restart, public records and binary rollback on the same persisted SQLite store. |
-| Q16 | adminListings.test.ts exercises the real HTTP role guard, request validation and actor attribution. |
-| Q20–Q22 | qa-admin-listings.cjs exercises the authenticated fixture UI at 1440 and 390 px, date preview, confirmation, blocked readiness and persistence alongside the existing listings workflow. |
+Годинник production не перемикається. Тренувальний запуск не створює угод, ордерів, фінансових балансів або записів у таблицях публікації лістингів. Для відкату зупиніть приватну чергу і поверніть попередній код, зберігши журнал. Тест відкату відкриває ті самі дані SQLite попереднім Worker.
 
-The existing Admin Listings PR workflow runs Jest, Worker tests, frontend build and Chromium. For the additional binary rollback run, extract src and workers/market-edge/src from f8df954cec7875e7528ba3bd916d7ba942bbaffa into a temporary directory. Bundle the extracted worker.ts with the installed Worker esbuild (ESM, browser, target es2022, external cloudflare:*, nodePaths pointing at the installed project dependencies). Set QA_PRE_QUEUE_WORKER to that bundle and run npm run test:listings --prefix workers/market-edge. The same SQLite directory is reopened by both binaries. See [acceptance criteria](ACCEPTANCE.md), [desktop](listing-queue-1440.png), [mobile](listing-queue-390.png) and [mobile slots](listing-queue-mobile-slots.png).
-
-For a future rollback, pause execution, reconcile any outstanding intent, switch off the release gate and restore the previous artifacts. Retain the queue records and audit. The previous binary reads the original listing data alongside the additional keys. Restoring code does not reverse a confirmed opening.
+[Перевірки](ACCEPTANCE.md) · [Адмінпанель на 1440 px](listing-queue-1440.png) · [Адмінпанель на 390 px](listing-queue-390.png)

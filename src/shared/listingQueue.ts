@@ -1,9 +1,9 @@
+import { trainingListings } from './trainingListings';
 import { z } from 'zod';
 
 export const QUEUE_INTERVAL = 480 * 60 * 60 * 1000;
 export const QUEUE_ANCHOR = Date.UTC(2026, 10, 30, 13);
 export const slotId = z.string().regex(/^LQ-(0[1-9]|1[0-9]|20)$/);
-const ref = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
 const revision = z.number().int().nonnegative().safe();
 const date = z
   .number()
@@ -15,75 +15,21 @@ export const queueCommand = z.discriminatedUnion('action', [
   z.object({ action: z.literal('suggest'), revision, slot: slotId }).strict(),
   z.object({ action: z.literal('preview'), ...schedule }).strict(),
   z.object({ action: z.literal('reschedule'), ...schedule }).strict(),
-  z.object({ action: z.literal('assign'), revision, slot: slotId, market: ref }).strict(),
-  z.object({ action: z.literal('clear'), revision, slot: slotId }).strict(),
-  ...(['approve', 'enable', 'pause', 'reconcile'] as const).map((action) =>
+  ...(['approve', 'enable', 'pause'] as const).map((action) =>
     z.object({ action: z.literal(action), revision }).strict(),
   ),
 ]);
 export type QueueCommand = z.infer<typeof queueCommand>;
-export const reviewChecks = [
-  'identity',
-  'network',
-  'issuer',
-  'rights',
-  'quotes',
-  'liquidity',
-  'security',
-  'custody',
-  'tradingParameters',
-  'disclosure',
-] as const;
-// Each reference resolves to an immutable review item held by the trusted market authority.
-const evidence = z
-  .object(
-    Object.fromEntries(reviewChecks.map((k) => [k, ref])) as Record<
-      (typeof reviewChecks)[number],
-      typeof ref
-    >,
-  )
-  .strict();
-export const reviewedMarket = z.object({
-  market: ref,
-  pair: z.string().regex(/^[A-Z0-9]{2,16}\/[A-Z0-9]{2,16}$/),
-  review: ref,
-  authorityTime: date,
-  checkedAt: date,
-  expiresAt: date,
-  approvedBy: ref,
-  kind: z.literal('REAL'),
-  approved: z.literal(true),
-  ready: z.literal(true),
-  existsOnVoltex: z.literal(false),
-  evidence,
-});
-export type ReviewedMarket = z.infer<typeof reviewedMarket>;
-export const activationReceipt = z.object({
-  key: slotId,
-  market: ref,
-  pair: reviewedMarket.shape.pair,
-  review: ref,
-  status: z.literal('ACTIVE'),
-  startedAt: date,
-});
-// Only the admitting authority can certify that an expired intent can never commit.
-export const noStartReceipt = activationReceipt.omit({ status: true, startedAt: true }).extend({
-  status: z.literal('NOT_STARTED'),
-  finalThrough: date,
-  authorityTime: date,
-});
-export type SlotStatus = 'UNASSIGNED' | 'READY' | 'STARTING' | 'UNCERTAIN' | 'ACTIVE';
+export type SlotStatus = 'READY' | 'ACTIVE';
 export interface QueueSlot {
   id: string;
   at: number;
-  market: string | null;
-  candidate?: string | null;
-  pair: string | null;
-  review: string | null;
-  validUntil: number | null;
+  market: string;
+  pair: string;
   status: SlotStatus;
   startedAt: number | null;
   reason: string | null;
+  training: (typeof trainingListings)[number];
 }
 export interface ListingQueue {
   revision: number;
@@ -98,16 +44,15 @@ export function initialQueue(anchor = QUEUE_ANCHOR): ListingQueue {
     approved: false,
     enabled: false,
     reason: null,
-    slots: Array.from({ length: 20 }, (_, i) => ({
-      id: 'LQ-' + String(i + 1).padStart(2, '0'),
+    slots: trainingListings.map((training, i) => ({
+      id: training.slot,
       at: anchor + (i + 1) * QUEUE_INTERVAL,
-      market: null,
-      pair: null,
-      review: null,
-      validUntil: null,
-      status: 'UNASSIGNED',
+      market: training.ticker,
+      pair: training.pair,
+      status: 'READY',
       startedAt: null,
       reason: null,
+      training,
     })),
   };
 }
@@ -126,7 +71,7 @@ export function previewDates(queue: ListingQueue, id: string, at: number, now: n
     !Number.isSafeInteger(at) ||
     at + (queue.slots.length - i - 1) * QUEUE_INTERVAL > Date.UTC(2100, 0, 1) ||
     at <= now ||
-    queue.slots.slice(i).some((s) => ['STARTING', 'UNCERTAIN', 'ACTIVE'].includes(s.status))
+    queue.slots.slice(i).some((s) => s.status === 'ACTIVE')
   )
     throw new QueueError('INVALID_FUTURE_SLOT');
   const previous = queue.slots[i - 1];

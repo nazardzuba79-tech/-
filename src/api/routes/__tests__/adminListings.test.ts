@@ -90,6 +90,28 @@ describe('Admin → Listings routes', () => {
     expect(queue).toHaveBeenCalledWith('admin-1',{action:'pause',revision:0});
   });
 
+  test('training charts are admin-only; session cannot look ahead; explicit preview uses simulated data',async()=>{
+    const slot={id:'LQ-01',at:Date.parse('2026-10-01T09:00:00Z'),startedAt:null as number|null};
+    const queue=jest.fn().mockResolvedValue({slots:[slot]});
+    const store=Object.assign(fakeStore(),{queue}), endpoint='/api/v1/admin/listings/queue/LQ-01/candles?interval=5m';
+    const customer=app('USER',store).server, server=app('ADMIN',store).server;
+    expect((await request(customer).get(endpoint)).status).toBe(401);
+    expect((await request(customer).get(endpoint+'&view=preview').set('Authorization',auth('u1'))).status).toBe(403);
+    expect(queue).not.toHaveBeenCalled();
+    const get=(path:string)=>request(server).get(path).set('Authorization',auth('admin-1'));
+    expect((await get(endpoint+'&asOf=9999999999999')).body.candles).toEqual([]);
+    const preview=await get(endpoint+'&view=preview');
+    expect(preview.status).toBe(200);expect(preview.body.source).toBe('SYNTHETIC_BOT_TRAINING');
+    expect(preview.body.tradable).toBe(false);expect(preview.body.candles.length).toBeGreaterThan(0);
+    slot.startedAt=slot.at;
+    const session=await get(endpoint);
+    expect(session.body.candles).toHaveLength(12);
+    expect(session.body.candles.at(-1).time).toBe(Date.parse('2026-10-01T09:55:00Z')/1000);
+    expect((await get(endpoint.replace('5m','3h'))).status).toBe(400);
+    expect((await get(endpoint.replace('LQ-01','LQ-21'))).status).toBe(404);
+    expect(store.calls).toEqual([]);
+  });
+
   test('create: server fills an automatic seed, the admin id is the actor, If-Match 0', async () => {
     const { server, store } = app();
     const res = await request(server).post('/api/v1/admin/listings').set('Authorization', auth('admin-1')).send({ config: form() });

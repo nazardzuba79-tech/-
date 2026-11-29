@@ -234,7 +234,7 @@ async function run() {
     const panel=queuePage.locator('.listing-queue');
     await panel.locator('li').last().waitFor();
     assert.equal(await panel.locator('li').count(),20);
-    assert.equal(await panel.getByText('Не назначен',{exact:true}).count(),20);
+    assert.equal(await panel.getByText('Готов к тренировке',{exact:true}).count(),20);
     assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
     for(const width of [1440,390]){
       await queuePage.setViewportSize({width,height:width===390?844:1000});
@@ -246,6 +246,37 @@ async function run() {
         await shot(queuePage,'listing-queue-mobile-slots.png');
       }
     }
+    await queuePage.setViewportSize({width:1440,height:1000});
+    await panel.getByRole('button',{name:'Открыть график'}).click();
+    const chart=panel.getByRole('region',{name:'График тренировочного листинга'});
+    const digests=new Set();
+    for(let n=1;n<=20;n++){
+      const id='LQ-'+String(n).padStart(2,'0');await panel.getByLabel('Слот',{exact:true}).selectOption(id);
+      for(const interval of ['1m','5m','15m','1h','1d','4h']){
+        await chart.getByRole('button',{name:interval,exact:true}).click();
+        const series=chart.locator('[data-training-series="'+id+'-'+interval+'"]');
+        await series.locator('svg').first().waitFor();
+        assert.ok(await series.getByRole('img',{name:'Объём по свечам'}).locator('rect').count()>0);
+      }
+      assert.equal(await chart.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0),true);
+      const png=await chart.screenshot({path:path.join(output,'training-'+id+'.png'),animations:'disabled'});
+      digests.add(require('node:crypto').createHash('sha256').update(png).digest('hex'));
+    }
+    assert.equal(digests.size,20);
+    const phone=await newPage('admin',390,'training-phone');
+    await phone.goto(origin+'/admin/listings');await phone.getByText('Очередь листингов',{exact:true}).click();
+    const mobilePanel=phone.locator('.listing-queue');
+    await mobilePanel.getByLabel('Слот',{exact:true}).selectOption('LQ-20');
+    await mobilePanel.getByRole('button',{name:'Открыть график'}).click();
+    const mobileChart=mobilePanel.getByRole('region',{name:'График тренировочного листинга'});
+    await mobileChart.locator('[data-training-series="LQ-20-4h"] svg').first().waitFor();
+    await mobileChart.evaluate(el=>el.scrollIntoView({block:'start'}));
+    await phone.waitForFunction(()=>document.querySelector('.admin-mobile-sidebar').getBoundingClientRect().right<=1);
+    await noOverflow(phone,'training chart 390');
+    assert.ok((await mobileChart.boundingBox()).width<=390);
+    await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
+    await phone.context().close();
+    await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
     const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
     await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
     await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
@@ -253,14 +284,11 @@ async function run() {
     assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
-    await panel.getByLabel('ID актива в реестре').fill('isolated-no-provider');
-    await panel.getByRole('button',{name:'Проверить и назначить'}).click();
-    await panel.getByText(/Не назначен.*Нет связи/).waitFor();
     await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
-    await panel.getByText(/Не назначен.*Нет связи/).waitFor();
-    assert.ok(await panel.locator('li').first().innerText().then(s=>s.includes('Киев')&&s.includes('UTC')));
+    await panel.locator('li').first().waitFor();
+    assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
     await queuePage.context().close();
-    check('Q20 authenticated queue: 20 slots, 1440/390, preview, confirm, blocked review and persistence');
+    check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
     const listingAt = Math.ceil((Date.now() + 150_000) / 60_000) * 60_000;
     // Existing executable listings retain their original controls/history.
     // New UI drafts use the non-executable bounded program and are exercised

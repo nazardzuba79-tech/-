@@ -1,32 +1,20 @@
 import './listingQueue.css';
 import { useEffect, useState } from 'react';
+import { TrainingListingChart } from './TrainingListingChart';
 import { adminListingsApi, type ListingQueueView } from './adminListingsApi';
 
-const statusNames: Record<string, string> = {
-  UNASSIGNED: 'Не назначен',
-  REVIEW_REQUIRED: 'Нужна проверка',
-  READY: 'Проверен',
-  STARTING: 'Запуск подтверждается',
-  UNCERTAIN: 'Нужна сверка',
-  ACTIVE: 'Открыт',
-};
+const statusNames: Record<string, string> = { READY: 'Готов к тренировке', ACTIVE: 'Запущен' };
 const reasons: Record<string, string> = {
-  AUTHORITY_UNAVAILABLE: 'Нет связи с источником проверки рынков',
-  AUTHORITY_REFUSED: 'Источник отклонил запрос',
-  ASSET_REVIEW_REQUIRED: 'Требуется подтверждённая карточка актива',
-  READINESS_EXPIRED: 'Данные проверки устарели',
-  NEXT_NOT_READY: 'Следующий слот не готов',
-  ACTIVATION_OFF: 'Активация выключена',
+  NEXT_NOT_READY: 'Тренировочный слот не готов',
+  ACTIVATION_OFF: 'Автозапуск разрешён только в изолированной среде',
   ADMIN_PAUSE: 'Приостановлено администратором',
   RESCHEDULE_REQUIRED: 'Требуется согласовать новый календарь',
   INTERVAL_TOO_SHORT: 'Интервал меньше 480 часов',
-  RECEIPT_UNVERIFIED: 'Фактический старт не подтверждён',
-  REVIEW_CHANGED: 'Карточка актива изменилась',
   REVISION_CONFLICT: 'Очередь изменилась. Обновите данные',
   INVALID_FUTURE_SLOT: 'Можно менять только будущие слоты',
-  PAIR_CONFLICT: 'Актив или пара уже заняты',
-  RECONCILIATION_REQUIRED: 'Требуется сверка с рынком',
-  COMPLETE: 'Все слоты запущены',
+  PAIR_CONFLICT: 'Тикер уже занят',
+  READINESS_CHANGED: 'Условия старта изменились',
+  COMPLETE: 'Все тренировочные эпизоды запущены',
   QUEUE_STORE_UNAVAILABLE: 'Хранилище очереди недоступно',
 };
 const reasonText = (code: string) => reasons[code] ?? code;
@@ -47,7 +35,7 @@ function Contents() {
     [preview, setPreview] = useState<ListingQueueView | null>(null);
   const [id, setId] = useState('LQ-01'),
     [time, setTime] = useState(''),
-    [market, setMarket] = useState('');
+    [showChart, setShowChart] = useState(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [reload, setReload] = useState(0);
@@ -75,13 +63,12 @@ function Contents() {
   }, [reload]);
   useEffect(() => {
     setTime(slot ? new Date(slot.at).toISOString().slice(0, 19) : '');
-    setMarket(slot?.market ?? slot?.candidate ?? '');
     setPreview(null);
   }, [slot]);
   const at = Date.parse(time + 'Z');
   async function act(action: string) {
     if (!data || busy) return;
-    const targeting = ['preview', 'suggest', 'reschedule', 'assign', 'clear'].includes(action);
+    const targeting = ['preview', 'suggest', 'reschedule'].includes(action);
     setBusy(true);
     setError('');
     try {
@@ -89,7 +76,6 @@ function Contents() {
         action,
         revision: data.revision,
         ...(targeting && { slot: id }),
-        ...(action === 'assign' && { market: market.trim() }),
         ...(action === 'preview' && { at }),
         ...(action === 'reschedule' && { at: preview?.slots.find((v) => v.id === id)?.at }),
       });
@@ -105,8 +91,6 @@ function Contents() {
       setBusy(false);
     }
   }
-  const editable =
-    !!slot && !['ACTIVE', 'STARTING', 'UNCERTAIN'].includes(slot.status) && slot.at > Date.now();
   return (
     <div className="listing-queue-content">
       {error && <p role="alert">{error}</p>}
@@ -116,7 +100,7 @@ function Contents() {
       {data && (
         <>
           <p>
-            <strong>{data.slots.length} слотов</strong> ·{' '}
+            <strong>{data.slots.length} тренировочных слотов</strong> ·{' '}
             {data.enabled ? 'Автозапуск включён' : 'Автозапуск выключен'} ·{' '}
             {data.approved ? 'Календарь согласован' : 'Календарь не согласован'}
           </p>
@@ -136,39 +120,19 @@ function Contents() {
             <button disabled={busy || !data.enabled} onClick={() => void act('pause')}>
               Приостановить
             </button>
-            {next?.status === 'UNCERTAIN' && (
-              <button disabled={busy} onClick={() => void act('reconcile')}>
-                Сверить фактический старт
-              </button>
-            )}
           </div>
           <fieldset disabled={busy} className="listing-queue-controls">
             <legend>Управление слотом</legend>
             <label>
               Слот
-              <select value={id} onChange={(e) => setId(e.target.value)}>
+              <select aria-label="Слот" value={id} onChange={(e) => setId(e.target.value)}>
                 {data.slots.map((v) => (
                   <option key={v.id}>{v.id}</option>
                 ))}
               </select>
             </label>
-            <label>
-              ID актива в реестре
-              <input
-                value={market}
-                maxLength={80}
-                disabled={!editable}
-                onChange={(e) => setMarket(e.target.value)}
-              />
-            </label>
-            <button disabled={!editable || !market.trim()} onClick={() => void act('assign')}>
-              Проверить и назначить
-            </button>
-            <button
-              disabled={!editable || !(slot?.market || slot?.candidate)}
-              onClick={() => void act('clear')}
-            >
-              Снять назначение
+            <button type="button" onClick={() => setShowChart((v) => !v)}>
+              {showChart ? 'Закрыть график' : 'Открыть график'}
             </button>
             <label>
               Плановый старт (UTC)
@@ -183,9 +147,7 @@ function Contents() {
               />
             </label>
             <button
-              disabled={
-                !Number.isFinite(at) || !slot || ['STARTING', 'UNCERTAIN', 'ACTIVE'].includes(slot.status)
-              }
+              disabled={!Number.isFinite(at) || !slot || slot.status === 'ACTIVE'}
               onClick={() => void act('preview')}
             >
               Предпросмотр переноса
@@ -195,16 +157,19 @@ function Contents() {
             )}
             {preview && <button onClick={() => void act('reschedule')}>Сохранить новый календарь</button>}
           </fieldset>
+          {showChart && slot && <TrainingListingChart key={slot.id + ':' + slot.at} slot={slot} />}
           {preview && <p role="status">Предпросмотр. Изменённые даты показаны рядом с текущими.</p>}
           <ol className="listing-queue-list">
             {data.slots.map((v, i) => (
               <li key={v.id}>
                 <div>
-                  <strong>{v.id}</strong> · {v.pair ?? v.market ?? 'Актив не назначен'}
+                  <img className="training-row-logo" src={v.training.logo} alt="" width="32" height="32" />
+                  <strong>
+                    {v.id} · {v.training.name}
+                  </strong>{' '}
+                  · {v.pair}
                   <small>
-                    {v.status === 'READY' && v.validUntil && v.validUntil <= Date.now()
-                      ? 'Проверка истекла'
-                      : (statusNames[v.status] ?? v.status)}
+                    {statusNames[v.status] ?? v.status}
                     {v.reason ? ' · ' + reasonText(v.reason) : ''}
                   </small>
                 </div>
@@ -215,10 +180,8 @@ function Contents() {
                 <div>
                   <small>
                     {v.startedAt
-                      ? 'Фактический старт: ' + utc.format(v.startedAt) + ' UTC'
-                      : v.validUntil
-                        ? 'Проверка до ' + utc.format(v.validUntil) + ' UTC'
-                        : 'Готовность не подтверждена'}
+                      ? 'Старт модели: ' + utc.format(v.startedAt) + ' UTC'
+                      : v.training.regime + ' · ' + v.training.title + ' · ' + v.training.hours + ' ч'}
                   </small>
                   {preview && preview.slots[i].at !== v.at && (
                     <strong>→ {utc.format(preview.slots[i].at)} UTC</strong>

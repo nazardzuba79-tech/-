@@ -68,3 +68,48 @@
     gap: 3px;
   }
 }
+
+.listing-queue .training-row-logo {
+  float: left;
+  margin: 0 9px 2px 0;
+  border-radius: 8px;
+}
+.listing-queue .training-chart {
+  padding: 14px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.listing-queue .training-chart header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.listing-queue .training-chart h3 {
+  margin: 0 0 3px;
+}
+.listing-queue .training-chart button[aria-pressed='true'] {
+  font-weight: 700;
+  border-color: currentColor;
+}
+.listing-queue .training-chart .listing-candle-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.listing-queue .training-chart {
+  contain: inline-size;
+  width: 100%;
+  box-sizing: border-box;
+}
+.listing-queue .training-chart-plot {
+  min-width: 0;
+}
+.listing-queue .training-chart-plot small {
+  display: block;
+  margin-top: 6px;
+}
+.listing-queue .training-chart-plot svg {
+  max-width: 100%;
+}

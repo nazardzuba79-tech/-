@@ -1,45 +1,13 @@
-# Приймальні тести — Listing Queue 20
+# Isolated bot training acceptance
 
-Усі перевірки з контрольованим часом, на локальному/staging середовищі; ізольовані тестові ідентифікатори, жодних реальних фінансових операцій. Якщо інфраструктура не дозволяє тест — BLOCKED із причиною, а не PASS.
+| Check | Executable evidence |
+|---|---|
+| Exactly 20 distinct configurations, logo images, seeds, G01–G20, 480h UTC calendar and private quote | listing-queue.test.mjs reads the actual catalogue and PNG bytes |
+| Approval, environment gate, pause, early/late/duplicate and concurrent delivery, restart, atomic journal, revision conflicts and no catch-up | listing-queue.test.mjs, transaction-backed SQLite and virtual clock |
+| Automatic start without a manual dispatch and invisibility in the public catalogue | listings.integration.test.mjs, real workerd alarm, zero outbound |
+| Previous binary reopens persisted listing records and published versions | Q21 in listings.integration.test.mjs with QA_PRE_QUEUE_WORKER pointing to the built pre-queue Worker |
+| 20 replayed episodes × 6 timeframes, all closed candles, exact highs/lows/opens/closes, summed volume, deterministic independent runs and frozen episode ends | listing-queue.test.mjs and replay-manifest.json |
+| Admin/guest/user boundaries, synthetic preview vs session, strict interval and slot allowlists | adminListings.test.ts |
+| 120 private chart views, local logos, desktop/mobile, reschedule and reload | scripts/qa-admin-listings.cjs on Chromium, Express and workerd |
 
-| ID | Сценарій | Очікуваний результат |
-|---|---|---|
-| Q01 | Завантаження плану | 20 унікальних слотів; усі UNASSIGNED; global activation OFF |
-| Q02 | Перевірка дат | Перший 20.12.2026, останній 04.01.2028 (за попереднім anchor); 19 проміжків по 480h |
-| Q03 | Anchor не збігається з планом | Перерахований preview; записані дати не змінені без погодження |
-| Q04 | DST / UTC | 480h незалежно від сезону, коректний Kyiv display |
-| Q05 | Не призначений актив | Не запускається навіть після настання часу |
-| Q06 | Актив не схвалений / дані протерміновані | Блокування та пояснення, без активації |
-| Q07 | Глобальне OFF | Немає запусків навіть за успішних перевірок |
-| Q08 | Запуск раніше часу | Відмова; немає змін торгового стану |
-| Q09 | Погоджений тестовий слот у контрольований час | Один перехід стану в ізольованому тесті |
-| Q10 | Два одночасні виконавці | Не більше одного переходу |
-| Q11 | Повторна доставка задачі / перезапуск | Без повторного запуску |
-| Q12 | Збій під час переходу | Звірка фактичного стану; без повторної активації при невизначеності |
-| Q13 | Кілька пропущених слотів | Пауза; немає групового запуску або catch-up |
-| Q14 | Попередній старт затриманий | Наступний не раніше фактичного старту +480h; preview перенесення |
-| Q15 | Пауза / відновлення | Майбутні запуски зупинені; уже відкриті ринки незмінні |
-| Q16 | Підроблений запит / користувач без права | Серверна відмова без побічних ефектів |
-| Q17 | Дубль активу / конфлікт пари | Заблоковано, наявний ринок не змінюється |
-| Q18 | Недоступні котирування / readiness | Запуск блокується; синтетичні дані не підставляються |
-| Q19 | Зміна майбутньої дати | Preview, валідація, погодження, audit log; активні ринки незмінні |
-| Q20 | UI desktop/mobile | Читабельна черга, статуси, часова зона, причина блокування |
-| Q21 | Регресія існуючих лістингів | Наявні конфіги, записи, таймери, історія не змінені |
-| Q22 | Фінансова ізоляція | Нуль production-записів, ордерів, рухів грошей, змін балансів |
-| Q23 | Після відмови / rollback | Старий код сумісний з адитивними змінами; нові запуски вимкнені |
-| Q24 | Публічна інформація | Непідтверджені ринки не відображаються як реальні, немає синтетичних котирувань чи обіцянок доходу |
-
-## Фінальний звіт Codex
-
-PR: …
-SHA: …
-CI: …
-Виконані тести (PASS/FAIL/BLOCKED): …
-Підтверджений календарний орієнтир: …
-Кількість слотів / схвалених активів: …
-Перший / останній плановий старт UTC: …
-Доказ ізоляції від production: …
-Міграції / rollback: …
-Невирішені ризики: …
-Статус: READY FOR REVIEW / BLOCKED
-MERGE: NO. DEPLOY: NO. PRODUCTION ACTIVATION: NO.
+From the repository root, use npm run test:listings --prefix workers/market-edge, the adminListings, listingSchedule and originalRegimes Jest suites, both TypeScript builds, and the existing Admin Listings Chromium workflow. The offline replay requires no credentials or external data.

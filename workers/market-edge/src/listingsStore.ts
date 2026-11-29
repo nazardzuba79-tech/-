@@ -112,7 +112,7 @@ export class ManagedListingsDO {
     return new ListingQueueController(this.state.storage, this.env,
       pair => {
         const [base, quote] = pair.split('/');
-        return RESERVED_LISTING_SYMBOLS.has(base) || isHistory20PrivateSymbol(base) || quote === 'SIMUSDT'
+        return RESERVED_LISTING_SYMBOLS.has(base) || isHistory20PrivateSymbol(base) || quote !== 'SIMUSDT'
           || this.sql.exec('SELECT id FROM listing WHERE symbol = ?', base).toArray().length > 0;
       });
   }

@@ -1,15 +1,11 @@
 import {
-  activationReceipt,
-  noStartReceipt,
   initialQueue,
   previewDates,
   QUEUE_INTERVAL,
   QueueError,
-  reviewedMarket,
   type ListingQueue,
   type QueueCommand,
   type QueueSlot,
-  type ReviewedMarket,
 } from '../../../src/shared/listingQueue';
 
 interface QueueTransaction {
@@ -22,18 +18,12 @@ export interface QueueStorage {
   get<T>(key: string): Promise<T | undefined>;
   transaction<T>(fn: (tx: QueueTransaction) => Promise<T>): Promise<T>;
 }
-export interface MarketAuthority {
-  fetch(request: Request): Promise<Response>;
-}
 export interface QueueEnv {
-  LISTING_QUEUE_RELEASE?: string;
-  VERIFIED_MARKETS?: MarketAuthority;
+  LISTING_QUEUE_TRAINING?: string;
 }
-const KEY = 'listing-queue:v1';
+const KEY = 'listing-queue:bot-training:v1';
 const DISPATCH_WINDOW = 60_000;
 const pending = (q: ListingQueue) => q.slots.find((s) => s.status !== 'ACTIVE');
-const inFlight = (s?: QueueSlot) => s?.status === 'STARTING' || s?.status === 'UNCERTAIN';
-const safeReason = (e: unknown) => (e instanceof QueueError ? e.code : 'AUTHORITY_UNAVAILABLE');
 
 export class ListingQueueController {
   constructor(
@@ -60,8 +50,7 @@ export class ListingQueueController {
       edit(q);
       q.revision++;
       const next = pending(q);
-      if (next?.status === 'STARTING') await tx.setAlarm(next.at + DISPATCH_WINDOW + 1);
-      else if (q.enabled && next) await tx.setAlarm(next.at);
+      if (q.enabled && next) await tx.setAlarm(next.at);
       else await tx.deleteAlarm();
       await tx.put(KEY, q);
       const target = q.slots.find((s) => s.id === slotId);
@@ -71,7 +60,7 @@ export class ListingQueueController {
         actor,
         event,
         slot: slotId,
-        market: target?.market ?? target?.candidate ?? null,
+        market: target?.market ?? null,
         enabled: q.enabled,
         approved: q.approved,
         changes: q.slots.flatMap((slot, i) => {
@@ -97,32 +86,6 @@ export class ListingQueueController {
     });
   }
 
-  private async authority(route: string, body?: object) {
-    if (!this.env.VERIFIED_MARKETS) throw new QueueError('AUTHORITY_UNAVAILABLE');
-    const r = await this.env.VERIFIED_MARKETS.fetch(
-      new Request('https://verified-markets.internal/' + route, {
-        method: body ? 'POST' : 'GET',
-        redirect: 'manual',
-        signal: AbortSignal.timeout(4000),
-        ...(body && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
-      }),
-    );
-    if (!r.ok) throw new QueueError('AUTHORITY_REFUSED');
-    return r.json();
-  }
-  private async check(market: string, slot?: QueueSlot): Promise<ReviewedMarket> {
-    const parsed = reviewedMarket.safeParse(await this.authority('reviews/' + encodeURIComponent(market)));
-    if (!parsed.success || parsed.data.market !== market) throw new QueueError('ASSET_REVIEW_REQUIRED');
-    const d = parsed.data,
-      now = this.clock();
-    if (Math.abs(d.authorityTime - now) > DISPATCH_WINDOW || d.checkedAt > now || d.expiresAt <= now)
-      throw new QueueError('READINESS_EXPIRED');
-    if (slot?.review && (slot.review !== d.review || slot.pair !== d.pair))
-      throw new QueueError('REVIEW_CHANGED');
-    if (this.conflict(d.pair)) throw new QueueError('PAIR_CONFLICT');
-    return d;
-  }
-
   async command(c: QueueCommand, actor: string): Promise<ListingQueue> {
     const q = await this.view();
     if (c.revision !== q.revision) throw new QueueError('REVISION_CONFLICT');
@@ -141,7 +104,6 @@ export class ListingQueueController {
           : c.at;
       const dates = previewDates(q, c.slot, at, now);
       if (c.action !== 'reschedule') return { ...q, slots: q.slots.map((v, i) => ({ ...v, at: dates[i] })) };
-      if (inFlight(pending(q))) throw new QueueError('RECONCILIATION_REQUIRED');
       return this.update(q.revision, actor, 'RESCHEDULE', c.slot, (v) => {
         v.slots.forEach((slot, i) => {
           slot.at = dates[i];
@@ -156,75 +118,11 @@ export class ListingQueueController {
         v.enabled = false;
         v.reason = 'ADMIN_PAUSE';
       });
-    if (c.action === 'reconcile') {
-      const next = pending(q);
-      if (next?.status !== 'UNCERTAIN') throw new QueueError('NO_UNCERTAIN_START');
-      const result = await this.authority('activations/' + next.id);
-      const absent = noStartReceipt.safeParse(result);
-      if (absent.success) {
-        const r = absent.data,
-          now = this.clock(),
-          end = next.at + DISPATCH_WINDOW;
-        if (
-          r.key !== next.id ||
-          r.market !== next.market ||
-          r.review !== next.review ||
-          r.pair !== next.pair ||
-          r.finalThrough < end ||
-          r.finalThrough > r.authorityTime ||
-          now <= end ||
-          Math.abs(now - r.authorityTime) > DISPATCH_WINDOW
-        )
-          throw new QueueError('RECEIPT_UNVERIFIED');
-        return this.update(q.revision, actor, 'NO_START_CONFIRMED', next.id, (v) => {
-          const slot = v.slots.find((t) => t.id === next.id)!;
-          slot.status = 'READY';
-          slot.reason = 'RESCHEDULE_REQUIRED';
-          v.enabled = false;
-          v.approved = false;
-          v.reason = 'RESCHEDULE_REQUIRED';
-        });
-      }
-      return this.confirm(next, result, actor);
-    }
-    if (inFlight(pending(q))) throw new QueueError('RECONCILIATION_REQUIRED');
-    if (c.action === 'assign' || c.action === 'clear') {
-      if (!s || s.startedAt !== null || s.at <= this.clock()) throw new QueueError('INVALID_FUTURE_SLOT');
-      let review: ReviewedMarket | null = null,
-        reason: string | null = null;
-      if (c.action === 'assign') {
-        try {
-          review = await this.check(c.market);
-        } catch (e) {
-          reason = safeReason(e);
-        }
-        if (
-          reason === 'PAIR_CONFLICT' ||
-          q.slots.some((v) => v.id !== s.id && (v.market === c.market || (review && v.pair === review.pair)))
-        )
-          throw new QueueError('PAIR_CONFLICT');
-      }
-      return this.update(q.revision, actor, c.action, s.id, (v) => {
-        const target = v.slots.find((slot) => slot.id === s.id)!;
-        Object.assign(target, {
-          market: review?.market ?? null,
-          candidate: c.action === 'assign' && !review ? c.market : null,
-          review: review?.review ?? null,
-          pair: review?.pair ?? null,
-          validUntil: review?.expiresAt ?? null,
-          status: review ? 'READY' : 'UNASSIGNED',
-          reason,
-        });
-        v.approved = false;
-        v.enabled = false;
-        v.reason = null;
-      });
-    }
     const next = pending(q);
     if (!next || next.status !== 'READY' || !next.market) throw new QueueError('NEXT_NOT_READY');
     if (next.at <= this.clock()) throw new QueueError('RESCHEDULE_REQUIRED');
-    await this.check(next.market, next);
-    if (c.action === 'enable' && (!q.approved || this.env.LISTING_QUEUE_RELEASE !== 'enabled'))
+    if (this.conflict(next.pair)) throw new QueueError('PAIR_CONFLICT');
+    if (c.action === 'enable' && (!q.approved || this.env.LISTING_QUEUE_TRAINING !== 'isolated'))
       throw new QueueError('ACTIVATION_OFF');
     return this.update(q.revision, actor, c.action, next.id, (v) => {
       if (next.at <= this.clock()) throw new QueueError('RESCHEDULE_REQUIRED');
@@ -234,48 +132,12 @@ export class ListingQueueController {
     });
   }
 
-  private async confirm(s: QueueSlot, raw: unknown, actor: string) {
-    const parsed = activationReceipt.safeParse(raw);
-    const q = await this.view(),
-      slot = q.slots.find((v) => v.id === s.id)!;
-    const receipt = parsed.success ? parsed.data : null;
-    if (
-      !receipt ||
-      receipt.key !== s.id ||
-      receipt.market !== s.market ||
-      receipt.pair !== s.pair ||
-      receipt.review !== s.review ||
-      receipt.startedAt < s.at ||
-      receipt.startedAt > s.at + DISPATCH_WINDOW ||
-      receipt.startedAt > this.clock()
-    )
-      throw new QueueError('RECEIPT_UNVERIFIED');
-    if (slot.status === 'ACTIVE' && slot.startedAt === receipt.startedAt) return q;
-    if (!inFlight(slot)) throw new QueueError('RECEIPT_UNVERIFIED');
-    return this.update(q.revision, actor, 'CONFIRMED', s.id, (v) => {
-      Object.assign(v.slots.find((t) => t.id === s.id)!, {
-        status: 'ACTIVE',
-        startedAt: receipt.startedAt,
-        reason: null,
-      });
-      const next = pending(v);
-      if (!next || next.at < receipt.startedAt + QUEUE_INTERVAL || next.status !== 'READY') {
-        v.enabled = false;
-        v.reason = !next
-          ? 'COMPLETE'
-          : next.at < receipt.startedAt + QUEUE_INTERVAL
-            ? 'RESCHEDULE_REQUIRED'
-            : 'NEXT_NOT_READY';
-      }
-    });
-  }
-  private stop(q: ListingQueue, s: QueueSlot, reason: string, uncertain = false) {
+  private stop(q: ListingQueue, s: QueueSlot, reason: string) {
     return this.update(q.revision, 'scheduler', 'SUSPENDED', s.id, (v) => {
       v.enabled = false;
       v.reason = reason;
       const slot = v.slots.find((t) => t.id === s.id)!;
       slot.reason = reason;
-      if (uncertain) slot.status = 'UNCERTAIN';
     });
   }
   private rearm(revision: number, time: number) {
@@ -295,13 +157,8 @@ export class ListingQueueController {
     const q = await this.view(),
       s = pending(q);
     if (!s) return;
-    if (s.status === 'STARTING') {
-      if (this.clock() > s.at + DISPATCH_WINDOW) await this.stop(q, s, 'RECONCILIATION_REQUIRED', true);
-      else await this.rearm(q.revision, s.at + DISPATCH_WINDOW + 1);
-      return;
-    }
-    if (!q.enabled || !q.approved || inFlight(s)) return;
-    if (this.env.LISTING_QUEUE_RELEASE !== 'enabled') {
+    if (!q.enabled || !q.approved) return;
+    if (this.env.LISTING_QUEUE_TRAINING !== 'isolated') {
       await this.stop(q, s, 'ACTIVATION_OFF');
       return;
     }
@@ -318,36 +175,23 @@ export class ListingQueueController {
       await this.stop(q, s, 'NEXT_NOT_READY');
       return;
     }
-    try {
-      await this.check(s.market, s);
-    } catch (e) {
-      await this.stop(q, s, safeReason(e));
-      return;
-    }
-    // Persist the intent and its watchdog in one transaction BEFORE external I/O.
-    // A second delivery or restart may reconcile the key but may never resend it.
-    const intent = await this.update(q.revision, 'scheduler', 'DISPATCH_CHECK', s.id, (v) => {
-      const slot = v.slots.find((t) => t.id === s.id)!;
-      const now = this.clock();
-      if (now < s.at || now > s.at + DISPATCH_WINDOW || this.conflict(s.pair!)) {
+    // No external effects: receipt, audit and the next alarm commit together. Model time
+    // starts on its exact UTC boundary; audit.at records when workerd observed it.
+    await this.update(q.revision, 'scheduler', 'TRAINING_START', s.id, (v) => {
+      const now = this.clock(),
+        slot = v.slots.find((t) => t.id === s.id)!;
+      if (now < s.at || now > s.at + DISPATCH_WINDOW || this.conflict(s.pair)) {
         v.enabled = false;
         v.reason = slot.reason = 'READINESS_CHANGED';
-      } else slot.status = 'STARTING';
+        return;
+      }
+      slot.status = 'ACTIVE';
+      slot.startedAt = slot.at;
+      slot.reason = null;
+      if (!pending(v)) {
+        v.enabled = false;
+        v.reason = 'COMPLETE';
+      }
     });
-    if (pending(intent)?.status !== 'STARTING') return;
-    try {
-      const raw = await this.authority('activations', {
-        key: s.id,
-        market: s.market,
-        pair: s.pair,
-        review: s.review,
-        notBefore: s.at,
-        notAfter: s.at + DISPATCH_WINDOW,
-      });
-      await this.confirm(s, raw, 'scheduler');
-    } catch {
-      const latest = await this.view();
-      if (pending(latest)?.status === 'STARTING') await this.stop(latest, s, 'RECONCILIATION_REQUIRED', true);
-    }
   }
 }
