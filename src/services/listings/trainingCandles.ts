@@ -1,6 +1,6 @@
 import { trainingAsset, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
+import type { ChartCandle } from '../testMarkets/testMarketService';
 import {
-  aggregateCandles,
   MINUTE_MS,
   SIM_INTERVALS,
   TestMarketSimulation,
@@ -42,14 +42,18 @@ export function trainingCandles(
     if (episodes.size > 4) episodes.delete(episodes.keys().next().value!);
   }
   const minutes = simulation.candles1m(cutoff, from).filter((bar) => bar.openTime < cutoff);
-  return aggregateCandles(minutes, size, offset, MINUTE_MS).map(
-    ({ openTime, open, high, low, close, volume }) => ({
-      time: Math.floor(openTime / 1000),
-      open,
-      high,
-      low,
-      close,
-      volume,
-    }),
-  );
+  const bars: ChartCandle[] = [];
+  for (const { openTime, open, high, low, close, volume } of minutes) {
+    const time = Math.floor(bucket(openTime) / 1000);
+    const previous = bars[bars.length - 1];
+    if (!previous || previous.time !== time) {
+      bars.push({ time, open, high, low, close, volume });
+      continue;
+    }
+    previous.high = Math.max(previous.high, high);
+    previous.low = Math.min(previous.low, low);
+    previous.close = close;
+    previous.volume = Number((previous.volume + volume).toFixed(4));
+  }
+  return bars;
 }
