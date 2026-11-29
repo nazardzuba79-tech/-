@@ -78,11 +78,12 @@ export function adminListingsRouter(
   venue: VenueSpotPairs | null,
   registry: Pick<ManagedListingRegistry, 'invalidate' | 'ensureFresh'> & Partial<Pick<ManagedListingRegistry, 'authoritative'>> = managedListingRegistry,
   clock: () => number = Date.now,
+  trainingStore: Pick<ListingStore, 'queue'> = store,
 ): Router {
   const router = Router();
   router.use('/private/training/listings', listingTrainingFeed(async () => {
-    if (!store.queue) throw new Error('Training queue unavailable');
-    return store.queue('training-reader');
+    if (!trainingStore.queue) throw new Error('Training queue unavailable');
+    return trainingStore.queue('training-reader');
   }, clock));
   const guard = [requireAuth(prisma), requireAdmin(prisma)];
   const noStore = (res: Response) => res.set('Cache-Control', 'no-store');
@@ -93,15 +94,15 @@ export function adminListingsRouter(
 
   router.get('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
     noStore(res);
-    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
-    try { res.json(await store.queue(req.userId!)); } catch (error) { failure(res, error); }
+    if (!trainingStore.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await trainingStore.queue(req.userId!)); } catch (error) { failure(res, error); }
   });
   router.post('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
     noStore(res);
     const result = queueCommand.safeParse(req.body);
     if (!result.success) return res.status(422).json({ error: 'INVALID_QUEUE_COMMAND' });
-    if (!store.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
-    try { res.json(await store.queue(req.userId!, result.data)); } catch (error) { failure(res, error); }
+    if (!trainingStore.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
+    try { res.json(await trainingStore.queue(req.userId!, result.data)); } catch (error) { failure(res, error); }
   });
 
   const trainingPreviewCache = new Map<string,ReturnType<typeof trainingCandles>>();
@@ -113,9 +114,9 @@ export function adminListingsRouter(
     if (!slotId.safeParse(id).success || !definition) return res.status(404).json({error:'not_found'});
     if (!TRAINING_INTERVALS.includes(interval) || (mode !== 'session' && mode !== 'preview'))
       return res.status(400).json({error:'invalid_training_request'});
-    if (!store.queue) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
+    if (!trainingStore.queue) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
     try {
-      const state = await store.queue(req.userId!) as {slots:{id:string;at:number;startedAt:number|null}[]};
+      const state = await trainingStore.queue(req.userId!) as {slots:{id:string;at:number;startedAt:number|null}[]};
       const slot = state.slots.find(item => item.id === id);
       if (!slot || !Number.isSafeInteger(slot.at)) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
       const start = slot.startedAt ?? slot.at;

@@ -174,7 +174,7 @@ export interface ListingQueueView {
 }
 export const adminListingsApi = {
   queue: (signal?: AbortSignal) => call<ListingQueueView>('/admin/listings/queue', { signal }),
-  trainingChart: (slot:string,interval:string,signal:AbortSignal) => call<{slot:string;interval:string;candles:ListingPreview['candles']}>(`/admin/listings/queue/${encodeURIComponent(slot)}/candles?interval=${encodeURIComponent(interval)}&view=preview`, {signal}),
+  trainingChart: (slot:string,interval:string,signal:AbortSignal,view: 'preview' | 'session' = 'preview') => call<{slot:string;interval:string;candles:ListingPreview['candles']}>(`/admin/listings/queue/${encodeURIComponent(slot)}/candles?interval=${encodeURIComponent(interval)}&view=${view}`, {signal}),
   queueAction: (body: {action:string; revision:number; slot?:string; at?:number; market?:string}) =>
     call<ListingQueueView>('/admin/listings/queue', { method:'POST', body }),
   reschedule: (listing: Pick<AdminListing, 'id' | 'draftRevision' | 'activeVersion'>, days: 1 | 2 | 3, operationKey: string) =>

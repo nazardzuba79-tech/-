@@ -1,4 +1,5 @@
 import './listingQueue.css';
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { TrainingListingChart } from './TrainingListingChart';
 import { adminListingsApi, type ListingQueueView } from './adminListingsApi';
@@ -165,7 +166,7 @@ function Contents() {
                 <div>
                   <img className="training-row-logo" src={v.training.logo} alt="" width="32" height="32" />
                   <strong>
-                    {v.id} · {v.training.name}
+                    <Link to={'/markets?listing=' + v.id}>{v.id} · {v.training.name}</Link>
                   </strong>{' '}
                   · {v.pair}
                   <small>

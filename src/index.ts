@@ -45,6 +45,7 @@ import { notificationPublicKey } from './services/TelegramNotifications';
 import { adminRouter } from './api/routes/admin';
 import { adminUsersRouter } from './api/routes/adminUsers';
 import { adminListingsRouter } from './api/routes/adminListings';
+import { trainingQueueStoreFromEnvironment } from './services/listings/trainingQueueStore';
 import { listingStoreFromEnvironment } from './services/listings/store';
 import { managedListingRegistry } from './services/listings/registry';
 import { adminAuditLogRouter } from './api/routes/adminAuditLog';
@@ -306,9 +307,10 @@ app.use('/api/v1', adminDepositsRouter(prisma, marketDataService, { watch: depos
 app.use('/api/v1', adminWalletsRouter(prisma));
 // Admin → Listings: configs live in Cloudflare (market-edge Durable Object); Render validates,
 // forwards with the server secret and computes the private Preview. No Neon writes.
-app.use('/api/v1', adminListingsRouter(prisma, listingStoreFromEnvironment(), {
+const adminListingStore = listingStoreFromEnvironment();
+app.use('/api/v1', adminListingsRouter(prisma, adminListingStore, {
   hasSpotPair: (pair) => marketUniverse.spot().some((instrument) => `${instrument.baseAsset}/${instrument.quoteAsset}` === pair),
-}));
+}, managedListingRegistry, Date.now, trainingQueueStoreFromEnvironment(adminListingStore)));
 // One read at boot so the restricted-asset guards know published listings; afterwards
 // only on demand (orders, valuations), at most once a minute. Unconfigured = no request.
 void managedListingRegistry.ensureFresh(0);

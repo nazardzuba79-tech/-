@@ -279,6 +279,35 @@ async function run() {
     assert.ok((await mobileChart.boundingBox()).width<=390);
     await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
     await phone.context().close();
+    for (const width of [1440, 390]) {
+      const marketsPage = await newPage('admin', width, 'integrated-training');
+      await marketsPage.goto(origin + '/markets');
+      const privateLinks = marketsPage.locator('.training-market-open');
+      await privateLinks.nth(19).waitFor();
+      assert.equal(await privateLinks.count(), 20);
+      assert.equal(await privateLinks.first().locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
+      assert.equal(await privateLinks.last().locator('time').getAttribute('datetime'), '2028-01-04T13:00:00.000Z');
+      const destination = await privateLinks.first().getAttribute('href');
+      assert.equal(destination, '/markets?listing=LQ-01');
+      await privateLinks.first().click();
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      assert.equal(await marketsPage.locator('.training-chart').getByText('Miravelle', {exact:true}).count(), 1);
+      assert.ok(renderCalls.some(call => call === 'GET /admin/listings/queue/LQ-01/candles'));
+      await noOverflow(marketsPage, 'same-site private listing ' + width);
+      await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
+      await marketsPage.reload();
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      await marketsPage.goBack();
+      await privateLinks.nth(19).waitFor();
+      await marketsPage.context().close();
+    }
+    const deniedPage = await newPage('user', 390, 'private-training-denied');
+    await deniedPage.goto(origin + '/markets?listing=LQ-01');
+    await deniedPage.locator('main [role="alert"]').waitFor();
+    assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
+    await deniedPage.context().close();
+    check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
+
     await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
     const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
     await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
