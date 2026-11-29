@@ -7899,3 +7899,14 @@ Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bo
 ## 2026-11-29 — Codex — existing #729 calendar inside VOLTEX
 
 Implementation c58faa05673e1974606ca78995eef1f122b1e5b8 connects the listing routes to the private queue, independently of the normal listing store. The existing Markets strip and admin panel open the session chart under the same origin. Only authenticated admins can browse the closed markets. The bot retains its existing reader key. Material paths are trainingQueueStore.ts, adminListings.ts, the admin and Markets listing components and scripts/qa-admin-listings.cjs. Source definitions, generator, public catalogue, financial execution and the already armed calendar are preserved. Integration PR only. Runtime configuration and deployment require separate approval.
+
+
+## 2026-11-29 — Codex — VX-KSENIA bound profile name
+
+Code commit 04a35380fe1eb6519841685636e6a8febd23f518, branch fix/ksenia-profile-display-name, based on fresh main c7c91f858. The documented integration/claude-codex remote branch is absent.
+
+The existing strategyOwner DTO now reads the bound profile displayName for both public strategy IDs. kseniaCopyTrading applies that name by VX-KSENIA identity, and the earnings label uses trader.name. Existing fallback, name validation, avatar/KYC/social fields, VIP, statistics, charts, permissions and refresh cadence are preserved. Runtime files changed are strategyOwner.ts, kseniaCopyTrading.ts and copy-trading-bolt/components.tsx.
+
+Validation passed 53 targeted tests, backend compilation, frontend TypeScript and production bundle build. Isolated real-router/in-memory browser QA passed at 1440 and 390 pixels, including an open profile updating after a bound-name edit, card synchronization and reload. Profile text excluding the changed name and SVG chart markup remained identical. The Vite build required the canonical Windows junction path, with no configuration changes.
+
+Next step is review and separate API/frontend release approval. Production account settings were not used or edited in QA. This task authorizes PR preparation only.
