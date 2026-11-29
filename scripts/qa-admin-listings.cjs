@@ -279,25 +279,14 @@ async function run() {
     assert.ok((await mobileChart.boundingBox()).width<=390);
     await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
     await phone.context().close();
-    await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
-    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
-    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
-    await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
-    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
-    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
-    await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
-    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
-    await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
-    await panel.locator('li').first().waitFor();
-    assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
-    await queuePage.context().close();
-    check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
     for (const width of [1440, 390]) {
       const marketsPage = await newPage('admin', width, 'integrated-training');
       await marketsPage.goto(origin + '/markets');
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
       assert.equal(await privateLinks.count(), 20);
+      assert.equal(await privateLinks.first().locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
+      assert.equal(await privateLinks.last().locator('time').getAttribute('datetime'), '2028-01-04T13:00:00.000Z');
       const destination = await privateLinks.first().getAttribute('href');
       assert.equal(destination, '/markets?listing=LQ-01');
       await privateLinks.first().click();
@@ -319,6 +308,19 @@ async function run() {
     await deniedPage.context().close();
     check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
 
+    await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
+    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
+    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
+    await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
+    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
+    await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
+    await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
+    await panel.locator('li').first().waitFor();
+    assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
+    await queuePage.context().close();
+    check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
     const queueUrl = '/admin/listings/queue';
     const feedUrl = '/private/training/listings/LQ-01/market-data';
     let queueState = (await render(queueUrl)).body;

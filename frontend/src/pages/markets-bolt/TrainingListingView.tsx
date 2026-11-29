@@ -19,7 +19,9 @@ export function TrainingListingView({ id }: { id: string }) {
         <div className="page-intro"><h1>{slot.pair}</h1><time dateTime={new Date(slot.at).toISOString()}>
           {managedListingTime(new Date(slot.at).toISOString(), 'UTC', localeOf(lang))}
         </time></div>
-        <TrainingListingChart key={slot.id} slot={slot} view="session" />
+        <div className="listing-queue-content">
+          <TrainingListingChart key={slot.id} slot={slot} view="session" />
+        </div>
       </section> : state ? <p role="alert">{t('listing.loadFailed')}</p> : <p role="status">{t('markets.loading')}</p>}
     </main>
     <Footer />
