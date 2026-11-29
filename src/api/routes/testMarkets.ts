@@ -1,3 +1,4 @@
+import { cataloguePartition } from '../../shared/catalogueArchive';
 import { Router, Request, Response, NextFunction } from 'express';
 import { isSimulationSettled, TEST_ASSETS, testAssetForPair, type TestAssetConfig } from '../../services/testMarkets/testAssetConfig';
 import { getCurrentTestMarketState, simulationFor } from '../../services/testMarkets/testMarketSimulation';
@@ -44,7 +45,7 @@ export function testMarketsRouter(clock: () => number = Date.now, env: NodeJS.Pr
   router.get('/market/test-assets', (req, res) => {
     const now = nowFor(req);
     noStore(res);
-    res.json({ serverTime: now, assets: TEST_ASSETS.map((asset) => publicTestAsset(asset, now)) });
+    res.json({ serverTime: now, ...cataloguePartition(TEST_ASSETS.map((asset) => publicTestAsset(asset, now)), env.LISTING_CATALOGUE_ARCHIVE) });
   });
 
   router.get('/market/test-assets/:pair', (req, res) => {

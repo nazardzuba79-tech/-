@@ -34,6 +34,7 @@ interface SqlStorage { exec(query: string, ...bindings: unknown[]): { toArray():
 interface DurableState { storage: QueueStorage & { sql: SqlStorage; transactionSync<T>(fn: () => T): T } }
 interface Namespace { idFromName(name: string): unknown; get(id: unknown): { fetch(request: Request): Promise<Response> } }
 export interface ListingsEnv extends QueueEnv {
+  LISTING_CATALOGUE_ARCHIVE?: string;
   LISTINGS?: Namespace;
   LISTINGS_STORE_TOKEN?: string;
   /** Test environments only: a shorter minimum lead before a first listing (floor 5 s). Unset in production = 60 s. */

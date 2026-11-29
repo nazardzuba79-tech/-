@@ -41,7 +41,7 @@ export default {
       if (!published) {
         if (isCatalogue || isAithPath) return unavailable();
       } else if (isCatalogue || listingForPath(url.pathname, published.listings)) {
-        const response = managedListingResponse(request, published.listings, Date.now(), published.revision);
+        const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE);
         if (response) return response;
       }
       if (isAithPath) return unavailable();
