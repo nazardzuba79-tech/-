@@ -1,3 +1,4 @@
+import type { CatalogueArchiveEntry } from '../../../../src/shared/catalogueArchive';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { styles } from './adminStyles';
@@ -145,6 +146,7 @@ function ListingSectionNav({ sections }: { sections: { id: string; label: string
 
 export function AdminListingsPage() {
   const compact = useAdminCompact();
+  const [archive, setArchive] = useState<readonly CatalogueArchiveEntry[]>([]);
   const [listings, setListings] = useState<AdminListing[] | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -203,6 +205,7 @@ export function AdminListingsPage() {
       const body = await adminListingsApi.list(controller.signal);
       if (controller.signal.aborted) return;
       setListings(body.listings);
+      setArchive(body.catalogueArchive ?? []);
       setRegimes(body.history20Regimes ?? []);
       setClockOffsetMs(body.serverTime - Date.now());
       setLoadError(null);
@@ -219,7 +222,7 @@ export function AdminListingsPage() {
   }, [load]);
 
   const current = useMemo(() => (editing?.id ? listings?.find((item) => item.id === editing.id) ?? null : null), [editing, listings]);
-  const visibleListings = listings?.filter(listing => listing.draft.symbol.includes(search.trim().toUpperCase())
+  const visibleListings = listings?.filter(listing => !archive.some(row => row.id === listing.id) && listing.draft.symbol.includes(search.trim().toUpperCase())
     && (statusFilter === 'all' || statusOf(listing).tone === statusFilter));
   const listingAtUtc = form.wallTime ? zonedWallTimeToUtc(form.wallTime, form.timeZone) : null;
   const draftIsSaved = Boolean(!logoReading && current && editing?.revision === current.draftRevision
@@ -466,6 +469,9 @@ export function AdminListingsPage() {
       <h1 style={styles.title}>Листинги</h1>
       <p style={styles.subtitle}>Симуляции новых рынков: создание, приватный предпросмотр и публикация — без изменения кода и обновления приложения.</p>
       <ListingQueuePanel />
+      {archive.length > 0 && <details className="listing-queue"><summary>Архив листингов ({archive.length})</summary>
+        <ul>{archive.map(row => <li key={row.id}><strong>{row.name}</strong> · {row.pair} · <code>{row.id}</code></li>)}</ul>
+      </details>}
       <div className="listing-toolbar">
         <button type="button" className="listing-primary" data-create-listing onClick={openCreate} disabled={notConnected}
           title={notConnected ? 'Листинги не подключены' : undefined}>+ Создать листинг</button>

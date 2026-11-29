@@ -1,3 +1,4 @@
+import type { CatalogueArchiveEntry } from '../../../../src/shared/catalogueArchive';
 import { browserFetch as fetch } from '../../lib/browserActivity';
 import { API_BASE, getToken } from '../../lib/api';
 import type { ListingProgram } from './listingMovementModel';
@@ -190,7 +191,7 @@ export const adminListingsApi = {
     if (draft) query.set('draft', draft);
     return call<OriginalPreview>('/admin/listings/original-regimes/' + encodeURIComponent(id) + '?' + query, { signal });
   },
-  list: (signal?: AbortSignal) => call<{ revision: string; serverTime: number; listings: AdminListing[]; history20Regimes?: RegimeOption[] }>('/admin/listings', { signal }),
+  list: (signal?: AbortSignal) => call<{ revision: string; serverTime: number; listings: AdminListing[]; catalogueArchive?: CatalogueArchiveEntry[]; history20Regimes?: RegimeOption[] }>('/admin/listings', { signal }),
   create: (config: ListingForm) => call<{ id: string; draftRevision: number; draft: ListingConfig }>('/admin/listings', { method: 'POST', body: { config } }),
   saveDraft: (id: string, config: ListingForm, draftRevision: number) =>
     call<{ id: string; draftRevision: number; draft: ListingConfig }>(`/admin/listings/${encodeURIComponent(id)}/draft`, { method: 'PUT', body: { config }, ifMatch: draftRevision }),

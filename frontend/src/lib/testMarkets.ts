@@ -40,6 +40,7 @@ export interface TestMarketState {
 }
 
 export interface TestAsset {
+  archived?: true;
   pair: string;
   symbol: string;
   name: string;
@@ -163,10 +164,12 @@ const finiteOrNull = (value: unknown): number | null => (typeof value === 'numbe
  * pairs with their provenance. A public source never yields one.
  */
 export function parseTestMarkets(payload: unknown, source: 'public' | 'private' = 'public'): TestMarketsSnapshot | null {
-  const body = payload as { serverTime?: unknown; assets?: unknown } | null;
+  const body = payload as { serverTime?: unknown; assets?: unknown; archivedAssets?: unknown } | null;
   if (!body || typeof body.serverTime !== 'number' || !Array.isArray(body.assets)) return null;
   const assets: TestAsset[] = [];
-  for (const raw of body.assets as any[]) {
+  const archived = source === 'public' && Array.isArray(body.archivedAssets) ? body.archivedAssets : [];
+  const archivedRows = new Set(archived);
+  for (const raw of [...body.assets, ...archived]) {
     const managed = raw?.managed === true;
     if (!raw || typeof raw.pair !== 'string' || raw.isTestAsset !== true) continue;
     const privateRow = isPrivateTestPair(raw.pair) || /SIMUSDT/i.test(raw.pair);
@@ -212,6 +215,7 @@ export function parseTestMarkets(payload: unknown, source: 'public' | 'private' 
       name: String(raw.name ?? raw.symbol),
       quote: String(raw.quote ?? raw.pair.split('/')[1]),
       isTestAsset: true,
+      ...(archivedRows.has(raw) ? { archived: true as const } : {}),
       isTradable: raw.isTradable,
       status: typeof raw.status === 'string' ? raw.status : TEST_ASSET_STATUS_LABEL,
       listingArmed: typeof raw.listingArmed === 'boolean' ? raw.listingArmed : true,

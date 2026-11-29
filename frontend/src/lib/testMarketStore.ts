@@ -325,7 +325,7 @@ export function useTestMarkets(intervalMs = TEST_MARKET_LIST_INTERVAL_MS, enable
   const privateTests = kind === 'private' ? privateAsked : privateSeen;
   // One array per store change, not per render: consumers memoise on it (useMarketTickers), and a
   // fresh array each render kept the Markets page re-rendering and starved route transitions.
-  const assets = useMemo(() => [...vta.assets, ...managed.assets, ...privateTests.assets], [vta.assets, managed.assets, privateTests.assets]);
+  const assets = useMemo(() => [...vta.assets, ...managed.assets, ...privateTests.assets].filter(asset => !asset.archived), [vta.assets, managed.assets, privateTests.assets]);
   if (kind) return kind === 'nrx' ? { loaded: true, error: false, assets: [], clockOffsetMs: 0 } : kind === 'private' ? privateTests : kind === 'managed' ? managed : vta;
   // The private list never decides whether the public markets loaded or failed.
   return { loaded: vta.loaded && managed.loaded, error: vta.error || managed.error,
