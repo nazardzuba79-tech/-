@@ -13,6 +13,7 @@
   display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center;
   border: 1px solid var(--border); border-radius: 9px; background: var(--bg-surface);
 }
+.markets-bolt-root .listing-queue .training-chart { --panel: var(--bg-surface); color: var(--text-heading); }
 .markets-bolt-root .test-market-row > .training-market-open { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .markets-bolt-root .training-market-open .test-market-listing { grid-column: auto; grid-row: auto; }
