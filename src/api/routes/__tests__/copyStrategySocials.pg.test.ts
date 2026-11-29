@@ -31,9 +31,10 @@ suite('strategy social ownership on disposable PostgreSQL', () => {
   test('VX-001 projects only the bound account after Settings saves a new name and photo', async () => {
     const profile = (who: number, name: string) => request(app).patch('/me/profile')
       .set('Authorization', 'Bearer ' + tokens[who]).send({ displayName: name }).expect(200);
-    const other = await resolveStrategyOwner(db, 'VX-KSENIA');
     await profile(0, 'Nazar');
     await profile(1, 'Other owner');
+    const other = await resolveStrategyOwner(db, 'VX-KSENIA');
+    expect(other?.displayName).toBe('Other owner');
     const before = await resolveStrategyOwner(db, 'VX-001');
     expect(before?.displayName).toBe('Nazar');
     await profile(0, 'Александер');
@@ -43,6 +44,15 @@ suite('strategy social ownership on disposable PostgreSQL', () => {
     expect(after).toEqual({ ...before, displayName: 'Александер', avatarUrl: image, avatarVersion: expect.stringMatching(/^[a-f0-9]{20}$/) });
     expect(Object.keys(after!).sort()).toEqual(['avatarUrl','avatarVersion','displayName','premium','telegramUrl','traderId','verified','xUrl'].sort());
     expect(await resolveStrategyOwner(db, 'VX-KSENIA')).toEqual(other);
+  });
+
+  test('VX-KSENIA projects Settings name changes without changing other identity fields or Nazar', async () => {
+    const before = await resolveStrategyOwner(db, 'VX-KSENIA');
+    const nazar = await resolveStrategyOwner(db, 'VX-001');
+    await request(app).patch('/me/profile').set('Authorization', 'Bearer ' + tokens[1])
+      .send({ displayName: 'Ксенія Оновлена' }).expect(200);
+    expect(await resolveStrategyOwner(db, 'VX-KSENIA')).toEqual({ ...before, displayName: 'Ксенія Оновлена' });
+    expect(await resolveStrategyOwner(db, 'VX-001')).toEqual(nazar);
   });
 
   test('owners update/clear independently; repeated and concurrent writes do not create duplicates', async () => {
