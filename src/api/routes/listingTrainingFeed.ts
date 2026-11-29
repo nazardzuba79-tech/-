@@ -1,0 +1,67 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { Router } from 'express';
+import { z } from 'zod';
+import { trainingCandles } from '../../services/listings/trainingCandles';
+import { slotId } from '../../shared/listingQueue';
+import { TRAINING_INTERVALS, trainingListings } from '../../shared/trainingListings';
+
+const query = z.object({
+  interval: z.enum(TRAINING_INTERVALS).default('1m'),
+  limit: z.string().regex(/^[1-9]\d{0,3}$/).default('160').transform(Number).refine(n => n <= 1000),
+  beforeMs: z.string().regex(/^[1-9]\d{0,12}$/).transform(Number).optional(),
+}).strict();
+const queueState = z.object({
+  slots: z.array(z.object({
+    id: slotId, status: z.enum(['READY', 'ACTIVE']), startedAt: z.number().int().positive().safe().nullable(),
+  })),
+});
+const digest = (key: string) => createHash('sha256').update(key).digest();
+
+/** This router receives only a queue reader. It has neither a user session nor a command transport. */
+export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: () => number): Router {
+  const router = Router();
+  router.get('/:slot/market-data', async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    const key = process.env.LISTING_TRAINING_READER_TOKEN;
+    if (process.env.LISTING_QUEUE_TRAINING !== 'isolated' || !key || key.length < 32)
+      return res.sendStatus(404);
+    const bearer = (req.get('Authorization') ?? '').match(/^Bearer ([^\s]+)$/);
+    if (!bearer || !timingSafeEqual(digest(bearer[1]), digest(key)))
+      return res.sendStatus(401);
+
+    const listing = trainingListings.find(item => item.slot === req.params.slot);
+    if (!listing) return res.sendStatus(404);
+    const params = query.safeParse(req.query);
+    const now = clock();
+    if (!params.success || (params.data.beforeMs ?? now) > now)
+      return res.status(400).json({ error: 'INVALID_TRAINING_QUERY' });
+
+    try {
+      const slot = queueState.parse(await readQueue()).slots.find(item => item.id === listing.slot);
+      if (!slot || (slot.status === 'ACTIVE') !== (slot.startedAt !== null))
+        return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
+      const { interval, limit, beforeMs } = params.data;
+      const asOf = beforeMs ?? now;
+      const start = slot.startedAt;
+      const meta = { slot: listing.slot, pair: listing.pair, interval, asOf, source: 'SYNTHETIC_BOT_TRAINING', tradable: false };
+      if (start === null || asOf < start)
+        return res.json({ ...meta, phase: 'pending', quote: null, candles: [], nextBeforeMs: null });
+
+      const end = start + listing.hours * 3600000;
+      const cutoff = Math.min(asOf, end);
+      const candles = trainingCandles(listing.slot, start, cutoff, interval, limit);
+      const minute = interval === '1m' ? candles.at(-1) : trainingCandles(listing.slot, start, cutoff, '1m', 1).at(-1);
+      // Chart timestamps are whole seconds; the queue can also schedule millisecond-aligned starts.
+      const offset = start % 1000;
+      const quote = minute
+        ? { price: minute.close, atMs: minute.time * 1000 + offset + 60000, basis: 'minute_close' }
+        : { price: Number(listing.initialPrice), atMs: start, basis: 'opening_price' };
+      const earliest = candles.length ? candles[0].time * 1000 + offset : start;
+      return res.json({ ...meta, phase: asOf >= end ? 'complete' : 'running', quote, candles,
+        nextBeforeMs: earliest > start ? earliest : null });
+    } catch {
+      return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
+    }
+  });
+  return router;
+}

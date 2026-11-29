@@ -591,12 +591,13 @@ test('workerd opens only a private training episode, once, using the runtime ala
   let outboundCalls=0;
   const bundle = await build({entryPoints:[new URL('./src/worker.ts', import.meta.url).pathname.replace(/^\/(\w:)/,'$1')],
     bundle:true, write:false, format:'esm', platform:'browser', target:'es2022', external:['cloudflare:*']});
-  const isol = new Miniflare({...convertV4MiniflareOptions({durableObjectsPersist:tempPath, workers:[{
+  const makeIsolated = () => new Miniflare({...convertV4MiniflareOptions({durableObjectsPersist:tempPath, workers:[{
     name:'market-edge', modules:true, script:bundle.outputFiles[0].text, compatibilityDate:'2026-09-01',
     bindings:{LISTINGS_STORE_TOKEN:token, LISTING_QUEUE_TRAINING:'isolated'},
      durableObjects:{LISTINGS:{className:'ManagedListingsDO',useSQLite:true}},
     outboundService:()=>{outboundCalls++;throw Error('External network forbidden');}
   }]}),isolatedResourcePersistencePath:tempPath,resourcePersistencePath:tempPath,telemetry:{enabled:false}});
+  let isol = makeIsolated();
   try {
     const read = async (body) => {
       const resp = await isol.dispatchFetch(base+'/internal/listings/queue',{method:body?'POST':'GET',
@@ -606,19 +607,26 @@ test('workerd opens only a private training episode, once, using the runtime ala
       return resp.json();
     };
     let state = await read();
-    const due = Date.now()+3500;
+    const due = Date.now()+8000;
     for(const command of [{action:'reschedule',slot:'LQ-01',at:due},{action:'approve'},{action:'enable'}]) {
       state = await read({...command,revision:state.revision});
     }
     assert.equal(state.enabled,true);
     assert.equal(state.slots[0].startedAt,null);
-    for(const deadline=Date.now()+16000;Date.now()<deadline && state.slots[0].status!=='ACTIVE';){
+    const armedRevision = state.revision;
+    await isol.dispose();
+    isol = makeIsolated();
+    for(const deadline=Date.now()+24000;Date.now()<deadline && state.slots[0].status!=='ACTIVE';){
       await new Promise(resolve=>setTimeout(resolve,200));
       state = await read();
       if(state.reason && !state.enabled) break;
     }
     assert.equal(state.slots[0].status,'ACTIVE',JSON.stringify({reason:state.reason,slot:state.slots[0]}));
     assert.equal(state.slots[0].startedAt,due);
+    assert.equal(state.revision,armedRevision+1);
+    await isol.dispose();
+    isol = makeIsolated();
+    assert.deepEqual(await read(),state);
     assert.equal(state.slots[1].status,'READY');
     assert.equal(state.enabled,true);
     const catalogue=await (await isol.dispatchFetch(base+'/market/listings')).json();

@@ -17,6 +17,7 @@ import { requireAuth, type AuthedRequest } from '../middleware/auth';
 import { queueCommand, slotId } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
 import { trainingCandles } from '../../services/listings/trainingCandles';
+import { listingTrainingFeed } from './listingTrainingFeed';
 import { requireAdmin } from '../middleware/admin';
 import {
   ListingValidationError, LISTING_COUNTDOWN_ACTIONS, LISTING_SCHEMA_VERSION, generateSeed, listingPair, listingPreviewAssetConfig, parseListingConfig,
@@ -79,6 +80,10 @@ export function adminListingsRouter(
   clock: () => number = Date.now,
 ): Router {
   const router = Router();
+  router.use('/private/training/listings', listingTrainingFeed(async () => {
+    if (!store.queue) throw new Error('Training queue unavailable');
+    return store.queue('training-reader');
+  }, clock));
   const guard = [requireAuth(prisma), requireAdmin(prisma)];
   const noStore = (res: Response) => res.set('Cache-Control', 'no-store');
   // A small per-router LRU, populated only by explicit admin preview requests.

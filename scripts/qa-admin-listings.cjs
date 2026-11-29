@@ -25,6 +25,9 @@ const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
 process.env.JWT_SECRET = 'local-qa-only-listings-jwt-secret-not-for-production';
+process.env.LISTING_QUEUE_TRAINING = 'isolated';
+const trainingReader = 'local-qa-only-bot-read-permission-729';
+process.env.LISTING_TRAINING_READER_TOKEN = trainingReader;
 process.env.NODE_ENV = 'test';
 delete process.env.LISTINGS_STORE_URL;
 delete process.env.LISTINGS_STORE_TOKEN;
@@ -65,7 +68,7 @@ async function startEdge() {
     workerOptions = { ...convertV4MiniflareOptions({ durableObjectsPersist: persist, workers: [{ name: 'market-edge', modules: true,
       script: bundle.outputFiles[0].text, compatibilityDate: '2026-09-01',
       // Minimum lead lowered to the 5 s floor so the QA can watch the opening; production keeps 60 s.
-      bindings: { LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_MIN_LEAD_MS: '5000', LISTINGS_PUBLIC_CACHE_MS: '1000' },
+      bindings: { LISTING_QUEUE_TRAINING: 'isolated', LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_MIN_LEAD_MS: '5000', LISTINGS_PUBLIC_CACHE_MS: '1000' },
       durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true } },
       outboundService: () => { report.outbound++; throw new Error('QA: the Worker may not call out'); },
     }] }), isolatedResourcePersistencePath: persist, resourcePersistencePath: persist, telemetry: { enabled: false }, host: '127.0.0.1', port: EDGE_PORT };
@@ -289,6 +292,17 @@ async function run() {
     assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
     await queuePage.context().close();
     check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
+    const queueUrl = '/admin/listings/queue';
+    const feedUrl = '/private/training/listings/LQ-01/market-data';
+    let queueState = (await render(queueUrl)).body;
+    const trainingDue = Date.now() + 10000;
+    for (const command of [{action:'reschedule',slot:'LQ-01',at:trainingDue},{action:'approve'},{action:'enable'}]) {
+      const reply = await render(queueUrl, {method:'POST',body:{...command,revision:queueState.revision}});
+      assert.equal(reply.status,200);
+      queueState = reply.body;
+    }
+    assert.deepEqual((await render(feedUrl, {token:trainingReader})).body.candles, []);
+    assert.equal((await render(queueUrl, {token:trainingReader})).status,401);
     const listingAt = Math.ceil((Date.now() + 150_000) / 60_000) * 60_000;
     // Existing executable listings retain their original controls/history.
     // New UI drafts use the non-executable bounded program and are exercised
@@ -580,6 +594,17 @@ async function run() {
     assert.deepEqual(renderCalls.filter((c) => !c.includes('/admin/listings') && /QRB|QDL/i.test(c)), []);
     check(`open terminal (two tabs) made ${window30.length} Cloudflare edge requests in 30 s and no Render request about QRB/QDL; admin work used ${renderCalls.filter((c) => c.includes('/admin/listings')).length} Render calls`);
 
+    const bot = await render(feedUrl + '?interval=1m&limit=2', {token:trainingReader});
+    assert.equal(bot.status,200);
+    assert.equal(bot.body.phase,'running');
+    assert.equal(bot.body.tradable,false);
+    assert.equal(bot.body.source,'SYNTHETIC_BOT_TRAINING');
+    assert.ok(bot.body.candles.length > 0);
+    assert.equal(bot.body.quote.price,bot.body.candles.at(-1).close);
+    assert.ok(bot.body.quote.atMs <= Date.now());
+    assert.equal(bot.body.quote.atMs,bot.body.candles.at(-1).time*1000 + trainingDue%1000 + 60000);
+    assert.ok(!(await edgeJson('/market/listings')).body.assets.some(asset => asset.symbol === queueState.slots[0].market));
+    check('isolated bot reads a closed quote and history through HTTP after automatic start and Worker restart; its credential cannot read the admin queue');
     assert.equal(report.outbound, 0, 'the Worker called out for a managed listing');
     check('the Worker made zero outbound (venue) calls during the whole run');
     assert.deepEqual(report.pageErrors.filter((e) => !e.startsWith('probe@')), []);
