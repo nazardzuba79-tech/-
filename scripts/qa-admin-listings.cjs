@@ -292,6 +292,33 @@ async function run() {
     assert.ok((await panel.locator('li time').first().getAttribute('datetime')).startsWith(newTime));
     await queuePage.context().close();
     check('Q20 private training queue: 20 charts × 6 intervals, PNG logos, desktop/mobile, reschedule and persistence');
+    for (const width of [1440, 390]) {
+      const marketsPage = await newPage('admin', width, 'integrated-training');
+      await marketsPage.goto(origin + '/markets');
+      const privateLinks = marketsPage.locator('.training-market-open');
+      await privateLinks.nth(19).waitFor();
+      assert.equal(await privateLinks.count(), 20);
+      const destination = await privateLinks.first().getAttribute('href');
+      assert.equal(destination, '/markets?listing=LQ-01');
+      await privateLinks.first().click();
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      assert.equal(await marketsPage.locator('.training-chart').getByText('Miravelle', {exact:true}).count(), 1);
+      assert.ok(renderCalls.some(call => call === 'GET /admin/listings/queue/LQ-01/candles'));
+      await noOverflow(marketsPage, 'same-site private listing ' + width);
+      await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
+      await marketsPage.reload();
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      await marketsPage.goBack();
+      await privateLinks.nth(19).waitFor();
+      await marketsPage.context().close();
+    }
+    const deniedPage = await newPage('user', 390, 'private-training-denied');
+    await deniedPage.goto(origin + '/markets?listing=LQ-01');
+    await deniedPage.locator('main [role="alert"]').waitFor();
+    assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
+    await deniedPage.context().close();
+    check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
+
     const queueUrl = '/admin/listings/queue';
     const feedUrl = '/private/training/listings/LQ-01/market-data';
     let queueState = (await render(queueUrl)).body;

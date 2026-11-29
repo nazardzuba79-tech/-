@@ -77,6 +77,25 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
+  test('same-site admin uses the existing private calendar while ordinary listings use their original store', async () => {
+    const publicStore = Object.assign(fakeStore(), { queue: jest.fn() });
+    const state = { revision: 2, approved: true, enabled: true, slots: [{ id: 'LQ-01', at: 1797771600000, startedAt: null }] };
+    const privateQueue = { queue: jest.fn().mockResolvedValue(state) };
+    const server = express();
+    server.use(express.json());
+    server.use('/api/v1', adminListingsRouter(prismaFor('ADMIN') as any, publicStore, null, undefined, Date.now, privateQueue));
+    const http = request(server);
+    await http.get('/api/v1/admin/listings').set('Authorization', auth('u1')).expect(200);
+    expect(privateQueue.queue).not.toHaveBeenCalled();
+    await http.get('/api/v1/admin/listings/queue').set('Authorization', auth('u1')).expect(200, state);
+    const chart = await http.get('/api/v1/admin/listings/queue/LQ-01/candles?interval=1m&view=session').set('Authorization', auth('u1')).expect(200);
+    expect(chart.body).toMatchObject({ tradable: false, source: 'SYNTHETIC_BOT_TRAINING', candles: [] });
+    await http.post('/api/v1/admin/listings/queue').set('Authorization', auth('u1')).send({ action: 'pause', revision: 2 }).expect(200);
+    expect(privateQueue.queue).toHaveBeenLastCalledWith('u1', { action: 'pause', revision: 2 });
+    expect(publicStore.queue).not.toHaveBeenCalled();
+    expect(publicStore.calls).toEqual(['list']);
+  });
+
   test('Q16 queue read and mutation require ADMIN; actor and commands cannot be forged', async () => {
     const queue = jest.fn().mockResolvedValue({ revision:0, slots:[] });
     const store = Object.assign(fakeStore(), {queue});

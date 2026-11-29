@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { adminListingsApi, type ListingQueueSlot, type ListingPreview } from './adminListingsApi';
 import { ListingCandlePreview } from './ListingCandlePreview';
 
-export function TrainingListingChart({ slot }: { slot: ListingQueueSlot }) {
+export function TrainingListingChart({ slot, view = 'preview' }: { slot: ListingQueueSlot; view?: 'preview' | 'session' }) {
   const [interval, setInterval] = useState('4h');
   const [result, setResult] = useState<{ interval: string; candles: ListingPreview['candles'] }>();
   const [error, setError] = useState('');
+  // A refreshed queue snapshot advances a running session. Preview remains fixed.
+  const liveSlot = view === 'session' && slot.startedAt !== null ? slot : null;
   useEffect(() => {
     const ctrl = new AbortController();
     setError('');
     adminListingsApi
-      .trainingChart(slot.id, interval, ctrl.signal)
+      .trainingChart(slot.id, interval, ctrl.signal, view)
       .then((value) => {
         if (!ctrl.signal.aborted) setResult(value);
       })
@@ -18,7 +20,7 @@ export function TrainingListingChart({ slot }: { slot: ListingQueueSlot }) {
         if (!ctrl.signal.aborted) setError(e.message);
       });
     return () => ctrl.abort();
-  }, [slot.id, slot.at, interval]);
+  }, [slot.id, slot.at, slot.startedAt, interval, view, liveSlot]);
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(320);
   useEffect(() => {
@@ -46,7 +48,7 @@ export function TrainingListingChart({ slot }: { slot: ListingQueueSlot }) {
         </div>
       </header>
       <p>
-        Начальная цена {cfg.initialPrice} SIMUSDT · {cfg.hours} ч · Синтетические OHLCV
+        Начальная цена {cfg.initialPrice} SIMUSDT · {cfg.hours} ч{view === 'preview' && ' · Синтетические OHLCV'}
       </p>
       <div className="listing-queue-actions" aria-label="Интервал свечей">
         {['1m', '5m', '15m', '1h', '4h', '1d'].map((tf) => (
@@ -60,7 +62,9 @@ export function TrainingListingChart({ slot }: { slot: ListingQueueSlot }) {
           <p role="alert">{error}</p>
         ) : result?.interval === interval ? (
           <div data-training-series={slot.id + '-' + interval}>
-            <ListingCandlePreview candles={result.candles} viewportWidth={width} />
+            {view === 'session' && slot.startedAt !== null && !bars.length
+              ? <p className="listing-muted">Ожидание первой закрытой свечи.</p>
+              : <ListingCandlePreview candles={result.candles} viewportWidth={width} />}
             <small>Объём</small>
             <svg width={width} height="44" role="img" aria-label="Объём по свечам">
               {bars.map((bar, i) => (
@@ -81,7 +85,7 @@ export function TrainingListingChart({ slot }: { slot: ListingQueueSlot }) {
           <p role="status">Загрузка свечей…</p>
         )}
       </div>
-      <small>Seed: {cfg.seed}</small>
+      {view === 'preview' && <small>Seed: {cfg.seed}</small>}
     </section>
   );
 }

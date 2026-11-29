@@ -13,6 +13,10 @@
   display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center;
   border: 1px solid var(--border); border-radius: 9px; background: var(--bg-surface);
 }
+.markets-bolt-root .test-market-row > .training-market-open { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; color: inherit; text-decoration: none; }
+@media (max-width: 720px) {
+  .markets-bolt-root .training-market-open .test-market-listing { grid-column: auto; grid-row: auto; }
+}
 /* The reminder bell (2026-11-04) sits in the third column of a counting-down row. */
 .markets-bolt-root .test-market-row > .listing-reminder { margin-right: 8px; }
 .markets-bolt-root .test-market-star {

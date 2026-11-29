@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTrainingQueue } from './useTrainingQueue';
 import { Star } from 'lucide-react';
 import { CryptoIcon } from '../../components/CryptoIcon';
 import { localeOf, useLanguage } from '../../lib/i18n';
@@ -30,10 +32,16 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
   const { assets, error, clockOffsetMs } = useTestMarkets();
   const [order, setOrder] = useState<ListingOrder>('soon');
   const now = Date.now() + clockOffsetMs;
-  const rows = orderListings(assets.filter((asset) => matchesTestAssetSearch(asset, search) && (!favoritesOnly || favorites.has(asset.pair))), order);
+  const training = useTrainingQueue()?.queue;
+  const publicRows = assets.filter(asset => matchesTestAssetSearch(asset, search) && (!favoritesOnly || favorites.has(asset.pair)))
+    .map(asset => ({ asset, state: asset.state, listingAt: asset.listingAt }));
+  const privateRows = (favoritesOnly ? [] : training?.slots ?? [])
+    .filter(slot => matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search))
+    .map(slot => ({ slot, state: { phase: slot.startedAt === null ? 'pre-listing' : 'live' }, listingAt: new Date(slot.at).toISOString() }));
+  const rows = orderListings([...publicRows, ...privateRows], order);
   if (rows.length === 0 && !error) return null;
 
-  const eta = (asset: TestAsset): string | null => {
+  const eta = (asset: Pick<TestAsset, 'listingAt'>): string | null => {
     const at = Date.parse(asset.listingAt);
     if (!Number.isFinite(at) || at <= now) return null;
     const parts = countdownParts(at - now);
@@ -58,7 +66,24 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
         </div>
       )}
       {error && <p role="alert">{t(assets.length ? 'listing.dataStale' : 'listing.loadFailed')}</p>}
-      {rows.map((asset) => {
+      {rows.map(row => {
+        if ('slot' in row) {
+          const { slot } = row;
+          const remaining = training?.enabled && slot.startedAt === null ? eta(row) : null;
+          return <div className="test-market-row" key={slot.id} data-pair={slot.pair} data-phase={row.state.phase}>
+            <Link className="test-market-open training-market-open" to={'/markets?listing=' + slot.id}>
+              <span className="test-market-identity">
+                <img src={slot.training.logo} alt="" width="30" height="30" />
+                <span><strong>{slot.pair}</strong><small>{slot.training.name}</small></span>
+              </span>
+              <span className="test-market-listing">
+                <time dateTime={row.listingAt}>{managedListingTime(row.listingAt, 'UTC', localeOf(lang))}</time>
+                {remaining && <span className="test-market-eta">{remaining}</span>}
+              </span>
+            </Link>
+          </div>;
+        }
+        const { asset } = row;
         const { state } = asset;
         const live = state.phase === 'live';
         const change = state.change24hPercent;
