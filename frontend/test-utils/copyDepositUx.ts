@@ -45,7 +45,7 @@ export function restoreCopyButtonDepositUx(source: string): string {
     ["      title=\"Локальный список наблюдения. Автокопирование сделок не запущено.\"\n", ""],
     ["isFollowing ? `Убрано из наблюдения: ${trader.name}` : `Добавлено в наблюдение: ${trader.name}`", "isFollowing ? `Копирование ${trader.name} остановлено` : `Вы копируете ${trader.name}`"],
     ["{ description: 'Только список в этом браузере. Автоматическое копирование сделок не запущено.' }", "{ description: isFollowing ? undefined : `Комиссия за результат ${Math.round(trader.performanceFee * 100)}%. Средства остаются на вашем счёте VOLTEX.` }"],
-    ["{isFollowing ? <><Check size={14} /> В наблюдении</> : 'Наблюдать за трейдером'}", "{isFollowing ? <><Check size={14} /> Копируется</> : 'Копировать трейдера'}"],
+    ["{isFollowing ? <><Check size={14} /> В наблюдении</> : 'Копировать трейдера'}", "{isFollowing ? <><Check size={14} /> Копируется</> : 'Копировать трейдера'}"],
   ];
   for (const [current, historical] of wording) result = once(result, current, historical);
   result = once(result, '  const { eligible, status, requestId, retry, isCurrent } = useCopyEligibility();', '  const { eligible } = useCopyEligibility();');
@@ -164,7 +164,7 @@ export function restoreCopyDepositUx(source: string): string {
   // #644: reverse the reviewed empty-watchlist label before the older
   // guard, without accepting drift in the action or threshold.
   result = once(result,
-    '<span>Откройте профиль трейдера и нажмите «Наблюдать за трейдером». Сделки не копируются автоматически.</span>',
+    '<span>Откройте профиль трейдера и нажмите «Копировать трейдера». Сделки не копируются автоматически.</span>',
     '<span>Откройте профиль трейдера и нажмите «Копировать трейдера».</span>');
   result = once(result, '<span>Откройте профиль трейдера и нажмите «Копировать трейдера».</span>', '<span>{eligible ? \'Откройте профиль трейдера и нажмите «Копировать трейдера».\' : \'Копирование доступно клиентам с депозитом от $20 000.\'}</span>');
   return result;

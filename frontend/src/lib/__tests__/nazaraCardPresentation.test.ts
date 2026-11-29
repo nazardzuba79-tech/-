@@ -176,7 +176,7 @@ test('CopyButton is a browser-local watchlist action independent of deposit elig
   });
   const render = () => CopyButton({ trader, compact: true });
   const click = () => render().props.onClick({ stopPropagation: jest.fn() });
-  expect(renderToStaticMarkup(render())).toContain('Наблюдать за трейдером');
+  expect(renderToStaticMarkup(render())).toContain('Копировать трейдера');
   click();
   expect([...following]).toEqual([trader.id]);
   expect(renderToStaticMarkup(render())).toContain('В наблюдении');

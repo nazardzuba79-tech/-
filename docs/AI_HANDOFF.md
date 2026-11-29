@@ -7969,3 +7969,8 @@ TypeScript and frontend production build passed; 50 unit/API tests and 47 Chrome
 - Preserved: machine-readable provenance, execution restrictions, listing state, chart/countdown behavior, admin controls and financial rules.
 - Release branch: `release/remove-demo-labels-production-20261125`.
 - Verification: source-level regression added; production build/deployment status must be checked separately.
+
+## 2026-11-29 — Codex: owner-requested Copy button label
+
+Commit: the commit containing this entry. Restore the idle CTA to «Копировать трейдера» in the shared card/profile button and its empty-list instruction. Update exact label expectations and historical restoration anchors only. Preserve handlers, active watchlist state, truthful outcome notices, profile-name synchronization, design, permissions and all financial behavior. Production-base 36b1011ad2aa1bac1ccfebe775442ed322d29e59; user authorized this label correction. No merge. Verification recorded with the release receipt.
+

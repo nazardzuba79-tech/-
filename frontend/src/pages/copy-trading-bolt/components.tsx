@@ -203,7 +203,7 @@ function CopyButton({ trader, compact = false }: { trader: Trader; compact?: boo
         );
       }}
     >
-      {isFollowing ? <><Check size={14} /> В наблюдении</> : 'Наблюдать за трейдером'}
+      {isFollowing ? <><Check size={14} /> В наблюдении</> : 'Копировать трейдера'}
     </button>
   );
 }
@@ -1089,7 +1089,7 @@ export function Marketplace({ onOpen, nazara = nazarTrader, synthetic, ksenia = 
             {tab === 'favorites' && favorites.size === 0 && !query ? (
               <><Star size={22} /><strong>Избранное пусто</strong><span>Нажмите на звёздочку в карточке трейдера, чтобы сохранить его здесь.</span></>
             ) : tab === 'following' && following.size === 0 && !query ? (
-              <><Users size={22} /><strong>Список наблюдения пуст</strong><span>Откройте профиль трейдера и нажмите «Наблюдать за трейдером». Сделки не копируются автоматически.</span></>
+              <><Users size={22} /><strong>Список наблюдения пуст</strong><span>Откройте профиль трейдера и нажмите «Копировать трейдера». Сделки не копируются автоматически.</span></>
             ) : (
               <><Search size={22} /><strong>Трейдеры не найдены</strong><span>Измените параметры поиска или фильтры.</span></>
             )}

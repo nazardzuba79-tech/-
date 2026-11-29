@@ -67,7 +67,7 @@ test.each([0, 9_999.99, 10_000, 200_000, -1, NaN, Infinity, -Infinity])(
   'watchlist is local and never requires a deposit value %s', deposit => {
     const f = copyFixture(deposit);
     expect(f.button().props.disabled).not.toBe(true);
-    expect(f.button().props.children).toBe('Наблюдать за трейдером');
+    expect(f.button().props.children).toBe('Копировать трейдера');
     expect(f.dialog()).toBeUndefined();
     const stopPropagation = jest.fn();
     f.button().props.onClick({ stopPropagation });
@@ -217,7 +217,7 @@ test('watchlist CTA never shows a deposit requirement; the historical dialog is 
   expect(body('FollowersPanel')).toContain('Gross PnL после расходов на исполнение, до комиссии за результат.');
   expect(body('Profile')).toContain('<div><CopyButton trader={trader} /></div></div>');
   expect(body('TraderCard')).toContain('<CopyButton trader={trader} compact />');
-  expect(body('Marketplace')).toContain('Наблюдать за трейдером');
+  expect(body('Marketplace')).toContain('Копировать трейдера');
   expect(body('CopyButton')).not.toMatch(/CopyDepositDialog|useCopyEligibility|eligible|depositUsd|isCurrent/);
   expect(body('Marketplace')).not.toMatch(/depositUsd|useCopyEligibility/);
   const css = read('src/pages/copy-trading-bolt/CopyDepositDialog.css');
@@ -305,5 +305,5 @@ test('normalization only reverses exact approved UX edits, never hides copy-acti
   expect(() => restoreCopyButtonDepositUx(wrongAction)).toThrow('Expected one Copy UX anchor');
   const wrongLocalAction = source.replace('toggleFollowing(trader.id)', 'toggleFollowing("wrong-trader")');
   expect(() => restoreCopyDepositUx(wrongLocalAction)).toThrow('Expected one Copy UX anchor');
-  expect(() => restoreCopyDepositUx(source.replace('Наблюдать за трейдером', 'Запустить ордер'))).toThrow('Expected one Copy UX anchor');
+  expect(() => restoreCopyDepositUx(source.replace('Копировать трейдера', 'Запустить ордер'))).toThrow('Expected one Copy UX anchor');
 });

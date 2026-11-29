@@ -14,7 +14,7 @@ test('local watchlist never claims an actual copied order or verified server sub
   }
   expect(ui).toContain('Список наблюдения');
   expect(ui).toContain('Автоматическое копирование сделок не запущено');
-  expect(ui).toContain('Наблюдать за трейдером');
+  expect(ui).toContain('Копировать трейдера');
   expect(ui).toContain('toggleFollowing(trader.id)');
   // Scope execution assertions to the actual button. A retained historical
   // comment elsewhere mentioning useCopyEligibility is not a dependency.

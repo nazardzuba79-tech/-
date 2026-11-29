@@ -125,7 +125,7 @@ test('watchlist is immediately available and makes no wallet portfolio request',
   expect(requests).toHaveLength(0);
   expect(listeners.size).toBe(0);
   expect(button().disabled).toBe(false);
-  expect(button().textContent).toBe('Наблюдать за трейдером');
+  expect(button().textContent).toBe('Копировать трейдера');
   expectNoDepositOrAction();
   await click();
   expect(toggleFollowing).toHaveBeenCalledTimes(1);
