@@ -189,6 +189,8 @@ export function AdminLayout() {
           {SECTIONS.map((s, i) => {
             const Icon = s.icon;
             const widget = summary.data?.widgets[SECTION_COUNTS[s.to]];
+            const highlightWithdrawals = SECTION_COUNTS[s.to] === 'activeWithdrawals'
+              && widget?.status === 'ready' && widget.value !== null && widget.value > 0;
             return (
               <Fragment key={s.to}>
               {(i === 0 || SECTIONS[i - 1].group !== s.group) && <div className="admin-nav-group">{s.group}</div>}
@@ -201,7 +203,8 @@ export function AdminLayout() {
               >
                 <Icon size={17} />
                 <span>{s.label}</span>
-                {SECTION_COUNTS[s.to] && <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums', fontSize: 12 }}
+                {SECTION_COUNTS[s.to] && <span className={highlightWithdrawals ? 'admin-nav-withdrawal-badge' : undefined}
+                  style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums', fontSize: 12 }}
                   title={summary.error ? 'Сводка недоступна или устарела' : `Сводка: ${adminDate(summary.updatedAt)}`}
                   aria-label={`${s.label}: ${widget?.status === 'ready' && widget.value !== null ? widget.value : 'нет данных'}`}>
                   {widget?.status === 'ready' && widget.value !== null ? widget.value : '—'}
