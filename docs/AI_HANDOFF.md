@@ -7891,3 +7891,7 @@ Implementation 45033b7fdb39338502eaabdb25d5614f40693060 adds queue scheduling to
 ## 2026-11-29 — Codex, private training revision of PR #729
 
 Implementation 22e93ba4780ef5c7ae0f59c009168808007601a5 replaces real-asset admission with 20 pinned G01–G20 training episodes. The existing queue keeps its approval, pause, date preview, transactional alarm and revision journal. Training uses private storage, closed canonical minute candles, and a separate bounded generator cache. Existing published market configurations and financial services were preserved. The calendar, 20 desktop chart captures, phone capture and stream checksums are in docs/qa/listing-queue. No production activation is requested.
+
+## 2026-11-29 — Codex, private training release for PR #729
+
+Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bot reader in src/api/routes/listingTrainingFeed.ts and checked forward/reverse source packaging in scripts/ops/package-training-queue.cjs. Existing scheduler, all 20 approved configurations, market generator and financial paths are preserved. Admin Listings QA reads the bot feed after a runtime alarm and Worker restart. The existing adminListings Jest suite covers all 120 history checksums through HTTP. See docs/qa/listing-queue/RELEASE.md for isolated activation and recovery after owner authorization.
