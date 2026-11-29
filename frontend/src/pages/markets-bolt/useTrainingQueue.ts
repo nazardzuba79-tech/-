@@ -7,7 +7,7 @@ import { adminListingsApi, type ListingQueueView } from '../admin/adminListingsA
 type Snapshot = { token: string; queue?: ListingQueueView; unavailable?: boolean };
 
 export function useTrainingQueue() {
-  const token = useSyncExternalStore(onSessionChange, getToken);
+  const token = useSyncExternalStore(onSessionChange, getToken, () => null);
   const [snapshot, setSnapshot] = useState<Snapshot>();
   useEffect(() => {
     if (!token) return;

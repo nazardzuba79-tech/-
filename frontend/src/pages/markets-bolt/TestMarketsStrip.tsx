@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useTrainingQueue } from './useTrainingQueue';
+import type { ListingQueueView } from '../admin/adminListingsApi';
 import { Star } from 'lucide-react';
 import { CryptoIcon } from '../../components/CryptoIcon';
 import { localeOf, useLanguage } from '../../lib/i18n';
@@ -18,13 +18,14 @@ import './TestMarketsStrip.css';
  * table's. With `heading` the strip carries its own title and the
  * «Скоро / Торгуются» order switch (the phone shows it at the top of the page).
  */
-export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFavorite, onOpen, heading = false, top = false }: {
+export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFavorite, onOpen, training, heading = false, top = false }: {
   search: string;
   favoritesOnly: boolean;
   favorites: Set<string>;
   onToggleFavorite: (pair: string) => void;
   onOpen: (pair: string) => void;
   heading?: boolean;
+  training?: ListingQueueView;
   /** Placed at the top of the page (phone). */
   top?: boolean;
 }) {
@@ -32,7 +33,6 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
   const { assets, error, clockOffsetMs } = useTestMarkets();
   const [order, setOrder] = useState<ListingOrder>('soon');
   const now = Date.now() + clockOffsetMs;
-  const training = useTrainingQueue()?.queue;
   const publicRows = assets.filter(asset => matchesTestAssetSearch(asset, search) && (!favoritesOnly || favorites.has(asset.pair)))
     .map(asset => ({ asset, state: asset.state, listingAt: asset.listingAt }));
   const privateRows = (favoritesOnly ? [] : training?.slots ?? [])
