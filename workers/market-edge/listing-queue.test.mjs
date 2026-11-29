@@ -76,7 +76,13 @@ test('20 distinct configured training markets, private quote, logos, seeds, regi
     assert.equal(s.pair, s.market + '/SIMUSDT');
     assert.ok(Number(s.training.initialPrice) > 0);
     const img = readFileSync(new URL('../../frontend/public' + s.training.logo, import.meta.url));
-    assert.equal(img.toString('ascii', 1, 4), 'PNG');
+    for (const size of [32, 128, 256, 512]) {
+      const filename = size === 128 ? s.training.logo : s.training.logo.replace('/listing-training/', '/listing-training/' + size + '/');
+      const bytes = size === 128 ? img : readFileSync(new URL('../../frontend/public' + filename, import.meta.url));
+      assert.equal(bytes.toString('ascii', 1, 4), 'PNG');
+      assert.equal(bytes.readUInt32BE(16), size);
+      assert.equal(bytes.readUInt32BE(20), size);
+    }
     logos.add(createHash('sha256').update(img).digest('hex'));
   }
   assert.equal(logos.size, 20);

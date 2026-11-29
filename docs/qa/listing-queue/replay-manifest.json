@@ -6,7 +6,7 @@
     {
       "slot": "LQ-01",
       "name": "Miravelle",
-      "pair": "MRVL/SIMUSDT",
+      "pair": "MRVE/SIMUSDT",
       "seed": "lq20-v1-miravelle-01",
       "regime": "G01",
       "start": "2026-12-20T13:00:00.000Z",
@@ -88,7 +88,7 @@
     {
       "slot": "LQ-03",
       "name": "Orbinth",
-      "pair": "ORBN/SIMUSDT",
+      "pair": "ORBT/SIMUSDT",
       "seed": "lq20-v1-orbinth-03",
       "regime": "G03",
       "start": "2027-01-29T13:00:00.000Z",
@@ -129,7 +129,7 @@
     {
       "slot": "LQ-04",
       "name": "Tessavon",
-      "pair": "TVSN/SIMUSDT",
+      "pair": "TESV/SIMUSDT",
       "seed": "lq20-v1-tessavon-04",
       "regime": "G04",
       "start": "2027-02-18T13:00:00.000Z",
@@ -169,8 +169,8 @@
     },
     {
       "slot": "LQ-05",
-      "name": "Convexa Cell",
-      "pair": "CVXA/SIMUSDT",
+      "name": "Caelvexa",
+      "pair": "CLVX/SIMUSDT",
       "seed": "lq20-v1-caelvexa-05",
       "regime": "G05",
       "start": "2027-03-10T13:00:00.000Z",
@@ -210,8 +210,8 @@
     },
     {
       "slot": "LQ-06",
-      "name": "Ravodel Wing",
-      "pair": "RVDL/SIMUSDT",
+      "name": "Ravodel",
+      "pair": "RAVD/SIMUSDT",
       "seed": "lq20-v1-ravodel-06",
       "regime": "G06",
       "start": "2027-03-30T13:00:00.000Z",
@@ -293,7 +293,7 @@
     {
       "slot": "LQ-08",
       "name": "Orelune",
-      "pair": "ORLN/SIMUSDT",
+      "pair": "LUNE/SIMUSDT",
       "seed": "lq20-v1-orelune-08",
       "regime": "G08",
       "start": "2027-05-09T13:00:00.000Z",
@@ -333,8 +333,8 @@
     },
     {
       "slot": "LQ-09",
-      "name": "Solveth Vault",
-      "pair": "SVTH/SIMUSDT",
+      "name": "Solveth",
+      "pair": "SLVH/SIMUSDT",
       "seed": "lq20-v1-solveth-09",
       "regime": "G09",
       "start": "2027-05-29T13:00:00.000Z",
@@ -374,8 +374,8 @@
     },
     {
       "slot": "LQ-10",
-      "name": "Veyrith Ridge",
-      "pair": "VYRT/SIMUSDT",
+      "name": "Veyrith",
+      "pair": "VYTH/SIMUSDT",
       "seed": "lq20-v1-veyrith-10",
       "regime": "G10",
       "start": "2027-06-18T13:00:00.000Z",
@@ -415,8 +415,8 @@
     },
     {
       "slot": "LQ-11",
-      "name": "Threx Rotor",
-      "pair": "THRX/SIMUSDT",
+      "name": "Ithravox",
+      "pair": "IXVO/SIMUSDT",
       "seed": "lq20-v1-ithravox-11",
       "regime": "G11",
       "start": "2027-07-08T13:00:00.000Z",
@@ -456,7 +456,7 @@
     },
     {
       "slot": "LQ-12",
-      "name": "Esmoryn Iris",
+      "name": "Esmoryn",
       "pair": "ESMY/SIMUSDT",
       "seed": "lq20-v1-esmoryn-12",
       "regime": "G12",
@@ -497,7 +497,7 @@
     },
     {
       "slot": "LQ-13",
-      "name": "Kinter Compass",
+      "name": "Kinaltre",
       "pair": "KNTR/SIMUSDT",
       "seed": "lq20-v1-kinaltre-13",
       "regime": "G13",
@@ -538,7 +538,7 @@
     },
     {
       "slot": "LQ-14",
-      "name": "Drelphor Arc",
+      "name": "Drelphor",
       "pair": "DRPH/SIMUSDT",
       "seed": "lq20-v1-drelphor-14",
       "regime": "G14",
@@ -620,8 +620,8 @@
     },
     {
       "slot": "LQ-16",
-      "name": "Zyra Bloom",
-      "pair": "ZYRA/SIMUSDT",
+      "name": "Auvrion",
+      "pair": "AUVR/SIMUSDT",
       "seed": "lq20-v1-auvrion-16",
       "regime": "G16",
       "start": "2027-10-16T13:00:00.000Z",
@@ -661,8 +661,8 @@
     },
     {
       "slot": "LQ-17",
-      "name": "Astral Spire",
-      "pair": "ASTR/SIMUSDT",
+      "name": "Helythra",
+      "pair": "HLYT/SIMUSDT",
       "seed": "lq20-v1-helythra-17",
       "regime": "G17",
       "start": "2027-11-05T13:00:00.000Z",
@@ -702,8 +702,8 @@
     },
     {
       "slot": "LQ-18",
-      "name": "Quanta Link",
-      "pair": "QNTA/SIMUSDT",
+      "name": "Pelvaris",
+      "pair": "PVAR/SIMUSDT",
       "seed": "lq20-v1-pelvaris-18",
       "regime": "G18",
       "start": "2027-11-25T13:00:00.000Z",
@@ -743,8 +743,8 @@
     },
     {
       "slot": "LQ-19",
-      "name": "Blix Shard",
-      "pair": "BLIX/SIMUSDT",
+      "name": "Skeloria",
+      "pair": "SKLO/SIMUSDT",
       "seed": "lq20-v1-skeloria-19",
       "regime": "G19",
       "start": "2027-12-15T13:00:00.000Z",
@@ -784,8 +784,8 @@
     },
     {
       "slot": "LQ-20",
-      "name": "Cydra Forge",
-      "pair": "CYDR/SIMUSDT",
+      "name": "Vordalis",
+      "pair": "VDLS/SIMUSDT",
       "seed": "lq20-v1-vordalis-20",
       "regime": "G20",
       "start": "2028-01-04T13:00:00.000Z",
