@@ -7886,3 +7886,8 @@ Implementation `346fa509` projects the bound account's public name in strategyOw
 ## 2026-11-29 — Codex, Listing Queue 20
 
 Implementation 45033b7fdb39338502eaabdb25d5614f40693060 adds queue scheduling to the listings API, Worker, authenticated admin panel and isolated QA. The existing publishing and financial paths are retained. All 20 slots await real assets and a verified admitting authority. See docs/qa/listing-queue for calendar, screenshots, checks and rollback.
+
+
+## 2026-11-29 — Codex, private training revision of PR #729
+
+Implementation 22e93ba4780ef5c7ae0f59c009168808007601a5 replaces real-asset admission with 20 pinned G01–G20 training episodes. The existing queue keeps its approval, pause, date preview, transactional alarm and revision journal. Training uses private storage, closed canonical minute candles, and a separate bounded generator cache. Existing published market configurations and financial services were preserved. The calendar, 20 desktop chart captures, phone capture and stream checksums are in docs/qa/listing-queue. No production activation is requested.
