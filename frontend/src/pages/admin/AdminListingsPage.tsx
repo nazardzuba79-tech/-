@@ -21,6 +21,7 @@ import { useAdminCompact } from './useAdminCompact';
 import { listingPublicationAllowed, listingTimerSupported } from './listingTimerCapability';
 import { canRescheduleListing, ListingRescheduleDialog } from './ListingRescheduleDialog';
 import './adminListings.css';
+import { ListingQueuePanel } from './ListingQueuePanel';
 
 const LOGO_MAX_BYTES = 64 * 1024;
 const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
@@ -464,6 +465,7 @@ export function AdminListingsPage() {
     <div className="admin-listings">
       <h1 style={styles.title}>Листинги</h1>
       <p style={styles.subtitle}>Симуляции новых рынков: создание, приватный предпросмотр и публикация — без изменения кода и обновления приложения.</p>
+      <ListingQueuePanel />
       <div className="listing-toolbar">
         <button type="button" className="listing-primary" data-create-listing onClick={openCreate} disabled={notConnected}
           title={notConnected ? 'Листинги не подключены' : undefined}>+ Создать листинг</button>

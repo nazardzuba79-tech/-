@@ -1,9 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import { MarketsBoltPage } from './markets-bolt/components';
 import { MarketsAnalyticsSection } from './markets-bolt/MarketsAnalyticsSection';
 import './markets-bolt/MarketsAnalyticsEmbed.css';
+
+const TrainingListingView = lazy(() => import('./markets-bolt/TrainingListingView').then(m => ({ default: m.TrainingListingView })));
 
 /**
  * Markets is now the single home for market discovery and market analytics.
@@ -14,6 +17,10 @@ import './markets-bolt/MarketsAnalyticsEmbed.css';
 export function MarketsPage() {
   const [params] = useSearchParams();
   const analytics = params.get('view') === 'analytics';
+  const listing = params.get('listing');
+  if (listing && /^LQ-(?:0[1-9]|1[0-9]|20)$/.test(listing)) {
+    return <Suspense fallback={null}><TrainingListingView id={listing} /></Suspense>;
+  }
 
   if (!analytics) {
     return <>

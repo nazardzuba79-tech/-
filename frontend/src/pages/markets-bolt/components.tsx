@@ -9,6 +9,7 @@ import { Footer } from '../../components/Footer';
 import { CryptoIcon } from '../../components/CryptoIcon';
 import { CfdMarketsSection } from '../../components/CfdMarketsSection';
 import { CatalogueTable } from './CatalogueTable';
+import { useTrainingQueue } from './useTrainingQueue';
 import { TestMarketsStrip } from './TestMarketsStrip';
 import { withoutTestMarkets } from '../../lib/testMarkets';
 import { useMediaQuery } from '../../lib/useMediaQuery';
@@ -127,6 +128,7 @@ function zoneColor(value: number): string {
  * rather than faked.
  */
 export function MarketsBoltPage() {
+  const training = useTrainingQueue()?.queue;
   const navigate = useNavigate();
   const [tickers, setTickers] = useState<Ticker[]>([]);
   const [rankByBase, setRankByBase] = useState<Map<string, CoinRanking> | null>(null);
@@ -266,7 +268,7 @@ export function MarketsBoltPage() {
 
         {phone && (
           <TestMarketsStrip heading top search="" favoritesOnly={false} favorites={favorites}
-            onToggleFavorite={toggleFavorite} onOpen={goToTrade} />
+            onToggleFavorite={toggleFavorite} onOpen={goToTrade} training={training} />
         )}
 
         <section className="overview-grid">
@@ -453,7 +455,7 @@ export function MarketsBoltPage() {
               <div id="markets-table-anchor" />
               {activeKind === 'Spot' && !phone && (
                 <TestMarketsStrip heading search={search} favoritesOnly={activeCategory === 'Favorites'} favorites={favorites}
-                  onToggleFavorite={toggleFavorite} onOpen={goToTrade} />
+                  onToggleFavorite={toggleFavorite} onOpen={goToTrade} training={training} />
               )}
               <CatalogueTable
                 search={search}

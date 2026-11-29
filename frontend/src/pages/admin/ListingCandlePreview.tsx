@@ -31,13 +31,14 @@ export function ListingReferencePreview({ points }: { points: readonly { time: n
 }
 
 /** Presentation only: every OHLC value comes from the saved server configuration. */
-export function ListingCandlePreview({ candles, plan = false }: {
+export function ListingCandlePreview({ candles, plan = false, viewportWidth }: {
   candles: ListingPreview['candles'];
+  viewportWidth?: number;
   /** Candles drawn from a historical plan's relative moves, not by the server generator. */
   plan?: boolean;
 }) {
   if (!candles.length) return <p className="listing-muted">Свечей ещё нет — рынок до листинга.</p>;
-  const width = Math.max(720, candles.length * 4 + 112), left = 20, right = width - 100;
+  const width = viewportWidth ?? Math.max(720, candles.length * 4 + 112), left = 20, right = width - (width<480?72:100);
   const low = Math.min(...candles.map(c => c.low)), high = Math.max(...candles.map(c => c.high));
   const span = high - low || high * 0.01 || 1;
   const y = (value: number) => 26 + (high - value) / span * 226;
@@ -56,7 +57,7 @@ export function ListingCandlePreview({ candles, plan = false }: {
           <title>{`${time(c.time)} UTC. Открытие: ${price(c.open)}; максимум: ${price(c.high)}; минимум: ${price(c.low)}; закрытие: ${price(c.close)}. ${plan ? '' : `Модельный объём: ${price(c.volume)}.`}`}</title>
           <line x1={x} x2={x} y1={y(c.high)} y2={y(c.low)} stroke={color} />
           <rect x={x - step * .31} y={Math.min(y(c.open), y(c.close))} width={Math.max(1, step * .62)} height={Math.max(1, Math.abs(y(c.open) - y(c.close)))} fill={color} />
-          {i % Math.max(1, Math.ceil(candles.length / 5)) === 0 && <text x={x} y={281} fill="#64748b" fontSize="10">{time(c.time)}</text>}
+          {i % Math.max(1, Math.ceil(candles.length / (viewportWidth && viewportWidth < 480 ? 2 : 5))) === 0 && <text x={x} y={281} fill="#64748b" fontSize="10">{time(c.time)}</text>}
         </g>;
       })}
     </svg>
