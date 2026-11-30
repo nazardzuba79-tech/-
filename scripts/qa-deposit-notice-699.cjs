@@ -488,7 +488,7 @@ async function main() {
       assert.equal(telegram.sent.length, sent + 1); assert.equal(await financial(), baseline);
     });
     await test('removal between candidate selection and delivery suppresses an already verified transfer', async () => {
-      const row = await prisma.deposit.create({ data: { chain: 'tron', txHash: H(114), asset: 'USDT', amount: '10',
+      const row = await prisma.deposit.create({ data: { chain: 'tron', txHash: H(114), asset: 'USDT', amount: '10', status: 'PENDING',
         recipientAddress: T, source: 'watcher', confirmations: 20, finalized: true, verifiedAt: new Date(Date.now()), blockTimestamp: new Date(Date.now()) } });
       const allowed = [{ asset: 'USDT', networkId: 'tron', address: T }];
       let cursorRead = false;
