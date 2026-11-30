@@ -1,0 +1,197 @@
+//@version=6
+// CSI Зони циклу — зони накопичення («загрузка») і розподілу («розгрузка») для денного і 3-денного графіка.
+//
+// Усі значення беруться з ОСТАННЬОГО ЗАКРИТОГО денного бару, тому індикатор не перемальовується
+// і на графіках від 1 хвилини до 1 дня показує те саме. На графіках, старших за день (3D, тиждень),
+// закритий бар показує стан за передостаннім днем цього бару; після закриття бару значення вже не міняється.
+//
+// Формули лише відкриті й загальновідомі: множник Маєра (ціна / середня за 200 днів), Pi Cycle Top
+// (середня за 111 днів проти подвоєної середньої за 350 днів), Pi Cycle Bottom (EMA 150 проти 0.745 × середня за 471 день),
+// множник 2-річної середньої (730 днів) і 200-тижнева середня (1400 днів).
+//
+// Постійні пороги слабшають із кожним циклом BTC, тому поруч є адаптивна міра: сьогоднішнє значення
+// порівнюється з його ж значеннями за останні 1460 днів (близько 4 років).
+//
+// Зона — це опис стану ринку, а НЕ сигнал купувати чи продавати і не обіцянка прибутку.
+// Як зони стояли на історії, зокрема де вони помилялися: research/csi/tradingview/RESULTS_CYCLE_UA.md.
+indicator("CSI Зони циклу", shorttitle = "CSI Зони", overlay = true)
+
+// ---------- Налаштування ----------
+grpF = "Постійні пороги"
+mayerHot  = input.float(2.4, "Маєр: «дорого» від", minval = 1.0, step = 0.1, group = grpF)
+mayerCold = input.float(0.8, "Маєр: «дешево» нижче", minval = 0.1, step = 0.05, group = grpF)
+mult2y    = input.float(5.0, "У скільки разів ціна вища за 2-річну середню: «дорого» від", minval = 1.5, step = 0.5, group = grpF)
+minFixed  = input.int(2, "Скільки постійних умов потрібно для сильної зони", minval = 1, maxval = 3, group = grpF)
+
+grpA = "Адаптивна міра"
+useAd   = input.bool(true, "Враховувати адаптивну міру", group = grpA)
+rankLen = input.int(1460, "Вікно порівняння, днів", minval = 200, maxval = 3000, group = grpA)
+hotPct  = input.float(95.0, "«Дорого»: значення вище за стільки % днів у вікні", minval = 50, maxval = 100, step = 1, group = grpA)
+coldPct = input.float(5.0, "«Дешево»: значення вище лише за стільки % днів у вікні", minval = 0, maxval = 50, step = 1, group = grpA)
+minAd   = input.int(1, "Скільки адаптивних умов потрібно для адаптивної зони", minval = 1, maxval = 2, group = grpA)
+
+grpV = "Вигляд"
+showMain = input.bool(true, "Лінії: 200 днів, 2 роки, 2 роки × множник, 200 тижнів", group = grpV)
+showMay  = input.bool(false, "Лінії порогів Маєра", group = grpV)
+showPiT  = input.bool(true, "Лінії Pi Cycle Top (111 днів і 2 × 350 днів)", group = grpV)
+showPiB  = input.bool(false, "Лінії Pi Cycle Bottom (EMA 150 і 0.745 × 471 день)", group = grpV)
+showBg   = input.bool(true, "Фон зон", group = grpV)
+showMark = input.bool(true, "Позначка початку зони", group = grpV)
+showTbl  = input.bool(true, "Таблиця умов", group = grpV)
+
+// ---------- Денні значення (лише закриті дні) ----------
+// Частка попередніх len значень, які не більші за поточне, у відсотках. na, поки немає повного вікна.
+f_rank(float src, int len) =>
+    var int cnt = 0
+    cnt := na(src) ? 0 : cnt + 1
+    float r = ta.percentrank(src, len)
+    cnt > len ? r : na
+
+f_day() =>
+    float s200  = ta.sma(close, 200)
+    float s730  = ta.sma(close, 730)
+    float s1400 = ta.sma(close, 1400)
+    float s111  = ta.sma(close, 111)
+    float s350  = ta.sma(close, 350)
+    float e150  = ta.ema(close, 150)
+    float s471  = ta.sma(close, 471)
+    float rkM   = f_rank(close / s200, rankLen)
+    float rkY   = f_rank(close / s730, rankLen)
+    [close[1], s200[1], s730[1], s1400[1], s111[1], s350[1], e150[1], s471[1], rkM[1], rkY[1]]
+
+// На графіках до 1 дня включно: значення попереднього закритого дня, однакове впродовж усього поточного дня.
+[aC, a200, a730, a1400, a111, a350, a150, a471, aRkM, aRkY] = request.security(syminfo.tickerid, "D", f_day(), lookahead = barmerge.lookahead_on)
+// На графіках, старших за день: без заглядання вперед, закритий бар бачить лише закриті дні.
+[bC, b200, b730, b1400, b111, b350, b150, b471, bRkM, bRkY] = request.security(syminfo.tickerid, "D", f_day(), lookahead = barmerge.lookahead_off)
+
+bool htf = timeframe.in_seconds() > 86400
+float dC    = htf ? bC : aC
+float d200  = htf ? b200 : a200
+float d730  = htf ? b730 : a730
+float d1400 = htf ? b1400 : a1400
+float d111  = htf ? b111 : a111
+float d350  = htf ? b350 : a350
+float d150  = htf ? b150 : a150
+float d471  = htf ? b471 : a471
+float rkM   = htf ? bRkM : aRkM
+float rkY   = htf ? bRkY : aRkY
+
+// ---------- Показники ----------
+float mayer = dC / d200
+float m2y   = dC / d730
+float m200w = dC / d1400
+float piTop = d111 / (2 * d350)
+float piBot = d150 / (0.745 * d471)
+
+// ---------- Умови «загрузки» (накопичення) ----------
+bool aBelow2y = not na(m2y) and m2y < 1
+bool aBelow4y = not na(m200w) and m200w < 1
+bool aMayer   = not na(mayer) and mayer < mayerCold
+bool aPiBot   = not na(piBot) and piBot <= 1
+bool aRankM   = not na(rkM) and rkM <= coldPct
+bool aRankY   = not na(rkY) and rkY <= coldPct
+int nAccF = (aBelow2y ? 1 : 0) + (aBelow4y ? 1 : 0) + (aMayer ? 1 : 0) + (aPiBot ? 1 : 0)
+int nAccA = (aRankM ? 1 : 0) + (aRankY ? 1 : 0)
+
+// ---------- Умови «розгрузки» (розподілу) ----------
+bool dMayer = not na(mayer) and mayer >= mayerHot
+bool dPiTop = not na(piTop) and piTop >= 1
+bool d2y    = not na(m2y) and m2y >= mult2y
+bool dRankM = not na(rkM) and rkM >= hotPct
+bool dRankY = not na(rkY) and rkY >= hotPct
+int nDisF = (dMayer ? 1 : 0) + (dPiTop ? 1 : 0) + (d2y ? 1 : 0)
+int nDisA = (dRankM ? 1 : 0) + (dRankY ? 1 : 0)
+
+// ---------- Зони ----------
+bool accStrong = nAccF >= minFixed
+bool disStrong = nDisF >= minFixed
+bool accAdapt  = useAd and nAccA >= minAd
+bool disAdapt  = useAd and nDisA >= minAd
+// 2 = сильна розгрузка, 1 = адаптивна розгрузка, -1 = адаптивна загрузка, -2 = сильна загрузка, 0 = поза зонами
+int zone = disStrong ? 2 : accStrong ? -2 : disAdapt ? 1 : accAdapt ? -1 : 0
+
+color colDisS = color.new(color.red, 78)
+color colDisA = color.new(color.orange, 86)
+color colAccS = color.new(color.green, 78)
+color colAccA = color.new(color.teal, 86)
+bgcolor(not showBg ? na : zone == 2 ? colDisS : zone == 1 ? colDisA : zone == -2 ? colAccS : zone == -1 ? colAccA : na, title = "Фон зони")
+
+// ---------- Лінії ----------
+plot(showMain ? d200 : na, "Середня за 200 днів", color = color.new(color.blue, 20), linewidth = 2)
+plot(showMain ? d730 : na, "2-річна середня (730 днів)", color = color.new(color.green, 10), linewidth = 2)
+plot(showMain ? d730 * mult2y : na, "2-річна середня × множник", color = color.new(color.red, 10), linewidth = 2)
+plot(showMain ? d1400 : na, "200-тижнева середня (1400 днів)", color = color.new(color.teal, 10), linewidth = 2)
+plot(showMay ? d200 * mayerHot : na, "Маєр: поріг «дорого»", color = color.new(color.maroon, 40))
+plot(showMay ? d200 * mayerCold : na, "Маєр: поріг «дешево»", color = color.new(color.olive, 40))
+plot(showPiT ? d111 : na, "Pi Top: середня за 111 днів", color = color.new(color.orange, 20))
+plot(showPiT ? 2 * d350 : na, "Pi Top: 2 × середня за 350 днів", color = color.new(color.purple, 20))
+plot(showPiB ? d150 : na, "Pi Bottom: EMA 150", color = color.new(color.aqua, 30))
+plot(showPiB ? 0.745 * d471 : na, "Pi Bottom: 0.745 × середня за 471 день", color = color.new(color.navy, 30))
+
+// ---------- Позначки початку зони ----------
+bool accStart  = accStrong and not accStrong[1]
+bool disStart  = disStrong and not disStrong[1]
+bool accAStart = accAdapt and not accAdapt[1] and not accStrong
+bool disAStart = disAdapt and not disAdapt[1] and not disStrong
+bool zoneEnd   = zone == 0 and zone[1] != 0
+plotshape(showMark and accStart, "Початок сильної загрузки", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 10), text = "загрузка", textcolor = color.white, size = size.tiny)
+plotshape(showMark and disStart, "Початок сильної розгрузки", style = shape.labeldown, location = location.abovebar, color = color.new(color.red, 10), text = "розгрузка", textcolor = color.white, size = size.tiny)
+plotshape(showMark and accAStart, "Початок адаптивної загрузки", style = shape.triangleup, location = location.belowbar, color = color.new(color.teal, 20), size = size.tiny)
+plotshape(showMark and disAStart, "Початок адаптивної розгрузки", style = shape.triangledown, location = location.abovebar, color = color.new(color.orange, 20), size = size.tiny)
+
+// ---------- Значення у «Вікні даних» ----------
+plot(mayer, "Множник Маєра", display = display.data_window)
+plot(m2y, "Ціна / 2-річна середня", display = display.data_window)
+plot(m200w, "Ціна / 200-тижнева середня", display = display.data_window)
+plot(piTop, "Pi Cycle Top (1 і більше = перетин)", display = display.data_window)
+plot(piBot, "Pi Cycle Bottom (1 і менше = перетин)", display = display.data_window)
+plot(rkM, "Маєр: місце у вікні, %", display = display.data_window)
+plot(rkY, "Ціна / 2-річна: місце у вікні, %", display = display.data_window)
+plot(nAccF, "Постійних умов загрузки", display = display.data_window)
+plot(nDisF, "Постійних умов розгрузки", display = display.data_window)
+plot(zone, "Зона (2, 1, 0, -1, -2)", display = display.data_window)
+
+// ---------- Таблиця ----------
+f_num(float x) => na(x) ? "мало історії" : str.tostring(x, "#.##")
+f_pct(float x) => na(x) ? "мало історії" : str.tostring(x, "#.#") + "%"
+f_row(table t, int r, string name, string val, bool on, color onCol) =>
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, val, text_size = size.small)
+    table.cell(t, 2, r, on ? "ТАК" : "ні", bgcolor = on ? onCol : color.new(color.gray, 75), text_color = color.white, text_size = size.small)
+f_head(table t, int r, string a, string b, color c) =>
+    table.cell(t, 0, r, a, bgcolor = c, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, b, bgcolor = c, text_color = color.white, text_size = size.small)
+    table.cell(t, 2, r, "", bgcolor = c, text_size = size.small)
+
+string zoneTxt = zone == 2 ? "РОЗГРУЗКА (сильна)" : zone == 1 ? "розгрузка (адаптивна)" : zone == -2 ? "ЗАГРУЗКА (сильна)" : zone == -1 ? "загрузка (адаптивна)" : "поза зонами"
+color  zoneCol = zone == 2 ? color.red : zone == 1 ? color.orange : zone == -2 ? color.green : zone == -1 ? color.teal : color.gray
+
+var table tb = table.new(position.top_right, 3, 16, border_width = 1)
+if barstate.islast and showTbl
+    f_head(tb, 0, "CSI Зони циклу · " + syminfo.ticker, "останній закритий день", color.gray)
+    table.cell(tb, 0, 1, "Зона зараз", text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 1, zoneTxt, bgcolor = zoneCol, text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, 1, "", bgcolor = zoneCol, text_size = size.small)
+    f_head(tb, 2, "ЗАГРУЗКА: постійні умови", str.tostring(nAccF) + " з 4", color.new(color.green, 20))
+    f_row(tb, 3, "Ціна нижче 2-річної середньої", f_num(m2y), aBelow2y, color.green)
+    f_row(tb, 4, "Ціна нижче 200-тижневої середньої", f_num(m200w), aBelow4y, color.green)
+    f_row(tb, 5, "Маєр нижче " + str.tostring(mayerCold), f_num(mayer), aMayer, color.green)
+    f_row(tb, 6, "Pi Cycle Bottom (1 і менше)", f_num(piBot), aPiBot, color.green)
+    f_head(tb, 7, "ЗАГРУЗКА: адаптивні умови", str.tostring(nAccA) + " з 2", color.new(color.teal, 20))
+    f_row(tb, 8, "Маєр у нижніх " + str.tostring(coldPct) + "% за вікно", f_pct(rkM), aRankM, color.teal)
+    f_row(tb, 9, "Ціна / 2-річна у нижніх " + str.tostring(coldPct) + "% за вікно", f_pct(rkY), aRankY, color.teal)
+    f_head(tb, 10, "РОЗГРУЗКА: постійні умови", str.tostring(nDisF) + " з 3", color.new(color.red, 20))
+    f_row(tb, 11, "Маєр від " + str.tostring(mayerHot), f_num(mayer), dMayer, color.red)
+    f_row(tb, 12, "Pi Cycle Top (1 і більше)", f_num(piTop), dPiTop, color.red)
+    f_row(tb, 13, "Ціна від " + str.tostring(mult2y) + " × 2-річна", f_num(m2y), d2y, color.red)
+    f_head(tb, 14, "РОЗГРУЗКА: адаптивні умови", str.tostring(nDisA) + " з 2", color.new(color.orange, 20))
+    f_row(tb, 15, "Маєр / ціна до 2-річної у верхніх " + str.tostring(100 - hotPct) + "%", f_pct(rkM) + " / " + f_pct(rkY), dRankM or dRankY, color.orange)
+
+// ---------- Сповіщення (ставте «Один раз за бар, після закриття») ----------
+alertcondition(accStart, "Початок сильної загрузки", "CSI Зони циклу: почалася сильна зона загрузки, {{ticker}}")
+alertcondition(disStart, "Початок сильної розгрузки", "CSI Зони циклу: почалася сильна зона розгрузки, {{ticker}}")
+alertcondition(accAStart, "Початок адаптивної загрузки", "CSI Зони циклу: почалася адаптивна зона загрузки, {{ticker}}")
+alertcondition(disAStart, "Початок адаптивної розгрузки", "CSI Зони циклу: почалася адаптивна зона розгрузки, {{ticker}}")
+alertcondition(zoneEnd, "Вихід із зони", "CSI Зони циклу: ціна вийшла із зони, {{ticker}}")
+alertcondition(dPiTop and not dPiTop[1], "Перетин Pi Cycle Top", "CSI Зони циклу: перетин Pi Cycle Top, {{ticker}}")
+alertcondition(aPiBot and not aPiBot[1], "Перетин Pi Cycle Bottom", "CSI Зони циклу: перетин Pi Cycle Bottom, {{ticker}}")
