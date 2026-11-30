@@ -69,7 +69,7 @@ const run = (bin, args, stdio = 'pipe') => spawnSync(bin, args, { encoding: 'utf
     const config = { chain: 'tron', type: 'tron', treasuryAddress: T, nativeAsset: 'TRX', minConfirmations: 19, tokens: { USDT: { contractAddress: TOKEN, decimals: 6 } }, apiUrl: origin };
     const limits = { pageSize: 50, initialBackfillMs: 7 * DAY, maxPagesPerRun: 80, maxProviderCallsPerRun: 600, maxVerificationsPerRun: 60, anonymousRequestIntervalMs: 0, maxRunMs: 120_000 };
     const extra = notifications.notifyDepositDigest ? [(d) => notifications.notifyDepositDigest(d, toWorker)] : [];
-    const watch = new DepositWatchService(prisma, async () => config, (u, i) => fetch(u, i), Date.now, limits, (t) => notifications.notifyDeposit(t, toWorker), ...extra);
+    const watch = new DepositWatchService(prisma, async () => config, (u, i) => fetch(u, i), Date.now, limits, (t) => notifications.notifyDeposit(t, toWorker), ...extra, undefined, async () => ['TRX', 'USDT'].map(asset => ({ asset, networkId: 'tron', address: T })));
     const info = console.info; console.info = () => {};
     const summary = await watch.runOnce('admin'); console.info = info;
     assert.equal(summary.ok, true, summary.error || 'scan failed');

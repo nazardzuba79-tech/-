@@ -176,6 +176,7 @@ async function main() {
     const notificationTasks = [];
     const notificationErrors = [];
     let notificationOutage = false;
+    const activeRails = async () => [{ asset: 'USDT', networkId: 'tron', address: (await resolveChain('tron')).treasuryAddress }];
     const notifyFixture = (transfer) => {
       if (notificationOutage) return Promise.reject(new Error('synthetic notification failure'));
       const task = (async () => {
@@ -189,7 +190,7 @@ async function main() {
       notificationTasks.push(task);
       return task;
     };
-    const watch = new DepositWatchService(prisma, resolveChain, fetch, () => clock.t, limits, notifyFixture);
+    const watch = new DepositWatchService(prisma, resolveChain, fetch, () => clock.t, limits, notifyFixture, undefined, undefined, activeRails);
     const prices = { getTicker: async () => null };
     const app = express(); app.use(express.json());
     app.use('/api/v1', depositWatchInternalRouter(watch), adminDepositsRouter(prisma, prices, { watch }), depositsRouter(prisma, prices), balancesRouter(prisma));
@@ -613,7 +614,7 @@ async function main() {
       const day0 = localTime(clock.t + 2 * 86_400_000, TZ).day;
       const day1 = localTime(instantOf(day0, 12 * 60, TZ) + 86_400_000, TZ).day;
       const at = (day, h, m = 0) => { clock.t = instantOf(day, h * 60 + m, TZ); };
-      const prodWatch = new DepositWatchService(prisma, resolveChain, fetch, () => clock.t, { anonymousRequestIntervalMs: 0 }, notifyFixture);
+      const prodWatch = new DepositWatchService(prisma, resolveChain, fetch, () => clock.t, { anonymousRequestIntervalMs: 0 }, notifyFixture, undefined, undefined, activeRails);
       await prodWatch.setEnabled(true, ADMIN);
       const measure = async (fn) => {
         const c = fixture.state.calls.length, q = sqlLog.length, t = Date.now(), batches = await prisma.depositBatch.count();

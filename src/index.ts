@@ -17,7 +17,6 @@ import { adminDepositsRouter } from './api/routes/adminDeposits';
 import { depositWatchInternalRouter } from './api/routes/depositWatchInternal';
 import { DepositWatchService } from './services/deposits/DepositWatchService';
 import { DepositWatchScheduler } from './services/deposits/DepositWatchScheduler';
-import { TreasuryWalletService } from './services/TreasuryWalletService';
 import { adminWalletsRouter } from './api/routes/adminWallets';
 import { depositCatalogueRouter } from './api/routes/depositCatalogue';
 import { DepositCatalogue } from './services/depositCatalogue/service';
@@ -299,8 +298,7 @@ app.use('/api/v1', depositsRouter(prisma, marketDataService));
 // credits, never notifies). Daytime schedule (Europe/Kyiv): first admin open
 // after 07:00, then 12:00/16:00/20:00; nothing at night. Off until an admin
 // enables it in Admin → Пополнения.
-const depositWatchTreasury = new TreasuryWalletService(prisma);
-const depositWatch = new DepositWatchService(prisma, (chain) => depositWatchTreasury.resolve(chain));
+const depositWatch = new DepositWatchService(prisma);
 const depositWatchScheduler = new DepositWatchScheduler(depositWatch);
 app.use('/api/v1', depositWatchInternalRouter(depositWatch));
 app.use('/api/v1', adminDepositsRouter(prisma, marketDataService, { watch: depositWatch }));

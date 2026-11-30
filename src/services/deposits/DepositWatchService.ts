@@ -2,13 +2,14 @@ import { PrismaClient, Prisma, Deposit, DepositWatchCursor } from '@prisma/clien
 import BigNumber from 'bignumber.js';
 import { randomUUID } from 'crypto';
 import { notifyDeposit, notifyDepositDigest } from '../TelegramNotifications';
-import { ChainConfig } from '../../config/chains';
+import { ChainConfig, loadChainConfig } from '../../config/chains';
 import { DepositVerificationError, ProviderUnavailableError, TransferNotFoundError } from '../deposit-verifiers';
 import { nativeTrxSun, TronDepositVerifier } from '../deposit-verifiers/TronDepositVerifier';
 import { ALLOWLISTED_TOKENS } from '../deposit-verifiers/proof';
 import { tronAddressHex } from '../deposit-verifiers/tronAddress';
 import { applyProof, recordProofFailure } from '../DepositService';
-import { recipientFor, rememberTreasuryAddress, treasuryAddresses } from './transferProof';
+import { publicEntries } from '../depositCatalogue/publicView';
+import { catalogueStoreFromEnvironment } from '../depositCatalogue/store';
 import { adminOpenAllowed, dueSlot, isDaytime, localTime, nextSlotAt, slotKeyAt, watchScheduleFromEnv } from './depositWatchSchedule';
 import { classifyNotice, DigestGroup, DigestKind, digestAckIdFor, digestGroups, digestIdFor, NoticePolicy, noticePolicyFromEnv } from './depositNoticePolicy';
 
@@ -117,17 +118,38 @@ interface ProofBudget { headBlock?: number; used: number }
 
 export type WatchLimits = { -readonly [K in keyof typeof WATCH]: (typeof WATCH)[K] };
 
+type WatchRail = { networkId: string; asset: string; address: string };
+
+// Read the authenticated administrative document directly. A disabled or empty
+// override is a tombstone; the public-view projection applies it before filtering.
+async function readCatalogueRails(): Promise<WatchRail[]> {
+  return publicEntries((await catalogueStoreFromEnvironment().read()).document);
+}
+
+function matchesRail(rails: WatchRail[], asset: string, address: string | null): boolean {
+  const hex = tronAddressHex(address);
+  return hex !== null && rails.some(r => r.asset === asset && tronAddressHex(r.address) === hex);
+}
+
+// Existing watcher rows normally store the exact configured address. Include
+// TRON's canonical hex encodings for rows created during manual proof as well.
+function addressForms(address: string): string[] {
+  const hex = tronAddressHex(address)!;
+  return [...new Set([address, ...[hex, hex.slice(2)].flatMap(h => [h, h.toUpperCase(), '0x' + h, '0x' + h.toUpperCase()])])];
+}
+
 export class DepositWatchService {
   private readonly cfg: WatchLimits;
   constructor(
     private prisma: PrismaClient,
-    private resolveChain: (chain: string) => Promise<ChainConfig>,
+    private resolveChain: (chain: string) => Promise<ChainConfig> = async chain => loadChainConfig(chain),
     private fetchFn: typeof fetch = fetch,
     private now: () => number = Date.now,
     limits: Partial<Omit<WatchLimits, 'chain'>> = {},
     private readonly notifyTransfer: typeof notifyDeposit = notifyDeposit,
     notifyDigest?: typeof notifyDepositDigest,
     private readonly noticePolicy: NoticePolicy = noticePolicyFromEnv(),
+    private readonly readRails: () => Promise<WatchRail[]> = readCatalogueRails,
   ) {
     this.cfg = { ...WATCH, ...limits };
     // A caller that replaces the transfer notifier (tests, fixtures) and gives
@@ -135,6 +157,15 @@ export class DepositWatchService {
     this.notifyDigest = notifyDigest ?? (notifyTransfer === notifyDeposit ? notifyDepositDigest : null);
   }
   private readonly notifyDigest: typeof notifyDepositDigest | null;
+
+  private async activeRails(config: ChainConfig): Promise<WatchRail[]> {
+    return (await this.readRails()).filter(r => {
+      if (r.networkId !== config.chain || !tronAddressHex(r.address)) return false;
+      if (r.asset === 'TRX') return config.nativeAsset === 'TRX';
+      const token = config.tokens[r.asset], allowed = ALLOWLISTED_TOKENS.tron[r.asset];
+      return !!token && !!allowed && tronAddressHex(token.contractAddress) === tronAddressHex(allowed.contract) && token.decimals === allowed.decimals;
+    });
+  }
 
   async ensureState() {
     await this.prisma.depositWatchState.createMany({ data: [{ id: WATCH.chain }], skipDuplicates: true });
@@ -243,9 +274,10 @@ export class DepositWatchService {
       const fetchProvider = this.counted(summary, config.apiKey ? 0 : this.cfg.anonymousRequestIntervalMs);
       const verifier = new TronDepositVerifier(config, fetchProvider);
       const proofs: ProofBudget = { used: 0 };
-      await rememberTreasuryAddress(this.prisma, WATCH.chain, config.treasuryAddress);
-      const addresses = await treasuryAddresses(this.prisma, config);
-      summary.addresses = addresses;
+      let rails: WatchRail[];
+      try { rails = await this.activeRails(config); }
+      catch { summary.error = 'Active deposit catalogue unavailable'; providerStatus = 'UNAVAILABLE'; return summary; }
+      summary.addresses = [...new Set(rails.map(r => r.address))];
 
       // A budget stop is not a failure: it leaves backlog for the next run.
       const bounded = async (phase: () => Promise<void>) => {
@@ -254,23 +286,14 @@ export class DepositWatchService {
       try {
         // Native proofs reserve at most half the verification budget, so a
         // native backlog cannot starve the existing USDT proof queue.
-        if (config.nativeAsset === 'TRX') {
-          const nativeCursors = await this.prisma.depositWatchCursor.findMany({ where: { chain: WATCH.chain, contract: TRX_NATIVE_CURSOR } });
-          const last = (address: string) => nativeCursors.find(c => tronAddressHex(c.address) === tronAddressHex(address))?.lastPageAt?.getTime() ?? 0;
-          for (const address of [...addresses].sort((a, b) => last(a) - last(b))) {
-            await bounded(() => this.scanCursor(config, address, 'TRX', TRX_NATIVE_CURSOR, 6, summary, startedAt, fetchProvider, verifier, proofs));
-          }
+        for (const { asset, address } of rails.filter(r => r.asset === 'TRX')) {
+          await bounded(() => this.scanCursor(config, address, asset, TRX_NATIVE_CURSOR, 6, summary, startedAt, fetchProvider, verifier, proofs));
         }
-        await bounded(async () => {
-          for (const address of addresses) {
-            for (const [asset, token] of Object.entries(config.tokens)) {
-              const allowed = ALLOWLISTED_TOKENS.tron[asset];
-              if (!allowed || tronAddressHex(token.contractAddress) !== tronAddressHex(allowed.contract) || token.decimals !== allowed.decimals) continue;
-              await this.scanCursor(config, address, asset, allowed.contract, allowed.decimals, summary, startedAt, fetchProvider);
-            }
-          }
-        });
-        await bounded(() => this.verifyPending(config, verifier, summary, startedAt, proofs));
+        for (const { asset, address } of rails.filter(r => r.asset !== 'TRX')) {
+          const token = config.tokens[asset];
+          await bounded(() => this.scanCursor(config, address, asset, token.contractAddress, token.decimals, summary, startedAt, fetchProvider));
+        }
+        await bounded(() => this.verifyPending(config, verifier, summary, startedAt, proofs, rails));
         await bounded(() => this.notifyVerified(config, summary, startedAt));
         summary.ok = true;
       } catch (error) {
@@ -281,13 +304,15 @@ export class DepositWatchService {
           } else providerStatus = error instanceof ProviderUnavailableError ? 'UNAVAILABLE' : 'ERROR';
         }
       }
-      const cursors = await this.prisma.depositWatchCursor.findMany({ where: { chain: WATCH.chain }, orderBy: { createdAt: 'asc' } });
+      const activeRecipients = rails.map(r => ({ asset: r.asset, address: { in: addressForms(r.address) } }));
+      const cursors = await this.prisma.depositWatchCursor.findMany({ where: { chain: WATCH.chain, OR: activeRecipients }, orderBy: { createdAt: 'asc' } });
       const now = this.now();
       summary.cursors = cursors.map((c) => ({ address: c.address, asset: c.asset, scannedThrough: new Date(Number(c.scannedThroughMs)).toISOString(),
         lagMs: Math.max(0, now - Number(c.scannedThroughMs)), windowInProgress: c.windowEndMs !== null, lastError: c.lastError }));
       summary.backlog = summary.backlog || cursors.some((c) => c.windowEndMs !== null
         || now - Number(c.scannedThroughMs) > this.cfg.maxWindowMs + this.cfg.safetyLagMs);
-      summary.unfinalized = await this.prisma.deposit.count({ where: { chain: WATCH.chain, status: { not: 'CREDITED' }, ignoredAt: null, verifyError: null,
+      summary.unfinalized = await this.prisma.deposit.count({ where: { chain: WATCH.chain,
+        AND: [{ OR: rails.map(r => ({ asset: r.asset, recipientAddress: { in: addressForms(r.address) } })) }], status: { not: 'CREDITED' }, ignoredAt: null, verifyError: null,
         OR: [{ verifiedAt: null }, { finalized: false }] } });
       summary.needsFollowUp = !summary.ok || summary.backlog || summary.unfinalized > 0;
       return summary;
@@ -333,6 +358,7 @@ export class DepositWatchService {
     const headers: Record<string, string> = config.apiKey ? { 'TRON-PRO-API-KEY': config.apiKey } : {};
 
     while (true) {
+      if (!matchesRail(await this.activeRails(config), asset, address)) return;
       if (this.now() - startedAt > this.cfg.maxRunMs || summary.pagesRead >= this.cfg.maxPagesPerRun) throw new BudgetExceeded('page budget reached');
       if (cursor.windowEndMs === null) {
         const through = Number(cursor.scannedThroughMs);
@@ -422,6 +448,7 @@ export class DepositWatchService {
       }
       const next = typeof body.meta?.fingerprint === 'string' && body.meta.fingerprint && body.data!.length > 0 ? body.meta.fingerprint : null;
       if (next && next === cursor.pageCursor) throw new ProviderUnavailableError('TronGrid pagination did not advance');
+      if (!matchesRail(await this.activeRails(config), asset, address)) return;
       const cursorWrite = this.prisma.depositWatchCursor.update({ where: key, data: next
         ? { pageCursor: next, pagesInWindow: { increment: 1 }, lastPageAt: new Date(this.now()), lastError: null }
         : { scannedThroughMs: cursor.windowEndMs!, windowStartMs: null, windowEndMs: null, pageCursor: null, pagesInWindow: 0,
@@ -446,9 +473,10 @@ export class DepositWatchService {
 
   /** Prove new/unfinalized TRON rows, oldest first, with one head-block read
    * per run. Finalized, proven rows are never re-checked. */
-  private async verifyPending(config: ChainConfig, verifier: TronDepositVerifier, summary: WatchRunSummary, startedAt: number, proofs: ProofBudget) {
+  private async verifyPending(config: ChainConfig, verifier: TronDepositVerifier, summary: WatchRunSummary, startedAt: number, proofs: ProofBudget, rails: WatchRail[]) {
     const candidates = await this.prisma.deposit.findMany({
       where: { chain: WATCH.chain, status: { not: 'CREDITED' }, batchId: null, ignoredAt: null, verifyError: null,
+        AND: [{ OR: rails.map(r => ({ asset: r.asset, recipientAddress: { in: addressForms(r.address) } })) }],
         OR: [{ verifiedAt: null }, { finalized: false }, { confirmations: { lt: config.minConfirmations } }] },
       orderBy: { createdAt: 'asc' }, take: this.cfg.maxVerificationsPerRun * 3,
     });
@@ -469,7 +497,8 @@ export class DepositWatchService {
       }
       try {
         proofs.used++;
-        const recipient = await recipientFor(this.prisma, config, row.recipientAddress);
+        const recipient = row.recipientAddress;
+        if (!recipient || !matchesRail(await this.activeRails(config), row.asset, recipient)) continue;
         const proof = await verifier.prove(row.txHash, row.asset, { recipient, headBlock: head });
         const after = await applyProof(this.prisma, row as Deposit, proof, new Date(this.now()));
         if (after.verifyError) summary.flagged++; else summary.verified++;
@@ -498,8 +527,11 @@ export class DepositWatchService {
     const since = new Date(this.now() - 7 * 24 * 60 * 60_000);
     // `createdAt` only bounds the working set (the Worker keeps an event for 7
     // days after it was recorded). It no longer decides what is new.
+    const rails = await this.activeRails(config);
+    const recipients = rails.map(r => Prisma.sql`(d.asset = ${r.asset} AND d."recipientAddress" IN (${Prisma.join(addressForms(r.address))}))`);
     const rows = await this.prisma.$queryRaw<Deposit[]>`
       SELECT d.* FROM "Deposit" d WHERE d.chain = ${WATCH.chain}
+        AND (${recipients.length ? Prisma.join(recipients, ' OR ') : Prisma.sql`FALSE`})
         AND d.asset IN ('USDT', 'TRX') AND d.status <> 'CREDITED'
         AND d."verifiedAt" IS NOT NULL AND d.finalized = true AND d."verifyError" IS NULL
         AND d.confirmations >= ${config.minConfirmations} AND d."ignoredAt" IS NULL
@@ -529,9 +561,7 @@ export class DepositWatchService {
       for (const row of fresh.slice(0, this.cfg.maxVerificationsPerRun)) {
         if (this.now() - startedAt > this.cfg.maxRunMs) throw new BudgetExceeded('notification time budget reached');
         try {
-          // Recheck the row's recorded recipient against approved current/past
-          // treasuries; a public copy-event or catalogue entry grants no trust.
-          await recipientFor(this.prisma, config, row.recipientAddress);
+          if (!matchesRail(await this.activeRails(config), row.asset, row.recipientAddress)) continue;
           const status = await this.notifyTransfer({ ...row, requiredConfirmations: config.minConfirmations });
           if (!status) continue;
           await this.prisma.auditLog.upsert({ where: { id: `deposit-notice:${row.id}` }, update: {},
@@ -578,6 +608,15 @@ export class DepositWatchService {
     const notify = this.notifyDigest;
     const deliver = async (digestId: string, claim: Claim): Promise<boolean> => {
       if (this.now() - claim.createdAtMs > this.cfg.digestClaimMaxAgeMs) { await finish(digestId, claim, 'EXPIRED'); return true; }
+      // Claims are immutable: never replay an old payload containing a retired
+      // rail, even if it was persisted before a crash or already reached Telegram.
+      const deposits = await this.prisma.deposit.findMany({ where: { id: { in: claim.depositIds }, chain: WATCH.chain },
+        select: { asset: true, recipientAddress: true } });
+      const current = await this.activeRails(config);
+      if (deposits.length !== claim.depositIds.length || deposits.some(d => !matchesRail(current, d.asset, d.recipientAddress))) {
+        await finish(digestId, claim, 'RECIPIENT_INACTIVE');
+        return true;
+      }
       const status = notify ? await notify({ id: digestId, createdAt: new Date(claim.createdAtMs), groups: claim.groups }) : null;
       if (!status) { notices.digest = 'PENDING'; return false; }
       // REJECTED: the Worker refuses this exact content, so no retry can ever
@@ -601,12 +640,8 @@ export class DepositWatchService {
     }
     if (candidates.length === 0) return;
 
-    // Same recipient rule as an individual alert: only approved treasuries.
-    const trusted: { row: Deposit; kind: DigestKind }[] = [];
-    for (const candidate of candidates) {
-      try { await recipientFor(this.prisma, config, candidate.row.recipientAddress); trusted.push(candidate); }
-      catch { /* not a known treasury: left for manual review, never announced */ }
-    }
+    const current = await this.activeRails(config);
+    const trusted = candidates.filter(({ row }) => matchesRail(current, row.asset, row.recipientAddress));
     if (trusted.length === 0) return;
     const facts: Pick<Claim, 'classes' | 'assets'> = {
       classes: Object.fromEntries(trusted.map(({ row, kind }) => [row.id, kind])),
