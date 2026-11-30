@@ -1,7 +1,7 @@
 {
-  "version": 5,
+  "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-11-27T08:05:21.136Z",
+  "updated_at_utc": "2026-11-30T23:00:00.000Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -33,7 +33,11 @@
     "20_independent_audit": "done — three independent auditors reproduced every published number and found no look-ahead; five statements were stronger than the evidence and are corrected (AUDIT_TV_UA.md): Trap line passes Group A on a like-for-like window, 3 of 19 event signals pass under the pre-registered bootstrap, the own Pi-overheating add-on is post hoc and rests on two episodes, H6 beats the regime at zero cost only, ETH is not a separate confirmation",
     "21_paper_trading": "running — rows from 2026-11-26; rule 55ab30e2…dee33; daily Windows task \"CSI Paper Trading Update\" (10:00 local, start-when-available) now runs from C:Users\nazarVOLTEX-CSI (permanent clone on the owner PC); verified by a manual start of the task from the new folder (result 0, pushed)",
     "22_open_weekly_averages": "done — pre-registered (72b23ec); main rule WA (weekly close above 20-week SMA) NOT passed vs 200D on BTC 2016-2026 (61.4%/-72.9%/0.842 vs 57.2%/-67.4%/0.849; 2022-2026 ratio 0.22 vs 0.77); bootstrap 90% CI of the annual difference -7.6..+13.6 contains zero; 5 of 10 coins; four of seven secondary rules carry a pass label but are reference only; two independent implementations agree",
-    "23_paper_observation_DA": "started — separate ledger research/csi/tradingview/paper_da (rule dfe77556…0c6d, plan PREREGISTRATION_PAPER_DA.md committed before the first row); start 2026-11-27, 10000 USD paper, cash; judged against 200D-only after >=365 days AND >=6 round trips; the same daily Windows task (paper/auto_update.js) updates and publishes both ledgers; main ledger files and rule unchanged"
+    "23_paper_observation_DA": "started — separate ledger research/csi/tradingview/paper_da (rule dfe77556…0c6d, plan PREREGISTRATION_PAPER_DA.md committed before the first row); start 2026-11-27, 10000 USD paper, cash; judged against 200D-only after >=365 days AND >=6 round trips; the same daily Windows task (paper/auto_update.js) updates and publishes both ledgers; main ledger files and rule unchanged",
+    "24_cycle_tops_bottoms_study": "done — descriptive, BTC 1D Bitstamp, 9 tops / 8 bottoms (zigzag 50%/100%); rare closed Pifagor marks near 2013, 2017, 2021-04 tops and 2015, 2018, 2020, 2022 bottoms; Pi Pi SHORT / LONG3 coincide day for day with public Pi Cycle Top / Bottom; tops 2021-11 and 2025-10 marked by nothing; top readings shrink each cycle; only 8 of 27 closed scripts were in the export; repainting unchecked (one snapshot); independent re-calculation 3157 values, 0 differences (RESULTS_CYCLE_UA.md)",
+    "25_csi_cycle_zones_indicator": "written, NOT compiled in TradingView — pine/CSI_Cycle_Zones.pine (Pine v6), offline parse only (pynescript 0.3.0); definition frozen before the coin check (analysis/CSI_ZONES_SPEC.md); BTC: strong accumulation zone held all four major bottoms since 2015 but started early and its median 1y outcome equals a typical year; neither fixed nor adaptive conditions marked the 2021-11 and 2025-10 tops; ten coins: NOT confirmed; independent re-calculation 8436 values, 0 differences",
+    "26_short_timeframe_test": "done — pre-registered (175febdf) before the program existed; 16 rules on funding, OI, basis, DVOL, positioning, hourly volume/volatility, shorts; fees 0.15% (verdict) and 0.05%; BTC and ETH; no candidate at 0.15%, walk-forward fails at both fees; CSI_Trader.pine unchanged; closest A3 (long/short account ratio, contrarian) passes non-placebo criteria only at 0.05% by 0.703 vs 0.702 — post hoc, not added; 15m not tested (no data); independent re-implementation 838 values, 0 differences (RESULTS_TV_SHORT_UA.md)",
+    "27_local_todo": "written — research/csi/tradingview/TODO_LOCAL_UA.md: remaining 17 accessible Pifagor scripts, second snapshot for repaint check, 3D timeframe, longer-history symbol, compile/verify/save CSI_Trader.pine and CSI_Cycle_Zones.pine as new scripts named 'CSI ...'"
   },
   "database_rows": 607232,
   "series_count": 169,
@@ -111,13 +115,15 @@
       "holdout_ic": 0.0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime and CSI_Cycle_Scale saved in the owner account; CSI_Trader (editor showed no errors, not on a chart, not saved) and CSI_Cycle_Zones (offline parse only, never compiled in TradingView) are NOT saved",
   "ready_for_live_trading": false,
   "unresolved": [
-    "collect the owner's TradingView indicators in a local session with the built-in browser (research/csi/tradingview/BRIEF_UA.md)",
     "compile the 4 Pine scripts in TradingView",
     "forward ledger not updated since 2026-09-23",
-    "trading bot only after a rule passes testing and paper trading"
+    "trading bot only after a rule passes testing and paper trading",
+    "local session after the owner signs in to TradingView: everything in research/csi/tradingview/TODO_LOCAL_UA.md (compile and verify CSI_Cycle_Zones.pine and CSI_Trader.pine, save as new 'CSI ...' scripts, export remaining Pifagor scripts, 3D, longer-history symbol)",
+    "repainting of closed Pifagor marks: needs a second snapshot",
+    "no short-timeframe (1h/15m) rule has passed any test; 15m data absent"
   ],
   "systems_v2": {
     "cycle": {
