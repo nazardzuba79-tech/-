@@ -212,6 +212,32 @@ describe('native demo service (fixture market, in-memory persistence)',()=>{
     f.market.quote={...f.market.quote,mark:'1',last:'1'};
     expect(await f.service.card(actor,id,3)).toEqual(card);
   });
+  test('card history and closed size come only from the booked fills of its frozen position', async () => {
+    const f = setup();
+    await f.service.initialize(actor, key());
+    const opened = await f.service.command(actor, long({ margin: undefined, quantity: '2' }));
+    const id = opened.positions[0].id;
+    f.clock.t += M;
+    await f.service.command(actor, long({ symbol: 'ETHUSDT', margin: undefined, quantity: '0.5' }));
+    f.clock.t += M;
+    f.market.quote = { ...f.market.quote, mark: '50200', last: '50200', bid: '50199.9', ask: '50200.1' };
+    const partial = await f.service.command(actor, { kind: 'CLOSE', positionId: id, quantity: '0.5', idempotencyKey: key() });
+    const partialCard = await f.service.card(actor, id, partial.revision);
+    expect(partialCard.quantity).toBe('1.5');
+    expect(partialCard.pnlHistory).toHaveLength(2);
+    f.clock.t += M;
+    const closed = await f.service.command(actor, { kind: 'CLOSE', positionId: id, idempotencyKey: key() });
+    const writes = f.repo.commits;
+    const card = await f.service.card(actor, id, closed.revision);
+    const fills = closed.events.filter(e => e.positionId === id && ['OPEN', 'CLOSE'].includes(e.kind)).sort((a,b) => a.time-b.time);
+    let total = new BigNumber(0);
+    const expected = fills.map(e => ({time: e.time, pnl: (total = total.plus(e.cashflow)).toFixed()}));
+    expect(card).toMatchObject({ status: 'CLOSED', quantity: '2', valuationPrice: fills.at(-1)!.price, pnlHistory: expected });
+    expect(total.eq(card.netPnl)).toBe(true);
+    expect(await f.service.card(actor, id, partial.revision)).toEqual(partialCard);
+    expect(f.repo.commits).toBe(writes);
+  });
+
   test('stale quotes are refused instead of valuing or filling at old prices',async()=>{
     const f=setup();await f.service.initialize(actor,'init-key-9');
     f.market.quote={...f.market.quote,age:10_000};

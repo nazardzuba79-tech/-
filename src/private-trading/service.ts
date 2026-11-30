@@ -1,3 +1,4 @@
+import { CARD_SETTLEMENT_KINDS, settledCardHistory } from './cardHistory';
 import { randomUUID } from 'crypto';
 import BigNumber from 'bignumber.js';
 import { PrivateTradingStore, json, money, hash, AccountTx } from './store';
@@ -611,14 +612,27 @@ export class PrivateTradingService {
       quote = await this.data().freshQuote(original.symbol);
     }
     return this.store.transact(actor, null, {}, async tx => {
-      const p = tx.state.positions.find(x => x.id === positionId) ?? tx.state.scenarios.find(x => x.id === positionId)?.position;
+      const scenario = tx.state.scenarios.find(x => x.id === positionId);
+      const p = tx.state.positions.find(x => x.id === positionId) ?? scenario?.position;
       if (!p || p.verification !== 'VERIFIED') throw new PrivateTradingError('not_found', 'Подтверждённая позиция не найдена', 404);
       if (p.mode === 'DEMO_LIVE' && p.status === 'OPEN') {
         if (!quote || !funding) throw new PrivateTradingError('position_changed', 'Обновите позицию', 409);
         await this.settleFunding(tx, funding); updatePosition(p, quote);
       }
       const id = randomUUID();
-      const payload = { id, symbol: p.symbol, side: p.side, leverage: p.leverage, mode: p.mode, status: p.status,
+      // Snapshot the position's booked history in the existing card transaction.
+      // Older cards remain immutable and can legitimately have no series.
+      const journal = scenario
+        ? scenario.result.journal.filter(entry => CARD_SETTLEMENT_KINDS.includes(entry.kind))
+            .map(entry => ({ time: entry.effectiveAt, amount: entry.amount }))
+        : (await tx.db.privateTradingLedger.findMany({
+            where: { userId: actor.userId, scenarioId: null, kind: { in: CARD_SETTLEMENT_KINDS },
+              metadata: { path: ['positionId'], equals: positionId }, effectiveAt: { gte: new Date(p.effectiveOpenedAt) } },
+            select: { effectiveAt: true, amount: true }, orderBy: { effectiveAt: 'asc' }, take: 513,
+          })).map(entry => ({ time: entry.effectiveAt.getTime(), amount: entry.amount.toString() }));
+      const pnlHistory = !scenario && journal.length > 512 ? [] :
+        settledCardHistory(journal, number(p.netPnl).minus(p.unrealizedPnl).toFixed());
+      const payload = { id, pnlHistory, symbol: p.symbol, side: p.side, leverage: p.leverage, mode: p.mode, status: p.status,
         quantity: p.status === 'OPEN' ? p.quantity : p.initialQuantity,
         pnl: p.mode === 'HISTORICAL_REPLAY' || p.status !== 'OPEN' ? p.netPnl : p.unrealizedPnl, netPnl: p.netPnl, unrealizedPnl: p.unrealizedPnl,
         roiPercent: p.roiPercent, entryPrice: p.entryPrice, valuationPrice: p.markPrice,

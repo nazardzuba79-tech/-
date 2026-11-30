@@ -1,5 +1,6 @@
 import { testAssetForSymbol } from '../../services/testMarkets/testAssetConfig';
 import { randomUUID } from 'crypto';
+import { settledCardHistory } from '../cardHistory';
 import {CommandScope, commandScope, commandCheck, commandRead, commandSignal, withoutCommandScope } from './commandScope';
 import BigNumber from 'bignumber.js';
 import { nativeHistoryCache } from './historyCache';
@@ -1441,9 +1442,15 @@ export class NativeDemoService {
       row=await commandRead('repository.read',()=>this.repository.read(actor));if(!row)throw new DemoEngineError('ACCOUNT_MISSING');
     }
     const p=row.snapshot.positions.find(p=>p.id===positionId);if(!p)throw new DemoEngineError('POSITION_MISSING');const v=demoPositionView(row.snapshot,p);
+    const settlements = row.snapshot.events.filter(event => event.positionId === p.id &&
+      ['OPEN', 'CLOSE', 'TAKE_PROFIT', 'STOP_LOSS', 'LIQUIDATION', 'FUNDING'].includes(event.kind));
+    const exits = settlements.filter(event => event.kind !== 'OPEN' && event.kind !== 'FUNDING');
+    const closedQuantity = exits.reduce((sum, fill) => sum.plus(fill.quantity), new BigNumber(0));
+    const pnlHistory = settledCardHistory(settlements.map(event => ({ time: event.time, amount: event.cashflow })), v.realizedPnl);
     return{id:`native:${row.revision}:${p.id}`,symbol:p.symbol,side:p.side,leverage:p.leverage,mode:p.historical?'HISTORICAL_REPLAY':'DEMO_LIVE',status:p.status,
       netPnl:v.netPnl,unrealizedPnl:v.unrealizedPnl,pnl:p.status==='OPEN'?v.unrealizedPnl:v.netPnl,roiPercent:v.roiPercent,entryPrice:p.entryPrice,
-      valuationPrice:p.status==='OPEN'?p.markPrice:(row.snapshot.events.filter(e=>e.positionId===p.id&&['CLOSE','TAKE_PROFIT','STOP_LOSS','LIQUIDATION'].includes(e.kind)).at(-1)?.price??null),
+      valuationPrice:p.status==='OPEN'?p.markPrice:(exits.at(-1)?.price??null),
+      quantity:p.status==='OPEN'?p.quantity:closedQuantity.gt(0)?closedQuantity.toFixed():null, pnlHistory,
       usdPnl:null,asOf:new Date(row.snapshot.time).toISOString(),label:p.historical?'Historical Test':'Demo',revision:row.revision};
   }
 }
