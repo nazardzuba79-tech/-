@@ -39,7 +39,7 @@ export function adminDepositsRouter(prisma: PrismaClient, priceSource: PriceSour
   const batches = new DepositBatchService(prisma, priceSource, resolveChain);
   const attribution = new DepositAttributionService(prisma);
   const ignores = new DepositIgnoreService(prisma);
-  const watch = options.watch ?? new DepositWatchService(prisma, resolveChain);
+  const watch = options.watch ?? new DepositWatchService(prisma);
 
   // Counts only: keep the existing package policy, never return the full registry
   // to a navigation badge. Each unavailable source remains unknown, not zero.

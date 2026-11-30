@@ -194,8 +194,10 @@ async function main() {
       if (key === 'auditLog') return auditProxy;
       const value = Reflect.get(target, key); return typeof value === 'function' ? value.bind(target) : value;
     } });
+    let rails = ['USDT', 'TRX'].map(asset => ({ networkId: 'tron', asset, address: T }));
+    let readRails = async () => rails;
     const makeWatch = (policy = noticePolicyFromEnv({})) => new DepositWatchService(client, async () => config, fetchChain, () => Date.now(), limits,
-      (transfer) => notifyDeposit(transfer, worker.fetchWorker), (digest) => notifyDepositDigest(digest, worker.fetchWorker), policy);
+      (transfer) => notifyDeposit(transfer, worker.fetchWorker), (digest) => notifyDepositDigest(digest, worker.fetchWorker), policy, () => readRails());
     let watch = makeWatch();
     const scan = async () => { const r = await watch.runOnce('admin'); assert.equal(r.ok, true, r.error || 'scan failed'); return r; };
     const deposit = (n) => prisma.deposit.findUnique({ where: { chain_txHash: { chain: 'tron', txHash: H(n) } } });
@@ -459,6 +461,68 @@ async function main() {
       assert.equal(await financial(), baseline);
       assert.equal(await prisma.deposit.count({ where: { OR: [{ status: 'CREDITED' }, { userId: { not: null } }, { batchId: { not: null } }, { ignoredAt: { not: null } }] } }), 0);
       assert.equal(await prisma.deposit.count(), txs.filter((t) => t.to === T && t.success).length + 2, 'every transfer to the treasury is retained (plus the two seeded rows)');
+    });
+
+    await test('rotation and restart: retired cursors stay dormant, active receipts alert once and earlier proofs survive', async () => {
+      const previous = encode(await deposit(4));
+      const before = await prisma.depositWatchCursor.findMany({ where: { address: T }, orderBy: { id: 'asc' } });
+      await prisma.treasuryAddressHistory.createMany({ data: [{ chain: 'tron', address: T }], skipDuplicates: true });
+      // An address that is current in the legacy treasury resolver is still inactive in the catalogue.
+      rails = [{ networkId: 'tron', asset: 'USDT', address: OTHER }];
+      listed.length = 0;
+      const sent = telegram.sent.length;
+      add(110, 'USDT', 39_700404, MIN);
+      add(111, 'TRX', 3_000000, MIN, { to: OTHER }); // native rail disabled even at the new USDT address
+      add(112, 'USDT', 8_000000, MIN, { to: OTHER });
+      await advance(5 * MIN); watch = makeWatch(); await scan();
+      await advance(5 * MIN); watch = makeWatch(); await scan();
+      assert.ok(listed.length && listed.every(a => a === OTHER));
+      assert.equal(await deposit(110), null); assert.equal(await deposit(111), null);
+      assert.equal((await notice(112)).metadata.deliveryStatus, 'SENT');
+      assert.equal(telegram.sent.length, sent + 1);
+      assert.equal(encode(await deposit(4)), previous);
+      const { recipientFor, proveTransfer } = require('../dist/services/deposits/transferProof');
+      const rotated = { ...config, treasuryAddress: OTHER };
+      const historicRecipient = await recipientFor(prisma, rotated, (await deposit(4)).recipientAddress);
+      const historicalProof = await proveTransfer(rotated, H(4), 'USDT', { recipient: historicRecipient, fetchFn: fetchChain });
+      assert.equal(historicalProof.amount.toFixed(), '1010');
+      assert.equal(historicalProof.finalized, true);
+      assert.equal(encode(await prisma.depositWatchCursor.findMany({ where: { address: T }, orderBy: { id: 'asc' } })), encode(before));
+      rails = []; listed.length = 0;
+      await advance(5 * MIN); watch = makeWatch(); const paused = await scan();
+      assert.deepEqual(listed, []); assert.equal(paused.needsFollowUp, false);
+      assert.equal(telegram.sent.length, sent + 1); assert.equal(await financial(), baseline);
+    });
+    await test('removal between candidate selection and delivery suppresses an already verified transfer', async () => {
+      const row = await prisma.deposit.create({ data: { chain: 'tron', txHash: H(114), asset: 'USDT', amount: '10', status: 'PENDING',
+        recipientAddress: T, source: 'watcher', confirmations: 20, finalized: true, verifiedAt: new Date(Date.now()), blockTimestamp: new Date(Date.now()) } });
+      const allowed = [{ asset: 'USDT', networkId: 'tron', address: T }];
+      let cursorRead = false;
+      // This is the actual candidate-selection query; the next catalogue read immediately before send sees removal.
+      const db = new Proxy(client, { get(target, key) {
+        if (key === '$queryRaw') return async (...args) => { const result = await target.$queryRaw(...args);
+          if (result.some(r => r.id === row.id)) cursorRead = true; return result; };
+        return Reflect.get(target, key);
+      } });
+      const notifier = async () => { throw new Error('unexpected notification'); };
+      let sends = 0;
+      const isolated = new DepositWatchService(db, async () => config, fetchChain, Date.now, limits,
+        async () => { sends++; return notifier(); }, undefined, noticePolicyFromEnv({}), async () => cursorRead ? [] : allowed);
+      await isolated.notifyVerified(config, {}, Date.now()); assert.ok(cursorRead); assert.equal(sends, 0);
+      assert.equal(await notice(114), null);
+    });
+    await test('a saved digest cannot replay after rail removal; catalogue failure never falls back to the legacy wallet', async () => {
+      const record = await deposit(114), sent = telegram.sent.length;
+      const id = 'deposit-digest:tron:fixture-unacknowledged';
+      const claim = { chain: 'tron', depositIds: [record.id], classes: { [record.id]: 'MICRO' }, assets: { [record.id]: 'USDT' },
+        groups: [], createdAtMs: Date.now() };
+      await prisma.auditLog.create({ data: { id, action: 'DEPOSIT_NOTICE_DIGEST_CLAIMED', metadata: claim } });
+      await scan(); assert.equal(telegram.sent.length, sent);
+      assert.equal((await notice(114)).metadata.deliveryStatus, 'RECIPIENT_INACTIVE');
+      readRails = async () => { throw Error('fixture catalogue unavailable'); };
+      listed.length = 0;
+      const unavailable = await watch.runOnce('admin'); assert.equal(unavailable.ok, false);
+      assert.deepEqual(listed, []); assert.equal(telegram.sent.length, sent);
     });
 
     console.info = realInfo; console.warn = realWarn;
