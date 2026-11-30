@@ -131,8 +131,8 @@ describe('formatting', () => {
     expect(countdownParts(-1)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 0, done: true });
   });
   test('the listing moment reads in the viewer language, always in UTC', () => {
-    expect(formatListingMoment('2026-09-28T15:00:00Z', 'en-US')).toBe('September 28 at 15:00 UTC');
-    expect(formatListingMoment('2026-09-28T15:00:00Z', 'ru-RU')).toBe('28 сентября в 15:00 UTC');
+    expect(formatListingMoment('2026-09-28T15:00:00Z', 'en-US')).toBe('09/28/2026 — 15:00 UTC / 18:00 МСК');
+    expect(formatListingMoment('2026-09-28T15:00:00Z', 'ru-RU')).toBe('28.09.2026 — 15:00 UTC / 18:00 МСК');
     expect(formatListingMoment('not a date', 'ru-RU')).toBe('—');
   });
   test('the 24h anomaly warning does not fire on a test market by design', () => {
