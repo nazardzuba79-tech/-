@@ -39,7 +39,7 @@ async function catalogueIcon(base: string, signal: AbortSignal): Promise<string 
   if (Object.prototype.hasOwnProperty.call(cardAssetMarks, base) || !/^[A-Z0-9]{1,32}$/.test(base)) return null;
   const assigned = managedListingLogo(base);
   const url = assigned !== undefined ? assigned :
-    (assetMetadataStore.get(base) ?? (await api.getAssetIcons([base], signal)).assets[base])?.logoUrl;
+    (assetMetadataStore.get(base) ?? (await api.getAssetIcons([base])).assets[base])?.logoUrl;
   if (!url || signal.aborted) return null;
   const src = new URL(url, location.origin);
   if (src.origin !== location.origin && src.protocol !== 'https:' && !/^data:image\/(png|jpeg|webp);base64,/i.test(url)) return null;
@@ -77,14 +77,18 @@ export function useResultCardExtras(symbol: string) {
     if (!owner || revoked) return;
     let current = true;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 3000);
-    Promise.all([
-      api.getReferralMe(controller.signal).then(data => data.referralCode).catch(() => null),
-      cardFonts(),
-      catalogueIcon(cardBase(symbol), controller.signal).catch(() => null),
-    ]).then(([referralCode, fonts, assetImage]) => {
-      if (current && getToken() === owner) setResources({ symbol, value: { referralCode, fonts, assetImage } });
-    }).finally(() => clearTimeout(timeout));
+    const value: CardExtras = {};
+    const publish = () => {
+      if (current && getToken() === owner) setResources({ symbol, value: { ...value } });
+    };
+    // Slow optional metadata must not hold the download indefinitely. A late
+    // referral response still refreshes this same owner's preview.
+    const timeout = setTimeout(() => { controller.abort(); publish(); }, 4000);
+    Promise.allSettled([
+      api.getReferralMe().then(data => { value.referralCode = data.referralCode; }),
+      cardFonts().then(font => { value.fonts = font; }),
+      catalogueIcon(cardBase(symbol), controller.signal).then(icon => { value.assetImage = icon; }),
+    ]).then(() => { clearTimeout(timeout); publish(); });
     return () => { current = false; clearTimeout(timeout); controller.abort(); };
   }, [owner, revoked, symbol]);
   return { owner, revoked, extras: resources?.symbol === symbol ? resources.value : undefined };

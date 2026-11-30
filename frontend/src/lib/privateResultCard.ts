@@ -100,7 +100,7 @@ export function privateResultCardSvg(card: PrivateResultCard, extras: CardExtras
   if (!['DEMO_LIVE', 'HISTORICAL_REPLAY'].includes(card.mode) || !card.label?.trim() || !['LONG', 'SHORT'].includes(card.side)) {
     throw new Error('Недоступен подтверждённый снимок карточки');
   }
-  const source = card.mode === 'HISTORICAL_REPLAY' ? 'Учебная · по истории' : 'Учебная · по рынку';
+  const source = card.mode === 'HISTORICAL_REPLAY' ? 'Модельная позиция · история' : 'Модельная позиция · рынок';
   return drawCard(card, privateCardPnl(card), source, extras);
 }
 
@@ -168,11 +168,8 @@ export async function privateResultCardPng(card: ResultCard, extras: CardExtras 
   const source = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const image = new Image();
-    await new Promise<void>((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = () => reject(new Error('Не удалось подготовить карточку'));
-      image.src = source;
-    });
+    image.src = source;
+    await image.decode().catch(() => { throw new Error('Не удалось подготовить карточку'); });
     const canvas = document.createElement('canvas');
     canvas.width = PRIVATE_RESULT_CARD_WIDTH;
     canvas.height = PRIVATE_RESULT_CARD_HEIGHT;

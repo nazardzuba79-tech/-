@@ -1029,14 +1029,14 @@ export const api = {
 
   // Read-only — see referral.ts's doc comment on the backend. The actual
   // reward payout happens inside DepositService, never here.
-  getReferralMe: (signal?: AbortSignal) =>
+  getReferralMe: () =>
     request<{
       referralCode: string;
       rewardPercent: number;
       referredCount: number;
       rewardsByAsset: { asset: string; amount: string }[];
       recentRewards: { id: string; asset: string; amount: string; createdAt: string }[];
-    }>('/referral/me', { signal }),
+    }>('/referral/me'),
 
   // Live cross-exchange spread comparison (Binance/OKX/Kraken) — see
   // ArbitrageService's doc comment on the backend for what this is and
@@ -1110,9 +1110,9 @@ export const api = {
 
   /** Batched icon/display metadata. One request for every symbol on
    *  screen — never one request per row. */
-  getAssetIcons: (symbols: string[], signal?: AbortSignal) =>
+  getAssetIcons: (symbols: string[]) =>
     request<{ assets: Record<string, { id: string; name: string; logoUrl: string | null }> }>(
-      `/market/assets/icons?symbols=${encodeURIComponent(symbols.join(','))}`, { signal }
+      `/market/assets/icons?symbols=${encodeURIComponent(symbols.join(','))}`
     ),
 
   getCfdTickers: () =>

@@ -142,9 +142,14 @@ async function main() {
       await img.decode();
       const svg = await (await fetch(img.src)).text();
       if (!svg.includes('Qa8pL4') || !svg.includes('data-field="pnl-history"')) throw Error('Missing frozen data or personalized footer');
+      // Decode the preview source at the export size, independently of the
+      // CSS/device scale used by Chromium for the small on-screen image.
+      const full = new Image();
+      full.src = img.src;
+      await full.decode();
       const canvas = document.createElement('canvas');
       canvas.width = 1260; canvas.height = 1950;
-      canvas.getContext('2d').drawImage(img, 0, 0, 1260, 1950);
+      canvas.getContext('2d').drawImage(full, 0, 0, 1260, 1950);
       return canvas.toDataURL('image/png').split(',')[1];
     }), 'base64');
     const downloadPromise = page.waitForEvent('download');
@@ -154,7 +159,10 @@ async function main() {
     const bytes = fs.readFileSync(target);
     assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], exportSize,
       `downloaded PNG is ${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`);
-    assert.equal(bytes.compare(preview), 0, 'The downloaded PNG must be the previewed snapshot, rasterised');
+    const actualPixels = PNG.sync.read(bytes).data;
+    const previewPixels = PNG.sync.read(preview).data;
+    if (!actualPixels.equals(previewPixels)) fs.writeFileSync(path.join(out, 'expected-'+width+'.png'), preview);
+    assert(actualPixels.equals(previewPixels), 'Every RGBA pixel of the download must match the 3× preview');
     function qrTarget(png) {
       const { width, height, data } = PNG.sync.read(png);
       assert.equal(data[3], 0, 'The rounded corner must be transparent');
@@ -212,7 +220,7 @@ async function main() {
     await page.waitForFunction(() => document.querySelector('dialog button.primary')?.disabled === false);
     const accountSvg = await image.evaluate(async img => (await fetch(img.src)).text());
     for (const value of ['ETHUSDT', 'Short', '-37.50', '-7.50', '1.250 ETH', 'Позиция счёта', 'История PnL недоступна']) assert(accountSvg.includes(value), value);
-    assert(!accountSvg.includes('Учебная'));
+    assert(!accountSvg.includes('Модельная позиция'));
     const accountDownload = page.waitForEvent('download');
     await page.getByRole('button', {name: 'Сохранить PNG'}).click();
     const accountPng = fs.readFileSync(await (await accountDownload).path());

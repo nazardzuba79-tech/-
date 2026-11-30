@@ -627,11 +627,11 @@ export class PrivateTradingService {
             .map(entry => ({ time: entry.effectiveAt, amount: entry.amount }))
         : (await tx.db.privateTradingLedger.findMany({
             where: { userId: actor.userId, scenarioId: null, kind: { in: CARD_SETTLEMENT_KINDS },
-              metadata: { path: ['positionId'], equals: positionId }, effectiveAt: { gte: new Date(p.effectiveOpenedAt) } },
-            select: { effectiveAt: true, amount: true }, orderBy: { effectiveAt: 'asc' }, take: 513,
+              metadata: { path: ['positionId'], equals: positionId },
+              effectiveAt: { gte: new Date(p.effectiveOpenedAt) } },
+            select: { effectiveAt: true, amount: true }, orderBy: { effectiveAt: 'asc' },
           })).map(entry => ({ time: entry.effectiveAt.getTime(), amount: entry.amount.toString() }));
-      const pnlHistory = !scenario && journal.length > 512 ? [] :
-        settledCardHistory(journal, number(p.netPnl).minus(p.unrealizedPnl).toFixed());
+      const pnlHistory = settledCardHistory(journal, number(p.netPnl).minus(p.unrealizedPnl).toFixed());
       const payload = { id, pnlHistory, symbol: p.symbol, side: p.side, leverage: p.leverage, mode: p.mode, status: p.status,
         quantity: p.status === 'OPEN' ? p.quantity : p.initialQuantity,
         pnl: p.mode === 'HISTORICAL_REPLAY' || p.status !== 'OPEN' ? p.netPnl : p.unrealizedPnl, netPnl: p.netPnl, unrealizedPnl: p.unrealizedPnl,
