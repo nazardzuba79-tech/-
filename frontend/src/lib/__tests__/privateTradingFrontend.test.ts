@@ -134,7 +134,7 @@ describe('private snapshot display and dates',()=>{
     const {field,doc,visible}=rendered({...snapshot,status:'CLOSED',mode:'HISTORICAL_REPLAY',label:'Исторический тест',roiPercent:'-0.575'});
     expect(field('profit-number').textContent).toBe('-5.75');expect(field('roi-number').textContent).toBe('-0.58');
     expect(field('valuation-label').textContent).toBe('Цена выхода');
-    expect(field('source').textContent).toBe('Модельная позиция · история');
+    expect(field('source').textContent).toBe('Исторический расчёт');
     expect(doc.querySelectorAll('[data-field="historical-label"]')).toHaveLength(0);
     expect(visible).not.toMatch(/123\.45|scenario net|snapshot|Исторический тест|Симуляция/i);
   });
@@ -222,7 +222,7 @@ describe('private snapshot display and dates',()=>{
       {...snapshot,status:'CLOSED',mode:'HISTORICAL_REPLAY',label:'Исторический тест'},
       {...snapshot,status:'CLOSED'}]) {
       const {svg,visible,field}=rendered(card);
-      expect(field('source').textContent).toBe(card.mode==='DEMO_LIVE'?'Модельная позиция · рынок':'Модельная позиция · история');
+      expect(field('source').textContent).toBe(card.mode==='DEMO_LIVE'?'Расчёт по котировкам':'Исторический расчёт');
       expect(visible).not.toMatch(/simulation|demo|\btest\b|preview|fixture|симул|демо|тест/i);
       // Not merely invisible: the words are not in the document at all.
       expect(svg).not.toMatch(/Historical Test|Simulation|Симуляция|PREVIEW_FIXTURE/i);

@@ -241,6 +241,31 @@ async function cardFlow(width) {
     await p.screenshot({path: path.join(out, 'closed-btc-'+width+'.png')});
     const closedDownload = p.waitForEvent('download'); await button.click();
     await (await closedDownload).saveAs(path.join(out, 'closed-btc-export-'+width+'.png'));
+    // Exercise the ordinary Futures adapter independently. This row originates
+    // from /futures/positions. It is never constructed from a training snapshot.
+    const accountRow = { id: 'qa-account-eth', symbol: 'ETH/USDT', side: 'SHORT', leverage: 10,
+      size: '2', entryPrice: '2850.50', markPrice: '2790.25', unrealizedPnl: '120.50',
+      roe: '21.13664', initialMargin: '570.10', liquidationPrice: null, marginType: 'CROSS',
+      realizedPnl: '0', openedAt: '2026-09-15T10:00:00Z', protection: {takeProfit:null, stopLoss:null} };
+    await s.context.route('**/api/v1/private-trading/access', r => r.fulfill({json:{allowed:false, nativeAvailable:false, simulationOnly:false}}));
+    await s.context.route('**/api/v1/futures/positions', r => {
+      assert.equal(r.request().method(), 'GET');
+      return r.fulfill({json:[accountRow]});
+    });
+    await p.goto(origin+'/futures?pair=ETH%2FUSDT');
+    const positionsTab = p.locator('#mobile-futures-positions');
+    if (await positionsTab.isVisible()) await positionsTab.click();
+    await p.getByRole('button', {name: /P&L Card.*ETH\/USDT/i}).first().click();
+    await p.waitForFunction(() => document.querySelector('.private-card-dialog button.primary')?.disabled === false);
+    await p.locator('.private-card-dialog img').evaluate(img => img.decode());
+    const ordinary = await previewFields(p);
+    assert.equal(ordinary.symbol, 'ETHUSDT'); assert.equal(ordinary.side, 'Short');
+    assert.equal(ordinary.profit, '+120.50');
+    assert(!/Учебная|Модельная позиция|Исторический расчёт|Расчёт по котировкам|data-field="source"/i.test(ordinary.svg));
+    assert(ordinary.svg.includes('Фьючерсы USDT-M') && ordinary.svg.includes('data-artwork="money-bag"'));
+    await p.screenshot({path: path.join(out, 'account-eth-'+width+'.png')});
+    const ordinaryDownload = p.waitForEvent('download'); await p.locator('.private-card-dialog button.primary').click();
+    await (await ordinaryDownload).saveAs(path.join(out, 'account-eth-export-'+width+'.png'));
     assert.deepEqual(s.external, [], `Requests left this server: ${s.external.join(', ')}`);
     return { ...timing, ...fields, svg: undefined, src: undefined, pngBytes: bytes.length, pngWidth, pngHeight };
   } finally { await s.context.close(); }

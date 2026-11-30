@@ -838,7 +838,7 @@ export function FuturesPositionsPanel({
                       <Td label={t('futures.colNetPnl')} className={`mono ${positive ? 'text-buy' : 'text-sell'}`}>{group(pnl, 2)}</Td>
                     </>) : (
                     <Td className={`mono ${positive ? 'text-buy' : 'text-sell'}`}>{group(pnl, 2)}</Td>)}
-                    <Td>{(execution.showPnlCard || (archive && execution.engine === 'REAL')) && (
+                    <Td>{(execution.showPnlCard || execution.engine === 'REAL') && (
                       <button type="button" className="archive-pnl-open" title={t('futures.pnlCard')}
                         aria-label={`${t('futures.pnlCard')} · ${p.symbol}`}
                         onClick={() => execution.showPnlCard ? execution.showPnlCard(p.id) : setCardPosition(p)}>

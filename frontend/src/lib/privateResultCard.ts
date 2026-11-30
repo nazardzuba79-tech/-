@@ -100,17 +100,17 @@ export function privateResultCardSvg(card: PrivateResultCard, extras: CardExtras
   if (!['DEMO_LIVE', 'HISTORICAL_REPLAY'].includes(card.mode) || !card.label?.trim() || !['LONG', 'SHORT'].includes(card.side)) {
     throw new Error('Недоступен подтверждённый снимок карточки');
   }
-  const source = card.mode === 'HISTORICAL_REPLAY' ? 'Модельная позиция · история' : 'Модельная позиция · рынок';
+  const source = card.mode === 'HISTORICAL_REPLAY' ? 'Исторический расчёт' : 'Расчёт по котировкам';
   return drawCard(card, privateCardPnl(card), source, extras);
 }
 
 function snapshotSvg(card: ResultCard, extras: CardExtras) {
   return card.mode === 'ACCOUNT_POSITION'
-    ? drawCard(card, card.pnl, 'Позиция счёта', extras)
+    ? drawCard(card, card.pnl, null, extras)
     : privateResultCardSvg(card, extras);
 }
 
-function drawCard(card: DisplayValues, amount: string | null, origin: string, extras: CardExtras) {
+function drawCard(card: DisplayValues, amount: string | null, origin: string | null, extras: CardExtras) {
   const pnl = cardSignedAmount(amount), roi = cardSignedPercent(card.roiPercent);
   const roiText = roi === '—' ? roi : roi+'%';
   const roiSize = Math.max(28, Math.min(58, Math.floor(364 / (.57 * roiText.length))));
@@ -124,7 +124,7 @@ function drawCard(card: DisplayValues, amount: string | null, origin: string, ex
   // Keep the approved 420×650 composition in SVG user units. The same document
   // is previewed directly and rasterised at 3× only after export authorization.
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 420 650" role="img" aria-labelledby="card-title" font-family="Manrope,Arial,sans-serif" fill="#f3ead7">
-  <title id="card-title">VOLTEX · ${escapeXml(card.symbol)} · ${origin}</title>
+  <title id="card-title">VOLTEX · ${escapeXml(card.symbol)}${origin ? ' · '+origin : ''}</title>
   <defs>${fontStyle}${brandDefs}
     <clipPath id="frame"><rect width="420" height="650" rx="28"/></clipPath>
     <radialGradient id="obsidian" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(370 52) scale(504 520)">
@@ -135,8 +135,8 @@ function drawCard(card: DisplayValues, amount: string | null, origin: string, ex
   </defs><g clip-path="url(#frame)">
   <rect width="420" height="650" rx="28" fill="url(#obsidian)"/>${brandHeader}
   <path d="M161 23v25" stroke="#a17c41" stroke-opacity=".6"/>
-  <text x="174" y="33" font-size="13" fill="#dccfaf">Фьючерсы USDT-M</text>
-  <text x="174" y="48" data-field="source" font-size="10.5" fill="#c8b997">${origin}</text>
+  <text x="174" y="${origin ? 33 : 41}" font-size="13" fill="#dccfaf">Фьючерсы USDT-M</text>
+  ${origin ? `<text x="174" y="48" data-field="source" font-size="10.5" fill="#c8b997">${origin}</text>` : ''}
   ${assetBadge(base,extras.assetImage)}
   <text data-field="symbol" x="84" y="92" font-size="24" font-weight="800"${fit(card.symbol,24,300)}>${escapeXml(card.symbol)}</text>
   <rect x="84" y="101" width="54" height="23" rx="7" fill="${long?'#123d27':'#5c1414'}"/>

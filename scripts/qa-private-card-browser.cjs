@@ -219,8 +219,8 @@ async function main() {
     await page.goto(origin+'/account');
     await page.waitForFunction(() => document.querySelector('dialog button.primary')?.disabled === false);
     const accountSvg = await image.evaluate(async img => (await fetch(img.src)).text());
-    for (const value of ['ETHUSDT', 'Short', '-37.50', '-7.50', '1.250 ETH', 'Позиция счёта', 'История PnL недоступна']) assert(accountSvg.includes(value), value);
-    assert(!accountSvg.includes('Модельная позиция'));
+    for (const value of ['ETHUSDT', 'Short', '-37.50', '-7.50', '1.250 ETH', 'История PnL недоступна']) assert(accountSvg.includes(value), value);
+    assert(!/Учебная|Модельная позиция|Исторический расчёт|Расчёт по котировкам|data-field="source"/i.test(accountSvg));
     const accountDownload = page.waitForEvent('download');
     await page.getByRole('button', {name: 'Сохранить PNG'}).click();
     const accountPng = fs.readFileSync(await (await accountDownload).path());

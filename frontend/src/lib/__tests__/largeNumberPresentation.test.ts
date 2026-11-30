@@ -209,7 +209,7 @@ describe('large financial values on the P&L card', () => {
       for (const mode of ['DEMO_LIVE', 'HISTORICAL_REPLAY']) {
         const { svg, visible } = rendered({ ...snapshot, mode, unrealizedPnl: pnl, roiPercent: roi, label: 'x' });
         expect(visible).not.toMatch(/simulation|demo|\btest\b|preview|fixture|симул|демо|тест/i);
-        expect(visible).toContain('Модельная позиция');
+        expect(visible).toContain(mode === 'HISTORICAL_REPLAY' ? 'Исторический расчёт' : 'Расчёт по котировкам');
         expect(svg).toContain('height="650"');
       }
     }
