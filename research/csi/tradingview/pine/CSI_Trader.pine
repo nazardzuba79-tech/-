@@ -1,0 +1,219 @@
+//@version=6
+// CSI Трейдер — робочий індикатор для торгівлі на 15 хвилинах і 1 годині.
+// Усе, що береться зі старших таймфреймів, береться із ЗАКРИТИХ барів, тому індикатор не перемальовується.
+// Виняток: позначки вершин і западин з'являються із запізненням на кілька барів (поки не підтвердяться)
+// і малюються там, де вершина була. Сигнали та пробої рахуються лише за підтвердженими значеннями.
+// Сигнали — це умови для уваги, а НЕ обіцянка прибутку. Таблиця показує, як вони відпрацьовували
+// на завантаженій історії саме цього графіка після комісії. Дивіться на ці числа, перш ніж довіряти сигналу.
+indicator("CSI Трейдер", shorttitle = "CSI Трейд", overlay = true)
+
+// ---------- Налаштування ----------
+grpL = "Рівні"
+showPD   = input.bool(true, "Максимум і мінімум учорашнього дня", group = grpL)
+showPW   = input.bool(true, "Максимум і мінімум минулого тижня", group = grpL)
+showOpen = input.bool(true, "Відкриття дня", group = grpL)
+showVwap = input.bool(true, "VWAP дня", group = grpL)
+
+grpT = "Тренд"
+emaFastLen = input.int(50, "Швидка EMA", minval = 5, group = grpT)
+emaSlowLen = input.int(200, "Повільна EMA", minval = 20, group = grpT)
+showEma    = input.bool(true, "Показувати EMA на графіку", group = grpT)
+
+grpS = "Структура"
+pivLen  = input.int(5, "Барів для підтвердження вершини або западини", minval = 2, maxval = 20, group = grpS)
+showStr = input.bool(true, "Показувати вершини, западини і пробої", group = grpS)
+
+grpR = "Ризик"
+accUsd  = input.float(1000, "Рахунок, USD", minval = 1, group = grpR)
+riskPct = input.float(1.0, "Ризик на угоду, %", minval = 0.1, maxval = 10, step = 0.1, group = grpR)
+atrLen  = input.int(14, "Довжина ATR", minval = 5, group = grpR)
+stopMul = input.float(1.5, "Стоп, скільки ATR", minval = 0.5, step = 0.1, group = grpR)
+
+grpG = "Сигнали"
+sigType = input.string("Пробій за трендом", "Тип сигналу", options = ["Пробій за трендом", "Відкат за трендом", "Вимкнено"], group = grpG)
+brkLen  = input.int(48, "Пробій: скільки барів у діапазоні", minval = 10, group = grpG)
+needDay = input.bool(true, "Угору лише коли день вище 200D, униз лише коли нижче", group = grpG)
+statH   = input.int(24, "Статистика: через скільки барів оцінювати сигнал", minval = 1, maxval = 500, group = grpG)
+feePct  = input.float(0.15, "Комісія за одну угоду, %", minval = 0, step = 0.01, group = grpG)
+
+showTbl = input.bool(true, "Таблиця", group = "Вигляд")
+
+// ---------- Старші таймфрейми (лише закриті бари) ----------
+// Стан тренду: 1 = вгору (ціна і швидка EMA вище повільної), -1 = вниз, 0 = без тренду, na = немає даних
+f_state(simple string tf) =>
+    bool ok = timeframe.in_seconds(tf) >= timeframe.in_seconds()
+    string tfe = ok ? tf : timeframe.period
+    [c, ef, es] = request.security(syminfo.tickerid, tfe, [close[1], ta.ema(close, emaFastLen)[1], ta.ema(close, emaSlowLen)[1]], lookahead = barmerge.lookahead_on)
+    int r = not ok or na(es) ? na : c > es and ef > es ? 1 : c < es and ef < es ? -1 : 0
+    r
+
+s15  = f_state("15")
+s60  = f_state("60")
+s240 = f_state("240")
+sD   = f_state("D")
+sW   = f_state("W")
+
+[dClose, dSma200, pdH, pdL] = request.security(syminfo.tickerid, "D", [close[1], ta.sma(close, 200)[1], high[1], low[1]], lookahead = barmerge.lookahead_on)
+dOpen = request.security(syminfo.tickerid, "D", open, lookahead = barmerge.lookahead_on)
+[pwH, pwL] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+
+bool dayUp = not na(dSma200) and dClose > dSma200
+bool dayDn = not na(dSma200) and dClose < dSma200
+
+// ---------- Поточний таймфрейм ----------
+emaF = ta.ema(close, emaFastLen)
+emaS = ta.ema(close, emaSlowLen)
+atr  = ta.atr(atrLen)
+vw   = ta.vwap(hlc3)
+rsi  = ta.rsi(close, 14)
+bool intr   = timeframe.isintraday
+bool belowW = timeframe.in_seconds() < timeframe.in_seconds("W")
+
+plot(showEma ? emaF : na, "EMA швидка", color = color.new(color.orange, 30))
+plot(showEma ? emaS : na, "EMA повільна", color = color.new(color.blue, 20), linewidth = 2)
+plot(showVwap and intr ? vw : na, "VWAP дня", color = color.new(color.purple, 20))
+plot(showPD and intr ? pdH : na, "Максимум учора", color = color.new(color.red, 40), style = plot.style_stepline)
+plot(showPD and intr ? pdL : na, "Мінімум учора", color = color.new(color.green, 40), style = plot.style_stepline)
+plot(showOpen and intr ? dOpen : na, "Відкриття дня", color = color.new(color.gray, 30), style = plot.style_stepline)
+plot(showPW and belowW ? pwH : na, "Максимум минулого тижня", color = color.new(color.maroon, 30), style = plot.style_stepline, linewidth = 2)
+plot(showPW and belowW ? pwL : na, "Мінімум минулого тижня", color = color.new(color.teal, 30), style = plot.style_stepline, linewidth = 2)
+
+// ---------- Структура: підтверджені вершини й западини та їх пробої ----------
+ph = ta.pivothigh(high, pivLen, pivLen)
+pl = ta.pivotlow(low, pivLen, pivLen)
+var float lastPH = na
+var float lastPL = na
+var bool phBroken = false
+var bool plBroken = false
+if not na(ph)
+    lastPH := ph
+    phBroken := false
+if not na(pl)
+    lastPL := pl
+    plBroken := false
+bool bosUp = not na(lastPH) and not phBroken and close > lastPH and barstate.isconfirmed
+bool bosDn = not na(lastPL) and not plBroken and close < lastPL and barstate.isconfirmed
+if bosUp
+    phBroken := true
+if bosDn
+    plBroken := true
+
+plotshape(showStr and not na(ph), "Вершина", style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 50), size = size.tiny, offset = -pivLen)
+plotshape(showStr and not na(pl), "Западина", style = shape.triangleup, location = location.belowbar, color = color.new(color.green, 50), size = size.tiny, offset = -pivLen)
+plotshape(showStr and bosUp, "Пробій вершини", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 10), text = "пробій", textcolor = color.white, size = size.tiny)
+plotshape(showStr and bosDn, "Пробій западини", style = shape.labeldown, location = location.abovebar, color = color.new(color.red, 10), text = "пробій", textcolor = color.white, size = size.tiny)
+
+// ---------- Сигнали (умови для уваги) ----------
+hh = ta.highest(high, brkLen)[1]
+ll = ta.lowest(low, brkLen)[1]
+bool allowL = not needDay or dayUp
+bool allowS = not needDay or dayDn
+// Пробій: закриття вище найвищого максимуму попередніх барів (або нижче найнижчого мінімуму)
+bool brkL = close > hh and allowL
+bool brkS = close < ll and allowS
+// Відкат: старший таймфрейм у тренді, ціна торкнулася швидкої EMA і закрилася назад у бік тренду
+int big = timeframe.in_seconds() >= 14400 ? sD : s240
+bool pbL = big == 1 and low <= emaF and close > emaF and close > open and rsi > rsi[1] and allowL
+bool pbS = big == -1 and high >= emaF and close < emaF and close < open and rsi < rsi[1] and allowS
+
+bool rawL = sigType == "Пробій за трендом" ? brkL : sigType == "Відкат за трендом" ? pbL : false
+bool rawS = sigType == "Пробій за трендом" ? brkS : sigType == "Відкат за трендом" ? pbS : false
+bool longSig  = rawL and not rawL[1] and barstate.isconfirmed
+bool shortSig = rawS and not rawS[1] and barstate.isconfirmed
+
+plotshape(longSig, "Сигнал угору", style = shape.triangleup, location = location.belowbar, color = color.lime, size = size.small)
+plotshape(shortSig, "Сигнал униз", style = shape.triangledown, location = location.abovebar, color = color.fuchsia, size = size.small)
+
+// ---------- Чесна статистика сигналів на цьому графіку ----------
+// Вхід за відкриттям бару після сигналу, вихід за закриттям через statH барів, мінус дві комісії.
+float fee  = feePct / 100
+float resL = close / open[statH - 1] - 1 - 2 * fee
+float resS = 1 - close / open[statH - 1] - 2 * fee
+var int   nL = 0
+var float sumL = 0.0
+var int   winL = 0
+var int   nS = 0
+var float sumS = 0.0
+var int   winS = 0
+var int   nAll = 0
+var float sumAllL = 0.0
+var float sumAllS = 0.0
+if bar_index >= statH and not na(resL) and barstate.isconfirmed
+    nAll += 1
+    sumAllL += resL
+    sumAllS += resS
+    if longSig[statH]
+        nL += 1
+        sumL += resL
+        winL += resL > 0 ? 1 : 0
+    if shortSig[statH]
+        nS += 1
+        sumS += resS
+        winS += resS > 0 ? 1 : 0
+
+float meanL   = nL > 0 ? sumL / nL : na
+float meanS   = nS > 0 ? sumS / nS : na
+float meanAnyL = nAll > 0 ? sumAllL / nAll : na
+float meanAnyS = nAll > 0 ? sumAllS / nAll : na
+plot(nL, "Сигналів угору (оцінено)", display = display.data_window)
+plot(meanL * 100, "Середній результат сигналу угору, %", display = display.data_window)
+plot(nS, "Сигналів униз (оцінено)", display = display.data_window)
+plot(meanS * 100, "Середній результат сигналу униз, %", display = display.data_window)
+plot(meanAnyL * 100, "Будь-який бар, угору, %", display = display.data_window)
+
+// ---------- Ризик ----------
+float stopDist = atr * stopMul
+float riskUsd  = accUsd * riskPct / 100
+float sizeCoin = stopDist > 0 ? riskUsd / stopDist : na
+float sizeUsd  = sizeCoin * close
+float lev      = sizeUsd / accUsd
+
+// ---------- Таблиця ----------
+f_txt(int s) => na(s) ? "—" : s == 1 ? "вгору" : s == -1 ? "вниз" : "без тренду"
+f_col(int s) => na(s) ? color.gray : s == 1 ? color.green : s == -1 ? color.red : color.silver
+f_pct(float x) => na(x) ? "—" : str.tostring(x * 100, "#.##") + "%"
+f_sig(int n, float m, int w) => n > 0 ? str.tostring(n) + " шт · сер. " + f_pct(m) + " · у плюсі " + str.tostring(100.0 * w / n, "#") + "%" : "ще не було"
+f_sigCol(int n, float m, float base) => n < 10 ? color.gray : m > 0 and m > base ? color.green : m < 0 ? color.red : color.silver
+
+var table t = table.new(position.top_right, 2, 15, border_width = 1)
+if barstate.islast and showTbl
+    table.cell(t, 0, 0, "CSI Трейдер", bgcolor = color.gray, text_color = color.white)
+    table.cell(t, 1, 0, syminfo.ticker + " · " + timeframe.period, bgcolor = color.gray, text_color = color.white)
+    table.cell(t, 0, 1, "День проти 200D")
+    table.cell(t, 1, 1, na(dSma200) ? "мало історії" : dayUp ? "вище" : "нижче", bgcolor = na(dSma200) ? color.gray : dayUp ? color.green : color.red, text_color = color.white)
+    table.cell(t, 0, 2, "Тренд 15 хв")
+    table.cell(t, 1, 2, f_txt(s15), bgcolor = f_col(s15), text_color = color.white)
+    table.cell(t, 0, 3, "Тренд 1 год")
+    table.cell(t, 1, 3, f_txt(s60), bgcolor = f_col(s60), text_color = color.white)
+    table.cell(t, 0, 4, "Тренд 4 год")
+    table.cell(t, 1, 4, f_txt(s240), bgcolor = f_col(s240), text_color = color.white)
+    table.cell(t, 0, 5, "Тренд 1 день")
+    table.cell(t, 1, 5, f_txt(sD), bgcolor = f_col(sD), text_color = color.white)
+    table.cell(t, 0, 6, "Тренд 1 тиждень")
+    table.cell(t, 1, 6, f_txt(sW), bgcolor = f_col(sW), text_color = color.white)
+    table.cell(t, 0, 7, "ATR")
+    table.cell(t, 1, 7, str.tostring(atr, format.mintick) + " (" + f_pct(atr / close) + ")")
+    table.cell(t, 0, 8, "Стоп " + str.tostring(stopMul) + " × ATR")
+    table.cell(t, 1, 8, str.tostring(stopDist, format.mintick) + " (" + f_pct(stopDist / close) + ")")
+    table.cell(t, 0, 9, "Розмір позиції при ризику " + str.tostring(riskPct) + "%")
+    table.cell(t, 1, 9, na(sizeCoin) ? "—" : str.tostring(sizeCoin, "#.####") + " " + syminfo.basecurrency + " ≈ " + str.tostring(sizeUsd, "#") + " USD")
+    table.cell(t, 0, 10, "Потрібне плече")
+    table.cell(t, 1, 10, na(lev) ? "—" : lev <= 1 ? "без плеча" : str.tostring(lev, "#.#") + "×", bgcolor = na(lev) or lev <= 3 ? color.silver : lev <= 10 ? color.orange : color.red)
+    table.cell(t, 0, 11, "Сигнал: " + sigType, bgcolor = color.gray, text_color = color.white)
+    table.cell(t, 1, 11, "оцінка через " + str.tostring(statH) + " барів, комісія " + str.tostring(feePct) + "% × 2", bgcolor = color.gray, text_color = color.white)
+    table.cell(t, 0, 12, "Сигнали угору")
+    table.cell(t, 1, 12, f_sig(nL, meanL, winL), bgcolor = f_sigCol(nL, meanL, meanAnyL), text_color = color.white)
+    table.cell(t, 0, 13, "Сигнали униз")
+    table.cell(t, 1, 13, f_sig(nS, meanS, winS), bgcolor = f_sigCol(nS, meanS, meanAnyS), text_color = color.white)
+    table.cell(t, 0, 14, "Вхід у будь-який бар")
+    table.cell(t, 1, 14, "угору " + f_pct(meanAnyL) + " · униз " + f_pct(meanAnyS))
+
+// ---------- Сповіщення (ставте «Після закриття бару») ----------
+bool xUpPD = ta.crossover(close, pdH)
+bool xDnPD = ta.crossunder(close, pdL)
+alertcondition(longSig, "Сигнал угору", "CSI Трейдер: сигнал угору, {{ticker}}, {{interval}}")
+alertcondition(shortSig, "Сигнал униз", "CSI Трейдер: сигнал униз, {{ticker}}, {{interval}}")
+alertcondition(bosUp, "Пробій вершини", "CSI Трейдер: закриття вище останньої вершини, {{ticker}}, {{interval}}")
+alertcondition(bosDn, "Пробій западини", "CSI Трейдер: закриття нижче останньої западини, {{ticker}}, {{interval}}")
+alertcondition(intr and xUpPD, "Закриття вище максимуму вчора", "CSI Трейдер: закриття вище максимуму вчорашнього дня, {{ticker}}")
+alertcondition(intr and xDnPD, "Закриття нижче мінімуму вчора", "CSI Трейдер: закриття нижче мінімуму вчорашнього дня, {{ticker}}")
