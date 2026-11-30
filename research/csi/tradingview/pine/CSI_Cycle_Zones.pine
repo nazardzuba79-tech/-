@@ -31,9 +31,10 @@ coldPct = input.float(5.0, "«Дешево»: значення вище лише
 minAd   = input.int(1, "Скільки адаптивних умов потрібно для адаптивної зони", minval = 1, maxval = 2, group = grpA)
 
 grpV = "Вигляд"
-showMain = input.bool(true, "Лінії: 200 днів, 2 роки, 2 роки × множник, 200 тижнів", group = grpV)
+showMain = input.bool(true, "Лінії: 200 днів, 2 роки, 200 тижнів", group = grpV)
+show5x   = input.bool(true, "Лінія: 2 роки × множник", tooltip = "Лінія далеко від ціни. Зручніше дивитися в логарифмічній шкалі.", group = grpV)
 showMay  = input.bool(false, "Лінії порогів Маєра", group = grpV)
-showPiT  = input.bool(true, "Лінії Pi Cycle Top (111 днів і 2 × 350 днів)", group = grpV)
+showPiT  = input.bool(true, "Лінії Pi Cycle Top (111 днів і 2 × 350 днів)", tooltip = "Верхня лінія далеко від ціни. Зручніше дивитися в логарифмічній шкалі.", group = grpV)
 showPiB  = input.bool(false, "Лінії Pi Cycle Bottom (EMA 150 і 0.745 × 471 день)", group = grpV)
 showBg   = input.bool(true, "Фон зон", group = grpV)
 showMark = input.bool(true, "Позначка початку зони", group = grpV)
@@ -119,7 +120,7 @@ bgcolor(not showBg ? na : zone == 2 ? colDisS : zone == 1 ? colDisA : zone == -2
 // ---------- Лінії ----------
 plot(showMain ? d200 : na, "Середня за 200 днів", color = color.new(color.blue, 20), linewidth = 2)
 plot(showMain ? d730 : na, "2-річна середня (730 днів)", color = color.new(color.green, 10), linewidth = 2)
-plot(showMain ? d730 * mult2y : na, "2-річна середня × множник", color = color.new(color.red, 10), linewidth = 2)
+plot(show5x ? d730 * mult2y : na, "2-річна середня × множник", color = color.new(color.red, 10), linewidth = 2)
 plot(showMain ? d1400 : na, "200-тижнева середня (1400 днів)", color = color.new(color.teal, 10), linewidth = 2)
 plot(showMay ? d200 * mayerHot : na, "Маєр: поріг «дорого»", color = color.new(color.maroon, 40))
 plot(showMay ? d200 * mayerCold : na, "Маєр: поріг «дешево»", color = color.new(color.olive, 40))
