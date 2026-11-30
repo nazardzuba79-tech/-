@@ -1,0 +1,4761 @@
+{
+ "extremes": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "close": 11.7,
+   "confirmed_on": "2011-09-14",
+   "tools": {
+    "mayer": null,
+    "pi_ratio": null,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": null
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-20",
+   "close": 2.24,
+   "confirmed_on": "2011-12-20",
+   "tools": {
+    "mayer": null,
+    "pi_ratio": null,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": null
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-04-09",
+   "close": 229.0,
+   "confirmed_on": "2013-04-11",
+   "tools": {
+    "mayer": 8.23,
+    "pi_ratio": 1.05,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": 3.86
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-16",
+   "close": 68.09,
+   "confirmed_on": "2013-04-23",
+   "tools": {
+    "mayer": 2.21,
+    "pi_ratio": 1.09,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": 3.91
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-04-24",
+   "close": 149.0,
+   "confirmed_on": "2013-07-05",
+   "tools": {
+    "mayer": 4.24,
+    "pi_ratio": 1.13,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": 4.02
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-06",
+   "close": 66.34,
+   "confirmed_on": "2013-10-13",
+   "tools": {
+    "mayer": 0.93,
+    "pi_ratio": 1.2,
+    "to_2y": null,
+    "to_200w": null,
+    "pi_bottom": 3.35
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-11-29",
+   "close": 1132.0,
+   "confirmed_on": "2013-12-18",
+   "tools": {
+    "mayer": 6.47,
+    "pi_ratio": 0.94,
+    "to_2y": 17.8,
+    "to_200w": null,
+    "pi_bottom": 3.68
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-14",
+   "close": 171.41,
+   "confirmed_on": "2015-11-02",
+   "tools": {
+    "mayer": 0.39,
+    "pi_ratio": 0.36,
+    "to_2y": 0.48,
+    "to_200w": null,
+    "pi_bottom": 1.01
+   }
+  },
+  {
+   "type": "top",
+   "date": "2017-12-16",
+   "close": 19187.78,
+   "confirmed_on": "2018-02-01",
+   "tools": {
+    "mayer": 3.71,
+    "pi_ratio": 1.0,
+    "to_2y": 9.78,
+    "to_200w": 15.97,
+    "pi_bottom": 3.42
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-15",
+   "close": 3179.54,
+   "confirmed_on": "2019-05-11",
+   "tools": {
+    "mayer": 0.51,
+    "pi_ratio": 0.38,
+    "to_2y": 0.56,
+    "to_200w": 1.0,
+    "pi_bottom": 1.01
+   }
+  },
+  {
+   "type": "top",
+   "date": "2019-06-26",
+   "close": 12920.54,
+   "confirmed_on": "2020-03-12",
+   "tools": {
+    "mayer": 2.49,
+    "pi_ratio": 0.57,
+    "to_2y": 1.93,
+    "to_200w": 3.35,
+    "pi_bottom": 1.43
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-12",
+   "close": 4841.67,
+   "confirmed_on": "2020-05-07",
+   "tools": {
+    "mayer": 0.56,
+    "pi_ratio": 0.48,
+    "to_2y": 0.67,
+    "to_200w": 0.88,
+    "pi_bottom": 1.58
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "close": 63564.48,
+   "confirmed_on": "2021-06-21",
+   "tools": {
+    "mayer": 1.97,
+    "pi_ratio": 1.0,
+    "to_2y": 4.15,
+    "to_200w": 5.72,
+    "pi_bottom": 2.96
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-20",
+   "close": 29786.58,
+   "confirmed_on": "2021-10-15",
+   "tools": {
+    "mayer": 0.67,
+    "pi_ratio": 0.69,
+    "to_2y": 1.5,
+    "to_200w": 2.15,
+    "pi_bottom": 2.05
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-11-08",
+   "close": 67559.0,
+   "confirmed_on": "2022-05-09",
+   "tools": {
+    "mayer": 1.48,
+    "pi_ratio": 0.57,
+    "to_2y": 2.61,
+    "to_200w": 3.97,
+    "pi_bottom": 1.87
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-21",
+   "close": 15766.0,
+   "confirmed_on": "2023-10-23",
+   "tools": {
+    "mayer": 0.71,
+    "pi_ratio": 0.32,
+    "to_2y": 0.41,
+    "to_200w": 0.66,
+    "pi_bottom": 0.8
+   }
+  },
+  {
+   "type": "top",
+   "date": "2025-10-06",
+   "close": 124728.0,
+   "confirmed_on": "2026-06-05",
+   "tools": {
+    "mayer": 1.18,
+    "pi_ratio": 0.57,
+    "to_2y": 1.63,
+    "to_200w": 2.33,
+    "pi_bottom": 1.64
+   }
+  }
+ ],
+ "last_day": {
+  "date": "2026-11-25",
+  "close": 60382.11,
+  "tools": {
+   "mayer": 0.84,
+   "pi_ratio": 0.51,
+   "to_2y": 0.68,
+   "to_200w": 0.89,
+   "pi_bottom": 1.2
+  }
+ },
+ "closed_marks": {
+  "c46": {
+   "onsets": 4,
+   "near_top": 4,
+   "near_bottom": 0,
+   "far": 0,
+   "events": [
+    {
+     "date": "2013-04-05",
+     "close": 141.8,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08,
+     "after_90d_pct": -44.01,
+     "after_365d_pct": 227.79
+    },
+    {
+     "date": "2013-12-05",
+     "close": 1035.67,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": 6,
+     "price_vs_extreme_pct": -8.51,
+     "after_90d_pct": -35.31,
+     "after_365d_pct": -63.69
+    },
+    {
+     "date": "2017-12-16",
+     "close": 19187.78,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0,
+     "after_90d_pct": -56.96,
+     "after_365d_pct": -83.36
+    },
+    {
+     "date": "2021-04-12",
+     "close": 59831.66,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -1,
+     "price_vs_extreme_pct": -5.87,
+     "after_90d_pct": -42.74,
+     "after_365d_pct": -32.98
+    }
+   ]
+  },
+  "c47": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 2,
+   "far": 1,
+   "events": [
+    {
+     "date": "2015-01-16",
+     "close": 208.03,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 2,
+     "price_vs_extreme_pct": 21.36,
+     "after_90d_pct": 9.36,
+     "after_365d_pct": 85.99
+    },
+    {
+     "date": "2018-12-16",
+     "close": 3193.78,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 1,
+     "price_vs_extreme_pct": 0.45,
+     "after_90d_pct": 24.93,
+     "after_365d_pct": 115.49
+    },
+    {
+     "date": "2022-07-13",
+     "close": 20232.35,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -131,
+     "price_vs_extreme_pct": 28.33,
+     "after_90d_pct": -5.8,
+     "after_365d_pct": 55.55
+    }
+   ]
+  },
+  "c50": {
+   "onsets": 4,
+   "near_top": 4,
+   "near_bottom": 0,
+   "far": 0,
+   "events": [
+    {
+     "date": "2013-04-05",
+     "close": 141.8,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08,
+     "after_90d_pct": -44.01,
+     "after_365d_pct": 227.79
+    },
+    {
+     "date": "2013-12-05",
+     "close": 1035.67,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": 6,
+     "price_vs_extreme_pct": -8.51,
+     "after_90d_pct": -35.31,
+     "after_365d_pct": -63.69
+    },
+    {
+     "date": "2017-12-16",
+     "close": 19187.78,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0,
+     "after_90d_pct": -56.96,
+     "after_365d_pct": -83.36
+    },
+    {
+     "date": "2021-04-12",
+     "close": 59831.66,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -1,
+     "price_vs_extreme_pct": -5.87,
+     "after_90d_pct": -42.74,
+     "after_365d_pct": -32.98
+    }
+   ]
+  },
+  "c51": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 3,
+   "far": 0,
+   "events": [
+    {
+     "date": "2015-02-17",
+     "close": 244.7,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 34,
+     "price_vs_extreme_pct": 42.76,
+     "after_90d_pct": -4.83,
+     "after_365d_pct": 69.82
+    },
+    {
+     "date": "2019-01-26",
+     "close": 3555.56,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 42,
+     "price_vs_extreme_pct": 11.83,
+     "after_90d_pct": 44.99,
+     "after_365d_pct": 141.61
+    },
+    {
+     "date": "2022-10-08",
+     "close": 19420.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -44,
+     "price_vs_extreme_pct": 23.18,
+     "after_90d_pct": -12.72,
+     "after_365d_pct": 43.84
+    }
+   ]
+  },
+  "c52": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 2,
+   "far": 1,
+   "events": [
+    {
+     "date": "2015-02-02",
+     "close": 238.47,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 19,
+     "price_vs_extreme_pct": 39.12,
+     "after_90d_pct": 0.22,
+     "after_365d_pct": 56.43
+    },
+    {
+     "date": "2019-01-07",
+     "close": 4005.45,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 23,
+     "price_vs_extreme_pct": 25.98,
+     "after_90d_pct": 29.59,
+     "after_365d_pct": 103.7
+    },
+    {
+     "date": "2022-09-06",
+     "close": 18789.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -76,
+     "price_vs_extreme_pct": 19.17,
+     "after_90d_pct": -9.69,
+     "after_365d_pct": 37.04
+    }
+   ]
+  },
+  "c53": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 2,
+   "far": 1,
+   "events": [
+    {
+     "date": "2015-01-16",
+     "close": 208.03,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 2,
+     "price_vs_extreme_pct": 21.36,
+     "after_90d_pct": 9.36,
+     "after_365d_pct": 85.99
+    },
+    {
+     "date": "2018-12-16",
+     "close": 3193.78,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 1,
+     "price_vs_extreme_pct": 0.45,
+     "after_90d_pct": 24.93,
+     "after_365d_pct": 115.49
+    },
+    {
+     "date": "2022-07-13",
+     "close": 20232.35,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -131,
+     "price_vs_extreme_pct": 28.33,
+     "after_90d_pct": -5.8,
+     "after_365d_pct": 55.55
+    }
+   ]
+  },
+  "c59": {
+   "onsets": 19,
+   "near_top": 2,
+   "near_bottom": 5,
+   "far": 12,
+   "events": [
+    {
+     "date": "2013-07-04",
+     "close": 79.4,
+     "nearest": "bottom",
+     "nearest_date": "2013-07-06",
+     "days": -2,
+     "price_vs_extreme_pct": 19.69,
+     "after_90d_pct": 30.79,
+     "after_365d_pct": 692.19
+    },
+    {
+     "date": "2016-04-16",
+     "close": 430.69,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 458,
+     "price_vs_extreme_pct": 151.26,
+     "after_90d_pct": 54.31,
+     "after_365d_pct": 169.87
+    },
+    {
+     "date": "2018-02-06",
+     "close": 7737.37,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 52,
+     "price_vs_extreme_pct": -59.68,
+     "after_90d_pct": 20.97,
+     "after_365d_pct": -56.51
+    },
+    {
+     "date": "2018-11-25",
+     "close": 3938.89,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -20,
+     "price_vs_extreme_pct": 23.88,
+     "after_90d_pct": 4.43,
+     "after_365d_pct": 80.82
+    },
+    {
+     "date": "2019-09-30",
+     "close": 8298.45,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": 96,
+     "price_vs_extreme_pct": -35.77,
+     "after_90d_pct": -11.0,
+     "after_365d_pct": 30.58
+    },
+    {
+     "date": "2019-11-25",
+     "close": 7122.14,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -108,
+     "price_vs_extreme_pct": 47.1,
+     "after_90d_pct": 39.92,
+     "after_365d_pct": 169.03
+    },
+    {
+     "date": "2020-03-11",
+     "close": 7934.57,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -1,
+     "price_vs_extreme_pct": 63.88,
+     "after_90d_pct": 23.22,
+     "after_365d_pct": 628.11
+    },
+    {
+     "date": "2020-03-13",
+     "close": 5622.74,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 1,
+     "price_vs_extreme_pct": 16.13,
+     "after_90d_pct": 64.76,
+     "after_365d_pct": 987.82
+    },
+    {
+     "date": "2021-05-13",
+     "close": 49694.96,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 30,
+     "price_vs_extreme_pct": -21.82,
+     "after_90d_pct": -8.36,
+     "after_365d_pct": -41.16
+    },
+    {
+     "date": "2021-06-22",
+     "close": 32545.26,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": -28,
+     "price_vs_extreme_pct": 9.26,
+     "after_90d_pct": 32.23,
+     "after_365d_pct": -38.66
+    },
+    {
+     "date": "2022-01-08",
+     "close": 41690.77,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 61,
+     "price_vs_extreme_pct": -38.29,
+     "after_90d_pct": 1.44,
+     "after_365d_pct": -58.94
+    },
+    {
+     "date": "2022-01-24",
+     "close": 36724.99,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 77,
+     "price_vs_extreme_pct": -45.64,
+     "after_90d_pct": 7.47,
+     "after_365d_pct": -38.36
+    },
+    {
+     "date": "2022-06-15",
+     "close": 22555.27,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -159,
+     "price_vs_extreme_pct": 43.06,
+     "after_90d_pct": -10.54,
+     "after_365d_pct": 13.38
+    },
+    {
+     "date": "2022-09-19",
+     "close": 19538.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -63,
+     "price_vs_extreme_pct": 23.92,
+     "after_90d_pct": -14.27,
+     "after_365d_pct": 39.29
+    },
+    {
+     "date": "2025-04-07",
+     "close": 79127.0,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": -182,
+     "price_vs_extreme_pct": -36.56,
+     "after_90d_pct": 38.05,
+     "after_365d_pct": -9.08
+    },
+    {
+     "date": "2025-11-18",
+     "close": 92911.0,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 43,
+     "price_vs_extreme_pct": -25.51,
+     "after_90d_pct": -25.88,
+     "after_365d_pct": -32.22
+    },
+    {
+     "date": "2026-02-02",
+     "close": 78666.0,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 119,
+     "price_vs_extreme_pct": -36.93,
+     "after_90d_pct": -0.13,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-11-15",
+     "close": 65312.48,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 405,
+     "price_vs_extreme_pct": -47.64,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-11-21",
+     "close": 60078.34,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 411,
+     "price_vs_extreme_pct": -51.83,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c60": {
+   "onsets": 14,
+   "near_top": 7,
+   "near_bottom": 0,
+   "far": 7,
+   "events": [
+    {
+     "date": "2012-09-19",
+     "close": 12.32,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -202,
+     "price_vs_extreme_pct": -94.62,
+     "after_90d_pct": 6.57,
+     "after_365d_pct": 907.95
+    },
+    {
+     "date": "2013-04-07",
+     "close": 164.97,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -2,
+     "price_vs_extreme_pct": -27.96,
+     "after_90d_pct": -59.79,
+     "after_365d_pct": 171.03
+    },
+    {
+     "date": "2013-10-15",
+     "close": 142.76,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -45,
+     "price_vs_extreme_pct": -87.39,
+     "after_90d_pct": 476.49,
+     "after_365d_pct": 176.35
+    },
+    {
+     "date": "2013-10-17",
+     "close": 143.94,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -43,
+     "price_vs_extreme_pct": -87.28,
+     "after_90d_pct": 484.37,
+     "after_365d_pct": 166.53
+    },
+    {
+     "date": "2013-11-14",
+     "close": 416.95,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -15,
+     "price_vs_extreme_pct": -63.17,
+     "after_90d_pct": 56.55,
+     "after_365d_pct": -4.07
+    },
+    {
+     "date": "2013-11-16",
+     "close": 434.53,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -13,
+     "price_vs_extreme_pct": -61.61,
+     "after_90d_pct": 53.96,
+     "after_365d_pct": -10.28
+    },
+    {
+     "date": "2015-10-27",
+     "close": 295.54,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 286,
+     "price_vs_extreme_pct": 72.42,
+     "after_90d_pct": 32.27,
+     "after_365d_pct": 128.43
+    },
+    {
+     "date": "2015-11-02",
+     "close": 361.74,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 292,
+     "price_vs_extreme_pct": 111.04,
+     "after_90d_pct": 1.87,
+     "after_365d_pct": 100.86
+    },
+    {
+     "date": "2016-03-23",
+     "close": 417.62,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 434,
+     "price_vs_extreme_pct": 143.64,
+     "after_90d_pct": 59.84,
+     "after_365d_pct": 146.55
+    },
+    {
+     "date": "2016-06-03",
+     "close": 569.94,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 506,
+     "price_vs_extreme_pct": 232.5,
+     "after_90d_pct": 0.19,
+     "after_365d_pct": 345.83
+    },
+    {
+     "date": "2016-06-13",
+     "close": 704.49,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 516,
+     "price_vs_extreme_pct": 311.0,
+     "after_90d_pct": -13.93,
+     "after_365d_pct": 283.68
+    },
+    {
+     "date": "2017-12-06",
+     "close": 13623.5,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -10,
+     "price_vs_extreme_pct": -29.0,
+     "after_90d_pct": -21.28,
+     "after_365d_pct": -74.77
+    },
+    {
+     "date": "2019-06-24",
+     "close": 11029.63,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -2,
+     "price_vs_extreme_pct": -14.63,
+     "after_90d_pct": -9.15,
+     "after_365d_pct": -12.75
+    },
+    {
+     "date": "2021-01-07",
+     "close": 39510.49,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -96,
+     "price_vs_extreme_pct": -37.84,
+     "after_90d_pct": 41.56,
+     "after_365d_pct": 5.13
+    }
+   ]
+  },
+  "c61": {
+   "onsets": 18,
+   "near_top": 4,
+   "near_bottom": 1,
+   "far": 13,
+   "events": [
+    {
+     "date": "2011-12-19",
+     "close": 3.85,
+     "nearest": "bottom",
+     "nearest_date": "2011-10-20",
+     "days": 60,
+     "price_vs_extreme_pct": 71.87,
+     "after_90d_pct": 36.36,
+     "after_365d_pct": 241.04
+    },
+    {
+     "date": "2012-04-16",
+     "close": 4.98,
+     "nearest": "bottom",
+     "nearest_date": "2011-10-20",
+     "days": 179,
+     "price_vs_extreme_pct": 122.32,
+     "after_90d_pct": 52.01,
+     "after_365d_pct": 1267.27
+    },
+    {
+     "date": "2012-09-16",
+     "close": 11.75,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -205,
+     "price_vs_extreme_pct": -94.87,
+     "after_90d_pct": 13.87,
+     "after_365d_pct": 974.64
+    },
+    {
+     "date": "2013-02-12",
+     "close": 25.47,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -56,
+     "price_vs_extreme_pct": -88.88,
+     "after_90d_pct": 355.4,
+     "after_365d_pct": 2462.7
+    },
+    {
+     "date": "2013-04-05",
+     "close": 141.8,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08,
+     "after_90d_pct": -44.01,
+     "after_365d_pct": 227.79
+    },
+    {
+     "date": "2013-10-13",
+     "close": 132.82,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -47,
+     "price_vs_extreme_pct": -88.27,
+     "after_90d_pct": 573.84,
+     "after_365d_pct": 195.59
+    },
+    {
+     "date": "2013-11-09",
+     "close": 341.24,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -20,
+     "price_vs_extreme_pct": -69.86,
+     "after_90d_pct": 106.6,
+     "after_365d_pct": 6.9
+    },
+    {
+     "date": "2015-10-29",
+     "close": 314.82,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 288,
+     "price_vs_extreme_pct": 83.66,
+     "after_90d_pct": 25.45,
+     "after_365d_pct": 117.87
+    },
+    {
+     "date": "2016-06-06",
+     "close": 584.5,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 509,
+     "price_vs_extreme_pct": 241.0,
+     "after_90d_pct": 3.29,
+     "after_365d_pct": 392.86
+    },
+    {
+     "date": "2016-12-23",
+     "close": 914.0,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -358,
+     "price_vs_extreme_pct": -95.24,
+     "after_90d_pct": 12.65,
+     "after_365d_pct": 1499.45
+    },
+    {
+     "date": "2017-05-24",
+     "close": 2420.29,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -206,
+     "price_vs_extreme_pct": -87.39,
+     "after_90d_pct": 68.78,
+     "after_365d_pct": 213.47
+    },
+    {
+     "date": "2017-12-07",
+     "close": 16599.99,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -9,
+     "price_vs_extreme_pct": -13.49,
+     "after_90d_pct": -40.28,
+     "after_365d_pct": -79.63
+    },
+    {
+     "date": "2019-06-26",
+     "close": 12920.54,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0,
+     "after_90d_pct": -33.93,
+     "after_365d_pct": -28.49
+    },
+    {
+     "date": "2020-12-19",
+     "close": 23842.99,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -115,
+     "price_vs_extreme_pct": -62.49,
+     "after_90d_pct": 143.56,
+     "after_365d_pct": 95.88
+    },
+    {
+     "date": "2021-07-28",
+     "close": 40036.32,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 8,
+     "price_vs_extreme_pct": 34.41,
+     "after_90d_pct": 50.68,
+     "after_365d_pct": -40.42
+    },
+    {
+     "date": "2022-03-29",
+     "close": 47459.03,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 141,
+     "price_vs_extreme_pct": -29.75,
+     "after_90d_pct": -56.38,
+     "after_365d_pct": -40.26
+    },
+    {
+     "date": "2024-02-12",
+     "close": 49937.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 448,
+     "price_vs_extreme_pct": 216.74,
+     "after_90d_pct": 23.08,
+     "after_365d_pct": 91.75
+    },
+    {
+     "date": "2026-03-16",
+     "close": 74876.0,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 161,
+     "price_vs_extreme_pct": -39.97,
+     "after_90d_pct": -12.24,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c73": {
+   "onsets": 1,
+   "near_top": 0,
+   "near_bottom": 0,
+   "far": 1,
+   "events": [
+    {
+     "date": "2013-01-05",
+     "close": 13.15,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -94,
+     "price_vs_extreme_pct": -94.26,
+     "after_90d_pct": 978.33,
+     "after_365d_pct": 6770.19
+    }
+   ]
+  },
+  "c75": {
+   "onsets": 2,
+   "near_top": 1,
+   "near_bottom": 0,
+   "far": 1,
+   "events": [
+    {
+     "date": "2012-12-07",
+     "close": 13.37,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -123,
+     "price_vs_extreme_pct": -94.16,
+     "after_90d_pct": 211.74,
+     "after_365d_pct": 5085.49
+    },
+    {
+     "date": "2013-10-17",
+     "close": 143.94,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -43,
+     "price_vs_extreme_pct": -87.28,
+     "after_90d_pct": 484.37,
+     "after_365d_pct": 166.53
+    }
+   ]
+  },
+  "c76": {
+   "onsets": 5,
+   "near_top": 5,
+   "near_bottom": 0,
+   "far": 0,
+   "events": [
+    {
+     "date": "2013-11-30",
+     "close": 1119.8,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": 1,
+     "price_vs_extreme_pct": -1.08,
+     "after_90d_pct": -50.88,
+     "after_365d_pct": -66.33
+    },
+    {
+     "date": "2017-12-11",
+     "close": 16470.0,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -5,
+     "price_vs_extreme_pct": -14.16,
+     "after_90d_pct": -42.11,
+     "after_365d_pct": -79.64
+    },
+    {
+     "date": "2017-12-14",
+     "close": 16404.99,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -2,
+     "price_vs_extreme_pct": -14.5,
+     "after_90d_pct": -50.04,
+     "after_365d_pct": -80.52
+    },
+    {
+     "date": "2017-12-17",
+     "close": 18953.0,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 1,
+     "price_vs_extreme_pct": -1.22,
+     "after_90d_pct": -58.52,
+     "after_365d_pct": -81.55
+    },
+    {
+     "date": "2017-12-20",
+     "close": 16466.98,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 4,
+     "price_vs_extreme_pct": -14.18,
+     "after_90d_pct": -45.93,
+     "after_365d_pct": -75.26
+    }
+   ]
+  },
+  "c84": {
+   "onsets": 11,
+   "near_top": 1,
+   "near_bottom": 5,
+   "far": 5,
+   "events": [
+    {
+     "date": "2018-11-27",
+     "close": 3771.01,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -18,
+     "price_vs_extreme_pct": 18.6,
+     "after_90d_pct": 1.32,
+     "after_365d_pct": 99.62
+    },
+    {
+     "date": "2018-12-10",
+     "close": 3408.0,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -5,
+     "price_vs_extreme_pct": 7.19,
+     "after_90d_pct": 14.38,
+     "after_365d_pct": 111.74
+    },
+    {
+     "date": "2019-01-01",
+     "close": 3823.44,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 17,
+     "price_vs_extreme_pct": 20.25,
+     "after_90d_pct": 8.18,
+     "after_365d_pct": 87.75
+    },
+    {
+     "date": "2019-04-28",
+     "close": 5160.98,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -59,
+     "price_vs_extreme_pct": -60.06,
+     "after_90d_pct": 83.71,
+     "after_365d_pct": 50.87
+    },
+    {
+     "date": "2019-05-10",
+     "close": 6342.84,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -47,
+     "price_vs_extreme_pct": -50.91,
+     "after_90d_pct": 88.93,
+     "after_365d_pct": 50.51
+    },
+    {
+     "date": "2020-03-16",
+     "close": 5033.42,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 4,
+     "price_vs_extreme_pct": 3.96,
+     "after_90d_pct": 85.36,
+     "after_365d_pct": 1030.61
+    },
+    {
+     "date": "2020-05-25",
+     "close": 8903.56,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 74,
+     "price_vs_extreme_pct": 83.89,
+     "after_90d_pct": 30.79,
+     "after_365d_pct": 331.26
+    },
+    {
+     "date": "2021-07-26",
+     "close": 37291.24,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 6,
+     "price_vs_extreme_pct": 25.19,
+     "after_90d_pct": 63.34,
+     "after_365d_pct": -42.99
+    },
+    {
+     "date": "2021-09-30",
+     "close": 43834.43,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": -39,
+     "price_vs_extreme_pct": -35.12,
+     "after_90d_pct": 6.04,
+     "after_365d_pct": -55.69
+    },
+    {
+     "date": "2022-01-23",
+     "close": 36293.62,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 76,
+     "price_vs_extreme_pct": -46.28,
+     "after_90d_pct": 8.62,
+     "after_365d_pct": -36.84
+    },
+    {
+     "date": "2026-11-08",
+     "close": 74742.52,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 398,
+     "price_vs_extreme_pct": -40.08,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c86": {
+   "onsets": 26,
+   "near_top": 2,
+   "near_bottom": 12,
+   "far": 12,
+   "events": [
+    {
+     "date": "2018-11-25",
+     "close": 3938.89,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -20,
+     "price_vs_extreme_pct": 23.88,
+     "after_90d_pct": 4.43,
+     "after_365d_pct": 80.82
+    },
+    {
+     "date": "2018-12-04",
+     "close": 3903.52,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -11,
+     "price_vs_extreme_pct": 22.77,
+     "after_90d_pct": -5.25,
+     "after_365d_pct": 84.39
+    },
+    {
+     "date": "2018-12-17",
+     "close": 3496.73,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 2,
+     "price_vs_extreme_pct": 9.98,
+     "after_90d_pct": 13.41,
+     "after_365d_pct": 89.1
+    },
+    {
+     "date": "2018-12-21",
+     "close": 3841.08,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 6,
+     "price_vs_extreme_pct": 20.81,
+     "after_90d_pct": 3.47,
+     "after_365d_pct": 86.08
+    },
+    {
+     "date": "2018-12-23",
+     "close": 3943.83,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 8,
+     "price_vs_extreme_pct": 24.04,
+     "after_90d_pct": 0.98,
+     "after_365d_pct": 85.51
+    },
+    {
+     "date": "2019-01-09",
+     "close": 4002.13,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 25,
+     "price_vs_extreme_pct": 25.87,
+     "after_90d_pct": 29.75,
+     "after_365d_pct": 95.07
+    },
+    {
+     "date": "2019-04-05",
+     "close": 5039.73,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -82,
+     "price_vs_extreme_pct": -60.99,
+     "after_90d_pct": 121.17,
+     "after_365d_pct": 36.51
+    },
+    {
+     "date": "2019-04-10",
+     "close": 5323.47,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -77,
+     "price_vs_extreme_pct": -58.8,
+     "after_90d_pct": 136.07,
+     "after_365d_pct": 37.01
+    },
+    {
+     "date": "2019-05-06",
+     "close": 5685.46,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -51,
+     "price_vs_extreme_pct": -56.0,
+     "after_90d_pct": 93.25,
+     "after_365d_pct": 58.91
+    },
+    {
+     "date": "2019-05-19",
+     "close": 8200.0,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -38,
+     "price_vs_extreme_pct": -36.54,
+     "after_90d_pct": 24.52,
+     "after_365d_pct": 18.56
+    },
+    {
+     "date": "2019-12-13",
+     "close": 7257.47,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -90,
+     "price_vs_extreme_pct": 49.9,
+     "after_90d_pct": -33.29,
+     "after_365d_pct": 159.26
+    },
+    {
+     "date": "2019-12-23",
+     "close": 7316.17,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -80,
+     "price_vs_extreme_pct": 51.11,
+     "after_90d_pct": -20.54,
+     "after_365d_pct": 225.79
+    },
+    {
+     "date": "2020-03-22",
+     "close": 5813.15,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 10,
+     "price_vs_extreme_pct": 20.06,
+     "after_90d_pct": 60.94,
+     "after_365d_pct": 830.15
+    },
+    {
+     "date": "2020-04-18",
+     "close": 7262.26,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 37,
+     "price_vs_extreme_pct": 49.99,
+     "after_90d_pct": 26.08,
+     "after_365d_pct": 674.97
+    },
+    {
+     "date": "2020-04-25",
+     "close": 7547.56,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 44,
+     "price_vs_extreme_pct": 55.89,
+     "after_90d_pct": 26.5,
+     "after_365d_pct": 550.92
+    },
+    {
+     "date": "2020-06-03",
+     "close": 9668.99,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 83,
+     "price_vs_extreme_pct": 99.7,
+     "after_90d_pct": 23.32,
+     "after_365d_pct": 305.63
+    },
+    {
+     "date": "2020-10-13",
+     "close": 11427.98,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -182,
+     "price_vs_extreme_pct": -82.02,
+     "after_90d_pct": 210.25,
+     "after_365d_pct": 402.05
+    },
+    {
+     "date": "2021-06-12",
+     "close": 35542.76,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": -38,
+     "price_vs_extreme_pct": 19.32,
+     "after_90d_pct": 26.21,
+     "after_365d_pct": -25.2
+    },
+    {
+     "date": "2021-06-28",
+     "close": 34487.11,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": -22,
+     "price_vs_extreme_pct": 15.78,
+     "after_90d_pct": 25.28,
+     "after_365d_pct": -41.25
+    },
+    {
+     "date": "2021-08-03",
+     "close": 38177.07,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 14,
+     "price_vs_extreme_pct": 28.17,
+     "after_90d_pct": 59.58,
+     "after_365d_pct": -40.18
+    },
+    {
+     "date": "2021-10-08",
+     "close": 53957.21,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": -31,
+     "price_vs_extreme_pct": -20.13,
+     "after_90d_pct": -20.13,
+     "after_365d_pct": -64.01
+    },
+    {
+     "date": "2022-01-31",
+     "close": 38491.92,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 84,
+     "price_vs_extreme_pct": -43.02,
+     "after_90d_pct": -0.01,
+     "after_365d_pct": -39.92
+    },
+    {
+     "date": "2026-09-05",
+     "close": 79830.42,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 334,
+     "price_vs_extreme_pct": -36.0,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-14",
+     "close": 78185.01,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 343,
+     "price_vs_extreme_pct": -37.32,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-17",
+     "close": 76354.94,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 346,
+     "price_vs_extreme_pct": -38.78,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-27",
+     "close": 84457.2,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 356,
+     "price_vs_extreme_pct": -32.29,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c87": {
+   "onsets": 26,
+   "near_top": 3,
+   "near_bottom": 7,
+   "far": 16,
+   "events": [
+    {
+     "date": "2018-07-08",
+     "close": 6706.6,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -160,
+     "price_vs_extreme_pct": 110.93,
+     "after_90d_pct": -2.42,
+     "after_365d_pct": 83.19
+    },
+    {
+     "date": "2018-09-06",
+     "close": 6493.09,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -100,
+     "price_vs_extreme_pct": 104.21,
+     "after_90d_pct": -43.07,
+     "after_365d_pct": 58.8
+    },
+    {
+     "date": "2018-12-18",
+     "close": 3667.16,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 3,
+     "price_vs_extreme_pct": 15.34,
+     "after_90d_pct": 8.25,
+     "after_365d_pct": 98.71
+    },
+    {
+     "date": "2019-01-13",
+     "close": 3515.95,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 29,
+     "price_vs_extreme_pct": 10.58,
+     "after_90d_pct": 44.02,
+     "after_365d_pct": 130.52
+    },
+    {
+     "date": "2019-04-09",
+     "close": 5192.6,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -78,
+     "price_vs_extreme_pct": -59.81,
+     "after_90d_pct": 136.61,
+     "after_365d_pct": 41.88
+    },
+    {
+     "date": "2019-05-12",
+     "close": 6974.35,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -45,
+     "price_vs_extreme_pct": -46.02,
+     "after_90d_pct": 61.64,
+     "after_365d_pct": 22.91
+    },
+    {
+     "date": "2019-05-24",
+     "close": 7999.02,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -33,
+     "price_vs_extreme_pct": -38.09,
+     "after_90d_pct": 26.42,
+     "after_365d_pct": 14.81
+    },
+    {
+     "date": "2019-12-28",
+     "close": 7296.24,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -75,
+     "price_vs_extreme_pct": 50.7,
+     "after_90d_pct": -12.61,
+     "after_365d_pct": 259.91
+    },
+    {
+     "date": "2020-03-27",
+     "close": 6376.03,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 15,
+     "price_vs_extreme_pct": 31.69,
+     "after_90d_pct": 44.91,
+     "after_365d_pct": 775.77
+    },
+    {
+     "date": "2020-04-11",
+     "close": 6883.18,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 30,
+     "price_vs_extreme_pct": 42.17,
+     "after_90d_pct": 34.87,
+     "after_365d_pct": 771.39
+    },
+    {
+     "date": "2020-04-30",
+     "close": 8627.32,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 49,
+     "price_vs_extreme_pct": 78.19,
+     "after_90d_pct": 28.79,
+     "after_365d_pct": 569.68
+    },
+    {
+     "date": "2021-06-19",
+     "close": 35507.06,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": -31,
+     "price_vs_extreme_pct": 19.2,
+     "after_90d_pct": 33.23,
+     "after_365d_pct": -42.12
+    },
+    {
+     "date": "2021-07-23",
+     "close": 33684.17,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 3,
+     "price_vs_extreme_pct": 13.09,
+     "after_90d_pct": 84.71,
+     "after_365d_pct": -33.3
+    },
+    {
+     "date": "2021-08-07",
+     "close": 44612.94,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 18,
+     "price_vs_extreme_pct": 49.78,
+     "after_90d_pct": 36.8,
+     "after_365d_pct": -48.02
+    },
+    {
+     "date": "2021-10-14",
+     "close": 57371.58,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": -25,
+     "price_vs_extreme_pct": -15.08,
+     "after_90d_pct": -23.42,
+     "after_365d_pct": -66.57
+    },
+    {
+     "date": "2022-01-02",
+     "close": 47350.22,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 55,
+     "price_vs_extreme_pct": -29.91,
+     "after_90d_pct": -3.23,
+     "after_365d_pct": -64.79
+    },
+    {
+     "date": "2022-02-04",
+     "close": 41579.57,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 88,
+     "price_vs_extreme_pct": -38.45,
+     "after_90d_pct": -12.13,
+     "after_365d_pct": -43.89
+    },
+    {
+     "date": "2022-03-20",
+     "close": 41242.14,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 132,
+     "price_vs_extreme_pct": -38.95,
+     "after_90d_pct": -54.04,
+     "after_365d_pct": -32.56
+    },
+    {
+     "date": "2022-04-07",
+     "close": 43454.53,
+     "nearest": "top",
+     "nearest_date": "2021-11-08",
+     "days": 150,
+     "price_vs_extreme_pct": -35.68,
+     "after_90d_pct": -52.72,
+     "after_365d_pct": -35.72
+    },
+    {
+     "date": "2022-06-28",
+     "close": 20261.34,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -146,
+     "price_vs_extreme_pct": 28.51,
+     "after_90d_pct": -5.11,
+     "after_365d_pct": 48.46
+    },
+    {
+     "date": "2022-08-09",
+     "close": 23164.78,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -104,
+     "price_vs_extreme_pct": 46.93,
+     "after_90d_pct": -11.12,
+     "after_365d_pct": 27.63
+    },
+    {
+     "date": "2022-09-11",
+     "close": 21835.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -71,
+     "price_vs_extreme_pct": 38.49,
+     "after_90d_pct": -21.56,
+     "after_365d_pct": 15.2
+    },
+    {
+     "date": "2023-04-05",
+     "close": 28183.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 135,
+     "price_vs_extreme_pct": 78.76,
+     "after_90d_pct": 9.18,
+     "after_365d_pct": 143.19
+    },
+    {
+     "date": "2023-04-23",
+     "close": 27596.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 153,
+     "price_vs_extreme_pct": 75.03,
+     "after_90d_pct": 7.95,
+     "after_365d_pct": 142.26
+    },
+    {
+     "date": "2026-08-22",
+     "close": 77065.64,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 320,
+     "price_vs_extreme_pct": -38.21,
+     "after_90d_pct": -23.68,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-09",
+     "close": 78281.65,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": 338,
+     "price_vs_extreme_pct": -37.24,
+     "after_90d_pct": null,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c88": {
+   "onsets": 8,
+   "near_top": 4,
+   "near_bottom": 4,
+   "far": 0,
+   "events": [
+    {
+     "date": "2020-02-08",
+     "close": 9902.0,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -33,
+     "price_vs_extreme_pct": 104.52,
+     "after_90d_pct": -1.02,
+     "after_365d_pct": 292.43
+    },
+    {
+     "date": "2020-02-22",
+     "close": 9668.13,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -19,
+     "price_vs_extreme_pct": 99.69,
+     "after_90d_pct": -5.13,
+     "after_365d_pct": 494.66
+    },
+    {
+     "date": "2020-02-27",
+     "close": 8816.5,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -14,
+     "price_vs_extreme_pct": 82.1,
+     "after_90d_pct": 4.46,
+     "after_365d_pct": 425.32
+    },
+    {
+     "date": "2020-03-02",
+     "close": 8917.34,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -10,
+     "price_vs_extreme_pct": 84.18,
+     "after_90d_pct": 5.93,
+     "after_365d_pct": 444.07
+    },
+    {
+     "date": "2021-04-01",
+     "close": 58728.53,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -12,
+     "price_vs_extreme_pct": -7.61,
+     "after_90d_pct": -40.34,
+     "after_365d_pct": -21.15
+    },
+    {
+     "date": "2021-04-15",
+     "close": 63239.19,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 2,
+     "price_vs_extreme_pct": -0.51,
+     "after_90d_pct": -48.1,
+     "after_365d_pct": -35.86
+    },
+    {
+     "date": "2021-04-20",
+     "close": 56503.19,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 7,
+     "price_vs_extreme_pct": -11.11,
+     "after_90d_pct": -45.44,
+     "after_365d_pct": -26.77
+    },
+    {
+     "date": "2021-04-28",
+     "close": 54901.97,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 15,
+     "price_vs_extreme_pct": -13.63,
+     "after_90d_pct": -28.1,
+     "after_365d_pct": -27.59
+    }
+   ]
+  },
+  "c89": {
+   "onsets": 5,
+   "near_top": 2,
+   "near_bottom": 2,
+   "far": 1,
+   "events": [
+    {
+     "date": "2018-11-10",
+     "close": 6349.32,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -35,
+     "price_vs_extreme_pct": 99.69,
+     "after_90d_pct": -42.94,
+     "after_365d_pct": 42.13
+    },
+    {
+     "date": "2019-06-25",
+     "close": 11751.01,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": -1,
+     "price_vs_extreme_pct": -9.05,
+     "after_90d_pct": -17.61,
+     "after_365d_pct": -20.98
+    },
+    {
+     "date": "2019-08-11",
+     "close": 11528.73,
+     "nearest": "top",
+     "nearest_date": "2019-06-26",
+     "days": 46,
+     "price_vs_extreme_pct": -10.77,
+     "after_90d_pct": -23.56,
+     "after_365d_pct": 3.18
+    },
+    {
+     "date": "2020-02-19",
+     "close": 9595.72,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -22,
+     "price_vs_extreme_pct": 98.19,
+     "after_90d_pct": 2.0,
+     "after_365d_pct": 437.53
+    },
+    {
+     "date": "2021-04-07",
+     "close": 55932.83,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -6,
+     "price_vs_extreme_pct": -12.01,
+     "after_90d_pct": -38.78,
+     "after_365d_pct": -22.31
+    }
+   ]
+  },
+  "c90": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 0,
+   "far": 3,
+   "events": [
+    {
+     "date": "2018-07-29",
+     "close": 8216.74,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -139,
+     "price_vs_extreme_pct": 158.43,
+     "after_90d_pct": -22.02,
+     "after_365d_pct": 15.56
+    },
+    {
+     "date": "2024-03-05",
+     "close": 63796.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 470,
+     "price_vs_extreme_pct": 304.64,
+     "after_90d_pct": 7.85,
+     "after_365d_pct": 42.03
+    },
+    {
+     "date": "2025-01-19",
+     "close": 101237.0,
+     "nearest": "top",
+     "nearest_date": "2025-10-06",
+     "days": -260,
+     "price_vs_extreme_pct": -18.83,
+     "after_90d_pct": -15.97,
+     "after_365d_pct": -8.57
+    }
+   ]
+  },
+  "c91": {
+   "onsets": 17,
+   "near_top": 2,
+   "near_bottom": 3,
+   "far": 12,
+   "events": [
+    {
+     "date": "2014-12-18",
+     "close": 312.67,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": -27,
+     "price_vs_extreme_pct": 82.41,
+     "after_90d_pct": -17.98,
+     "after_365d_pct": 47.91
+    },
+    {
+     "date": "2015-04-26",
+     "close": 219.52,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 102,
+     "price_vs_extreme_pct": 28.07,
+     "after_90d_pct": 31.55,
+     "after_365d_pct": 110.61
+    },
+    {
+     "date": "2015-06-05",
+     "close": 224.4,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 142,
+     "price_vs_extreme_pct": 30.91,
+     "after_90d_pct": 1.28,
+     "after_365d_pct": 155.7
+    },
+    {
+     "date": "2016-07-26",
+     "close": 651.24,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -508,
+     "price_vs_extreme_pct": -96.61,
+     "after_90d_pct": -0.41,
+     "after_365d_pct": 287.72
+    },
+    {
+     "date": "2017-08-28",
+     "close": 4379.99,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -110,
+     "price_vs_extreme_pct": -77.17,
+     "after_90d_pct": 111.67,
+     "after_365d_pct": 61.67
+    },
+    {
+     "date": "2018-10-25",
+     "close": 6393.53,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -51,
+     "price_vs_extreme_pct": 101.08,
+     "after_90d_pct": -44.44,
+     "after_365d_pct": 35.49
+    },
+    {
+     "date": "2019-11-08",
+     "close": 8767.37,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -125,
+     "price_vs_extreme_pct": 81.08,
+     "after_90d_pct": 11.26,
+     "after_365d_pct": 69.25
+    },
+    {
+     "date": "2019-12-12",
+     "close": 7188.42,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -91,
+     "price_vs_extreme_pct": 48.47,
+     "after_90d_pct": 10.38,
+     "after_365d_pct": 150.96
+    },
+    {
+     "date": "2020-03-19",
+     "close": 6181.18,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 7,
+     "price_vs_extreme_pct": 27.67,
+     "after_90d_pct": 53.07,
+     "after_365d_pct": 839.5
+    },
+    {
+     "date": "2020-05-20",
+     "close": 9516.51,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 69,
+     "price_vs_extreme_pct": 96.55,
+     "after_90d_pct": 25.66,
+     "after_365d_pct": 327.06
+    },
+    {
+     "date": "2020-10-28",
+     "close": 13274.73,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -167,
+     "price_vs_extreme_pct": -79.12,
+     "after_90d_pct": 144.86,
+     "after_365d_pct": 356.45
+    },
+    {
+     "date": "2021-04-21",
+     "close": 53806.24,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 8,
+     "price_vs_extreme_pct": -15.35,
+     "after_90d_pct": -44.64,
+     "after_365d_pct": -24.78
+    },
+    {
+     "date": "2021-05-26",
+     "close": 39309.56,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 43,
+     "price_vs_extreme_pct": -38.16,
+     "after_90d_pct": 21.42,
+     "after_365d_pct": -25.76
+    },
+    {
+     "date": "2022-06-01",
+     "close": 29787.4,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -173,
+     "price_vs_extreme_pct": 88.93,
+     "after_90d_pct": -33.47,
+     "after_365d_pct": -9.94
+    },
+    {
+     "date": "2022-08-18",
+     "close": 23201.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -95,
+     "price_vs_extreme_pct": 47.16,
+     "after_90d_pct": -28.22,
+     "after_365d_pct": 12.28
+    },
+    {
+     "date": "2022-11-25",
+     "close": 16508.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 4,
+     "price_vs_extreme_pct": 4.71,
+     "after_90d_pct": 45.01,
+     "after_365d_pct": 129.03
+    },
+    {
+     "date": "2023-07-01",
+     "close": 30592.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 222,
+     "price_vs_extreme_pct": 94.04,
+     "after_90d_pct": -12.03,
+     "after_365d_pct": 104.88
+    }
+   ]
+  },
+  "c93": {
+   "onsets": 16,
+   "near_top": 1,
+   "near_bottom": 4,
+   "far": 11,
+   "events": [
+    {
+     "date": "2015-01-30",
+     "close": 228.96,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 16,
+     "price_vs_extreme_pct": 33.57,
+     "after_90d_pct": 3.16,
+     "after_365d_pct": 64.06
+    },
+    {
+     "date": "2015-05-21",
+     "close": 235.0,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 127,
+     "price_vs_extreme_pct": 37.1,
+     "after_90d_pct": -3.44,
+     "after_365d_pct": 88.39
+    },
+    {
+     "date": "2015-06-17",
+     "close": 247.76,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-14",
+     "days": 154,
+     "price_vs_extreme_pct": 44.54,
+     "after_90d_pct": -7.16,
+     "after_365d_pct": 209.42
+    },
+    {
+     "date": "2016-09-07",
+     "close": 615.16,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -465,
+     "price_vs_extreme_pct": -96.79,
+     "after_90d_pct": 23.38,
+     "after_365d_pct": 650.21
+    },
+    {
+     "date": "2017-09-08",
+     "close": 4312.0,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -99,
+     "price_vs_extreme_pct": -77.53,
+     "after_90d_pct": 284.97,
+     "after_365d_pct": 43.28
+    },
+    {
+     "date": "2019-01-08",
+     "close": 3994.9,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": 24,
+     "price_vs_extreme_pct": 25.64,
+     "after_90d_pct": 32.37,
+     "after_365d_pct": 101.37
+    },
+    {
+     "date": "2019-12-27",
+     "close": 7246.0,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": -76,
+     "price_vs_extreme_pct": 49.66,
+     "after_90d_pct": -6.7,
+     "after_365d_pct": 265.25
+    },
+    {
+     "date": "2020-04-19",
+     "close": 7126.4,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 38,
+     "price_vs_extreme_pct": 47.19,
+     "after_90d_pct": 28.78,
+     "after_365d_pct": 681.52
+    },
+    {
+     "date": "2020-07-12",
+     "close": 9306.17,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-12",
+     "days": 122,
+     "price_vs_extreme_pct": 92.21,
+     "after_90d_pct": 21.44,
+     "after_365d_pct": 255.73
+    },
+    {
+     "date": "2020-11-29",
+     "close": 18192.03,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": -135,
+     "price_vs_extreme_pct": -71.38,
+     "after_90d_pct": 153.46,
+     "after_365d_pct": 217.97
+    },
+    {
+     "date": "2021-05-11",
+     "close": 56763.7,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days": 28,
+     "price_vs_extreme_pct": -10.7,
+     "after_90d_pct": -18.45,
+     "after_365d_pct": -48.91
+    },
+    {
+     "date": "2021-08-07",
+     "close": 44612.94,
+     "nearest": "bottom",
+     "nearest_date": "2021-07-20",
+     "days": 18,
+     "price_vs_extreme_pct": 49.78,
+     "after_90d_pct": 36.8,
+     "after_365d_pct": -48.02
+    },
+    {
+     "date": "2022-08-15",
+     "close": 24110.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -98,
+     "price_vs_extreme_pct": 52.92,
+     "after_90d_pct": -32.35,
+     "after_365d_pct": 21.0
+    },
+    {
+     "date": "2022-08-22",
+     "close": 21411.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -91,
+     "price_vs_extreme_pct": 35.8,
+     "after_90d_pct": -24.08,
+     "after_365d_pct": 21.63
+    },
+    {
+     "date": "2023-01-10",
+     "close": 17446.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 50,
+     "price_vs_extreme_pct": 10.66,
+     "after_90d_pct": 69.96,
+     "after_365d_pct": 167.57
+    },
+    {
+     "date": "2023-07-12",
+     "close": 30382.0,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": 233,
+     "price_vs_extreme_pct": 92.71,
+     "after_90d_pct": -9.83,
+     "after_365d_pct": 88.76
+    }
+   ]
+  },
+  "c94": {
+   "onsets": 1,
+   "near_top": 0,
+   "near_bottom": 0,
+   "far": 1,
+   "events": [
+    {
+     "date": "2013-02-06",
+     "close": 20.91,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -62,
+     "price_vs_extreme_pct": -90.87,
+     "after_90d_pct": 426.06,
+     "after_365d_pct": 3549.26
+    }
+   ]
+  },
+  "c106": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 1,
+   "far": 2,
+   "events": [
+    {
+     "date": "2018-12-14",
+     "close": 3195.75,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -1,
+     "price_vs_extreme_pct": 0.51,
+     "after_90d_pct": 20.62,
+     "after_365d_pct": 120.89
+    },
+    {
+     "date": "2022-06-18",
+     "close": 18956.8,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -156,
+     "price_vs_extreme_pct": 20.24,
+     "after_90d_pct": 4.46,
+     "after_365d_pct": 38.95
+    },
+    {
+     "date": "2022-06-22",
+     "close": 19963.68,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -152,
+     "price_vs_extreme_pct": 26.62,
+     "after_90d_pct": -5.44,
+     "after_365d_pct": 49.72
+    }
+   ]
+  },
+  "c107": {
+   "onsets": 9,
+   "near_top": 8,
+   "near_bottom": 1,
+   "far": 0,
+   "events": [
+    {
+     "date": "2013-03-20",
+     "close": 64.2,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -20,
+     "price_vs_extreme_pct": -71.97,
+     "after_90d_pct": 62.77,
+     "after_365d_pct": 812.15
+    },
+    {
+     "date": "2013-03-24",
+     "close": 70.22,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": -16,
+     "price_vs_extreme_pct": -69.34,
+     "after_90d_pct": 42.41,
+     "after_365d_pct": 733.07
+    },
+    {
+     "date": "2013-04-12",
+     "close": 109.9,
+     "nearest": "top",
+     "nearest_date": "2013-04-09",
+     "days": 3,
+     "price_vs_extreme_pct": -52.01,
+     "after_90d_pct": -20.72,
+     "after_365d_pct": 285.28
+    },
+    {
+     "date": "2013-04-19",
+     "close": 117.71,
+     "nearest": "bottom",
+     "nearest_date": "2013-04-16",
+     "days": 3,
+     "price_vs_extreme_pct": 72.87,
+     "after_90d_pct": -27.55,
+     "after_365d_pct": 328.0
+    },
+    {
+     "date": "2013-04-28",
+     "close": 135.28,
+     "nearest": "top",
+     "nearest_date": "2013-04-24",
+     "days": 4,
+     "price_vs_extreme_pct": -9.21,
+     "after_90d_pct": -34.83,
+     "after_365d_pct": 227.4
+    },
+    {
+     "date": "2013-11-17",
+     "close": 477.38,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": -12,
+     "price_vs_extreme_pct": -57.83,
+     "after_90d_pct": 36.96,
+     "after_365d_pct": -18.79
+    },
+    {
+     "date": "2013-12-08",
+     "close": 784.9,
+     "nearest": "top",
+     "nearest_date": "2013-11-29",
+     "days": 9,
+     "price_vs_extreme_pct": -30.66,
+     "after_90d_pct": -21.0,
+     "after_365d_pct": -53.97
+    },
+    {
+     "date": "2017-12-07",
+     "close": 16599.99,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": -9,
+     "price_vs_extreme_pct": -13.49,
+     "after_90d_pct": -40.28,
+     "after_365d_pct": -79.63
+    },
+    {
+     "date": "2017-12-16",
+     "close": 19187.78,
+     "nearest": "top",
+     "nearest_date": "2017-12-16",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0,
+     "after_90d_pct": -56.96,
+     "after_365d_pct": -83.36
+    }
+   ]
+  },
+  "c112": {
+   "onsets": 3,
+   "near_top": 0,
+   "near_bottom": 1,
+   "far": 2,
+   "events": [
+    {
+     "date": "2018-12-14",
+     "close": 3195.75,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-15",
+     "days": -1,
+     "price_vs_extreme_pct": 0.51,
+     "after_90d_pct": 20.62,
+     "after_365d_pct": 120.89
+    },
+    {
+     "date": "2022-06-18",
+     "close": 18956.8,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -156,
+     "price_vs_extreme_pct": 20.24,
+     "after_90d_pct": 4.46,
+     "after_365d_pct": 38.95
+    },
+    {
+     "date": "2022-06-22",
+     "close": 19963.68,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-21",
+     "days": -152,
+     "price_vs_extreme_pct": 26.62,
+     "after_90d_pct": -5.44,
+     "after_365d_pct": 49.72
+    }
+   ]
+  }
+ },
+ "closed_marks_not_rare": {
+  "c54": 58,
+  "c55": 61,
+  "c56": 58,
+  "c57": 61,
+  "c85": 51,
+  "c105": 508
+ },
+ "closed_coverage": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "marks": []
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-20",
+   "marks": []
+  },
+  {
+   "type": "top",
+   "date": "2013-04-09",
+   "marks": [
+    {
+     "col": "c60",
+     "days": -2,
+     "price_vs_extreme_pct": -27.96
+    },
+    {
+     "col": "c107",
+     "days": 3,
+     "price_vs_extreme_pct": -52.01
+    },
+    {
+     "col": "c46",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08
+    },
+    {
+     "col": "c50",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08
+    },
+    {
+     "col": "c61",
+     "days": -4,
+     "price_vs_extreme_pct": -38.08
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-16",
+   "marks": [
+    {
+     "col": "c107",
+     "days": 3,
+     "price_vs_extreme_pct": 72.87
+    },
+    {
+     "col": "c60",
+     "days": -9,
+     "price_vs_extreme_pct": 142.28
+    },
+    {
+     "col": "c46",
+     "days": -11,
+     "price_vs_extreme_pct": 108.25
+    },
+    {
+     "col": "c50",
+     "days": -11,
+     "price_vs_extreme_pct": 108.25
+    },
+    {
+     "col": "c61",
+     "days": -11,
+     "price_vs_extreme_pct": 108.25
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2013-04-24",
+   "marks": [
+    {
+     "col": "c107",
+     "days": 4,
+     "price_vs_extreme_pct": -9.21
+    },
+    {
+     "col": "c60",
+     "days": -17,
+     "price_vs_extreme_pct": 10.72
+    },
+    {
+     "col": "c46",
+     "days": -19,
+     "price_vs_extreme_pct": -4.83
+    },
+    {
+     "col": "c50",
+     "days": -19,
+     "price_vs_extreme_pct": -4.83
+    },
+    {
+     "col": "c61",
+     "days": -19,
+     "price_vs_extreme_pct": -4.83
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-06",
+   "marks": [
+    {
+     "col": "c59",
+     "days": -2,
+     "price_vs_extreme_pct": 19.69
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2013-11-29",
+   "marks": [
+    {
+     "col": "c76",
+     "days": 1,
+     "price_vs_extreme_pct": -1.08
+    },
+    {
+     "col": "c46",
+     "days": 6,
+     "price_vs_extreme_pct": -8.51
+    },
+    {
+     "col": "c50",
+     "days": 6,
+     "price_vs_extreme_pct": -8.51
+    },
+    {
+     "col": "c107",
+     "days": 9,
+     "price_vs_extreme_pct": -30.66
+    },
+    {
+     "col": "c60",
+     "days": -13,
+     "price_vs_extreme_pct": -61.61
+    },
+    {
+     "col": "c61",
+     "days": -20,
+     "price_vs_extreme_pct": -69.86
+    },
+    {
+     "col": "c75",
+     "days": -43,
+     "price_vs_extreme_pct": -87.28
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-14",
+   "marks": [
+    {
+     "col": "c47",
+     "days": 2,
+     "price_vs_extreme_pct": 21.36
+    },
+    {
+     "col": "c53",
+     "days": 2,
+     "price_vs_extreme_pct": 21.36
+    },
+    {
+     "col": "c93",
+     "days": 16,
+     "price_vs_extreme_pct": 33.57
+    },
+    {
+     "col": "c52",
+     "days": 19,
+     "price_vs_extreme_pct": 39.12
+    },
+    {
+     "col": "c91",
+     "days": -27,
+     "price_vs_extreme_pct": 82.41
+    },
+    {
+     "col": "c51",
+     "days": 34,
+     "price_vs_extreme_pct": 42.76
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2017-12-16",
+   "marks": [
+    {
+     "col": "c46",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0
+    },
+    {
+     "col": "c50",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0
+    },
+    {
+     "col": "c107",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0
+    },
+    {
+     "col": "c76",
+     "days": 1,
+     "price_vs_extreme_pct": -1.22
+    },
+    {
+     "col": "c61",
+     "days": -9,
+     "price_vs_extreme_pct": -13.49
+    },
+    {
+     "col": "c60",
+     "days": -10,
+     "price_vs_extreme_pct": -29.0
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-15",
+   "marks": [
+    {
+     "col": "c47",
+     "days": 1,
+     "price_vs_extreme_pct": 0.45
+    },
+    {
+     "col": "c53",
+     "days": 1,
+     "price_vs_extreme_pct": 0.45
+    },
+    {
+     "col": "c106",
+     "days": -1,
+     "price_vs_extreme_pct": 0.51
+    },
+    {
+     "col": "c112",
+     "days": -1,
+     "price_vs_extreme_pct": 0.51
+    },
+    {
+     "col": "c86",
+     "days": 2,
+     "price_vs_extreme_pct": 9.98
+    },
+    {
+     "col": "c87",
+     "days": 3,
+     "price_vs_extreme_pct": 15.34
+    },
+    {
+     "col": "c84",
+     "days": -5,
+     "price_vs_extreme_pct": 7.19
+    },
+    {
+     "col": "c59",
+     "days": -20,
+     "price_vs_extreme_pct": 23.88
+    },
+    {
+     "col": "c52",
+     "days": 23,
+     "price_vs_extreme_pct": 25.98
+    },
+    {
+     "col": "c93",
+     "days": 24,
+     "price_vs_extreme_pct": 25.64
+    },
+    {
+     "col": "c89",
+     "days": -35,
+     "price_vs_extreme_pct": 99.69
+    },
+    {
+     "col": "c51",
+     "days": 42,
+     "price_vs_extreme_pct": 11.83
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2019-06-26",
+   "marks": [
+    {
+     "col": "c61",
+     "days": 0,
+     "price_vs_extreme_pct": 0.0
+    },
+    {
+     "col": "c89",
+     "days": -1,
+     "price_vs_extreme_pct": -9.05
+    },
+    {
+     "col": "c60",
+     "days": -2,
+     "price_vs_extreme_pct": -14.63
+    },
+    {
+     "col": "c87",
+     "days": -33,
+     "price_vs_extreme_pct": -38.09
+    },
+    {
+     "col": "c86",
+     "days": -38,
+     "price_vs_extreme_pct": -36.54
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-12",
+   "marks": [
+    {
+     "col": "c59",
+     "days": -1,
+     "price_vs_extreme_pct": 63.88
+    },
+    {
+     "col": "c84",
+     "days": 4,
+     "price_vs_extreme_pct": 3.96
+    },
+    {
+     "col": "c91",
+     "days": 7,
+     "price_vs_extreme_pct": 27.67
+    },
+    {
+     "col": "c86",
+     "days": 10,
+     "price_vs_extreme_pct": 20.06
+    },
+    {
+     "col": "c88",
+     "days": -10,
+     "price_vs_extreme_pct": 84.18
+    },
+    {
+     "col": "c87",
+     "days": 15,
+     "price_vs_extreme_pct": 31.69
+    },
+    {
+     "col": "c89",
+     "days": -22,
+     "price_vs_extreme_pct": 98.19
+    },
+    {
+     "col": "c93",
+     "days": 38,
+     "price_vs_extreme_pct": 47.19
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "marks": [
+    {
+     "col": "c46",
+     "days": -1,
+     "price_vs_extreme_pct": -5.87
+    },
+    {
+     "col": "c50",
+     "days": -1,
+     "price_vs_extreme_pct": -5.87
+    },
+    {
+     "col": "c88",
+     "days": 2,
+     "price_vs_extreme_pct": -0.51
+    },
+    {
+     "col": "c89",
+     "days": -6,
+     "price_vs_extreme_pct": -12.01
+    },
+    {
+     "col": "c91",
+     "days": 8,
+     "price_vs_extreme_pct": -15.35
+    },
+    {
+     "col": "c93",
+     "days": 28,
+     "price_vs_extreme_pct": -10.7
+    },
+    {
+     "col": "c59",
+     "days": 30,
+     "price_vs_extreme_pct": -21.82
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-20",
+   "marks": [
+    {
+     "col": "c87",
+     "days": 3,
+     "price_vs_extreme_pct": 13.09
+    },
+    {
+     "col": "c84",
+     "days": 6,
+     "price_vs_extreme_pct": 25.19
+    },
+    {
+     "col": "c61",
+     "days": 8,
+     "price_vs_extreme_pct": 34.41
+    },
+    {
+     "col": "c86",
+     "days": 14,
+     "price_vs_extreme_pct": 28.17
+    },
+    {
+     "col": "c93",
+     "days": 18,
+     "price_vs_extreme_pct": 49.78
+    },
+    {
+     "col": "c59",
+     "days": -28,
+     "price_vs_extreme_pct": 9.26
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2021-11-08",
+   "marks": [
+    {
+     "col": "c87",
+     "days": -25,
+     "price_vs_extreme_pct": -15.08
+    },
+    {
+     "col": "c86",
+     "days": -31,
+     "price_vs_extreme_pct": -20.13
+    },
+    {
+     "col": "c84",
+     "days": -39,
+     "price_vs_extreme_pct": -35.12
+    }
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-21",
+   "marks": [
+    {
+     "col": "c91",
+     "days": 4,
+     "price_vs_extreme_pct": 4.71
+    },
+    {
+     "col": "c51",
+     "days": -44,
+     "price_vs_extreme_pct": 23.18
+    }
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2025-10-06",
+   "marks": [
+    {
+     "col": "c59",
+     "days": 43,
+     "price_vs_extreme_pct": -25.51
+    }
+   ]
+  }
+ ],
+ "closed_lines": {
+  "c9": [
+   null,
+   0.98,
+   25.63,
+   6.91,
+   13.43,
+   3.11,
+   18.76,
+   0.71,
+   11.89,
+   0.83,
+   4.77,
+   1.21,
+   6.04,
+   2.02,
+   3.33,
+   1.04,
+   2.66
+  ],
+  "c13": [
+   null,
+   0.16,
+   0.83,
+   0.16,
+   0.55,
+   0.22,
+   0.7,
+   0.18,
+   0.47,
+   0.29,
+   0.48,
+   0.18,
+   0.37,
+   0.3,
+   0.36,
+   0.31,
+   0.38
+  ],
+  "c108": [
+   null,
+   null,
+   12.91,
+   3.1,
+   5.6,
+   1.11,
+   12.75,
+   0.92,
+   5.49,
+   0.99,
+   3.33,
+   1.09,
+   2.41,
+   1.17,
+   2.69,
+   1.55,
+   2.14
+  ],
+  "c110": [
+   null,
+   null,
+   16.42,
+   3.94,
+   7.13,
+   1.41,
+   16.21,
+   1.17,
+   6.98,
+   1.26,
+   4.24,
+   1.39,
+   3.06,
+   1.49,
+   3.42,
+   1.97,
+   2.72
+  ],
+  "c117": [
+   null,
+   0.23,
+   1.42,
+   0.37,
+   0.74,
+   0.36,
+   1.39,
+   0.32,
+   0.98,
+   0.39,
+   0.76,
+   0.29,
+   0.6,
+   0.46,
+   0.61,
+   0.46,
+   0.58
+  ],
+  "c118": [
+   null,
+   0.29,
+   1.8,
+   0.46,
+   0.94,
+   0.45,
+   1.75,
+   0.4,
+   1.23,
+   0.5,
+   0.96,
+   0.37,
+   0.76,
+   0.58,
+   0.78,
+   0.58,
+   0.73
+  ],
+  "c119": [
+   null,
+   null,
+   8.16,
+   1.93,
+   3.63,
+   1.22,
+   6.94,
+   1.03,
+   4.83,
+   1.3,
+   3.6,
+   1.15,
+   2.83,
+   1.45,
+   2.6,
+   1.67,
+   2.16
+  ],
+  "c120": [
+   null,
+   null,
+   6.09,
+   1.44,
+   2.71,
+   0.91,
+   5.18,
+   0.77,
+   3.61,
+   0.97,
+   2.68,
+   0.86,
+   2.11,
+   1.09,
+   1.94,
+   1.24,
+   1.61
+  ],
+  "c121": [
+   null,
+   null,
+   6.83,
+   1.62,
+   3.04,
+   1.02,
+   5.81,
+   0.87,
+   4.05,
+   1.09,
+   3.01,
+   0.96,
+   2.37,
+   1.22,
+   2.18,
+   1.4,
+   1.81
+  ],
+  "c122": [
+   null,
+   0.64,
+   14.26,
+   3.8,
+   7.29,
+   1.82,
+   11.07,
+   0.65,
+   7.04,
+   0.79,
+   3.45,
+   0.96,
+   3.67,
+   1.45,
+   2.65,
+   0.9,
+   2.06
+  ],
+  "c123": [
+   null,
+   0.77,
+   17.16,
+   4.57,
+   8.77,
+   2.19,
+   13.32,
+   0.81,
+   8.49,
+   0.98,
+   4.25,
+   1.18,
+   4.44,
+   1.76,
+   3.23,
+   1.12,
+   2.53
+  ],
+  "c124": [
+   null,
+   0.73,
+   16.19,
+   4.31,
+   8.27,
+   2.07,
+   12.56,
+   0.76,
+   8.01,
+   0.92,
+   4.01,
+   1.11,
+   4.19,
+   1.66,
+   3.05,
+   1.05,
+   2.38
+  ],
+  "c125": [
+   null,
+   null,
+   6.48,
+   1.66,
+   3.14,
+   0.66,
+   5.34,
+   0.46,
+   2.97,
+   0.56,
+   2.6,
+   0.51,
+   1.46,
+   0.56,
+   1.24,
+   1.05,
+   1.06
+  ]
+ },
+ "open_episodes": {
+  "mayer_ge_2_4": [
+   {
+    "from": "2013-03-04",
+    "to": "2013-05-29",
+    "calendar_days": 87,
+    "close_at_start": 36.52,
+    "nearest": "2013-04-09",
+    "start_days_from_extreme": -36,
+    "start_price_vs_extreme_pct": -84.05,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2013-11-07",
+    "to": "2014-01-15",
+    "calendar_days": 70,
+    "close_at_start": 291.0,
+    "nearest": "2013-11-29",
+    "start_days_from_extreme": -22,
+    "start_price_vs_extreme_pct": -74.29,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2017-06-06",
+    "to": "2017-06-06",
+    "calendar_days": 1,
+    "close_at_start": 2880.74,
+    "nearest": "2017-12-16",
+    "start_days_from_extreme": -193,
+    "start_price_vs_extreme_pct": -84.99,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2017-11-27",
+    "to": "2018-01-07",
+    "calendar_days": 42,
+    "close_at_start": 9708.07,
+    "nearest": "2017-12-16",
+    "start_days_from_extreme": -19,
+    "start_price_vs_extreme_pct": -49.4,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2019-06-26",
+    "to": "2019-06-26",
+    "calendar_days": 1,
+    "close_at_start": 12920.54,
+    "nearest": "2019-06-26",
+    "start_days_from_extreme": 0,
+    "start_price_vs_extreme_pct": 0.0,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2021-01-03",
+    "to": "2021-03-13",
+    "calendar_days": 70,
+    "close_at_start": 33097.83,
+    "nearest": "2021-04-13",
+    "start_days_from_extreme": -100,
+    "start_price_vs_extreme_pct": -47.93,
+    "extreme_inside_episode": false
+   }
+  ],
+  "pi_top_crossed": [
+   {
+    "from": "2013-04-05",
+    "to": "2013-08-06",
+    "calendar_days": 124,
+    "close_at_start": 141.8,
+    "nearest": "2013-04-09",
+    "start_days_from_extreme": -4,
+    "start_price_vs_extreme_pct": -38.08,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2013-12-05",
+    "to": "2014-03-26",
+    "calendar_days": 112,
+    "close_at_start": 1035.67,
+    "nearest": "2013-11-29",
+    "start_days_from_extreme": 6,
+    "start_price_vs_extreme_pct": -8.51,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2017-12-16",
+    "to": "2018-03-03",
+    "calendar_days": 78,
+    "close_at_start": 19187.78,
+    "nearest": "2017-12-16",
+    "start_days_from_extreme": 0,
+    "start_price_vs_extreme_pct": 0.0,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2021-04-12",
+    "to": "2021-04-22",
+    "calendar_days": 11,
+    "close_at_start": 59831.66,
+    "nearest": "2021-04-13",
+    "start_days_from_extreme": -1,
+    "start_price_vs_extreme_pct": -5.87,
+    "extreme_inside_episode": true
+   }
+  ],
+  "to_2y_ge_5": [
+   {
+    "from": "2013-10-23",
+    "to": "2014-02-07",
+    "calendar_days": 108,
+    "close_at_start": 203.96,
+    "nearest": "2013-11-29",
+    "start_days_from_extreme": -37,
+    "start_price_vs_extreme_pct": -81.98,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2017-09-01",
+    "to": "2017-09-01",
+    "calendar_days": 1,
+    "close_at_start": 4921.7,
+    "nearest": "2017-12-16",
+    "start_days_from_extreme": -106,
+    "start_price_vs_extreme_pct": -74.35,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2017-11-02",
+    "to": "2018-01-15",
+    "calendar_days": 75,
+    "close_at_start": 7030.0,
+    "nearest": "2017-12-16",
+    "start_days_from_extreme": -44,
+    "start_price_vs_extreme_pct": -63.36,
+    "extreme_inside_episode": true
+   }
+  ],
+  "below_2y": [
+   {
+    "from": "2014-11-01",
+    "to": "2014-11-03",
+    "calendar_days": 3,
+    "close_at_start": 324.7,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": -74,
+    "start_price_vs_extreme_pct": 89.43,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2014-12-10",
+    "to": "2015-12-07",
+    "calendar_days": 363,
+    "close_at_start": 345.21,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": -35,
+    "start_price_vs_extreme_pct": 101.39,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2016-01-15",
+    "to": "2016-02-09",
+    "calendar_days": 26,
+    "close_at_start": 360.0,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": 366,
+    "start_price_vs_extreme_pct": 110.02,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2018-11-16",
+    "to": "2019-05-09",
+    "calendar_days": 175,
+    "close_at_start": 5508.71,
+    "nearest": "2018-12-15",
+    "start_days_from_extreme": -29,
+    "start_price_vs_extreme_pct": 73.25,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2019-10-23",
+    "to": "2020-01-05",
+    "calendar_days": 75,
+    "close_at_start": 7470.77,
+    "nearest": "2020-03-12",
+    "start_days_from_extreme": -141,
+    "start_price_vs_extreme_pct": 54.3,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2020-03-12",
+    "to": "2020-04-22",
+    "calendar_days": 42,
+    "close_at_start": 4841.67,
+    "nearest": "2020-03-12",
+    "start_days_from_extreme": 0,
+    "start_price_vs_extreme_pct": 0.0,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2022-05-08",
+    "to": "2023-10-22",
+    "calendar_days": 533,
+    "close_at_start": 34025.5,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": -197,
+    "start_price_vs_extreme_pct": 115.82,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2026-01-29",
+    "to": "2026-11-25",
+    "calendar_days": 301,
+    "close_at_start": 84530.0,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1165,
+    "start_price_vs_extreme_pct": 436.15,
+    "extreme_inside_episode": false
+   }
+  ],
+  "below_200w": [
+   {
+    "from": "2015-08-18",
+    "to": "2015-09-27",
+    "calendar_days": 41,
+    "close_at_start": 224.8,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": 216,
+    "start_price_vs_extreme_pct": 31.15,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2020-03-12",
+    "to": "2020-03-18",
+    "calendar_days": 7,
+    "close_at_start": 4841.67,
+    "nearest": "2020-03-12",
+    "start_days_from_extreme": 0,
+    "start_price_vs_extreme_pct": 0.0,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2022-06-14",
+    "to": "2023-03-16",
+    "calendar_days": 276,
+    "close_at_start": 22097.3,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": -160,
+    "start_price_vs_extreme_pct": 40.16,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2023-06-05",
+    "to": "2023-06-18",
+    "calendar_days": 14,
+    "close_at_start": 25739.0,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 196,
+    "start_price_vs_extreme_pct": 63.26,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2023-08-17",
+    "to": "2023-10-15",
+    "calendar_days": 60,
+    "close_at_start": 26642.0,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 269,
+    "start_price_vs_extreme_pct": 68.98,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2026-06-05",
+    "to": "2026-08-16",
+    "calendar_days": 73,
+    "close_at_start": 61042.14,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1292,
+    "start_price_vs_extreme_pct": 287.18,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2026-11-14",
+    "to": "2026-11-25",
+    "calendar_days": 12,
+    "close_at_start": 64113.69,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1454,
+    "start_price_vs_extreme_pct": 306.66,
+    "extreme_inside_episode": false
+   }
+  ],
+  "mayer_lt_0_8": [
+   {
+    "from": "2014-04-02",
+    "to": "2014-05-21",
+    "calendar_days": 50,
+    "close_at_start": 439.0,
+    "nearest": "2013-07-06",
+    "start_days_from_extreme": 270,
+    "start_price_vs_extreme_pct": 561.74,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2014-09-18",
+    "to": "2015-05-06",
+    "calendar_days": 231,
+    "close_at_start": 425.0,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": -118,
+    "start_price_vs_extreme_pct": 147.94,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2018-03-29",
+    "to": "2018-04-11",
+    "calendar_days": 14,
+    "close_at_start": 7088.38,
+    "nearest": "2018-12-15",
+    "start_days_from_extreme": -261,
+    "start_price_vs_extreme_pct": 122.94,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2018-05-17",
+    "to": "2018-09-08",
+    "calendar_days": 115,
+    "close_at_start": 8067.03,
+    "nearest": "2018-12-15",
+    "start_days_from_extreme": -212,
+    "start_price_vs_extreme_pct": 153.72,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2018-11-16",
+    "to": "2019-03-14",
+    "calendar_days": 119,
+    "close_at_start": 5508.71,
+    "nearest": "2018-12-15",
+    "start_days_from_extreme": -29,
+    "start_price_vs_extreme_pct": 73.25,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2019-11-22",
+    "to": "2020-01-05",
+    "calendar_days": 45,
+    "close_at_start": 7285.85,
+    "nearest": "2020-03-12",
+    "start_days_from_extreme": -111,
+    "start_price_vs_extreme_pct": 50.48,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2020-03-12",
+    "to": "2020-03-31",
+    "calendar_days": 20,
+    "close_at_start": 4841.67,
+    "nearest": "2020-03-12",
+    "start_days_from_extreme": 0,
+    "start_price_vs_extreme_pct": 0.0,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2021-06-08",
+    "to": "2021-07-25",
+    "calendar_days": 48,
+    "close_at_start": 33411.69,
+    "nearest": "2021-07-20",
+    "start_days_from_extreme": -42,
+    "start_price_vs_extreme_pct": 12.17,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2022-01-21",
+    "to": "2022-03-13",
+    "calendar_days": 52,
+    "close_at_start": 36495.46,
+    "nearest": "2021-07-20",
+    "start_days_from_extreme": 185,
+    "start_price_vs_extreme_pct": 22.52,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2022-04-26",
+    "to": "2022-12-07",
+    "calendar_days": 226,
+    "close_at_start": 38137.67,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": -209,
+    "start_price_vs_extreme_pct": 141.9,
+    "extreme_inside_episode": true
+   },
+   {
+    "from": "2025-11-20",
+    "to": "2025-12-18",
+    "calendar_days": 29,
+    "close_at_start": 86527.0,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1095,
+    "start_price_vs_extreme_pct": 448.82,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2026-01-31",
+    "to": "2026-04-06",
+    "calendar_days": 66,
+    "close_at_start": 78635.0,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1167,
+    "start_price_vs_extreme_pct": 398.76,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2026-06-05",
+    "to": "2026-07-01",
+    "calendar_days": 27,
+    "close_at_start": 61042.14,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": 1292,
+    "start_price_vs_extreme_pct": 287.18,
+    "extreme_inside_episode": false
+   }
+  ],
+  "pi_bottom_crossed": [
+   {
+    "from": "2015-01-16",
+    "to": "2015-10-01",
+    "calendar_days": 259,
+    "close_at_start": 208.03,
+    "nearest": "2015-01-14",
+    "start_days_from_extreme": 2,
+    "start_price_vs_extreme_pct": 21.36,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2018-12-16",
+    "to": "2019-05-09",
+    "calendar_days": 145,
+    "close_at_start": 3193.78,
+    "nearest": "2018-12-15",
+    "start_days_from_extreme": 1,
+    "start_price_vs_extreme_pct": 0.45,
+    "extreme_inside_episode": false
+   },
+   {
+    "from": "2022-07-13",
+    "to": "2023-03-15",
+    "calendar_days": 246,
+    "close_at_start": 20232.35,
+    "nearest": "2022-11-21",
+    "start_days_from_extreme": -131,
+    "start_price_vs_extreme_pct": 28.33,
+    "extreme_inside_episode": true
+   }
+  ]
+ },
+ "open_coverage": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": false
+    },
+    "pi_top_crossed": {
+     "has_value": false
+    },
+    "to_2y_ge_5": {
+     "has_value": false
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-20",
+   "conditions": {
+    "below_2y": {
+     "has_value": false
+    },
+    "below_200w": {
+     "has_value": false
+    },
+    "mayer_lt_0_8": {
+     "has_value": false
+    },
+    "pi_bottom_crossed": {
+     "has_value": false
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-04-09",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-03-04",
+     "first_true_days_from_extreme": -36,
+     "first_true_price_vs_extreme_pct": -84.05
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-04-05",
+     "first_true_days_from_extreme": -4,
+     "first_true_price_vs_extreme_pct": -38.08
+    },
+    "to_2y_ge_5": {
+     "has_value": false
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-16",
+   "conditions": {
+    "below_2y": {
+     "has_value": false
+    },
+    "below_200w": {
+     "has_value": false
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-04-24",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-03-10",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": -69.6
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-04-05",
+     "first_true_days_from_extreme": -19,
+     "first_true_price_vs_extreme_pct": -4.83
+    },
+    "to_2y_ge_5": {
+     "has_value": false
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-06",
+   "conditions": {
+    "below_2y": {
+     "has_value": false
+    },
+    "below_200w": {
+     "has_value": false
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-11-29",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-11-07",
+     "first_true_days_from_extreme": -22,
+     "first_true_price_vs_extreme_pct": -74.29
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-12-05",
+     "first_true_days_from_extreme": 6,
+     "first_true_price_vs_extreme_pct": -8.51
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2013-10-23",
+     "first_true_days_from_extreme": -37,
+     "first_true_price_vs_extreme_pct": -81.98
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-14",
+   "conditions": {
+    "below_2y": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2014-12-10",
+     "first_true_days_from_extreme": -35,
+     "first_true_price_vs_extreme_pct": 101.39
+    },
+    "below_200w": {
+     "has_value": false
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2014-11-30",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": 119.95
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": true,
+     "first_true_day_in_window": "2015-01-16",
+     "first_true_days_from_extreme": 2,
+     "first_true_price_vs_extreme_pct": 21.36
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2017-12-16",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2017-11-27",
+     "first_true_days_from_extreme": -19,
+     "first_true_price_vs_extreme_pct": -49.4
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2017-12-16",
+     "first_true_days_from_extreme": 0,
+     "first_true_price_vs_extreme_pct": 0.0
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2017-11-02",
+     "first_true_days_from_extreme": -44,
+     "first_true_price_vs_extreme_pct": -63.36
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-15",
+   "conditions": {
+    "below_2y": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2018-11-16",
+     "first_true_days_from_extreme": -29,
+     "first_true_price_vs_extreme_pct": 73.25
+    },
+    "below_200w": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2018-11-16",
+     "first_true_days_from_extreme": -29,
+     "first_true_price_vs_extreme_pct": 73.25
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": true,
+     "first_true_day_in_window": "2018-12-16",
+     "first_true_days_from_extreme": 1,
+     "first_true_price_vs_extreme_pct": 0.45
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2019-06-26",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2019-06-26",
+     "first_true_days_from_extreme": 0,
+     "first_true_price_vs_extreme_pct": 0.0
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-12",
+   "conditions": {
+    "below_2y": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2020-03-12",
+     "first_true_days_from_extreme": 0,
+     "first_true_price_vs_extreme_pct": 0.0
+    },
+    "below_200w": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2020-03-12",
+     "first_true_days_from_extreme": 0,
+     "first_true_price_vs_extreme_pct": 0.0
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2020-03-12",
+     "first_true_days_from_extreme": 0,
+     "first_true_price_vs_extreme_pct": 0.0
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": true,
+     "first_true_day_in_window": "2021-03-13",
+     "first_true_days_from_extreme": -31,
+     "first_true_price_vs_extreme_pct": -3.77
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2021-04-12",
+     "first_true_days_from_extreme": -1,
+     "first_true_price_vs_extreme_pct": -5.87
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-20",
+   "conditions": {
+    "below_2y": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "below_200w": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2021-06-08",
+     "first_true_days_from_extreme": -42,
+     "first_true_price_vs_extreme_pct": 12.17
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-11-08",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-21",
+   "conditions": {
+    "below_2y": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2022-10-07",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": 23.89
+    },
+    "below_200w": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2022-10-07",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": 23.89
+    },
+    "mayer_lt_0_8": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2022-10-07",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": 23.89
+    },
+    "pi_bottom_crossed": {
+     "has_value": true,
+     "on_the_day": true,
+     "within_45d": true,
+     "first_true_day_in_window": "2022-10-07",
+     "first_true_days_from_extreme": -45,
+     "first_true_price_vs_extreme_pct": 23.89
+    }
+   }
+  },
+  {
+   "type": "top",
+   "date": "2025-10-06",
+   "conditions": {
+    "mayer_ge_2_4": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "pi_top_crossed": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    },
+    "to_2y_ge_5": {
+     "has_value": true,
+     "on_the_day": false,
+     "within_45d": false,
+     "first_true_day_in_window": null,
+     "first_true_days_from_extreme": null,
+     "first_true_price_vs_extreme_pct": null
+    }
+   }
+  }
+ ],
+ "runup": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "mayer": null,
+   "pi_ratio": null,
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": null
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-20",
+   "mayer": null,
+   "pi_ratio": null,
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": null
+  },
+  {
+   "type": "top",
+   "date": "2013-04-09",
+   "mayer": {
+    "value": 8.23,
+    "date": "2013-04-09",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 8.23
+   },
+   "pi_ratio": {
+    "value": 1.05,
+    "date": "2013-04-09",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.05
+   },
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 3.86,
+    "date": "2013-04-09",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.86
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-16",
+   "mayer": {
+    "value": 2.21,
+    "date": "2013-04-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 2.21
+   },
+   "pi_ratio": {
+    "value": 1.05,
+    "date": "2013-04-09",
+    "days_before_extreme": 7,
+    "price_vs_extreme_pct": 236.32,
+    "reading_on_extreme_day": 1.09
+   },
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 3.86,
+    "date": "2013-04-09",
+    "days_before_extreme": 7,
+    "price_vs_extreme_pct": 236.32,
+    "reading_on_extreme_day": 3.91
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-04-24",
+   "mayer": {
+    "value": 4.24,
+    "date": "2013-04-24",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 4.24
+   },
+   "pi_ratio": {
+    "value": 1.13,
+    "date": "2013-04-24",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.13
+   },
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 4.02,
+    "date": "2013-04-24",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 4.02
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-06",
+   "mayer": {
+    "value": 0.93,
+    "date": "2013-07-06",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.93
+   },
+   "pi_ratio": {
+    "value": 1.13,
+    "date": "2013-04-24",
+    "days_before_extreme": 73,
+    "price_vs_extreme_pct": 124.6,
+    "reading_on_extreme_day": 1.2
+   },
+   "to_2y": null,
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 3.35,
+    "date": "2013-07-06",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.35
+   }
+  },
+  {
+   "type": "top",
+   "date": "2013-11-29",
+   "mayer": {
+    "value": 6.47,
+    "date": "2013-11-29",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 6.47
+   },
+   "pi_ratio": {
+    "value": 1.2,
+    "date": "2013-07-06",
+    "days_before_extreme": 146,
+    "price_vs_extreme_pct": -94.14,
+    "reading_on_extreme_day": 0.94
+   },
+   "to_2y": {
+    "value": 17.8,
+    "date": "2013-11-29",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 17.8
+   },
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 3.68,
+    "date": "2013-11-29",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.68
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-14",
+   "mayer": {
+    "value": 0.39,
+    "date": "2015-01-14",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.39
+   },
+   "pi_ratio": {
+    "value": 0.36,
+    "date": "2015-01-14",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.36
+   },
+   "to_2y": {
+    "value": 0.48,
+    "date": "2015-01-14",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.48
+   },
+   "to_200w": null,
+   "pi_bottom": {
+    "value": 1.01,
+    "date": "2015-01-14",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.01
+   }
+  },
+  {
+   "type": "top",
+   "date": "2017-12-16",
+   "mayer": {
+    "value": 3.71,
+    "date": "2017-12-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.71
+   },
+   "pi_ratio": {
+    "value": 1.0,
+    "date": "2017-12-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.0
+   },
+   "to_2y": {
+    "value": 9.78,
+    "date": "2017-12-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 9.78
+   },
+   "to_200w": {
+    "value": 15.97,
+    "date": "2017-12-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 15.97
+   },
+   "pi_bottom": {
+    "value": 3.42,
+    "date": "2017-12-16",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.42
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-15",
+   "mayer": {
+    "value": 0.51,
+    "date": "2018-12-15",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.51
+   },
+   "pi_ratio": {
+    "value": 0.37,
+    "date": "2018-11-25",
+    "days_before_extreme": 20,
+    "price_vs_extreme_pct": 23.88,
+    "reading_on_extreme_day": 0.38
+   },
+   "to_2y": {
+    "value": 0.56,
+    "date": "2018-12-15",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.56
+   },
+   "to_200w": {
+    "value": 1.0,
+    "date": "2018-12-15",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.0
+   },
+   "pi_bottom": {
+    "value": 1.01,
+    "date": "2018-12-15",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.01
+   }
+  },
+  {
+   "type": "top",
+   "date": "2019-06-26",
+   "mayer": {
+    "value": 2.49,
+    "date": "2019-06-26",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 2.49
+   },
+   "pi_ratio": {
+    "value": 0.57,
+    "date": "2019-06-26",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.57
+   },
+   "to_2y": {
+    "value": 1.93,
+    "date": "2019-06-26",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.93
+   },
+   "to_200w": {
+    "value": 3.35,
+    "date": "2019-06-26",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 3.35
+   },
+   "pi_bottom": {
+    "value": 1.43,
+    "date": "2019-06-26",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.43
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-12",
+   "mayer": {
+    "value": 0.56,
+    "date": "2020-03-12",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.56
+   },
+   "pi_ratio": {
+    "value": 0.48,
+    "date": "2020-03-12",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.48
+   },
+   "to_2y": {
+    "value": 0.67,
+    "date": "2020-03-12",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.67
+   },
+   "to_200w": {
+    "value": 0.88,
+    "date": "2020-03-12",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.88
+   },
+   "pi_bottom": {
+    "value": 1.43,
+    "date": "2019-06-26",
+    "days_before_extreme": 260,
+    "price_vs_extreme_pct": 166.86,
+    "reading_on_extreme_day": 1.58
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "mayer": {
+    "value": 2.82,
+    "date": "2021-01-08",
+    "days_before_extreme": 95,
+    "price_vs_extreme_pct": -36.02,
+    "reading_on_extreme_day": 1.97
+   },
+   "pi_ratio": {
+    "value": 1.0,
+    "date": "2021-04-13",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.0
+   },
+   "to_2y": {
+    "value": 4.88,
+    "date": "2021-02-21",
+    "days_before_extreme": 51,
+    "price_vs_extreme_pct": -9.55,
+    "reading_on_extreme_day": 4.15
+   },
+   "to_200w": {
+    "value": 6.25,
+    "date": "2021-02-21",
+    "days_before_extreme": 51,
+    "price_vs_extreme_pct": -9.55,
+    "reading_on_extreme_day": 5.72
+   },
+   "pi_bottom": {
+    "value": 2.96,
+    "date": "2021-04-13",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 2.96
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-20",
+   "mayer": {
+    "value": 0.67,
+    "date": "2021-07-20",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.67
+   },
+   "pi_ratio": {
+    "value": 0.69,
+    "date": "2021-07-20",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.69
+   },
+   "to_2y": {
+    "value": 1.5,
+    "date": "2021-07-20",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.5
+   },
+   "to_200w": {
+    "value": 2.15,
+    "date": "2021-07-20",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 2.15
+   },
+   "pi_bottom": {
+    "value": 2.05,
+    "date": "2021-07-20",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 2.05
+   }
+  },
+  {
+   "type": "top",
+   "date": "2021-11-08",
+   "mayer": {
+    "value": 1.48,
+    "date": "2021-11-08",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 1.48
+   },
+   "pi_ratio": {
+    "value": 0.69,
+    "date": "2021-07-20",
+    "days_before_extreme": 111,
+    "price_vs_extreme_pct": -55.91,
+    "reading_on_extreme_day": 0.57
+   },
+   "to_2y": {
+    "value": 2.69,
+    "date": "2021-10-20",
+    "days_before_extreme": 19,
+    "price_vs_extreme_pct": -2.32,
+    "reading_on_extreme_day": 2.61
+   },
+   "to_200w": {
+    "value": 4.03,
+    "date": "2021-10-20",
+    "days_before_extreme": 19,
+    "price_vs_extreme_pct": -2.32,
+    "reading_on_extreme_day": 3.97
+   },
+   "pi_bottom": {
+    "value": 2.05,
+    "date": "2021-07-20",
+    "days_before_extreme": 111,
+    "price_vs_extreme_pct": -55.91,
+    "reading_on_extreme_day": 1.87
+   }
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-21",
+   "mayer": {
+    "value": 0.48,
+    "date": "2022-06-18",
+    "days_before_extreme": 156,
+    "price_vs_extreme_pct": 20.24,
+    "reading_on_extreme_day": 0.71
+   },
+   "pi_ratio": {
+    "value": 0.29,
+    "date": "2022-09-30",
+    "days_before_extreme": 52,
+    "price_vs_extreme_pct": 23.21,
+    "reading_on_extreme_day": 0.32
+   },
+   "to_2y": {
+    "value": 0.41,
+    "date": "2022-11-21",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.41
+   },
+   "to_200w": {
+    "value": 0.66,
+    "date": "2022-11-21",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.66
+   },
+   "pi_bottom": {
+    "value": 0.8,
+    "date": "2022-11-21",
+    "days_before_extreme": 0,
+    "price_vs_extreme_pct": 0.0,
+    "reading_on_extreme_day": 0.8
+   }
+  },
+  {
+   "type": "top",
+   "date": "2025-10-06",
+   "mayer": {
+    "value": 1.85,
+    "date": "2024-03-13",
+    "days_before_extreme": 572,
+    "price_vs_extreme_pct": -41.38,
+    "reading_on_extreme_day": 1.18
+   },
+   "pi_ratio": {
+    "value": 0.74,
+    "date": "2024-06-01",
+    "days_before_extreme": 492,
+    "price_vs_extreme_pct": -45.7,
+    "reading_on_extreme_day": 0.57
+   },
+   "to_2y": {
+    "value": 2.48,
+    "date": "2024-03-13",
+    "days_before_extreme": 572,
+    "price_vs_extreme_pct": -41.38,
+    "reading_on_extreme_day": 1.63
+   },
+   "to_200w": {
+    "value": 2.51,
+    "date": "2024-12-17",
+    "days_before_extreme": 293,
+    "price_vs_extreme_pct": -14.87,
+    "reading_on_extreme_day": 2.33
+   },
+   "pi_bottom": {
+    "value": 2.07,
+    "date": "2024-04-12",
+    "days_before_extreme": 542,
+    "price_vs_extreme_pct": -46.16,
+    "reading_on_extreme_day": 1.64
+   }
+  }
+ ]
+}
