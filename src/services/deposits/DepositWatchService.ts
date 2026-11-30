@@ -490,15 +490,10 @@ export class DepositWatchService {
     const head = proofs.headBlock ??= await verifier.headBlock();
     for (const row of due) {
       if (this.now() - startedAt > this.cfg.maxRunMs) throw new BudgetExceeded('time budget reached');
-      if (!config.tokens[row.asset] && !(row.asset === 'TRX' && config.nativeAsset === 'TRX')) {
-        await recordProofFailure(this.prisma, row, new DepositVerificationError(`Unsupported asset on Tron: ${row.asset}`));
-        summary.flagged++;
-        continue;
-      }
+      const recipient = row.recipientAddress;
+      if (!recipient || !matchesRail(await this.activeRails(config), row.asset, recipient)) continue;
       try {
         proofs.used++;
-        const recipient = row.recipientAddress;
-        if (!recipient || !matchesRail(await this.activeRails(config), row.asset, recipient)) continue;
         const proof = await verifier.prove(row.txHash, row.asset, { recipient, headBlock: head });
         const after = await applyProof(this.prisma, row as Deposit, proof, new Date(this.now()));
         if (after.verifyError) summary.flagged++; else summary.verified++;

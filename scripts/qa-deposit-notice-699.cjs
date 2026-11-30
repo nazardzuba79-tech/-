@@ -481,6 +481,12 @@ async function main() {
       assert.equal((await notice(112)).metadata.deliveryStatus, 'SENT');
       assert.equal(telegram.sent.length, sent + 1);
       assert.equal(encode(await deposit(4)), previous);
+      const { recipientFor, proveTransfer } = require('../dist/services/deposits/transferProof');
+      const rotated = { ...config, treasuryAddress: OTHER };
+      const historicRecipient = await recipientFor(prisma, rotated, (await deposit(4)).recipientAddress);
+      const historicalProof = await proveTransfer(rotated, H(4), 'USDT', { recipient: historicRecipient, fetchFn: fetchChain });
+      assert.equal(historicalProof.amount.toFixed(), '1010');
+      assert.equal(historicalProof.finalized, true);
       assert.equal(encode(await prisma.depositWatchCursor.findMany({ where: { address: T }, orderBy: { id: 'asc' } })), encode(before));
       rails = []; listed.length = 0;
       await advance(5 * MIN); watch = makeWatch(); const paused = await scan();
