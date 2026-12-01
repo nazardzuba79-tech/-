@@ -3739,3 +3739,15 @@ withdrawal was placed.
 - Defects found in `analysis/portfolio_backtest.js`, none changing the conclusion: D1 the rebalance processes orders by target weight, so buys can be starved of cash (flatters the EW benchmark: −16.0% instead of −17.1%/yr); D2 three stable or pegged bases not excluded. The backtest file is left as registered; the scanner `portfolio/portfolio_scan.js` and `portfolio/frozen_rule.json` were fixed before the first day of the paper record (noted in the rule file).
 - The TradingView script "CSI Портфель" is unchanged; its header quotes the history numbers without this caveat.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: scan of all ATAS indicators started and interrupted; ATAS left hung (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: he expected every ATAS indicator to be checked, the best found, a better one built and a strategy written. That had not been done before (the 68 earlier checks used price data outside ATAS).
+- Plan `PREREGISTRATION_ATAS_SCAN.md` committed before any measurement (`399a97a`). A C# script indicator "CSI Сканер індикаторів" (ATAS script id `008a3611-17c1-4bf5-9e0b-0982663620d6`) enumerates the built-in indicator classes by reflection (297 classes, 237 with numeric series after exclusions), runs them as child indicators and reports rank IC with forward returns as label text.
+- Findings about the ATAS script sandbox: `Activator.CreateInstance` and `System.IO` are blocked, `ConstructorInfo.Invoke` is allowed; a preview has 30 seconds; the `value` argument is 0 in preview, so value-based children must be fed the close by `Calculate(bar, close)`; children must be added before initialisation (constructor or a property setter; settings are applied before `OnInitialize`); statics do not survive between previews.
+- Partial raw results, 4 of 12 portions on the 4H chart: `analysis/atas_scan_partial_4h.md`. So far: short-horizon mean reversion only; day-horizon findings flip sign on the holdout.
+- INCIDENT: after several heavy previews, three of them started in parallel, ATAS (process OFT.PlatformX) stopped responding with about 55 GB of private memory on a 63 GB machine; its MCP server stopped answering. I stopped all requests. I did not kill the process: it is the owner's application and unsaved workspace state could be lost; he was told and asked. No trading account is attached and no trading tool was called.
+- The last source update to the saved script timed out; whether it was stored is unknown. `atas/CSI_IndicatorScan.cs` in the repo is one revision behind the working version.
+- To continue after ATAS is restarted: one preview at a time, portions of at most 8 classes, check ATAS memory before each run, skip classes that time out; then the 1H chart, the registered selection and strategy step, the report `RESULTS_ATAS_SCAN_UA.md`.
+- Preserved from other agents: everything.
