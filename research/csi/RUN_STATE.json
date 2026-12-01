@@ -250,7 +250,29 @@
         "not_checked": "no screenshot check: ATAS was minimised; values and labels were read as numbers"
       },
       "order_flow_test": "attempts 36-40, none passed (RESULTS_ORDERFLOW_UA.md)",
-      "experiments_attempts_used": 40
+      "experiments_attempts_used": 40,
+      "paper_record": "paper_signal/, daily task \"CSI Paper Signal Update\" 10:25"
+    },
+    "bot": {
+      "updated_utc": "2026-12-01T12:51:59.794Z",
+      "authorised": "owner on 2026-12-01: build the bot, decide yourself, stop asking",
+      "dir": "research/csi/tradingview/bot",
+      "rule": "CSI Сигнал (E3), signal from Bitstamp closed 4h bars, execution Bybit spot BTCUSDT",
+      "mode_now": "paper (virtual 10000 USDT), Windows task \"CSI Bot\" every 15 minutes",
+      "replay_check": {
+        "2026": {
+          "total_pct": -11,
+          "maxdd_pct": -18.8
+        },
+        "2016-2026": {
+          "cagr_pct": 57.8,
+          "maxdd_pct": -40.9,
+          "trades": 844
+        }
+      },
+      "gates": "live needs i_understand_real_money=true in config.json (owner only), keys in keys.local.json (owner only), and a passed testnet selftest",
+      "not_verified": "Bybit private API path (signing, order create, executions) was never run: no keys; only public endpoints were called",
+      "never": "Claude does not enter keys, does not switch to live, does not place orders"
     }
   }
 }

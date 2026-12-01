@@ -1,0 +1,6 @@
+keys.local.json
+state.*.json
+state.*.json.tmp
+ledger.*.jsonl
+STATUS_UA.md
+STOP

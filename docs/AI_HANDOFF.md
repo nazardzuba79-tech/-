@@ -3670,3 +3670,16 @@ withdrawal was placed.
 - `MANUAL_UA.md` section 6, `README_UA.md`, `RUN_STATE.json` updated.
 - Not done: alerts in ATAS; daily automatic update of `paper_signal`; screenshot check of the ATAS charts; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: trading bot for "CSI Сигнал" in paper mode; paper signal record automated (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner lifted his earlier rule ("no bot until my separate decision") and told me to stop asking and decide myself: indicators, trading system and bot. Routine project setup (alerts, scheduled tasks, new CSI files) is now done without a question. Unchanged: I do not enter keys, do not place orders, do not switch anything to real money; his saved scripts, layouts, tabs and alerts are not deleted or edited.
+- `paper_signal/auto_update.js` (clone of the paper swing runner) and Windows task "CSI Paper Signal Update", daily 10:25, same settings as the other two paper tasks. One run by hand ended with code 0 and pushed `71c6ed8`. `PREREGISTRATION_PAPER_SIGNAL.md` has a dated note; rule, start and criterion unchanged.
+- New `bot/`: `csi_bot.js` (Node, no dependencies), `config.json`, `keys.example.json`, `README_UA.md`, `.gitignore` (keys, state, ledger and status stay local). The bot executes only E3: after each closed Bitstamp 4h bar it computes the rule's position and, when it changed, moves its own share of BTC to it with one market order; no drift rebalancing, long only, spot, no leverage. Modes: paper (default), testnet, live (Bybit v5 spot).
+- Verified: `replay` on the stored Bitstamp file gives 57.8%/yr, max drawdown −40.9%, 844 trades for 2016–2026 (backtest: 57.9%, −40.6%, 844) and −11.0% / −18.8% for 2026 (backtest the same); a real paper pass bought 33% as the rule says and a second pass did nothing; live refuses without the owner's flag, testnet and selftest refuse without keys, the STOP file stops a pass.
+- NOT verified: every code path that talks to Bybit with keys (request signing, wallet, order create, executions, recovery of an unfinished order). No keys exist here and I do not handle keys. The bot blocks live mode until its own testnet selftest has passed.
+- Windows task "CSI Bot": every 15 minutes, headless, runs `bot/csi_bot.js` in the mode of `config.json` (paper). First scheduled run ended with result 0.
+- `MANUAL_UA.md` v1.3 (section 9 rewritten, section 7 updated), `README_UA.md`, `RUN_STATE.json` updated.
+- Not done: alerts in ATAS; screenshot check of the ATAS charts (ATAS was minimised); bot on an always-on machine.
+- Preserved from other agents: everything.
