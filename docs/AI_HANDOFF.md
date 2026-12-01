@@ -3537,3 +3537,13 @@ withdrawal was placed.
 - Branch `claude/intelligent-mendel-mlpslf`; only this entry changed.
 - `research/csi/tradingview/pine/CSI_Cycle_Zones.pine` (written by the cloud session, not compiled there) and `pine/CSI_Trader.pine` were loaded into the TradingView Pine Editor in the desktop app's browser without signing in. The editor's background compile reported no errors or warnings for either; a deliberately broken line was reported as an error, so the check is live.
 - Not done: neither script has been put on a chart, checked at runtime or saved to the owner's account — TradingView requires a signed-in account for that, and the sign-in in the built-in browser did not persist. Items 1–4 of `research/csi/tradingview/TODO_LOCAL_UA.md` are still open and wait for the owner to sign in.
+
+### 2026-12-01 — Claude — CSI: new indicators verified and saved in TradingView; repaint check; all 25 closed indicators collected (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- The owner signed in to TradingView in the desktop app's browser. Work was done on an unsaved temporary chart; no saved layout or existing script was changed, nothing was published.
+- "CSI Трейдер" (`pine/CSI_Trader.pine`) and "CSI Зони циклу" (`pine/CSI_Cycle_Zones.pine`) were put on a chart and saved to his account as new scripts. Checks: the on-chart signal statistics of CSI Трейдер equal an independent recomputation from the chart bars (505 and 449 signals, identical means); its previous-day levels equal the bars; the fixed-condition counts of CSI Зони циклу equal an independent recomputation on 5,551 daily bars with no mismatch; both run on 15m/1h and 1D/3D respectively.
+- Repaint check (`analysis/snapshot_compare.js`): second snapshot of the same eight closed indicators five days after the first; on 5,546 common closed days no mark appeared or disappeared; only Trader 01 and Trap line changed values of the last unfinished higher-timeframe bar by up to 0.03%.
+- All 25 accessible Pifagor_trade indicators were exported on BITSTAMP:BTCUSD 1D and 3D (six files in `exports/`, described in `exports/README.md`) and analysed with `analysis/marks_vs_extremes.js`; findings are in the addendum at the end of `RESULTS_CYCLE_UA.md`.
+- Not done: the two ETH/BTC indicators on ETHBTC; alerts; a saved layout with the CSI indicators. The on-chart statistics show every CSI Трейдер signal type negative after 0.15% per side on BTCUSDT.P (1h and 15m), consistent with the earlier tests.
+- Note: the chart page lost its data connection once during the session (a study stayed unstarted); reconnecting the page's backend connection fixed it.

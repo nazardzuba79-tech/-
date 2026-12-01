@@ -47,3 +47,16 @@ Volume, Opportunity, Nazar V1, Nazar V2, Pi Pi, div, GLOBAL, Pifagor_ALTS 3.7 st
 - Десять пар до USDT на Binance (спот), денний таймфрейм, уся історія з TradingView: ETH, BNB, SOL, XRP, DOGE, ADA, LTC, LINK, AVAX, TRX. Лише ціни та обсяг, без індикаторів.
 - Формат: `{"ETH": {"symbol": "BINANCE:ETHUSDT", "rows": [[дата, open, high, low, close, volume], ...]}, ...}`. Останній рядок кожної монети — незакритий день.
 - SHA-256 розпакованого файлу: `f6673eecf0c6440eb6a4da9dfa955ad7ce21b110c3e83a338926ac6c5a306fdf`.
+
+## Файли від 01.12.2026 (BITSTAMP:BTCUSD, усі 25 доступних індикаторів Pifagor)
+
+Зібрано тим самим способом на тимчасовому незбереженому графіку. Останній рядок кожного файлу — незакритий бар.
+
+| Файл | Таймфрейм | Індикатори |
+|---|---|---|
+| `btcusd_bitstamp_1d_20261201_snap2.csv` | 1 день | Ті самі вісім, що в першому файлі (Opportunity, Pi Pi, GLOBAL, div, ALTS strategy, Trader 01, bottomline, Trap line) — другий знімок для перевірки перемальовування |
+| `btcusd_bitstamp_3d_20261201.csv` | 3 дні | Ті самі вісім. Trader 01 порожній: скрипт вимагає денний таймфрейм |
+| `btcusd_bitstamp_1d_20261201_batchB.csv`, `btcusd_bitstamp_3d_20261201_batchB.csv` | 1 день, 3 дні | 4h radar, forever sma, Opportunity (private), Дно по ATR, BTC mood temp, DCA pifagor, Warm buy, ALTS_mood, Histogram R/S/M |
+| `btcusd_bitstamp_1d_20261201_batchC.csv`, `btcusd_bitstamp_3d_20261201_batchC.csv` | 1 день, 3 дні | ETH/BTC HERO, ETH/BTC BEST, Global mini+, Warm buy overlay, Trap line (private), BUY MORE (safety trade), Mfi 3.2, Big guy. ETH/BTC BEST на 3D видає помилку |
+
+Не зібрано: «Pifagor 02 Forever sma» і «Pifagor 14 Global mini» (доступу немає); індикатори ETH/BTC на парі ETHBTC.

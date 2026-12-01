@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-11-30T23:00:00.000Z",
+  "updated_at_utc": "2026-12-01T07:04:48.939Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -37,7 +37,8 @@
     "24_cycle_tops_bottoms_study": "done — descriptive, BTC 1D Bitstamp, 9 tops / 8 bottoms (zigzag 50%/100%); rare closed Pifagor marks near 2013, 2017, 2021-04 tops and 2015, 2018, 2020, 2022 bottoms; Pi Pi SHORT / LONG3 coincide day for day with public Pi Cycle Top / Bottom; tops 2021-11 and 2025-10 marked by nothing; top readings shrink each cycle; only 8 of 27 closed scripts were in the export; repainting unchecked (one snapshot); independent re-calculation 3157 values, 0 differences (RESULTS_CYCLE_UA.md)",
     "25_csi_cycle_zones_indicator": "written, NOT compiled in TradingView — pine/CSI_Cycle_Zones.pine (Pine v6), offline parse only (pynescript 0.3.0); definition frozen before the coin check (analysis/CSI_ZONES_SPEC.md); BTC: strong accumulation zone held all four major bottoms since 2015 but started early and its median 1y outcome equals a typical year; neither fixed nor adaptive conditions marked the 2021-11 and 2025-10 tops; ten coins: NOT confirmed; independent re-calculation 8436 values, 0 differences",
     "26_short_timeframe_test": "done — pre-registered (175febdf) before the program existed; 16 rules on funding, OI, basis, DVOL, positioning, hourly volume/volatility, shorts; fees 0.15% (verdict) and 0.05%; BTC and ETH; no candidate at 0.15%, walk-forward fails at both fees; CSI_Trader.pine unchanged; closest A3 (long/short account ratio, contrarian) passes non-placebo criteria only at 0.05% by 0.703 vs 0.702 — post hoc, not added; 15m not tested (no data); independent re-implementation 838 values, 0 differences (RESULTS_TV_SHORT_UA.md)",
-    "27_local_todo": "written — research/csi/tradingview/TODO_LOCAL_UA.md: remaining 17 accessible Pifagor scripts, second snapshot for repaint check, 3D timeframe, longer-history symbol, compile/verify/save CSI_Trader.pine and CSI_Cycle_Zones.pine as new scripts named 'CSI ...'"
+    "27_local_todo": "written — research/csi/tradingview/TODO_LOCAL_UA.md: remaining 17 accessible Pifagor scripts, second snapshot for repaint check, 3D timeframe, longer-history symbol, compile/verify/save CSI_Trader.pine and CSI_Cycle_Zones.pine as new scripts named 'CSI ...'",
+    "26_tradingview_local_followup": "done 2026-12-01 — CSI Trader and CSI Cycle Zones put on a chart, verified against independent recomputations and saved to the owner account as new scripts; second snapshot shows no repainting of closed marks over five days; all 25 accessible Pifagor_trade indicators exported on BTCUSD 1D and 3D and described in the addendum of RESULTS_CYCLE_UA.md; not done: ETH/BTC indicators on ETHBTC, alerts, a saved layout"
   },
   "database_rows": 607232,
   "series_count": 169,
@@ -112,7 +113,7 @@
       "status": "negative_result",
       "confirmed_components": [],
       "exploratory_dev_ic": -0.072,
-      "holdout_ic": 0.0
+      "holdout_ic": 0
     }
   },
   "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime and CSI_Cycle_Scale saved in the owner account; CSI_Trader (editor showed no errors, not on a chart, not saved) and CSI_Cycle_Zones (offline parse only, never compiled in TradingView) are NOT saved",
