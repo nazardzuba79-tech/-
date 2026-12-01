@@ -3612,3 +3612,14 @@ withdrawal was placed.
 - Deviation from the plan, stated in the report: the candidates went into a separate indicator instead of a new row in "CSI Система", so the just-verified panel and the seven alerts bound to it stay unchanged.
 - Not done: alerts for CSI Тренд (needs the owner's yes); automatic daily update of the paper_swing status; ETH/BTC indicators on ETHBTC; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: six alerts for "CSI Тренд"; trigger of the seven "CSI Система" alerts corrected (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, six alerts were created in his TradingView account through the site's own dialog on BITSTAMP:BTCUSD 4H, source "CSI Тренд" v1.0: entry and exit for 4H Supertrend, 4H Donchian 55/20 and 1D Donchian 20/10. Trigger "Once per bar", open-ended, notifications app + pop-up + sound; no email, no webhook.
+- Correction of my own earlier setting: the seven "CSI Система" alerts had the trigger "Once per bar close". Because the indicator shows on bar D what was decided at the close of D-1, that trigger would have fired a full day late. Each of the seven was edited in the site's Edit Alert dialog to "Once per bar" (nothing deleted or recreated), so they now fire at the open of the bar after the decision.
+- Verified from the account's alert list: 13 alerts, all active, all once per bar (API value `on_first_fire` with `auto_deactivate: false`), no expiration, pop-up and push.
+- Side effect, fixed: opening an alert for editing switched the layout's active chart to the alert's interval (the 4H chart became 1D). It was set back to 4H and the layout "CSI Індикатори" saved again; the state was read back: 1D CSI Система, 4H CSI Тренд, 1h CSI Трейдер.
+- `MANUAL_UA.md` section 6 rewritten: all 13 alerts, when they arrive, the correction.
+- Not done: automatic daily update of `paper_swing`; ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
