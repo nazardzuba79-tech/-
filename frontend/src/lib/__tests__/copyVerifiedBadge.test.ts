@@ -83,7 +83,10 @@ test('Ksenia NOT_STARTED/verified-false stays unbadged and identity changes do n
   expect(render(unverified.identityVerified)).toBe('');
   expect(render(mismatched.identityVerified)).toBe('');
   expect(verified.identityVerified).toBe(true);
-  const economics = ({ verified: _legacy, identityVerified: _identity, ownerAvatarUrl: _avatar, ...rest }: typeof absent) => rest;
+  expect(verified.name).toBe('Renamed owner');
+  expect(verified.initials).toBe('RO');
+  expect(mismatched.name).toBe(absent.name);
+  const economics = ({ name: _name, initials: _initials, verified: _legacy, identityVerified: _identity, ownerAvatarUrl: _avatar, ...rest }: typeof absent) => rest;
   expect(economics(unverified)).toEqual(economics(absent));
   expect(economics(verified)).toEqual(economics(absent));
   expect(economics(mismatched)).toEqual(economics(absent));
@@ -101,4 +104,14 @@ test('both Copy surfaces consume one shared badge and no legacy avatar-overlay e
   expect(styles).not.toMatch(/\.profile-verified\b|\.nazara-verified\b/);
   expect(styles).toMatch(/\.copy-verified-badge\s*\{[^}]*flex:\s*0 0 15px/);
   expect(styles).toMatch(/\.trader-display-name\s*\{[^}]*align-items:\s*center/);
+});
+
+test('Ksenia name uses only her matching identity and keeps the fallback for blank or missing names', () => {
+  const trader = kseniaTrader();
+  const owner = identity({ traderId: 'VX-KSENIA', displayName: '  Ксенія Нова  ', verified: false });
+  const renamed = withStrategyIdentityVerification(trader, owner);
+  expect(renamed).toEqual({ ...trader, name: 'Ксенія Нова', initials: 'КН', identityVerified: false });
+  expect(withStrategyIdentityVerification(trader, { ...owner, displayName: ' ' })).toEqual(trader);
+  expect(withStrategyIdentityVerification(trader, { ...owner, traderId: 'VX-001' })).toEqual(trader);
+  expect(withStrategyIdentityVerification(trader)).toEqual(trader);
 });

@@ -115,7 +115,7 @@ test('stable same-environment identity exposes only allowed fields and dynamical
   const db: any = { copyStrategyOwner: { findUnique: jest.fn().mockResolvedValue({ publicName: 'Ksenia', ownerUserId: KSENIA_EXTERNAL_OWNER_ID, premium: true }) },
     user: { findUnique: jest.fn().mockResolvedValue({ avatarUrl: 'data:image/png;base64,YWJj', kycStatus: 'NOT_STARTED', email: 'private', id: 'private' }) } };
   const first = await resolveStrategyOwner(db, 'VX-KSENIA');
-  expect(db.user.findUnique).toHaveBeenCalledWith({ where: { id: KSENIA_EXTERNAL_OWNER_ID }, select: { avatarUrl: true, kycStatus: true } });
+  expect(db.user.findUnique).toHaveBeenCalledWith({ where: { id: KSENIA_EXTERNAL_OWNER_ID }, select: { avatarUrl: true, kycStatus: true, displayName: true } });
   expect(Object.keys(first!).sort()).toEqual(['traderId', 'displayName', 'avatarUrl', 'avatarVersion', 'verified', 'premium', 'xUrl', 'telegramUrl'].sort());
   expect(first).toMatchObject({ displayName: 'Ksenia', verified: false });
   db.user.findUnique.mockResolvedValue({ avatarUrl: 'data:image/png;base64,ZGVm', kycStatus: 'APPROVED' });
@@ -131,11 +131,28 @@ test('stable same-environment identity exposes only allowed fields and dynamical
   expect(await resolveStrategyOwner(db, 'arbitrary-user')).toBeNull();
 });
 
-test.each([null, ' ', 'x'.repeat(81), 'one\u0000two', 'abc\u202edef'])('invalid VX-001 profile name uses the strategy fallback (%p)', async displayName => {
-  const db: any = {
-    copyStrategyOwner: { findUnique: async () => ({ publicName: 'Strategy fallback', ownerUserId: 'bound-id' }) },
-    user: { findUnique: jest.fn().mockResolvedValue({ displayName }) },
-  };
-  expect((await resolveStrategyOwner(db, 'VX-001'))?.displayName).toBe('Strategy fallback');
-  expect(db.user.findUnique).toHaveBeenCalledWith({ where: { id: 'bound-id' }, select: { avatarUrl: true, kycStatus: true, displayName: true } });
+describe.each(['VX-001', 'VX-KSENIA'])('%s bound profile name', traderId => {
+  test('follows subsequent profile edits while preserving every other public field', async () => {
+    const owner = { displayName: '  Перше ім’я  ', avatarUrl: 'data:image/png;base64,YWJj', kycStatus: 'APPROVED' };
+    const db: any = {
+      copyStrategyOwner: { findUnique: jest.fn().mockResolvedValue({ publicName: 'Fallback', ownerUserId: 'bound-id', premium: true }) },
+      user: { findUnique: jest.fn().mockImplementation(async () => ({ ...owner })) },
+    };
+    const before = await resolveStrategyOwner(db, traderId);
+    expect(before?.displayName).toBe('Перше ім’я');
+    owner.displayName = '  Оновлене ім’я  ';
+    const after = await resolveStrategyOwner(db, traderId);
+    expect(after).toEqual({ ...before, displayName: 'Оновлене ім’я' });
+    expect(db.copyStrategyOwner.findUnique).toHaveBeenLastCalledWith({ where: { traderId } });
+    expect(db.user.findUnique).toHaveBeenLastCalledWith({ where: { id: 'bound-id' }, select: { avatarUrl: true, kycStatus: true, displayName: true } });
+  });
+
+  test.each([null, ' ', 'x'.repeat(81), 'one\u0000two', 'abc\u202edef'])('invalid profile name uses the strategy fallback (%p)', async displayName => {
+    const db: any = {
+      copyStrategyOwner: { findUnique: async () => ({ publicName: 'Strategy fallback', ownerUserId: 'bound-id' }) },
+      user: { findUnique: jest.fn().mockResolvedValue({ displayName }) },
+    };
+    expect((await resolveStrategyOwner(db, traderId))?.displayName).toBe('Strategy fallback');
+    expect(db.user.findUnique).toHaveBeenCalledWith({ where: { id: 'bound-id' }, select: { avatarUrl: true, kycStatus: true, displayName: true } });
+  });
 });

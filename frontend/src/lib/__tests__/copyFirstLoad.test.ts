@@ -125,6 +125,28 @@ test('first commit contains both shells, reserved positions and honest skeleton 
     expect(node.querySelector('.copy-chart-skeleton')).not.toBeNull();
   }
 });
+
+test('bound Ksenia profile edits refresh her open profile and card through the existing focus refresh', async () => {
+  const identity = { traderId: 'VX-KSENIA', displayName: 'Ксенія Перша', avatarUrl: null, avatarVersion: null, verified: false, premium: true };
+  await mount();
+  await act(async () => { resolvePayload({ ...payload, identities: [null, identity] }); await flush(); });
+  const performanceBeforeRename = store.getState().ksenia;
+  expect(card('VX-KSENIA').querySelector('h3')!.textContent).toBe('Ксенія Перша');
+  await act(async () => { (card('VX-KSENIA').querySelector('.card-view-button') as HTMLButtonElement).click(); await flush(); });
+  expect(host.querySelector('.trader-profile-page')!.textContent).toContain('Ксенія Перша');
+  clock += 2000;
+  await act(async () => { window.dispatchEvent(new dom.window.Event('focus')); await flush(); });
+  expect(request).toHaveBeenCalledTimes(2);
+  await act(async () => { resolvePayload({ ...payload, identities: [null, { ...identity, displayName: 'Ксенія Оновлена' }] }); await flush(); });
+  const profile = host.querySelector('.trader-profile-page')!;
+  expect(profile.textContent).toContain('Ксенія Оновлена');
+  expect(profile.textContent).not.toContain('Ксенія Перша');
+  const back = Array.from(host.querySelectorAll('button')).find(button => /Назад/.test(button.textContent || ''))!;
+  await act(async () => { back.click(); await flush(); });
+  expect(card('VX-KSENIA').querySelector('h3')!.textContent).toBe('Ксенія Оновлена');
+  expect(card('VX-001').querySelector('h3')!.textContent).toBe('Nazar');
+  expect(store.getState().ksenia).toEqual(performanceBeforeRename);
+});
 test('a hidden route defers its initial read and hydrates once when the real lifecycle wakes',async () => {
   let hidden=true;
   Object.defineProperties(document,{

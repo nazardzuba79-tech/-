@@ -10,7 +10,7 @@ export type KseniaResponse = SyntheticCopyTradingResponse & { provenance: 'SYNTH
 export function withStrategyIdentityVerification(trader: Trader, identity?: PublicStrategyIdentity): Trader {
   const bound = identity?.traderId === trader.id ? identity : undefined;
   const identityVerified = bound?.verified === true;
-  const name = trader.id === 'VX-001' ? bound?.displayName.trim() : undefined;
+  const name = trader.id === 'VX-001' || trader.id === KSENIA_TRADER_ID ? bound?.displayName.trim() : undefined;
   if (!name) return { ...trader, identityVerified };
   const initials = name.split(/\s+/u).slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase();
   return { ...trader, name, initials, identityVerified };
