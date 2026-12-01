@@ -197,11 +197,37 @@ describe('large financial values on the P&L card', () => {
   test('a big ROI steps its type down so the digits and the percent stay one line', () => {
     const small = rendered({ ...snapshot, roiPercent: '12.34' });
     const huge = rendered({ ...snapshot, roiPercent: '128450.75' });
+    const longest = rendered({ ...snapshot, roiPercent: '-9007199254740991' });
     const size = (r: any, f: string) => Number(r.field(f)!.getAttribute('font-size'));
-    expect(size(huge, 'roi-number')).toBeLessThanOrEqual(size(small, 'roi-number'));
+    expect(size(small, 'roi-number')).toBe(50);
+    expect(size(huge, 'roi-number')).toBeLessThan(50);
+    expect(size(longest, 'roi-number')).toBe(24);
+    expect(longest.field('roi-line')!.getAttribute('textLength')).toBe('314');
     // Digits and percent are always the same size and share one text element.
     expect(size(huge, 'roi-number')).toBe(size(huge, 'roi-unit'));
     expect(huge.field('roi-unit')!.parentElement).toBe(huge.field('roi-number')!.parentElement);
+  });
+
+  test.each([
+    ['OPEN', 'SHORT', '42.50', '#2ebd85'],
+    ['OPEN', 'LONG', '-42.50', '#f6465d'],
+    ['CLOSED', 'LONG', '42.50', '#2ebd85'],
+    ['CLOSED', 'SHORT', '-42.50', '#f6465d'],
+  ])('%s %s with result %s colours ROI and profit by sign', (status, side, result, color) => {
+    const { field } = rendered({ ...snapshot, status, side, roiPercent: result,
+      unrealizedPnl: status === 'OPEN' ? result : '0', netPnl: status === 'CLOSED' ? result : '0' });
+    expect(field('roi-line').getAttribute('fill')).toBe(color);
+    expect(field('profit-number').getAttribute('fill')).toBe(color);
+  });
+
+  test.each([
+    ['5', '-7', '#2ebd85', '#f6465d'],
+    [null, '3', 'inherit', '#2ebd85'],
+    ['-0.001', null, 'inherit', 'inherit'],
+  ])('colours the displayed ROI %s and PnL %s independently', (roiPercent, unrealizedPnl, roiColor, pnlColor) => {
+    const { field } = rendered({ ...snapshot, roiPercent, unrealizedPnl });
+    expect(field('roi-line').getAttribute('fill')).toBe(roiColor);
+    expect(field('profit-number').getAttribute('fill')).toBe(pnlColor);
   });
 
   test('the card keeps its training source and portrait geometry at any magnitude', () => {

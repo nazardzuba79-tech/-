@@ -151,7 +151,7 @@ describe('private snapshot display and dates',()=>{
     const digits=field('roi-number'),unit=field('roi-unit');
     expect(digits.textContent).toBe('+211.38');expect(unit.textContent).toBe('%');expect(digits).not.toBe(unit);
     const size=Number(digits.getAttribute('font-size')),ratio=Number(unit.getAttribute('font-size'))/size;
-    expect(size).toBe(58);expect(ratio).toBe(1);
+    expect(size).toBe(50);expect(ratio).toBe(1);
     expect(unit.getAttribute('dy')).toBe('0');expect(unit.parentElement).toBe(digits.parentElement);
     expect(field('profit-number').textContent).toBe('+24,580.00');expect(Number(field('profit-unit').getAttribute('dx'))).toBeGreaterThanOrEqual(6);
     expect(Number(field('profit-unit').getAttribute('font-size'))).toBeLessThan(Number(field('profit-number').getAttribute('font-size')));

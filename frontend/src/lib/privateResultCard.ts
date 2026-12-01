@@ -29,6 +29,12 @@ function fit(text: string, fontSize: number, available: number) {
   return text.length * fontSize * .64 > available ? ` textLength="${available}" lengthAdjust="spacingAndGlyphs"` : '';
 }
 
+function resultColor(formatted: string) {
+  if (formatted.startsWith('+')) return '#2ebd85';
+  if (formatted.startsWith('-')) return '#f6465d';
+  return 'inherit';
+}
+
 function quantity(value: string | null | undefined, base: string) {
   if (!value || !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) return '—';
   const n = new BigNumber(value);
@@ -113,7 +119,8 @@ function snapshotSvg(card: ResultCard, extras: CardExtras) {
 function drawCard(card: DisplayValues, amount: string | null, origin: string | null, extras: CardExtras) {
   const pnl = cardSignedAmount(amount), roi = cardSignedPercent(card.roiPercent);
   const roiText = roi === '—' ? roi : roi+'%';
-  const roiSize = Math.max(28, Math.min(58, Math.floor(364 / (.57 * roiText.length))));
+  const roiWidth = 314;
+  const roiSize = Math.max(24, Math.min(50, Math.floor(roiWidth / (.57 * roiText.length))));
   const pnlSize = Math.max(16, Math.min(30, Math.floor(173 / (.58 * pnl.length))));
   const long = card.side === 'LONG', leverage = cardLeverage(card.leverage).replace(/x$/, '×');
   const base = cardBase(card.symbol);
@@ -129,7 +136,6 @@ function drawCard(card: DisplayValues, amount: string | null, origin: string | n
     <clipPath id="frame"><rect width="420" height="650" rx="28"/></clipPath>
     <radialGradient id="obsidian" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(370 52) scale(504 520)">
       <stop stop-color="#4a3412"/><stop offset=".46" stop-color="#150f07"/><stop offset="1" stop-color="#070605"/></radialGradient>
-    <linearGradient id="roi-gold" x1="0" x2="0" y1="0" y2="1"><stop offset=".1" stop-color="#fff6d8"/><stop offset=".55" stop-color="#f0c060"/><stop offset="1" stop-color="#b9822c"/></linearGradient>
     <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e7b04a" stop-opacity=".45"/><stop offset="1" stop-color="#e7b04a" stop-opacity="0"/></linearGradient>
     <linearGradient id="footer-gold" x1="0" x2="1" y1="0" y2=".35"><stop stop-color="#ffe28f"/><stop offset=".5" stop-color="#f2b84c"/><stop offset="1" stop-color="#d9861a"/></linearGradient>
   </defs><g clip-path="url(#frame)">
@@ -144,10 +150,10 @@ function drawCard(card: DisplayValues, amount: string | null, origin: string | n
   <rect x="144" y="101" width="${Math.max(37, leverage.length*9+12)}" height="23" rx="7" fill="#ffffff" fill-opacity=".09"/>
   <text x="152" y="117" data-field="leverage" font-size="13" font-weight="800">${leverage}</text>
   <text data-field="roi-label" x="28" y="162" font-size="13" fill="#b9ab8c">ROI</text>
-  <text data-field="roi-line" x="27" y="220" font-weight="800" fill="url(#roi-gold)" letter-spacing="-1.6"${fit(roiText,roiSize,364)}><tspan data-field="roi-number" font-size="${roiSize}">${roi}</tspan>${roi === '—' ? '' : `<tspan data-field="roi-unit" font-size="${roiSize}" dy="0">%</tspan>`}</text>
+  <text data-field="roi-line" x="27" y="220" font-weight="800" fill="${resultColor(roi)}" letter-spacing="-1.6"${fit(roiText,roiSize,roiWidth)}><tspan data-field="roi-number" font-size="${roiSize}">${roi}</tspan>${roi === '—' ? '' : `<tspan data-field="roi-unit" font-size="${roiSize}" dy="0">%</tspan>`}</text>
   ${moneyBag}
   <text data-field="profit-label" x="28" y="315" font-size="13" fill="#b9ab8c">Профит</text>
-  <text data-field="profit-line" x="28" y="349" font-weight="800"><tspan data-field="profit-number" font-size="${pnlSize}"${fit(pnl,pnlSize,169)}>${pnl}</tspan><tspan data-field="profit-unit" dx="6" font-size="13" font-weight="600" fill="#cdbf9f">USDT</tspan></text>
+  <text data-field="profit-line" x="28" y="349" font-weight="800"><tspan data-field="profit-number" fill="${resultColor(pnl)}" font-size="${pnlSize}"${fit(pnl,pnlSize,169)}>${pnl}</tspan><tspan data-field="profit-unit" dx="6" font-size="13" font-weight="600" fill="#cdbf9f">USDT</tspan></text>
   ${sparkline(card.pnlHistory)}
   <path d="M28 478h364M28 540h364M150 478v62M271 478v62" fill="none" stroke="#e7b04a" stroke-opacity=".24"/>
   ${detail(28,'entry','Цена входа',cardPrice(card.entryPrice))}
