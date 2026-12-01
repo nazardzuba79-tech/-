@@ -393,6 +393,17 @@
       "product": "ATAS script \"CSI Зведений (ATAS)\" (id ec0db237-e5a0-4d10-a4bc-52cef24738b7, source atas/CSI_Composite.cs): state gauge without buy/sell labels, on the 1H and 4H charts of tab \"CSI BTC\"; chart templates \"CSI Сигнал 4H\", \"CSI Зведений 1H\", \"CSI Потік 15m\"",
       "incidents": "ATAS hung once (three parallel previews) and crashed once (stack overflow in a tick-data indicator) during the scan; after a crash ATAS needs the owner to sign in",
       "validation": "none: nothing passed"
+    },
+    "atas_trend": {
+      "updated_utc": "2026-12-01T18:18:46.914Z",
+      "report": "research/csi/tradingview/RESULTS_ATAS_TREND_UA.md",
+      "plans": [
+        "research/csi/tradingview/PREREGISTRATION_ATAS_TREND.md",
+        "research/csi/tradingview/PREREGISTRATION_MOMENTUM_FAMILY.md"
+      ],
+      "trend_rules": "attempts 73-74 FAILED: D1 composite of the eight best research rules -24.1% on the holdout vs hold -18.2% and Donchian 20/10 -10.9%; 4H has no candidates (research part is one bull market)",
+      "momentum_family": "attempt 75: MOM5 real on unseen 2016-2020 (ratio 2.23 vs hold 1.57) but weaker than E3 (3.10); attempt 76 FAILED: E8 = half E3 + half MOM5 is worse than E3 on 2016-2026 and in both halves (1.19 vs 1.43; 2.92 vs 3.10; 0.42 vs 0.47), 133 changes a year",
+      "conclusion": "no rule built from ATAS built-in indicators beats or improves E3; nothing changes in the product"
     }
   }
 }
