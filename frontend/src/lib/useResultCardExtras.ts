@@ -74,7 +74,7 @@ export function useResultCardExtras(symbol: string) {
     return unsubscribe;
   }, [owner]);
   useEffect(() => {
-    if (!owner || revoked) return;
+    if (!symbol || !owner || revoked) return;
     let current = true;
     const controller = new AbortController();
     const value: CardExtras = {};

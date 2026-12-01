@@ -151,10 +151,45 @@ async function previewFields(page) {
   });
 }
 
+async function checkPendingSelection(page) {
+  const mobile = page.locator('#mobile-futures-positions');
+  if (await mobile.isVisible() && await mobile.getAttribute('aria-selected') !== 'true') await mobile.click();
+  const trigger = page.locator('.archive-pnl-open, .futures-position-card').first();
+  await trigger.waitFor({state:'visible'});
+  const frozen = '**/api/v1/private-trading/native/cards/**';
+  let release, finished, reads = 0;
+  const gate = new Promise(resolve => { release = resolve; });
+  const handled = new Promise(resolve => { finished = resolve; });
+  const hold = async route => {
+    reads++;
+    await gate;
+    try { await route.continue(); } catch { /* The dismissed GET can already be cancelled. */ }
+    finally { finished(); }
+  };
+  await page.route(frozen,hold);
+  try {
+    const started = page.waitForRequest(request => new URL(request.url()).pathname.includes('/native/cards/'));
+    await trigger.evaluate(button => { button.click(); button.click(); });
+    await started;
+    const dialog = page.getByRole('dialog',{name:'Карточка результата VOLTEX'});
+    await dialog.getByRole('status').waitFor({state:'visible'});
+    assert.equal(await dialog.getByRole('img').count(),0,'no previous owner or position is painted while pending');
+    await dialog.getByRole('button',{name:'Закрыть'}).click();
+    release(); await handled;
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await dialog.count(),0,'a late reply cannot reopen a dismissed card');
+    assert.equal(reads,1,'double-click should read a revision only once');
+  } finally { release(); await page.unroute(frozen,hold); }
+}
+
 async function cardFlow(width) {
   const s = await session(width), p = s.page;
   try {
+    await checkPendingSelection(p);
+    let creations = 0;
+    p.on('request', req => { if (req.method() === 'POST' && new URL(req.url()).pathname.endsWith('/native/cards')) creations++; });
     const timing = await openCard(p);
+    assert.equal(creations,0,'the selected fixture row already has a matching server revision');
     await p.waitForFunction(() => !document.querySelector('.private-card-dialog button.primary')?.disabled);
     await p.locator('.private-card-dialog img').evaluate(img => img.decode());
     await p.screenshot({ path: path.join(out, `card-${width}.png`), fullPage: true });
