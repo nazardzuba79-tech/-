@@ -3633,3 +3633,14 @@ withdrawal was placed.
 - The frozen rule file, start and criterion of the paper test are unchanged; `PREREGISTRATION_PAPER_SWING.md` has a dated note about the automation.
 - Not done: ETH/BTC indicators on ETHBTC; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: ATAS X connected through its own MCP server; new tab "CSI BTC" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner asked for his ATAS order-flow platform to be set up without taking over his screen. ATAS X ships a local MCP server ("Connect AI agent", `http://127.0.0.1:4823/mcp`). The owner himself stored the access key in Claude Code's user config (`claude mcp add … atas`, then via `research/csi/tradingview/tools/atas_connect.js`, a helper that reads the key from the clipboard, checks it against ATAS and stores it; the key is never printed). I did not enter or print the key.
+- Done through the MCP tools, in the background: a new workspace tab "CSI BTC" with two BTCUSDT@Bybit charts. 15m: Volume (delta-coloured), CVD, Open Interest (minimised), daily VWAP, daily Volume Profile & TPO, Adaptive big trades. 1H: Volume (delta-coloured), CVD, Open Interest (minimised), Aggregated Liquidations. Both saved as chart templates "CSI Потік 15m" and "CSI Потік 1H" (not set as default). The owner's nine existing tabs, his workspaces and templates were not changed.
+- Verified: every indicator returns values (read with `indicators_get_values`), both charts checked by module screenshot.
+- Never used and not to be used: any order, position, trading-account, connector or platform-exit tool. At the time of writing ATAS's own AI permissions still had trading and "sensitive" enabled; the owner was told to switch them off. No trading account is attached to any chart panel (`trading_get_state`: data-only connection "Bybit Only Market Data").
+- `MANUAL_UA.md` has a new section 7а on the ATAS tab.
+- Not done: no statistical test of anything in ATAS (earlier tests of open interest, volume and liquidations rules did not pass); heatmap/DOM modules; ETH/BTC; any bot.
+- Preserved from other agents: everything.
