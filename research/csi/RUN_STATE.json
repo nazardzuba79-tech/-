@@ -296,6 +296,77 @@
       "github_tag": "csi-backup-20261201",
       "local_archive": "C:\\Users\\nazar\\Downloads\\CSI TradingView — зібрані дані\\CSI резервна копія 2026-12-01.zip",
       "guide": "research/csi/START_HERE.md"
+    },
+    "hedge_carry": {
+      "updated_utc": "2026-12-01T13:47:13.846Z",
+      "report": "research/csi/tradingview/RESULTS_HEDGE_CARRY_UA.md",
+      "K1": "passed on BTC and ETH, failed on SOL (attempt 57)",
+      "K2": "passed on BTC and ETH, lost on SOL (attempt 58)",
+      "K3": "failed (attempt 59)",
+      "V1": "failed (attempt 60)",
+      "btc_main": {
+        "S1": {
+          "total_pct": 585.2,
+          "cagr_pct": 33.5,
+          "maxdd_pct": -45.5,
+          "ratio": 0.74,
+          "sharpe": 1.04,
+          "sortino": 1.53,
+          "changes_per_year": 80,
+          "turnover_per_year": 29.1,
+          "by_year_pct": {
+            "2020": 180.1,
+            "2021": 46.3,
+            "2022": -29.9,
+            "2023": 68.5,
+            "2024": 66.8,
+            "2025": -4.9,
+            "2026": -10.8
+          }
+        },
+        "K1": {
+          "total_pct": 785.4,
+          "cagr_pct": 38.8,
+          "maxdd_pct": -41.6,
+          "ratio": 0.93,
+          "sharpe": 1.15,
+          "sortino": 1.71,
+          "changes_per_year": 80,
+          "turnover_per_year": 29.2,
+          "by_year_pct": {
+            "2020": 186.6,
+            "2021": 59.7,
+            "2022": -28.3,
+            "2023": 73.5,
+            "2024": 74.5,
+            "2025": -2,
+            "2026": -8.9
+          }
+        },
+        "K2": {
+          "total_pct": 108.7,
+          "cagr_pct": 11.7,
+          "maxdd_pct": -2,
+          "ratio": 5.87,
+          "sharpe": 4.89,
+          "sortino": 7.51,
+          "changes_per_year": 0,
+          "turnover_per_year": 0,
+          "by_year_pct": {
+            "2020": 11.8,
+            "2021": 35.9,
+            "2022": 4.3,
+            "2023": 7.9,
+            "2024": 12.8,
+            "2025": 5.3,
+            "2026": 3.2
+          }
+        }
+      },
+      "paper_record": "paper_hedge/, Windows task \"CSI Paper Hedge Update\" daily 10:30, start 2026-12-02",
+      "validation": "independent validator: reproduced within 0.16 pp, no defect; PASS for K1 and K2 on BTC on condition that the short is collateralised by spot or by about 50% margin; main weakness: the edge equals funding on the hedged part (7.0%/yr whole, 3.7-4.9% in 2025-2026) and vanishes if idle cash earns about 5-7%/yr; report validation/VALIDATION_HEDGE_CARRY.md",
+      "programme": "research/csi/RESEARCH_PROGRAM_UA.md",
+      "experiments_attempts_used": 60
     }
   }
 }

@@ -3699,3 +3699,17 @@ withdrawal was placed.
 - Backup: `research/csi/START_HERE.md` (map for any later agent), git tag `csi-backup-20261201` pushed, and on the laptop in `C:\Users\nazar\Downloads\CSI TradingView — зібрані дані\`: a zip of `research/csi/tradingview` with the large local data, and a git bundle of the branch.
 - Not verified: the look of the ATAS charts (ATAS minimised); the bot's exchange code path (no keys).
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: stage 1 of deeper research (short as a hedge, funding carry), independent validation, research programme (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner's feedback: the work so far is template-like, think deeper; he also pasted a research-team brief written by ChatGPT as advice on what to investigate. Adopted from it: an independent validator for every result that passes, measuring the information in a feature before building rules (later stage), a wider set of metrics. Not adopted: recreating order-book history from candles, new tooling for its own sake, overwriting the shared `CLAUDE.md`. Programme and mapping: `research/csi/RESEARCH_PROGRAM_UA.md`.
+- Change of approach: from forecasting direction with textbook rules to mechanisms (who pays whom). First such result: funding on perpetual contracts.
+- Plan `PREREGISTRATION_HEDGE_CARRY.md` committed before spot data and calculation (`8a43412`); the plan states that the overall sign of the funding effect was already known from the previous run. Attempts 57–60. Report `RESULTS_HEDGE_CARRY_UA.md`.
+- Results (Binance spot + perpetual, 0.15% per change, BTC 2020-04..2026-11): signal with idle cash 33.5%/yr, max drawdown −45.5%; K1 (spot always, short sized 1 − signal exposure) 38.8%/yr, −41.6%: passed on BTC and ETH, worse than the signal on SOL; K2 (spot + 100% short) 11.7%/yr, −2.0%, positive every year on BTC, −2.5%/yr with −48% drawdown on SOL (funding −38% in 2022); K3 (funding filter) failed; V1 (volatility sizing on Bitstamp 2016–2026) failed.
+- Independent validation by a separate agent that wrote its own code from the plan before seeing the author's numbers (`validation/hedge_validator.js`, `validation/VALIDATION_HEDGE_CARRY.md`): every number reproduced within 0.16 pp; no lookahead or cost defect; K1 stays ahead under one-bar delay and doubled cost. Its main findings are now in the report and the manual: the edge equals the funding collected on the hedged part (7.0%/yr, 3.7–4.9% in 2025–2026) and the comparison gave idle cash 0%; with separate margin the returns are lower and a 25% margin would have been exhausted on 2021-07-26 (perpetual +31% in one hour).
+- New `paper_hedge/` (frozen rule, program, status; accounts S0, S1, K1, K2 from 2026-12-02), Windows task "CSI Paper Hedge Update" daily 10:30; one unattended run ended with code 0 and pushed. A pretend start on 2026-01-01 reproduces the 2026 backtest numbers.
+- No exchange action and no change to the bot: the futures code path cannot be verified without keys.
+- `MANUAL_UA.md` v1.5 (new section 3д), `README_UA.md`, `START_HERE.md`, `RUN_STATE.json`, `experiments.jsonl` updated.
+- Next by the programme: stage 2 (funding across all perpetuals), each stage with its own plan before data.
+- Preserved from other agents: everything.
