@@ -60,7 +60,7 @@ function run(want, from, to, opts = {}) {
     curve.push(eqC); sumInv += inv / eqC; days++; if (eqC > peak) peak = eqC; const dd = eqC / peak - 1; if (dd < mdd) mdd = dd;
   }
   const eq = curve[curve.length - 1], yrs = (to - from + 1) / 365.25, cagr = Math.pow(eq, 1 / yrs) - 1;
-  return { total_pct: +((eq - 1) * 100).toFixed(1), cagr_pct: +(cagr * 100).toFixed(1), maxdd_pct: +(mdd * 100).toFixed(1), ratio: +(cagr / -mdd).toFixed(2), turnover_per_year: +(turnover / yrs).toFixed(1), trades_per_year: +(trades / yrs).toFixed(0), avg_invested_pct: +(100 * sumInv / days).toFixed(0) };
+  return { total_pct: +((eq - 1) * 100).toFixed(1), cagr_pct: +(cagr * 100).toFixed(1), maxdd_pct: +(mdd * 100).toFixed(1), ratio: +(cagr / -mdd).toFixed(2), curve: opts.keepCurve ? curve : undefined, turnover_per_year: +(turnover / yrs).toFixed(1), trades_per_year: +(trades / yrs).toFixed(0), avg_invested_pct: +(100 * sumInv / days).toFixed(0) };
 }
 const slot = (U) => 1 / Math.max(U.length, 1);
 const RULES = {
@@ -89,6 +89,8 @@ out.ever_in_universe_and_later_gone = [...dead].sort();
 // descriptive: year by year (each year started afresh), and the coins P2 holds now
 out.per_year = {}; for (let y = 2018; y <= 2026; y++) { const a = dIdx(y + '-01-01'), b = Math.min(dIdx(y + '-12-31'), P.main[1]); out.per_year[y] = { BTC: btcHold(a, b).total_pct, EW: run(RULES.EW[0], a, b).total_pct, P2: run(RULES.P2[0], a, b).total_pct, P2_dd: run(RULES.P2[0], a, b).maxdd_pct }; }
 { const d = P.main[1], U = universe(dIdx('2026-11-01')); out.p2_now = { day: dayIso(d), in_market: U.filter((x) => at(x, x.don, d)).map((x) => x.sym), out_of_market: U.filter((x) => !at(x, x.don, d)).map((x) => x.sym) }; }
+// optional dump for later stages (breadth of the basket and daily equity of P2 and EW); does not change any result above
+if (process.env.DUMP_SERIES) { const a = dIdx('2018-01-01'), b = P.main[1]; const days = [], breadth = []; let U = []; for (let d = a; d <= b; d++) { if (isMonthStart(d) || d === a) U = universe(d); days.push(dayIso(d)); breadth.push(U.length ? +(U.filter((x) => at(x, x.don, d)).length / U.length).toFixed(4) : 0); } const p2 = run(RULES.P2[0], a, b, { keepCurve: true }).curve, ew = run(RULES.EW[0], a, b, { keepCurve: true }).curve; fs.writeFileSync(process.env.DUMP_SERIES, JSON.stringify({ note: 'breadth[i] = share of the month basket with daily Donchian 20/10 in the market at the close of days[i]; p2, ew = equity at the close of days[i], start 1 on 2018-01-01', days, breadth, p2: p2.map((v) => +v.toFixed(6)), ew: ew.map((v) => +v.toFixed(6)) }) + '\n'); }
 fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
 console.log('per year', Object.entries(out.per_year).map(([y, v]) => `${y}: BTC ${v.BTC}% EW ${v.EW}% P2 ${v.P2}% (dd ${v.P2_dd}%)`).join(' | '));
 console.log('P2 now in market:', out.p2_now.in_market.join(' ') || 'nothing', '| out:', out.p2_now.out_of_market.length);
