@@ -256,7 +256,7 @@ export function createNativeDemoClient(base:string,token:()=>string|null,fetcher
      */
     quote:async(input:NativeQuoteInput,signal?:AbortSignal)=>{await waitUntilActive(signal);return trackBrowserRead(request<NativeQuoteResult>('/native/quote',input,signal),true,label('/native/quote',input));},
     card:(positionId:string)=>request<PrivateResultCard>('/native/cards',{positionId}),
-    getCard:(id:string)=>{const m=/^native:(\d+):(native-[a-zA-Z0-9-]+)$/.exec(id);if(!m)throw new PrivateTradingError('Карточка не найдена',404);return request<PrivateResultCard>(`/native/cards/${m[1]}/${m[2]}`);},
+    getCard:(id:string,signal?:AbortSignal)=>{const m=/^native:(\d+):(native-[a-zA-Z0-9-]+)$/.exec(id);if(!m)throw new PrivateTradingError('Карточка не найдена',404);return request<PrivateResultCard>(`/native/cards/${m[1]}/${m[2]}`,undefined,signal);},
   };
 }
 export const nativeDemoApi=createNativeDemoClient(import.meta.env.VITE_API_URL||'/api/v1',getToken);

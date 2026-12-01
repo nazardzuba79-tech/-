@@ -138,7 +138,11 @@ export function NativeDemoPanel({controller:c}:{controller:NativeDemoController}
   </div>;
 }
 export function NativeDemoDialogs({controller:c}:{controller:NativeDemoController}){
-  return <>{c.dialog&&<NativeAction key={c.dialog.kind+c.dialog.position.id} controller={c}/>} {c.card&&<PrivateResultCardDialog snapshot={c.card} loadSnapshot={nativeDemoApi.getCard} openHref={`/futures?nativeCard=${encodeURIComponent(c.card.id)}`} onClose={()=>c.setCard(null)} onError={c.fail}/>}</>;
+  return <>{c.dialog&&<NativeAction key={c.dialog.kind+c.dialog.position.id} controller={c}/>}
+    {(c.cardLoading || c.card) && <PrivateResultCardDialog key={c.card?.id ?? 'pending'} snapshot={c.card} loadSnapshot={nativeDemoApi.getCard}
+      openHref={c.card ? `/futures?nativeCard=${encodeURIComponent(c.card.id)}` : undefined}
+      onClose={c.closeCard} onError={c.fail}/>}
+  </>;
 }
 function NativeAction({controller:c}:{controller:NativeDemoController}){
   const d=c.dialog!,p=d.position,ref=useRef<HTMLDialogElement>(null),[qty,setQty]=useState(''),[tp,setTp]=useState(p.protection.takeProfit??''),[sl,setSl]=useState(p.protection.stopLoss??''),[leverage,setLeverage]=useState(p.leverage),[trigger,setTrigger]=useState<'MARK'|'LAST'>(p.protection.triggerBy);
