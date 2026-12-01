@@ -163,7 +163,7 @@ export function nativeDemoRoutes(service:NativeDemoService,actor:(res:Response)=
    */
   r.post('/quote',handle((req,res)=>service.priceQuote(actor(res),nativeQuoteSchema.parse(req.body) as NativeQuoteInput)));
   r.post('/cards',handle((req,res)=>service.card(actor(res),z.object({positionId:key}).strict().parse(req.body).positionId)));
-  r.get('/cards/:revision/:positionId',handle((req,res)=>service.card(actor(res),key.parse(req.params.positionId),z.coerce.number().int().positive().parse(req.params.revision))));
+  r.get('/cards/:revision/:positionId',handle((req,res)=>service.card(actor(res),z.string().min(8).max(280).regex(/^[a-zA-Z0-9:_-]+$/).parse(req.params.positionId),z.coerce.number().int().positive().parse(req.params.revision))));
   r.use((e:unknown,_req:Request,res:Response,next:NextFunction)=>{
     if(e instanceof DemoEngineError){
       // A code the trader has never seen is not a message. The code still

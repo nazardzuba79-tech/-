@@ -25,7 +25,7 @@ function mount(file:string,name:string,initialProps:any,imports:Record<string,un
   const icons=new Proxy({}, {get:(_target,key)=>()=>React.createElement('i',{'data-icon':String(key)})});
   const extras = {};
   const module=load(file,{react,'../../lib/api':{getToken:()=>'owner'},'../../lib/useReferralRegion':{useReferralRegion:()=>['world']},
-    '../../lib/useResultCardExtras':{useResultCardExtras:()=>({owner:'owner',revoked:false,extras})},'lucide-react':icons,'../../lib/privateTradingApi':api,'../copy-trading-bolt/LiveMetric':{LiveMetric:({value}:any)=>React.createElement('span',null,value)},...imports});
+    '../../lib/cardGesture':load('lib/cardGesture.ts'), '../../lib/useResultCardExtras':{useResultCardExtras:()=>({owner:'owner',revoked:false,extras})},'lucide-react':icons,'../../lib/privateTradingApi':api,'../copy-trading-bolt/LiveMetric':{LiveMetric:({value}:any)=>React.createElement('span',null,value)},...imports});
   const render=(updates:any={})=>{props={...props,...updates};cursor=0;const tree=module[name](props);effects.splice(0).forEach(fn=>fn());return tree;};
   return{render};
 }

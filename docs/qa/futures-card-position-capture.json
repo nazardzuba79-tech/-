@@ -1,0 +1,370 @@
+{
+  "codeCommit": "052f6c790b255099adc7c2b8eede7991c4f2d710",
+  "baselineMerge": "5a772957fd605ec9413239a5211cf4c58b857a46",
+  "environment": "Windows, headless Chromium via Playwright 1.65.1; real Futures UI and NativeDemoService; disposable in-memory review repository. Separate authorization and SQL tests use PostgreSQL 16 on loopback.",
+  "productionVerified": false,
+  "method": "Trusted pointerdown to the first animation frame with an open dialog, then completed image decode and verification of the full SVG with the authenticated referral QR. Each sample compares the displayed ROI and PnL with the authorized frozen snapshot. 390px uses touch emulation. Each server sample includes an additional 80 ms on the position HTTP request.",
+  "unit": {
+    "suites": 15,
+    "tests": 380
+  },
+  "postgres": {
+    "tests": 11
+  },
+  "pngAndQr": {
+    "checks": 12
+  },
+  "targetsMs": {
+    "modal": 150,
+    "loaded": 500,
+    "server": 1000
+  },
+  "browser": [
+    {
+      "width": 1440,
+      "touch": false,
+      "serverAddedLatencyMs": 80,
+      "physicalClicks": {
+        "natural": [
+          {
+            "trusted": true,
+            "tag": "P&L Card · Поделиться результатом · BTC/USDT"
+          },
+          {
+            "trusted": true,
+            "tag": "DIALOG"
+          }
+        ],
+        "close": [
+          {
+            "trusted": true,
+            "tag": "P&L Card · Поделиться результатом · BTC/USDT"
+          },
+          {
+            "trusted": true,
+            "tag": "Закрыть"
+          }
+        ]
+      },
+      "samples": [
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 1,
+          "modalMs": 55,
+          "readyMs": 125,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 1,
+          "modalMs": 42,
+          "readyMs": 108,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 1,
+          "modalMs": 46,
+          "readyMs": 115,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 2,
+          "modalMs": 55,
+          "readyMs": 122,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 2,
+          "modalMs": 43,
+          "readyMs": 110,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 2,
+          "modalMs": 43,
+          "readyMs": 118,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 3,
+          "modalMs": 58,
+          "readyMs": 143,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 3,
+          "modalMs": 52,
+          "readyMs": 122,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 3,
+          "modalMs": 51,
+          "readyMs": 121,
+          "positionReads": 0
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 1,
+          "modalMs": 63,
+          "readyMs": 221,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 1,
+          "modalMs": 47,
+          "readyMs": 183,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 1,
+          "modalMs": 52,
+          "readyMs": 176,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 2,
+          "modalMs": 49,
+          "readyMs": 198,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 2,
+          "modalMs": 63,
+          "readyMs": 203,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 2,
+          "modalMs": 40,
+          "readyMs": 178,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 3,
+          "modalMs": 46,
+          "readyMs": 199,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 3,
+          "modalMs": 40,
+          "readyMs": 170,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 3,
+          "modalMs": 37,
+          "readyMs": 175,
+          "positionReads": 1
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "touch": true,
+      "serverAddedLatencyMs": 80,
+      "physicalClicks": {
+        "natural": [
+          {
+            "trusted": true,
+            "tag": "P&L Card · Поделиться результатом · BTC/USDT"
+          },
+          {
+            "trusted": true,
+            "tag": "DIALOG"
+          }
+        ],
+        "close": [
+          {
+            "trusted": true,
+            "tag": "P&L Card · Поделиться результатом · BTC/USDT"
+          },
+          {
+            "trusted": true,
+            "tag": "Закрыть"
+          }
+        ]
+      },
+      "samples": [
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 1,
+          "modalMs": 54,
+          "readyMs": 116,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 1,
+          "modalMs": 56,
+          "readyMs": 93,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 1,
+          "modalMs": 29,
+          "readyMs": 62,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 2,
+          "modalMs": 35,
+          "readyMs": 72,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 2,
+          "modalMs": 40,
+          "readyMs": 76,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 2,
+          "modalMs": 47,
+          "readyMs": 76,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "BTCUSDT",
+          "run": 3,
+          "modalMs": 62,
+          "readyMs": 120,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "ETHUSDT",
+          "run": 3,
+          "modalMs": 53,
+          "readyMs": 90,
+          "positionReads": 0
+        },
+        {
+          "path": "loaded",
+          "symbol": "XRPUSDT",
+          "run": 3,
+          "modalMs": 55,
+          "readyMs": 92,
+          "positionReads": 0
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 1,
+          "modalMs": 48,
+          "readyMs": 214,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 1,
+          "modalMs": 53,
+          "readyMs": 206,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 1,
+          "modalMs": 42,
+          "readyMs": 187,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 2,
+          "modalMs": 55,
+          "readyMs": 210,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 2,
+          "modalMs": 54,
+          "readyMs": 197,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 2,
+          "modalMs": 41,
+          "readyMs": 179,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "BTCUSDT",
+          "run": 3,
+          "modalMs": 70,
+          "readyMs": 272,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "ETHUSDT",
+          "run": 3,
+          "modalMs": 39,
+          "readyMs": 182,
+          "positionReads": 1
+        },
+        {
+          "path": "server",
+          "symbol": "XRPUSDT",
+          "run": 3,
+          "modalMs": 41,
+          "readyMs": 173,
+          "positionReads": 1
+        }
+      ]
+    }
+  ]
+}

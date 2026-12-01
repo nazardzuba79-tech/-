@@ -1,3 +1,4 @@
+import { repeatsCardOpening, type CardOpeningGesture } from '../../lib/cardGesture';
 import './privateResultCard.css';
 import { useEffect, useRef, useState } from 'react';
 import { Download, ExternalLink, X } from 'lucide-react';
@@ -9,19 +10,22 @@ import { useReferralRegion } from '../../lib/useReferralRegion';
 
 interface Props {
   snapshot: ResultCard | null;
+  opening?: CardOpeningGesture;
+  pendingSymbol?: string;
   onClose: () => void;
   onError: (error: unknown) => void;
   loadSnapshot?: (id: string) => Promise<ResultCard>;
   openHref?: string;
 }
 
-export function PrivateResultCardDialog({ snapshot, onClose, onError, loadSnapshot = privateTradingApi.getCard, openHref }: Props) {
-  const [url, setUrl] = useState<string | null>(null);
+export function PrivateResultCardDialog({ snapshot, onClose, onError, opening, pendingSymbol, loadSnapshot = privateTradingApi.getCard, openHref }: Props) {
+  const [image, setImage] = useState<{snapshot:ResultCard;url:string} | null>(null);
+  const url = image?.snapshot === snapshot ? image?.url : undefined;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const alive = useRef(true);
-  const { owner, revoked, extras } = useResultCardExtras(snapshot?.symbol ?? '');
+  const { owner, revoked, extras } = useResultCardExtras(snapshot?.symbol ?? pendingSymbol ?? '');
   const [region] = useReferralRegion();
 
   useEffect(() => {
@@ -32,13 +36,13 @@ export function PrivateResultCardDialog({ snapshot, onClose, onError, loadSnapsh
   }, []);
 
   useEffect(() => {
-    if (!snapshot || revoked || !owner) { setUrl(null); return; }
+    if (!snapshot || revoked || !owner) { setImage(null); return; }
     try {
       const preview = privateResultCardPreviewUrl(snapshot, { ...extras, region, referralLoading: !extras });
-      setUrl(preview.url);
+      setImage({snapshot,url:preview.url});
       return preview.revoke;
     } catch (cause) {
-      setUrl(null);
+      setImage(null);
       setError(privateErrorText(cause));
     }
   }, [snapshot, extras, region, revoked, owner]);
@@ -70,8 +74,12 @@ export function PrivateResultCardDialog({ snapshot, onClose, onError, loadSnapsh
   }
 
   return <dialog ref={dialog} className="private-card-dialog" aria-label="Карточка результата VOLTEX" onCancel={onClose}
-    onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <header><strong>Карточка результата</strong><button type="button" aria-label="Закрыть" onClick={onClose}><X size={20}/></button></header>
+    onClick={event => {
+      if (event.target !== event.currentTarget || repeatsCardOpening(opening,event)) return;
+      const rect = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
+    }}>
+    <header><strong>Карточка результата</strong><button type="button" aria-label="Закрыть" onClick={event => { if (!repeatsCardOpening(opening,event)) onClose(); }}><X size={20}/></button></header>
     {revoked || !owner ? <p role="alert">Сессия завершена</p> : !snapshot ? <p role="status">Подготовка карточки…</p> : <>
       {url ? <img src={url} alt={`${snapshot.symbol} · P&L ${(snapshot.mode === 'ACCOUNT_POSITION' ? snapshot.pnl : privateCardPnl(snapshot)) ?? '—'} USDT`}/>
         : <p role="status">Подготовка карточки…</p>}

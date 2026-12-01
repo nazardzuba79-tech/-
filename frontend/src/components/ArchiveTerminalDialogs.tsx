@@ -1,3 +1,4 @@
+import type { CardOpeningGesture } from '../lib/cardGesture';
 import { useMemo } from 'react';
 import { api } from '../lib/api';
 import type { FuturesPosition, FuturesPositionHistoryRow } from '../lib/futuresAccountStore';
@@ -19,13 +20,13 @@ export function accountCard(position: Position): AccountResultCard {
   };
 }
 
-export function ArchivePositionCard({ position, onClose }: { position: Position; onClose: () => void }) {
+export function ArchivePositionCard({ position, onClose, opening }: { position: Position; opening?:CardOpeningGesture; onClose: () => void }) {
   const snapshot = useMemo(() => accountCard(position), [position]);
   async function authorize(id: string) {
     const current = snapshot.status === 'OPEN' ? await api.getFuturesPositions() : await api.getFuturesPositionHistory();
     if (id !== snapshot.id || !current.some(row => row.id === id)) throw new Error('Позиция недоступна');
     return snapshot;
   }
-  return <PrivateResultCardDialog snapshot={snapshot} loadSnapshot={authorize} onClose={onClose}
+  return <PrivateResultCardDialog opening={opening} snapshot={snapshot} loadSnapshot={authorize} onClose={onClose}
     onError={() => { /* The dialog presents the export error inline. */ }}/>;
 }

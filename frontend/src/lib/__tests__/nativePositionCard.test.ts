@@ -16,44 +16,46 @@ const card = {
 const api = () => ({getCard:jest.fn().mockResolvedValue(card), card:jest.fn().mockResolvedValue(card)});
 const signal = () => new AbortController().signal;
 
-test('a confirmed open row uses one authorized frozen revision without refreshing the account', async () => {
-  const server=api(), abort=signal();
-  expect(await readNativePositionCard(server,id,row,12,abort)).toBe(card);
-  expect(server.getCard).toHaveBeenCalledWith(card.id,abort);
-  expect(server.card).not.toHaveBeenCalled();
-});
-test('a closed row matches the settled net even when the remaining quantity is zero', async () => {
-  const server=api(),closed={...card,status:'CLOSED',pnl:row.netPnl,quantity:'1',valuationPrice:'88'};
-  server.getCard.mockResolvedValue(closed);
-  expect(await readNativePositionCard(server,id,{...row,status:'CLOSED',quantity:'0'},12,signal())).toBe(closed);
+const live = () => {
+  const at=Date.now()-20;
+  return {...row,cardValidUntil:at+5000,cardSnapshot:{...card,id:card.id+'--v1-observation',
+    asOf:new Date(at).toISOString(),pnlHistory:[]}};
+};
+test('a complete authenticated current row needs no card or account request',async()=>{
+  const server=api(), current=live();
+  expect(await readNativePositionCard(server,id,current,12,signal())).toBe(current.cardSnapshot);
+  expect(server.getCard).not.toHaveBeenCalled();
   expect(server.card).not.toHaveBeenCalled();
 });
 test.each(['markPrice','roiPercent','netPnl','unrealizedPnl','quantity','entryPrice','leverage'] as const)(
-  'a more recent displayed %s obtains the normal fresh snapshot',async field=>{
-    const server=api();
-    await readNativePositionCard(server,id,{...row,[field]:'41'},12,signal());
-    expect(server.card).toHaveBeenCalledTimes(1);
-  },
-);
-test('no revision, a missing receipt or an incompatible data origin uses the normal snapshot path',async()=>{
-  const server=api();
-  await readNativePositionCard(server,id,undefined,0,signal());
-  expect(server.getCard).not.toHaveBeenCalled();
-  server.getCard.mockRejectedValueOnce(new PrivateTradingError('Missing',409,'ACCOUNT_MISSING'));
-  await readNativePositionCard(server,id,row,12,signal());
-  server.getCard.mockResolvedValueOnce({...card,mode:'DEMO_LIVE'});
-  await readNativePositionCard(server,id,row,12,signal());
-  expect(server.card).toHaveBeenCalledTimes(3);
+  'a changed %s makes exactly one cancellable position read',async field=>{
+    const server=api(), abort=signal();
+    await readNativePositionCard(server,id,{...live(),[field]:'41'},12,abort);
+    expect(server.card.mock.calls).toEqual([[id,abort]]);
+    expect(server.getCard).not.toHaveBeenCalled();
+  });
+test('expired, future, incomplete, other revision, closed and other-origin rows use the position resource',async()=>{
+  const current=live(), receipt=current.cardSnapshot;
+  const cases = [undefined, row, {...current,cardValidUntil:Date.now()-1}, {...current,status:'CLOSED' as const},
+    {...current,cardSnapshot:{...receipt,id:'native:11:'+id}}, {...current,cardSnapshot:{...receipt,pnlHistory:undefined}},
+    {...current,cardSnapshot:{...receipt,asOf:new Date(Date.now()+60000).toISOString()}},
+    {...current,cardSnapshot:{...receipt,mode:'DEMO_LIVE' as const}}];
+  for(const candidate of cases){
+    const server=api(), abort=signal();
+    expect(await readNativePositionCard(server,id,candidate,12,abort)).toBe(card);
+    expect(server.card.mock.calls).toEqual([[id,abort]]);expect(server.getCard).not.toHaveBeenCalled();
+  }
 });
-test.each([401,403,503])('refusal %d is preserved without starting another request',async status=>{
-  const server=api(),error=new PrivateTradingError('Refused',status,'private_access_denied');
-  server.getCard.mockRejectedValueOnce(error);
+test.each([401,403,503])('refusal %d is terminal',async status=>{
+  const server=api(), error=new PrivateTradingError('Refused',status,'private_access_denied');
+  server.card.mockRejectedValue(error);
   await expect(readNativePositionCard(server,id,row,12,signal())).rejects.toBe(error);
-  expect(server.card).not.toHaveBeenCalled();
+  expect(server.card).toHaveBeenCalledTimes(1);expect(server.getCard).not.toHaveBeenCalled();
 });
-test('a dismissed pending read cannot start a fallback refresh',async()=>{
+test('aborted and superseded reads never deliver stale snapshots',async()=>{
   const server=api(),controller=new AbortController();
-  server.getCard.mockImplementationOnce(async()=>{controller.abort();return {...card,pnl:null};});
+  server.card.mockImplementationOnce(async()=>{controller.abort();return card;});
   await expect(readNativePositionCard(server,id,row,12,controller.signal)).rejects.toMatchObject({name:'AbortError'});
-  expect(server.card).not.toHaveBeenCalled();
+  await expect(readNativePositionCard(server,id,live(),12,controller.signal)).rejects.toMatchObject({name:'AbortError'});
+  expect(server.card).toHaveBeenCalledTimes(1);
 });

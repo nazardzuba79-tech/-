@@ -63,12 +63,22 @@ async function catalogueIcon(base: string, signal: AbortSignal): Promise<string 
   } finally { URL.revokeObjectURL(objectUrl); }
 }
 
+let referral: {owner:string; until:number; code:Promise<string>} | undefined;
+function cardReferral(owner:string) {
+  if (referral?.owner === owner && Date.now() < referral.until) return referral.code;
+  // Keep only the code, never the rest of the referral account response.
+  const code = api.getReferralMe().then(data => data.referralCode);
+  referral = {owner,until:Date.now()+30_000,code};
+  void code.catch(() => { if (referral?.code === code) referral = undefined; });
+  return code;
+}
+
 export function useResultCardExtras(symbol: string) {
   const [owner] = useState(getToken);
   const [revoked, setRevoked] = useState(false);
   const [resources, setResources] = useState<{ symbol: string; value: CardExtras } | null>(null);
   useEffect(() => {
-    const check = () => { if (getToken() !== owner) setRevoked(true); };
+    const check = () => { if (getToken() !== owner) { if (referral?.owner === owner) referral = undefined; setRevoked(true); } };
     const unsubscribe = onSessionChange(check);
     check();
     return unsubscribe;
@@ -85,7 +95,7 @@ export function useResultCardExtras(symbol: string) {
     // referral response still refreshes this same owner's preview.
     const timeout = setTimeout(() => { controller.abort(); publish(); }, 4000);
     Promise.allSettled([
-      api.getReferralMe().then(data => { value.referralCode = data.referralCode; }),
+      cardReferral(owner).then(code => { value.referralCode = code; }),
       cardFonts().then(font => { value.fonts = font; }),
       catalogueIcon(cardBase(symbol), controller.signal).then(icon => { value.assetImage = icon; }),
     ]).then(() => { clearTimeout(timeout); publish(); });

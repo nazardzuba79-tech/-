@@ -199,6 +199,46 @@ dbDescribe('native demo real TEST PostgreSQL persistence', () => {
     expect(await db.nativeDemoRevision.count({ where: { userId: f.user.id } })).toBe(1);
   });
 
+  test('a position capture reads one instrument, preserves its frozen receipt and observes a concurrent close', async () => {
+    const f = await fixture();
+    await f.service.initialize(f.actor,randomUUID());
+    for (const symbol of ['BTCUSDT','ETHUSDT']) {
+      await f.service.command(f.actor,{kind:'OPEN',symbol,side:'LONG',type:'MARKET',margin:'500',leverage:'5',idempotencyKey:randomUUID()});
+    }
+    const reader=f.make(secondProcessDb);
+    const live=await reader.service.live(f.actor);
+    const selected=live.positions.find(p=>p.symbol==='BTCUSDT');
+    if (!selected || !('cardSnapshot' in selected) || !selected.cardSnapshot) throw Error('Missing live card');
+    const receipt=selected.cardSnapshot;
+    expect(await reader.service.card(f.actor,receipt.id.split(':')[2],live.revision)).toEqual(receipt);
+
+    const cold=f.make(secondProcessDb);
+    const scoped=jest.spyOn(cold.repository,'cardPosition'), quote=jest.spyOn(f.market,'freshQuote');
+    const full=jest.spyOn(cold.repository,'read'),revision=jest.spyOn(cold.repository,'revision');
+    const command=jest.spyOn(cold.service,'command'), commit=jest.spyOn(cold.repository,'commit');
+    const state=await realState(f.user.id);
+    f.market.price='50070';
+    const card=await cold.service.card(f.actor,selected.id);
+    expect(scoped.mock.calls).toEqual([[f.actor,selected.id,undefined]]);
+    expect(quote.mock.calls.map(([symbol])=>symbol)).toEqual(['BTCUSDT']);
+    expect(card.valuationPrice).toBe('50070');
+    const pinned=await cold.service.card(f.actor,card.id.split(':')[2],card.revision);
+    expect(pinned).toEqual(card);expect(quote).toHaveBeenCalledTimes(1);
+    expect(full).not.toHaveBeenCalled();expect(revision).not.toHaveBeenCalled();
+    expect(command).not.toHaveBeenCalled();expect(commit).not.toHaveBeenCalled();
+    expect(await realState(f.user.id)).toEqual(state);
+
+    const head=cold.repository.cardRevisionIsCurrent.bind(cold.repository);
+    jest.spyOn(cold.repository,'cardRevisionIsCurrent').mockImplementationOnce(async (actor,rev)=>{
+      await f.service.command(actor,{kind:'CLOSE',positionId:selected.id,idempotencyKey:randomUUID()});
+      return head(actor,rev);
+    });
+    expect((await cold.service.card(f.actor,selected.id)).status).toBe('CLOSED');
+    expect(await cold.service.card(f.actor,card.id.split(':')[2],card.revision)).toEqual(card);
+    await db.session.update({where:{id:f.session.id},data:{revokedAt:new Date()}});
+    await expect(cold.service.card(f.actor,card.id.split(':')[2],card.revision)).rejects.toMatchObject({status:403});
+  });
+
   test('lifecycle persists across a restart and never touches real balances, orders or positions', async () => {
     const f = await fixture();
     const before = await realState(f.user.id);
@@ -224,7 +264,8 @@ dbDescribe('native demo real TEST PostgreSQL persistence', () => {
     const revision = await db.nativeDemoRevision.findUnique({ where: { userId_revision: { userId: f.user.id, revision: v.revision } } });
     expect((revision!.payload as unknown as NativeAccount).checkpoint).toBeUndefined();
     const card = await restarted.service.card(f.actor, id);
-    expect(await restarted.service.card(f.actor, id, card.revision)).toEqual(card);
+    expect(await restarted.service.card(f.actor, card.id.split(':')[2], card.revision)).toEqual(card);
+    expect((await db.nativeDemoAccount.findUniqueOrThrow({where:{userId:f.user.id},select:{revision:true}})).revision).toBe(v.revision);
     expect(await realState(f.user.id)).toEqual(before);
   });
 
