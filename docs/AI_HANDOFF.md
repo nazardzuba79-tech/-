@@ -3623,3 +3623,13 @@ withdrawal was placed.
 - `MANUAL_UA.md` section 6 rewritten: all 13 alerts, when they arrive, the correction.
 - Not done: automatic daily update of `paper_swing`; ETH/BTC indicators on ETHBTC; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: daily automatic update of the paper swing status (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. `paper/` and `paper_da/` and their scheduled task were not touched. No pull request.
+- After the owner's explicit yes: `research/csi/tradingview/paper_swing/auto_update.js` (runs `paper_swing.js`, then commits and pushes only `STATUS_UA.md` and `status.json`; never forces; refuses to publish if the plan, the frozen rule file or the program are not committed or are modified; log in `paper_swing/auto_update.log`, untracked).
+- New Windows scheduled task "CSI Paper Swing Update": daily 10:20 local, start when available, 15-minute limit, `conhost --headless node …paper_swing\auto_update.js`, same principal and settings as "CSI Paper Trading Update" (which runs at 10:00 and is unchanged).
+- Verified: one run by hand and one run started through the Task Scheduler both ended with code 0 and pushed a commit (`2d9be46`, `d2db9aa`); next scheduled run 2026-12-02 10:20.
+- The frozen rule file, start and criterion of the paper test are unchanged; `PREREGISTRATION_PAPER_SWING.md` has a dated note about the automation.
+- Not done: ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
