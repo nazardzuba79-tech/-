@@ -380,6 +380,19 @@
       "not_done": "tick-level trade data (argued in the report), order-book recording (needs an always-on machine)",
       "today_page": "today/TODAY_UA.md, Windows task \"CSI Today Page\" daily 10:45",
       "experiments_attempts_used": 68
+    },
+    "atas_scan": {
+      "updated_utc": "2026-12-01T17:59:59.591Z",
+      "report": "research/csi/tradingview/RESULTS_ATAS_SCAN_UA.md",
+      "plan": "research/csi/tradingview/PREREGISTRATION_ATAS_SCAN.md",
+      "coverage": "237 of 297 built-in classes eligible; 172 gave numeric series, 53 gave none on history, 2 throw (FCV, RTIndicator), 10 not run on purpose (MarketPower, MarketFacilitation, SpeedOfTape, SpeedOfTapeT, StackedImbalance, Absorption, AdaptiveBigTrades, OrderFlowRhythm, DynamicLevels, DynamicLevelsChannel)",
+      "finding": "informative series are almost all short-horizon mean reversion; look-ahead series excluded by hand: Fractals, Ichimoku.3, HRanges",
+      "kept_4h": "ATRN.1, SyntheticVix.1, StdErrBands.1, BollingerBands.2, HVR.1, WoodiesCCI.7, SPVO.1, GreatestSwing.1",
+      "kept_1h": "StdDevBands.1, CotHigh.1, SqueezeMomentum.1, ChaikinOscillator.1, BlockMA.1, ParabolicSAR.1, HVR.1, WAD.1",
+      "verdict": "composite strategy FAILED on the holdout on both charts (attempts 69-72): 4H IC 0.078 -> -0.026, LS -62.3%, LO -42.1%, hold -48.2%; 1H IC 0.070 -> 0.007, LS -79.6%, LO -52.9%, hold -22.7%; negative even at zero cost",
+      "product": "ATAS script \"CSI Зведений (ATAS)\" (id ec0db237-e5a0-4d10-a4bc-52cef24738b7, source atas/CSI_Composite.cs): state gauge without buy/sell labels, on the 1H and 4H charts of tab \"CSI BTC\"; chart templates \"CSI Сигнал 4H\", \"CSI Зведений 1H\", \"CSI Потік 15m\"",
+      "incidents": "ATAS hung once (three parallel previews) and crashed once (stack overflow in a tick-data indicator) during the scan; after a crash ATAS needs the owner to sign in",
+      "validation": "none: nothing passed"
     }
   }
 }

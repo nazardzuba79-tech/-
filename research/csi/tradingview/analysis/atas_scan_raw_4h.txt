@@ -292,3 +292,16 @@ PolarizedFractal.1 -0.025/----/0.003 0.028/+++-/0.044 0.022/+++-/0.075
 # DynamicLevels DynamicLevelsChannel HRanges HurstExponent InitialBalance MarginZones MaxLevels OrderBlock RoundNr SpeedOfTape StackedImbalance
 # VolumeOnChart VolumeSupResZones Absorption AdaptiveBigTrades AggregatedLiquidations BreakoutRetest Divergence IRA MoonSoon OrderFlowRhythm
 # RTIndicator ScalpDay ScalpDayFull Scalper_Levels Shortterm_trader_multi SpeedOfTapeT TFSignals BionicCandle
+# 2026-12-01 about 21:00 Kyiv: level-drawing and third-party classes, one to four per run
+NOSERIES InitialBalance RoundNr OrderBlock AggregatedLiquidations MaxLevels MarginZones VolumeSupResZones BreakoutRetest Divergence IRA MoonSoon ScalpDay ScalpDayFull Scalper_Levels Shortterm_trader_multi TFSignals BionicCandle
+ERROR RTIndicator (throws "Object reference not set" inside the scanner; left out)
+LOOKAHEAD HRanges.1~ -0.082/----/-0.116* -0.208/----/-0.276* -0.276/----/-0.402*
+LOOKAHEAD HRanges.2~ 0.074/++++/0.090* 0.180/++++/0.216* 0.274/++++/0.318*
+LOOKAHEAD HRanges.3~ 0.082/++++/0.102* 0.179/++++/0.288* 0.250/++++/0.359*
+LOOKAHEAD HRanges.4~ -0.104/----/-0.116* -0.224/----/-0.268* -0.284/----/-0.334*
+LOOKAHEAD HRanges.7~ -0.136/----/-0.141* -0.151/----/-0.097* -0.069/-+--/-0.057
+VolumeOnChart.1 0.028/++++/-0.003 0.034/++++/-0.037* 0.059/+++-/-0.054
+VolumeOnChart.2 0.015/++++/-0.015 0.034/+-++/0.003 0.032/+-+-/-0.054
+HurstExponent.1 0.013/-+++/0.011 0.043/-+++/0.033 0.092/-+++/0.087
+# NOT MEASURED, on purpose: MarketPower MarketFacilitation (one of them crashed ATAS), and the classes that need the full tape of trades or
+# cluster data for the whole history: SpeedOfTape SpeedOfTapeT StackedImbalance Absorption AdaptiveBigTrades OrderFlowRhythm DynamicLevels DynamicLevelsChannel

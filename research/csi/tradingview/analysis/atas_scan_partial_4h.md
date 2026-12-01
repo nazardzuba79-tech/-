@@ -1,5 +1,7 @@
 # ATAS indicator scan: partial raw results, 4H chart (interrupted)
 
+Superseded on 2026-12-01 by the finished scan: `atas_scan_raw_4h.txt`, `atas_scan_raw_1h.txt` and the report `../RESULTS_ATAS_SCAN_UA.md`. Kept as the record of the first, interrupted run.
+
 Plan: `PREREGISTRATION_ATAS_SCAN.md`. Chart: BTCUSDT@Bybit 4H, 8,996 closed bars. Research part 2022-12-13..2025-09-19, holdout ..2026-11-26. Horizons 1, 6, 30 bars. 237 of 297 built-in indicator classes are eligible (the rest are panels, order-book indicators or have no numeric series).
 
 Status on 2026-12-01 19:15 Kyiv time: 4 of 12 portions measured (80 classes, 89 numeric series). The scan was interrupted: ATAS stopped responding with 55 GB of memory in use after several heavy and overlapping preview runs (my fault: three runs were started in parallel and timed-out runs kept computing inside ATAS). Nothing below is a final result.
