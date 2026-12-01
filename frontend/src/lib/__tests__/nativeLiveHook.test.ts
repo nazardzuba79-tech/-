@@ -148,7 +148,7 @@ describe('actual React native hook live lifecycle',()=>{
     });
     expect(current.card).toEqual(second);
     expect(current.cardLoading).toBe(false);
-    expect(api.card.mock.calls).toEqual([['first'], ['second']]);
+    expect(api.card.mock.calls.map(([id,signal]:[string,AbortSignal])=>[id,signal.aborted])).toEqual([['first',true],['second',false]]);
     expect(api.command).not.toHaveBeenCalled();
   });
   test('chart history is selected-symbol only, exhausts pages, and keeps entry metadata',async()=>{

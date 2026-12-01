@@ -51,7 +51,7 @@ async function check(name, fn) {
 }
 async function startServer() {
   server = spawn(process.execPath, ['scripts/serve-native-demo-review.cjs'], {
-    cwd: root, env: { ...process.env, PORT: port, NATIVE_PREVIEW_FIXTURE: '1' }, stdio: ['ignore', 'pipe', 'pipe'],
+    cwd: root, env: { ...process.env, PORT: port, NATIVE_PREVIEW_FIXTURE: '1', PNL_CARD_QA_MARKETS: '1' }, stdio: ['ignore', 'pipe', 'pipe'],
   });
   const log = fs.createWriteStream(path.join(out, 'server.log'), { flags: 'w' });
   server.stdout.pipe(log, { end: false }); server.stderr.pipe(log, { end: false });
@@ -69,8 +69,8 @@ async function stopServer() {
   await new Promise(resolve => { const t = setTimeout(() => child.kill('SIGKILL'), 5000); child.once('exit', () => { clearTimeout(t); resolve(); }); child.kill('SIGTERM'); });
 }
 
-async function session(width) {
-  const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, locale: 'ru-RU', timezoneId: 'UTC', acceptDownloads: true });
+async function session(width, matrix=false) {
+  const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, hasTouch:width===390, isMobile:width===390, locale: 'ru-RU', timezoneId: 'UTC', acceptDownloads: true });
   const html = await (await context.request.get(origin + '/futures')).text();
   const token = JSON.parse(/localStorage\.setItem\("exchange_token",("[a-f0-9]{48}")\)/.exec(html)[1]);
   const api = async (endpoint, body) => {
@@ -97,12 +97,26 @@ async function session(width) {
   const position = state.positions.find(p => p.status === 'OPEN');
   assert(position, `No open position: ${JSON.stringify(state.positions)}`);
 
+  if (matrix) for (const [i,symbol] of ['BTCUSDT','ETHUSDT','XRPUSDT'].entries()) {
+    await api('commands',{kind:'OPEN',symbol,side:i===1?'SHORT':'LONG',type:'MARKET',quantity:'1',leverage:'5',
+      idempotencyKey:'matrix-'+width+'-'+i,executionMode:'HISTORICAL_DEMO',
+      candle:{source:'BYBIT_LINEAR',interval:'1h',openTime:candleTime,pricePoint:'CLOSE'}});
+  }
   const external = [];
   await context.route('**/*', route => {
     const url = route.request().url();
     if (url.startsWith(origin + '/')) return route.continue();
     if (!/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//.test(url)) external.push(url);
     return route.abort();
+  });
+  // The terminal uses its public book origin even on loopback. Serve this
+  // specific anonymous GET from the real fixture handler; keep every other
+  // unexpected external request in the isolation assertion above.
+  await context.route(/^https:\/\/market\.voltextech\.net\/market\/display\/futures-book\/[A-Z0-9]+$/,async route=>{
+    assert.equal(route.request().method(),'GET');
+    const local=origin+'/api/v1'+new URL(route.request().url()).pathname;
+    const response=await context.request.get(local);
+    await route.fulfill({response});
   });
   await context.route('**/api/v1/referral/me', route => route.fulfill({ json: { referralCode: 'Qa8pL4' } }));
   await context.routeWebSocket('**/*', s => s.close());
@@ -156,7 +170,9 @@ async function checkPendingSelection(page) {
   if (await mobile.isVisible() && await mobile.getAttribute('aria-selected') !== 'true') await mobile.click();
   const trigger = page.locator('.archive-pnl-open, .futures-position-card').first();
   await trigger.waitFor({state:'visible'});
-  const frozen = '**/api/v1/private-trading/native/cards/**';
+  const frozen = '**/api/v1/private-trading/native/cards';
+  // Allow the actual provider watermark to expire, without changing the clock or the API response.
+  await delay(5100);
   let release, finished, reads = 0;
   const gate = new Promise(resolve => { release = resolve; });
   const handled = new Promise(resolve => { finished = resolve; });
@@ -168,7 +184,7 @@ async function checkPendingSelection(page) {
   };
   await page.route(frozen,hold);
   try {
-    const started = page.waitForRequest(request => new URL(request.url()).pathname.includes('/native/cards/'));
+    const started = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/native/cards'));
     await trigger.evaluate(button => { button.click(); button.click(); });
     await started;
     const dialog = page.getByRole('dialog',{name:'Карточка результата VOLTEX'});
@@ -189,7 +205,7 @@ async function cardFlow(width) {
     let creations = 0;
     p.on('request', req => { if (req.method() === 'POST' && new URL(req.url()).pathname.endsWith('/native/cards')) creations++; });
     const timing = await openCard(p);
-    assert.equal(creations,0,'the selected fixture row already has a matching server revision');
+    assert.equal(creations,1,'expired observations require exactly one position capture');
     await p.waitForFunction(() => !document.querySelector('.private-card-dialog button.primary')?.disabled);
     await p.locator('.private-card-dialog img').evaluate(img => img.decode());
     await p.screenshot({ path: path.join(out, `card-${width}.png`), fullPage: true });
@@ -316,6 +332,11 @@ async function main() {
   const { chromium } = require(process.env.PNL_QA_PLAYWRIGHT || process.env.PRIVATE_CARD_QA_PLAYWRIGHT || 'playwright');
   browser = await chromium.launch({ headless: true, args: process.env.PNL_QA_CHROMIUM_ARGS ? process.env.PNL_QA_CHROMIUM_ARGS.split(' ') : [] });
   for (const width of [1440, 390]) await check(`pnl-card-${width}`, () => cardFlow(width));
+  const {performanceMatrix}=require('./qa-pnl-card-interactions.cjs');
+  for(const width of [1440,390]) await check('position-card-interactions-'+width,async()=>{
+    const s=await session(width,true);
+    try{return await performanceMatrix(s,width,origin);}finally{await s.context.close();}
+  });
   assert.deepEqual(report.errors, [], 'Browser runtime errors');
   assert(report.checks.every(x => x.passed), `${report.checks.filter(x => !x.passed).length} QA checks failed; see report.json`);
   report.passed = true;

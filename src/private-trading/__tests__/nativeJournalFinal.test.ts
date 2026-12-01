@@ -67,17 +67,20 @@ describe('final journal regressions: recorded decisions survive closed candles',
     expect(financial(await f.replay('FULL'))).toEqual(financial(f.repo.row!.snapshot));
     expect(v.ledger?.reconciled).toBe(true);
   });
-  test('a card freezes silent valuation changes in the journal, including collateral, without a fill',async()=>{
+  test('a card freezes its mark without writing an observation or changing collateral; replay remains identical',async()=>{
     const f=setup();f.repo.wallet=[{asset:'ETH',available:'2',locked:'0'}];await f.service.initialize(actor,key());
     const v=await open(f);f.step();f.market.price='50100';
-    await f.service.card(actor,v.positions[0].id);
-    expect(f.repo.row!.commands.at(-1)).toMatchObject({kind:'OBSERVE',collateral:{priced:'100200'}});
+    const before=structuredClone(f.repo.row);
+    const card=await f.service.card(actor,v.positions[0].id);
+    expect(card.valuationPrice).toBe('50100');
+    expect(f.repo.row).toEqual(before);
+    expect(await f.service.card(actor,card.id.split(':')[2],card.revision)).toEqual(card);
     for(const mode of ['FULL','CHECKPOINT'] as const)expect(financial(await f.replay(mode))).toEqual(financial(f.repo.row!.snapshot));
   });
   test('an unchanged command id with altered decision inputs invalidates the checkpoint',async()=>{
     const f=setup();await f.service.initialize(actor,key());await open(f);
     f.clock.t=(Math.floor(f.clock.t/M)+1)*M+100;
-    await f.service.card(actor,f.repo.row!.snapshot.positions[0].id);
+    await f.service.command(actor,{kind:'REFRESH',idempotencyKey:key()},{persist:true});
     const row=structuredClone(f.repo.row!);const command=row.commands.find(c=>c.kind==='OPEN')!;
     if(command.kind==='OPEN')command.mark='1';
     await expect(replayNativeDemoAsync({deposit:row.deposit,instructions:row.commands,asOf:f.clock.t,checkpoint:row.checkpoint},async()=>[])).rejects.toMatchObject({code:'CHECKPOINT_MISMATCH'});

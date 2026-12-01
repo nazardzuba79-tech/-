@@ -1,6 +1,6 @@
 import { testAssetForSymbol } from '../../services/testMarkets/testAssetConfig';
 import { randomUUID } from 'crypto';
-import { settledCardHistory } from '../cardHistory';
+import { capturedPositionCard, cardReference, decodeCardReference, positionCardSource, projectPositionCard, type CardPositionSource } from './positionCard';
 import {CommandScope, commandScope, commandCheck, commandRead, commandSignal, withoutCommandScope } from './commandScope';
 import BigNumber from 'bignumber.js';
 import { nativeHistoryCache } from './historyCache';
@@ -546,20 +546,8 @@ export class NativeDemoService {
     const committed=await this.repository.commit(actor,row.revision,next,idempotencyKey,hash);
     return this.walletForRow(actor,committed,valuation);
   }
-  /** Display revaluation only: never replay, settle, trigger, execute or commit. */
-  async live(actor:OwnerSession){
-    if(!this.repository.live)throw new PrivateTradingError('live_unavailable','Счёт временно недоступен',503);
-    await this.funding();
-    const projection=await this.repository.live(actor);
-    if(!projection)return{...this.view(null),demoAvailable:await this.repository.available(actor)};
-    const snapshot=structuredClone(projection.state);
-    const row:NativeAccount={revision:projection.revision,executionMode:projection.executionMode,deposit:snapshot.initialDeposit,commands:[],snapshot,
-      source:projection.source,createdAt:projection.createdAt,disabledCollateralAssets:projection.disabledCollateralAssets};
-    const valuation=await this.collateral(actor,row);
-    setDemoCollateral(snapshot,externalCollateral(valuation));
-    const symbols=[...new Set(snapshot.positions.map(p=>p.symbol))].sort();
-    const hybrid=projection.executionMode==='HISTORICAL_DEMO';
-    const frame=hybrid?await this.demoCurrentPrices(symbols):await this.frameMarks(symbols);
+  private async positionMarks(symbols:string[],hybrid:boolean,stateTime:number,maxAge=hybrid?HISTORICAL_DEMO_CURRENT_MAX_AGE_MS:PRIVATE_QUOTE_MAX_AGE_MS){
+    const frame=hybrid?await this.demoCurrentPrices(symbols,undefined,HISTORICAL_DEMO_CURRENT_MAX_AGE_MS-maxAge):await this.frameMarks(symbols);
     const latest:Record<string,{mark:string;last:string;time:number}>={};
     for(const symbol of symbols){
       const mark=frame.get(symbol);
@@ -567,13 +555,38 @@ export class NativeDemoService {
         latest[symbol]={mark:mark.markPrice,last:mark.lastPrice,time:mark.markProviderTimestamp};
       else{const quote=await this.valuationQuote(symbol);latest[symbol]={mark:quote.markPrice,last:quote.lastPrice,time:quote.markProviderTimestamp};}
     }
+    const at=Math.max(this.now(),stateTime);
+    if(Object.values(latest).some(q=>at-q.time>maxAge||q.time>at+1000))throw new PrivateMarketDataError('quote_stale');
+    return latest;
+  }
+  /** Display revaluation only: never replay, settle, trigger, execute or commit. */
+  async live(actor:OwnerSession){
+    if(!this.repository.live)throw new PrivateTradingError('live_unavailable','Счёт временно недоступен',503);
+    await this.funding();
+    const projection=await this.repository.live(actor);
+    if(!projection)return{...this.view(null),positions:[],demoAvailable:await this.repository.available(actor)};
+    const snapshot=structuredClone(projection.state);
+    const row:NativeAccount={revision:projection.revision,executionMode:projection.executionMode,deposit:snapshot.initialDeposit,commands:[],snapshot,
+      source:projection.source,createdAt:projection.createdAt,disabledCollateralAssets:projection.disabledCollateralAssets};
+    const valuation=await this.collateral(actor,row);
+    setDemoCollateral(snapshot,externalCollateral(valuation));
+    const symbols=[...new Set(snapshot.positions.map(p=>p.symbol))].sort();
+    const hybrid=projection.executionMode==='HISTORICAL_DEMO';
+    const latest=await this.positionMarks(symbols,hybrid,snapshot.time);
     const at=Math.max(this.now(),snapshot.time);
-    if(Object.values(latest).some(q=>at-q.time>(hybrid?HISTORICAL_DEMO_CURRENT_MAX_AGE_MS:PRIVATE_QUOTE_MAX_AGE_MS)||q.time>at+1000))throw new PrivateMarketDataError('quote_stale');
     markDemoAccount(snapshot,latest,at);
     return{initialized:true,revision:projection.revision,executionMode:projection.executionMode,source:projection.source,asOf:at,model:this.model(at),
       account:crossAccount(demoAccount(snapshot),valuation,snapshot.positions.length>0),
       ledger:{...projection.ledger,entries:[]},
-      positions:snapshot.positions.map(p=>({...demoPositionView(snapshot,p),...(p.entryTimestamp?{openedAt:p.entryTimestamp}:{})})),orders:snapshot.orders,
+      positions:snapshot.positions.map(p=>{
+        const view=demoPositionView(snapshot,p);
+        const quote=latest[p.symbol], history=projection.cardHistories?.[p.id];
+        const validUntil=Math.min(actor.expiresAt,quote.time+PRIVATE_QUOTE_MAX_AGE_MS);
+        const receipt=history && quote.mark===p.markPrice && at<=validUntil
+          ? {cardSnapshot:projectPositionCard(cardReference(actor.userId,row.revision,p.id,{price:quote.mark,time:quote.time}),
+              row.revision,quote.time,view,history),cardValidUntil:validUntil} : {};
+        return {...view,...(p.entryTimestamp?{openedAt:p.entryTimestamp}:{}),...receipt};
+      }),orders:snapshot.orders,
       history:[],events:[],entries:projection.entryMarkers??[],historyDeferred:true};
   }
   async state(actor:OwnerSession){
@@ -1434,23 +1447,37 @@ export class NativeDemoService {
     if(input.quantity!==undefined&&new BigNumber(input.quantity).gt(p.quantity))throw new DemoEngineError('CLOSE_EXCEEDS_POSITION');
     return p;
   }
-  /** Card values come from ONE persisted revision; an open position is revalued and frozen first. */
-  async card(actor:OwnerSession,positionId:string,revision?:number){
-    let row=revision===undefined?await commandRead('repository.read',()=>this.repository.read(actor)):await this.repository.revision(actor,revision);if(!row)throw new DemoEngineError('ACCOUNT_MISSING');
-    if(revision===undefined&&row.snapshot.positions.some(p=>p.id===positionId&&p.status==='OPEN')){
-      await this.command(actor,{kind:'REFRESH',idempotencyKey:`card-${randomUUID()}`},{persist:true});
-      row=await commandRead('repository.read',()=>this.repository.read(actor));if(!row)throw new DemoEngineError('ACCOUNT_MISSING');
+  /** Read only the selected position and its settlements. Frozen links never reprice. */
+  async card(actor:OwnerSession,segment:string,revision?:number){
+    const {id,mark}=revision===undefined?{id:segment,mark:undefined}:decodeCardReference(actor.userId,revision,segment);
+    let source:CardPositionSource|null;
+    if(this.repository.cardPosition){
+      source=await this.repository.cardPosition(actor,id,revision);
+    }else{
+      // In-memory adapters; the production repository projects this in a single owner-scoped SQL read.
+      const row=revision===undefined?await this.repository.read(actor):await this.repository.revision(actor,revision);
+      if(!row)throw new DemoEngineError('ACCOUNT_MISSING');
+      source=positionCardSource(row,id);
     }
-    const p=row.snapshot.positions.find(p=>p.id===positionId);if(!p)throw new DemoEngineError('POSITION_MISSING');const v=demoPositionView(row.snapshot,p);
-    const settlements = row.snapshot.events.filter(event => event.positionId === p.id &&
-      ['OPEN', 'CLOSE', 'TAKE_PROFIT', 'STOP_LOSS', 'LIQUIDATION', 'FUNDING'].includes(event.kind));
-    const exits = settlements.filter(event => event.kind !== 'OPEN' && event.kind !== 'FUNDING');
-    const closedQuantity = exits.reduce((sum, fill) => sum.plus(fill.quantity), new BigNumber(0));
-    const pnlHistory = settledCardHistory(settlements.map(event => ({ time: event.time, amount: event.cashflow })), v.realizedPnl);
-    return{id:`native:${row.revision}:${p.id}`,symbol:p.symbol,side:p.side,leverage:p.leverage,mode:p.historical?'HISTORICAL_REPLAY':'DEMO_LIVE',status:p.status,
-      netPnl:v.netPnl,unrealizedPnl:v.unrealizedPnl,pnl:p.status==='OPEN'?v.unrealizedPnl:v.netPnl,roiPercent:v.roiPercent,entryPrice:p.entryPrice,
-      valuationPrice:p.status==='OPEN'?p.markPrice:(exits.at(-1)?.price??null),
-      quantity:p.status==='OPEN'?p.quantity:closedQuantity.gt(0)?closedQuantity.toFixed():null, pnlHistory,
-      usdPnl:null,asOf:new Date(row.snapshot.time).toISOString(),label:p.historical?'Historical Test':'Demo',revision:row.revision};
+    if(!source)throw new DemoEngineError('POSITION_MISSING');
+    if(revision!==undefined || source.position.status!=='OPEN')return capturedPositionCard(actor.userId,source,mark);
+    // A close, resize, or revocation may have completed during a provider read.
+    // Recheck the small head, and reread the position only if it actually moved.
+    for(let attempt=0;attempt<2;attempt++){
+      const symbol=source.position.symbol;
+      const observed=(await this.positionMarks([symbol],source.executionMode==='HISTORICAL_DEMO',source.time,PRIVATE_QUOTE_MAX_AGE_MS))[symbol];
+      if(!this.repository.cardRevisionIsCurrent || await this.repository.cardRevisionIsCurrent(actor,source.revision)){
+        if(this.now()-observed.time>PRIVATE_QUOTE_MAX_AGE_MS){
+          if(attempt===0)continue;
+          throw new PrivateMarketDataError('quote_stale');
+        }
+        return capturedPositionCard(actor.userId,source,{price:observed.mark,time:observed.time});
+      }
+      if(attempt===1 || !this.repository.cardPosition)break;
+      source=await this.repository.cardPosition(actor,id);
+      if(!source)throw new DemoEngineError('POSITION_MISSING');
+      if(source.position.status!=='OPEN')return capturedPositionCard(actor.userId,source);
+    }
+    throw new PrivateTradingError('account_changed','Данные позиции обновились',409);
   }
 }

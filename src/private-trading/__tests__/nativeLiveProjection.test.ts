@@ -39,7 +39,13 @@ describe('compact native live read model',()=>{
     const f=await prepared(mode);f.step();f.market.price='51000';
     const before=JSON.stringify(f.repo.row);
     const expected=await f.refresh(),actual=await f.live.live(actor);
-    expect(actual.account).toEqual(expected.account);expect(actual.positions).toEqual(expected.positions);
+    expect(actual.account).toEqual(expected.account);
+    const positionFields=actual.positions.map(({cardSnapshot,cardValidUntil,...position})=>{
+      expect(cardSnapshot).toMatchObject({roiPercent:position.roiPercent,pnl:position.unrealizedPnl,valuationPrice:position.markPrice});
+      expect(cardValidUntil).toBeGreaterThan(f.clock.t);
+      return position;
+    });
+    expect(positionFields).toEqual(expected.positions);
     expect(actual.ledger).toEqual({...expected.ledger,entries:[]});
     expect(JSON.stringify(f.repo.row)).toBe(before);
     expect(f.liveRepo.read).not.toHaveBeenCalled();expect(f.liveRepo.revision).not.toHaveBeenCalled();expect(f.liveRepo.commit).not.toHaveBeenCalled();

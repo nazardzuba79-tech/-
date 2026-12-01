@@ -199,7 +199,7 @@ export function useNativeFuturesExecution(
         try { await execute({ kind: 'PROTECTION', positionId, protection: { takeProfit: null, stopLoss: null } }); }
         catch (e) { throw failureOf(e, 'TP/SL не сняты'); }
       },
-      showPnlCard: (positionId: string) => { void native.showCard(positionId); },
+      showPnlCard: native.showCard,
       refresh: () => { void run({ kind: 'REFRESH' }); },
     };
   }, [binding, allowed, checked, state, fetchedAt, candle, exitId, run, execute, native.entryIntent, native.stateLoaded, native.getState, contract, native.showCard, native.busy, native.initialize, native.engineHint]);

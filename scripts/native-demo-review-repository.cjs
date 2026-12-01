@@ -2,6 +2,7 @@
 const {emptyDemoState,demoPositionView,migrateDemoState}=require('../dist/private-trading/native/engine');
 const {commandHash}=require('../dist/private-trading/native/store');
 const {deriveNativeLiveProjection}=require('../dist/private-trading/native/liveProjection');
+const {positionCardSource}=require('../dist/private-trading/native/positionCard');
 const {historyQuery}=require('../dist/private-trading/native/historyPage');
 const {PrivateTradingError}=require('../dist/private-trading/serviceTypes');
 const {z}=require('zod');
@@ -38,6 +39,11 @@ class ReviewRepository{
   constructor({session,save,now,walletBtc}){this.session=session;this.save=save;this.now=now;this.walletBtc=walletBtc;}
   account(actor){const s=this.session(actor.sessionId);if(!s||s.userId!==actor.userId)throw new Error('Denied');return s;}
   async read(actor){return structuredClone(this.account(actor).row);}
+  async cardPosition(actor,id,revision){
+    const account=this.account(actor),row=account.revisions[revision??account.row?.revision];
+    return row?structuredClone(positionCardSource(row,id)):null;
+  }
+  async cardRevisionIsCurrent(actor,revision){return this.account(actor).row?.revision===revision;}
   async live(actor){const row=this.account(actor).row;return row?deriveNativeLiveProjection(row):null;}
   async activate(actor){const s=this.account(actor);if(s.row){s.executionSession=structuredClone(actor);this.save(actor.sessionId,s);}}
   async history(actor,query){const s=this.account(actor);return reviewHistoryPage(s.revisions[query.revision],query);}
