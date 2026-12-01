@@ -3568,3 +3568,13 @@ withdrawal was placed.
 - Chart checks, BITSTAMP:BTCUSD: 1D — the on-chart count equals the independent Node calculation on all 5,552 bars (`analysis/top_chart_check.js`); 3D — 1,864 bars, 0 differences; 1W — 799 bars, 0 differences; 1h and 15m — 15,442 bars each, every bar equals the daily value. The two `exports/csi_top_chart_count_*.txt` files were written from the Node series after their SHA-256 matched the series read from the chart.
 - Not done: no trading-rule, fee or benchmark test (too few events); no search for other top conditions (it would be fitting to two missed tops); ETH/BTC indicators on ETHBTC; alerts; a saved layout; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: new TradingView layout "CSI Індикатори" with all six CSI indicators (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched. No pull request.
+- At the owner's request a NEW chart layout named "CSI Індикатори" was saved in his TradingView account. His three existing layouts were not opened, changed or deleted; nothing was published.
+- All six indicators on one chart were unreadable (tables and lines overlap), so the layout has three charts: left, BITSTAMP:BTCUSD 1D — CSI Зони циклу, CSI Дно, CSI Вершина; top right, BITSTAMP:BTCUSD 1D — CSI Режим ринку, CSI Шкала циклу; bottom right, BINANCE:BTCUSDT.P 1h — CSI Трейдер.
+- Two per-layout input changes, scripts themselves unchanged: the CSI Дно table is at the bottom left; the "2 роки × множник" line of CSI Зони циклу is hidden so the price scale is not stretched.
+- Verified by reloading the layout by its address: three charts, six indicators, every one running.
+- Not done: alerts; the two ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
