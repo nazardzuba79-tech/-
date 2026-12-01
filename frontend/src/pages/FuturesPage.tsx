@@ -10,6 +10,7 @@ import { useLanguage } from '../lib/i18n';
 import { useFuturesPanelHeight, maxPanelHeightFor, FUTURES_PANEL_MIN_HEIGHT, FUTURES_PANEL_MAX_HEIGHT_FALLBACK, FUTURES_PANEL_KEY_STEP, effectivePanelHeight, accountExtensionPx } from '../lib/useFuturesPanelHeight';
 import { installPageFirstWheel } from '../lib/futuresPageFirstWheel';
 import { Nav } from '../components/Nav';
+import { loadFuturesProfile } from '../lib/resultCardProfile';
 import { PrivateTradingEntry } from '../components/PrivateTradingEntry';
 import { FuturesTickerBar, FuturesFundingLine } from '../components/FuturesTickerBar';
 import { FuturesCalculator, type CalculatorDraft } from '../components/FuturesCalculator';
@@ -662,6 +663,7 @@ export function FuturesPage() {
           space on every page of the site. */}
       <Nav
         active="/futures"
+        loadProfile={loadFuturesProfile}
         rightExtra={archivePreview ? <>{!nativeExecution && <PrivateTradingEntry/>}<ArchiveAccountActivity positions={visibleAccount.positions.data?.length ?? null} orders={visibleAccount.orders.data?.length ?? null} /></> : nativeExecution ? undefined : <PrivateTradingEntry/>}
         quoteAsset={archivePreview ? symbol.split('/')[1] : undefined}
         terminalSwitch={<TerminalMarketSwitch current="futures" pair={symbol} />}
