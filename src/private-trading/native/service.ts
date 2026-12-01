@@ -1,3 +1,4 @@
+import type { CardReadTiming } from './cardTransport';
 import { testAssetForSymbol } from '../../services/testMarkets/testAssetConfig';
 import { randomUUID } from 'crypto';
 import { capturedPositionCard, cardReference, decodeCardReference, positionCardSource, projectPositionCard, type CardPositionSource } from './positionCard';
@@ -1448,11 +1449,11 @@ export class NativeDemoService {
     return p;
   }
   /** Read only the selected position and its settlements. Frozen links never reprice. */
-  async card(actor:OwnerSession,segment:string,revision?:number){
+  async card(actor:OwnerSession,segment:string,revision?:number,timing?:CardReadTiming){
     const {id,mark}=revision===undefined?{id:segment,mark:undefined}:decodeCardReference(actor.userId,revision,segment);
     let source:CardPositionSource|null;
     if(this.repository.cardPosition){
-      source=await this.repository.cardPosition(actor,id,revision);
+      source=await this.repository.cardPosition(actor,id,revision,timing);
     }else{
       // In-memory adapters; the production repository projects this in a single owner-scoped SQL read.
       const row=revision===undefined?await this.repository.read(actor):await this.repository.revision(actor,revision);
@@ -1465,8 +1466,10 @@ export class NativeDemoService {
     // Recheck the small head, and reread the position only if it actually moved.
     for(let attempt=0;attempt<2;attempt++){
       const symbol=source.position.symbol;
+      const quoteStart=performance.now();
       const observed=(await this.positionMarks([symbol],source.executionMode==='HISTORICAL_DEMO',source.time,PRIVATE_QUOTE_MAX_AGE_MS))[symbol];
-      if(!this.repository.cardRevisionIsCurrent || await this.repository.cardRevisionIsCurrent(actor,source.revision)){
+      timing?.addQuote(quoteStart);
+      if(!this.repository.cardRevisionIsCurrent || await this.repository.cardRevisionIsCurrent(actor,source.revision,timing)){
         if(this.now()-observed.time>PRIVATE_QUOTE_MAX_AGE_MS){
           if(attempt===0)continue;
           throw new PrivateMarketDataError('quote_stale');
@@ -1474,7 +1477,7 @@ export class NativeDemoService {
         return capturedPositionCard(actor.userId,source,{price:observed.mark,time:observed.time});
       }
       if(attempt===1 || !this.repository.cardPosition)break;
-      source=await this.repository.cardPosition(actor,id);
+      source=await this.repository.cardPosition(actor,id,undefined,timing);
       if(!source)throw new DemoEngineError('POSITION_MISSING');
       if(source.position.status!=='OPEN')return capturedPositionCard(actor.userId,source);
     }

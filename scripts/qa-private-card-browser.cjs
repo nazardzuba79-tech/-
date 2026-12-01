@@ -60,7 +60,7 @@ async function main() {
     } else if (request.url === '/api/v1/futures/positions' && request.headers.authorization === `Bearer ${token}`) {
       response.writeHead(200, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify([account]));
-    } else if (request.url === '/api/v1/referral/me' && request.headers.authorization === `Bearer ${token}`) {
+    } else if (request.url === '/api/v1/me' && request.headers.authorization === `Bearer ${token}`) {
       response.writeHead(200, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify({ referralCode: 'Qa8pL4' }));
     } else if (request.url === `/api/v1/private-trading/cards/${fixture.id}`) {

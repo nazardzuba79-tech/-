@@ -184,7 +184,16 @@ export function createNativeDemoClient(base:string,token:()=>string|null,fetcher
     if(token()!==bearer)throw new PrivateTradingError('Сессия завершена',401);
     return nativeRequestDeadline(async requestSignal=>{
     const transport=optionalProbe&&fetcher===fetch?browserFallbackFetch:fetcher;
-    const response=await transport(`${base.replace(/\/$/,'')}/private-trading${path}`,{method:body===undefined?'GET':'POST',signal:requestSignal,cache:'no-store',headers:{'Content-Type':'application/json',Authorization:`Bearer ${bearer}`},...(body===undefined?{}:{body:JSON.stringify(body)})});
+    // A fresh POST still reaches the server every time. Its no-store response
+    // is independent of the browser's permission cache for CORS preflights.
+    const capture = path === '/native/cards' && body !== undefined;
+    const response = await transport(`${base.replace(/\/$/,'')}/private-trading${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      signal: requestSignal,
+      cache: capture ? 'default' : 'no-store',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
     const data=await response.json().catch(()=>null);if(token()!==bearer)throw new PrivateTradingError('Сессия завершена',401);
     if(!response.ok)throw new PrivateTradingError(
       typeof data?.error==='string'?data.error:'Счёт временно недоступен',
