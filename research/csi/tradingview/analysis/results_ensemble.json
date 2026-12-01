@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "h4": "exports/btcusd_bitstamp_4h_20261201.csv",
+  "bars": 30494,
+  "first": "2013-01-01T00:00Z",
+  "last": "2026-12-01T04:00Z",
+  "cost": 0.0015
+ },
+ "results": {
+  "Просте утримання": {
+   "main": {
+    "total_pct": 13817.1,
+    "cagr_pct": 57.2,
+    "maxdd_pct": -83.9,
+    "ratio": 0.68,
+    "changes": 1,
+    "changes_per_year": 0.1,
+    "turnover_per_year": 0.1,
+    "avg_exposure_pct": 100,
+    "steps": {
+     "buy": 1,
+     "add": 0,
+     "reduce": 0,
+     "exit": 0
+    }
+   },
+   "half1": {
+    "total_pct": 6653.1,
+    "cagr_pct": 132.1,
+    "maxdd_pct": -83.9,
+    "ratio": 1.57,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "turnover_per_year": 0.2,
+    "avg_exposure_pct": 100,
+    "steps": {
+     "buy": 1,
+     "add": 0,
+     "reduce": 0,
+     "exit": 0
+    }
+   },
+   "half2": {
+    "total_pct": 105.5,
+    "cagr_pct": 12.9,
+    "maxdd_pct": -77.1,
+    "ratio": 0.17,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "turnover_per_year": 0.2,
+    "avg_exposure_pct": 100,
+    "steps": {
+     "buy": 1,
+     "add": 0,
+     "reduce": 0,
+     "exit": 0
+    }
+   }
+  },
+  "Правило 200 днів": {
+   "main": {
+    "total_pct": 13802.9,
+    "cagr_pct": 57.2,
+    "maxdd_pct": -68.5,
+    "ratio": 0.83,
+    "changes": 70,
+    "changes_per_year": 6.4,
+    "turnover_per_year": 6.4,
+    "avg_exposure_pct": 62,
+    "steps": {
+     "buy": 35,
+     "add": 0,
+     "reduce": 0,
+     "exit": 35
+    }
+   },
+   "half1": {
+    "total_pct": 6014.2,
+    "cagr_pct": 127.6,
+    "maxdd_pct": -68.5,
+    "ratio": 1.86,
+    "changes": 17,
+    "changes_per_year": 3.4,
+    "turnover_per_year": 3.4,
+    "avg_exposure_pct": 70,
+    "steps": {
+     "buy": 9,
+     "add": 0,
+     "reduce": 0,
+     "exit": 8
+    }
+   },
+   "half2": {
+    "total_pct": 126.7,
+    "cagr_pct": 14.8,
+    "maxdd_pct": -65.2,
+    "ratio": 0.23,
+    "changes": 54,
+    "changes_per_year": 9.1,
+    "turnover_per_year": 9.1,
+    "avg_exposure_pct": 55,
+    "steps": {
+     "buy": 27,
+     "add": 0,
+     "reduce": 0,
+     "exit": 27
+    }
+   }
+  },
+  "1 день: Donchian 20/10": {
+   "main": {
+    "total_pct": 17886.6,
+    "cagr_pct": 60.9,
+    "maxdd_pct": -52.9,
+    "ratio": 1.15,
+    "changes": 104,
+    "changes_per_year": 9.5,
+    "turnover_per_year": 9.5,
+    "avg_exposure_pct": 48,
+    "steps": {
+     "buy": 52,
+     "add": 0,
+     "reduce": 0,
+     "exit": 52
+    }
+   },
+   "half1": {
+    "total_pct": 7014.3,
+    "cagr_pct": 134.6,
+    "maxdd_pct": -43,
+    "ratio": 3.13,
+    "changes": 41,
+    "changes_per_year": 8.2,
+    "turnover_per_year": 8.2,
+    "avg_exposure_pct": 51,
+    "steps": {
+     "buy": 21,
+     "add": 0,
+     "reduce": 0,
+     "exit": 20
+    }
+   },
+   "half2": {
+    "total_pct": 152.1,
+    "cagr_pct": 16.9,
+    "maxdd_pct": -52.9,
+    "ratio": 0.32,
+    "changes": 64,
+    "changes_per_year": 10.8,
+    "turnover_per_year": 10.8,
+    "avg_exposure_pct": 46,
+    "steps": {
+     "buy": 32,
+     "add": 0,
+     "reduce": 0,
+     "exit": 32
+    }
+   }
+  },
+  "4 години: Supertrend 10/3": {
+   "main": {
+    "total_pct": 10590.3,
+    "cagr_pct": 53.4,
+    "maxdd_pct": -45.4,
+    "ratio": 1.18,
+    "changes": 532,
+    "changes_per_year": 48.7,
+    "turnover_per_year": 48.7,
+    "avg_exposure_pct": 51,
+    "steps": {
+     "buy": 266,
+     "add": 0,
+     "reduce": 0,
+     "exit": 266
+    }
+   },
+   "half1": {
+    "total_pct": 3595,
+    "cagr_pct": 105.8,
+    "maxdd_pct": -43.2,
+    "ratio": 2.45,
+    "changes": 229,
+    "changes_per_year": 45.8,
+    "turnover_per_year": 45.8,
+    "avg_exposure_pct": 53,
+    "steps": {
+     "buy": 115,
+     "add": 0,
+     "reduce": 0,
+     "exit": 114
+    }
+   },
+   "half2": {
+    "total_pct": 188.4,
+    "cagr_pct": 19.6,
+    "maxdd_pct": -45.4,
+    "ratio": 0.43,
+    "changes": 304,
+    "changes_per_year": 51.4,
+    "turnover_per_year": 51.4,
+    "avg_exposure_pct": 48,
+    "steps": {
+     "buy": 152,
+     "add": 0,
+     "reduce": 0,
+     "exit": 152
+    }
+   }
+  },
+  "4 години: Donchian 55/20": {
+   "main": {
+    "total_pct": 8718.7,
+    "cagr_pct": 50.7,
+    "maxdd_pct": -48.1,
+    "ratio": 1.05,
+    "changes": 298,
+    "changes_per_year": 27.3,
+    "turnover_per_year": 27.3,
+    "avg_exposure_pct": 36,
+    "steps": {
+     "buy": 149,
+     "add": 0,
+     "reduce": 0,
+     "exit": 149
+    }
+   },
+   "half1": {
+    "total_pct": 3867.6,
+    "cagr_pct": 108.7,
+    "maxdd_pct": -38.8,
+    "ratio": 2.8,
+    "changes": 133,
+    "changes_per_year": 26.6,
+    "turnover_per_year": 26.6,
+    "avg_exposure_pct": 40,
+    "steps": {
+     "buy": 67,
+     "add": 0,
+     "reduce": 0,
+     "exit": 66
+    }
+   },
+   "half2": {
+    "total_pct": 121.6,
+    "cagr_pct": 14.4,
+    "maxdd_pct": -48.1,
+    "ratio": 0.3,
+    "changes": 166,
+    "changes_per_year": 28.1,
+    "turnover_per_year": 28.1,
+    "avg_exposure_pct": 34,
+    "steps": {
+     "buy": 83,
+     "add": 0,
+     "reduce": 0,
+     "exit": 83
+    }
+   }
+  },
+  "E3 (три правила)": {
+   "main": {
+    "total_pct": 14531.6,
+    "cagr_pct": 57.9,
+    "maxdd_pct": -40.6,
+    "ratio": 1.43,
+    "changes": 844,
+    "changes_per_year": 77.3,
+    "turnover_per_year": 28.5,
+    "avg_exposure_pct": 45,
+    "steps": {
+     "buy": 164,
+     "add": 278,
+     "reduce": 238,
+     "exit": 164
+    }
+   },
+   "half1": {
+    "total_pct": 5149.4,
+    "cagr_pct": 120.7,
+    "maxdd_pct": -39,
+    "ratio": 3.1,
+    "changes": 353,
+    "changes_per_year": 70.6,
+    "turnover_per_year": 26.9,
+    "avg_exposure_pct": 48,
+    "steps": {
+     "buy": 70,
+     "add": 121,
+     "reduce": 93,
+     "exit": 69
+    }
+   },
+   "half2": {
+    "total_pct": 177.9,
+    "cagr_pct": 18.9,
+    "maxdd_pct": -40.6,
+    "ratio": 0.47,
+    "changes": 492,
+    "changes_per_year": 83.2,
+    "turnover_per_year": 30.1,
+    "avg_exposure_pct": 43,
+    "steps": {
+     "buy": 95,
+     "add": 157,
+     "reduce": 145,
+     "exit": 95
+    }
+   }
+  },
+  "E4 (три правила + 200 днів)": {
+   "main": {
+    "total_pct": 16642.8,
+    "cagr_pct": 59.9,
+    "maxdd_pct": -45.9,
+    "ratio": 1.3,
+    "changes": 907,
+    "changes_per_year": 83.1,
+    "turnover_per_year": 23,
+    "avg_exposure_pct": 49,
+    "steps": {
+     "buy": 99,
+     "add": 374,
+     "reduce": 335,
+     "exit": 99
+    }
+   },
+   "half1": {
+    "total_pct": 5898.5,
+    "cagr_pct": 126.7,
+    "maxdd_pct": -40,
+    "ratio": 3.17,
+    "changes": 367,
+    "changes_per_year": 73.4,
+    "turnover_per_year": 21,
+    "avg_exposure_pct": 53,
+    "steps": {
+     "buy": 37,
+     "add": 161,
+     "reduce": 133,
+     "exit": 36
+    }
+   },
+   "half2": {
+    "total_pct": 178.3,
+    "cagr_pct": 18.9,
+    "maxdd_pct": -45.9,
+    "ratio": 0.41,
+    "changes": 541,
+    "changes_per_year": 91.5,
+    "turnover_per_year": 24.9,
+    "avg_exposure_pct": 46,
+    "steps": {
+     "buy": 63,
+     "add": 213,
+     "reduce": 202,
+     "exit": 63
+    }
+   }
+  }
+ },
+ "verdict": {
+  "E3 (три правила)": {
+   "smaller_drawdown_main": true,
+   "better_ratio_than_both_main": true,
+   "better_ratio_than_trend200_in_both_halves": true,
+   "passed": true
+  },
+  "E4 (три правила + 200 днів)": {
+   "smaller_drawdown_main": true,
+   "better_ratio_than_both_main": true,
+   "better_ratio_than_trend200_in_both_halves": true,
+   "passed": true
+  }
+ },
+ "per_year": {
+  "2016": {
+   "e3": 88.5,
+   "e3_dd": -21.5,
+   "e4": 97.9,
+   "trend200": 121,
+   "hold": 121
+  },
+  "2017": {
+   "e3": 481.3,
+   "e3_dd": -23.2,
+   "e4": 649.6,
+   "trend200": 1299.2,
+   "hold": 1299.2
+  },
+  "2018": {
+   "e3": -9.2,
+   "e3_dd": -22.2,
+   "e4": -20.9,
+   "trend200": -53.7,
+   "hold": -72.8
+  },
+  "2019": {
+   "e3": 64.1,
+   "e3_dd": -39,
+   "e4": 64,
+   "trend200": 54.6,
+   "hold": 94.9
+  },
+  "2020": {
+   "e3": 220,
+   "e3_dd": -23.2,
+   "e4": 210.3,
+   "trend200": 174.7,
+   "hold": 306.7
+  },
+  "2021": {
+   "e3": 60.7,
+   "e3_dd": -37.5,
+   "e4": 36.8,
+   "trend200": -22.9,
+   "hold": 59
+  },
+  "2022": {
+   "e3": -26.6,
+   "e3_dd": -33.1,
+   "e4": -20.3,
+   "trend200": 0,
+   "hold": -64.8
+  },
+  "2023": {
+   "e3": 65.5,
+   "e3_dd": -15.5,
+   "e4": 73,
+   "trend200": 93.5,
+   "hold": 155.4
+  },
+  "2024": {
+   "e3": 63.7,
+   "e3_dd": -21.2,
+   "e4": 68.8,
+   "trend200": 79.6,
+   "hold": 120.6
+  },
+  "2025": {
+   "e3": -2.4,
+   "e3_dd": -18,
+   "e4": -6,
+   "trend200": -18.1,
+   "hold": -6.6
+  },
+  "2026": {
+   "e3": -11,
+   "e3_dd": -18.8,
+   "e4": -7.4,
+   "trend200": 2.7,
+   "hold": -31.2
+  }
+ },
+ "chosen": "E3",
+ "best_single_component": {
+  "name": "4 години: Supertrend 10/3",
+  "total_pct": 10590.3,
+  "cagr_pct": 53.4,
+  "maxdd_pct": -45.4,
+  "ratio": 1.18,
+  "changes": 532,
+  "changes_per_year": 48.7,
+  "turnover_per_year": 48.7,
+  "avg_exposure_pct": 51,
+  "steps": {
+   "buy": 266,
+   "add": 0,
+   "reduce": 0,
+   "exit": 266
+  }
+ },
+ "now": {
+  "last_closed_bar": "2026-12-01T04:00Z",
+  "components": {
+   "d1_donchian": 0,
+   "h4_supertrend": 0,
+   "h4_donchian": 0,
+   "trend200": 0
+  },
+  "e3": 0,
+  "e4": 0,
+  "last_changes": [
+   "2026-10-22T08:00Z=4",
+   "2026-10-24T12:00Z=0",
+   "2026-11-04T12:00Z=4",
+   "2026-11-05T12:00Z=0",
+   "2026-11-23T12:00Z=4",
+   "2026-11-25T12:00Z=0"
+  ]
+ }
+}
