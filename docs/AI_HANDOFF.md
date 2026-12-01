@@ -7899,3 +7899,7 @@ Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bo
 ## 2026-11-29 — Codex — existing #729 calendar inside VOLTEX
 
 Implementation c58faa05673e1974606ca78995eef1f122b1e5b8 connects the listing routes to the private queue, independently of the normal listing store. The existing Markets strip and admin panel open the session chart under the same origin. Only authenticated admins can browse the closed markets. The bot retains its existing reader key. Material paths are trainingQueueStore.ts, adminListings.ts, the admin and Markets listing components and scripts/qa-admin-listings.cjs. Source definitions, generator, public catalogue, financial execution and the already armed calendar are preserved. Integration PR only. Runtime configuration and deployment require separate approval.
+
+## 2026-11-30 — Codex, Futures result card
+
+Implementation 71a29dec064639a6c20758e814c1c97c935b14d4 integrates the approved Obsidian and Gold artwork in the Futures result dialogs. The original bag3d SVG sits beside PnL. The VOLTEX mark is in the header. The snapshot projections in both private services read position settlements. Trade execution, balances and referral issuance use their existing paths. Isolated terminal screenshots and the exported PNG are in `docs/qa/futures-obsidian/`. Review in the PR before release.

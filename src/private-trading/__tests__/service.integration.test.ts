@@ -99,6 +99,8 @@ dbDescribe('private trading real TEST PostgreSQL transactions',()=>{
     const expected=new BigNumber(160).minus('0.55').minus(new BigNumber(4).times(110).times('0.00055')).minus(new BigNumber(6).times(120).times('0.00055'));
     expect(new BigNumber(state.history[0].netPnl).eq(expected)).toBe(true);expect(new BigNumber(state.wallet.realizedPnl).eq(expected)).toBe(true);
     const card=await f.service.card(f.actor,p.id);expect(card.label).toBe('Симуляция');expect(card.usdPnl).toBeNull();
+    expect(card.pnlHistory.length).toBeGreaterThanOrEqual(2);
+    expect(new BigNumber(card.pnlHistory.at(-1)!.pnl).eq(expected)).toBe(true);
     process.stdout.write('TEST DB lifecycle: immutable PnL card persisted\n');
     const restarted=new PrivateTradingService(new PrivateTradingStore(db,()=>f.config),f.market as unknown as PrivateTradingMarketData);services.push(restarted);
     expect(await restarted.getCard(f.actor,card.id)).toEqual(serialized(card));expect((await restarted.state(f.actor)).history).toEqual(state.history);
@@ -158,6 +160,8 @@ dbDescribe('private trading real TEST PostgreSQL transactions',()=>{
     const state=await f.service.state(f.actor);expect(state.scenarios).toHaveLength(1);expect(state.copyHistory).toHaveLength(1);expect(state.wallet.realizedPnl).toBe('0');expect(new BigNumber(state.wallet.available).eq('800')).toBe(true);
     expect(new BigNumber(state.scenarios[0].netPnl).gt(0)).toBe(true);expect(Date.parse(state.scenarios[0].effectiveOpenedAt)).toBe(start+60000);
     const card=await f.service.card(f.actor,state.scenarios[0].id);expect(card.label).toBe('Исторический тест');
+    expect(card.pnlHistory.length).toBeGreaterThanOrEqual(2);
+    expect(new BigNumber(card.pnlHistory.at(-1)!.pnl).eq(card.netPnl)).toBe(true);
     expect({spot:serialized(await db.balance.findMany({where:{userId:f.actor.userId}})),futures:serialized(await db.futuresBalance.findMany({where:{userId:f.actor.userId}}))}).toEqual(before);
     expect(await db.order.count({where:{userId:f.actor.userId}})).toBe(0);expect(await db.demoOrder.count({where:{userId:f.actor.userId}})).toBe(0);
   },30000);

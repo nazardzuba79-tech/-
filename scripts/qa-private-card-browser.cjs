@@ -12,13 +12,16 @@ const root = path.resolve(__dirname, '..');
 const frontend = path.join(root, 'frontend');
 const req = createRequire(path.join(frontend, 'package.json'));
 const esbuild = req('esbuild');
-const out = path.join(root, 'docs/qa/private-trading/card-browser');
+const jsQR = req('jsqr');
+const { PNG } = req('pngjs');
+const out = process.env.PNL_CARD_QA_OUTPUT || path.join(root, 'docs/qa/private-trading/card-browser');
 fs.mkdirSync(out, { recursive: true });
 const fixture = Object.freeze({
   id: 'qa-fixture-not-an-account-result', symbol: 'BTCUSDT', side: 'LONG', leverage: '10',
   mode: 'HISTORICAL_REPLAY', status: 'CLOSED', label: 'Historical Test',
   roiPercent: '211.38', pnl: '24580.00', netPnl: '24580.00', unrealizedPnl: '0',
   entryPrice: '77736.200000', valuationPrice: '78526.700000', usdPnl: null,
+  quantity: '2', pnlHistory: [{time: 1000, pnl: '-4'}, {time: 3000, pnl: '13000'}, {time: 6000, pnl: '24580.00'}],
   asOf: '2026-09-14T00:00:00Z',
 });
 // Deliberately independent frozen display fields: the frontend must not recompute them.
@@ -26,17 +29,20 @@ const bundle = esbuild.buildSync({
   stdin: {
     contents: `import React from 'react';import {createRoot} from 'react-dom/client';
 import {PrivateResultCardDialog} from './src/pages/private-trading/PrivateResultCardDialog';
+import { ArchivePositionCard } from './src/components/ArchiveTerminalDialogs';
 import * as renderer from './src/lib/privateResultCard';
 import './src/pages/private-trading/privateTrading.css';
 window.__cardRenderer=renderer;window.__qaErrors=[];
-createRoot(document.getElementById('root')).render(<PrivateResultCardDialog snapshot={Object.freeze(window.__fixture)} onClose={()=>{}} onError={e=>window.__qaErrors.push({message:e.message,status:e.status})}/>);`,
+createRoot(document.getElementById('root')).render(window.__account ? <ArchivePositionCard position={window.__account} onClose={()=>{}}/> : <PrivateResultCardDialog snapshot={Object.freeze(window.__fixture)} onClose={()=>{}} onError={e=>window.__qaErrors.push({message:e.message,status:e.status})}/>);`,
     resolveDir: frontend, sourcefile: 'private-card-qa.tsx', loader: 'tsx',
   },
-  bundle: true, jsx: 'automatic', write: false, outdir: path.join(out, 'bundle'), format: 'iife',
+  loader: { '.svg': 'text', '.woff2': 'dataurl' }, bundle: true, jsx: 'automatic', write: false, outdir: path.join(out, 'bundle'), format: 'iife',
   define: { 'import.meta.env.VITE_API_URL': JSON.stringify('/api/v1'), 'import.meta.env': '{}' },
 });
 const javascript = bundle.outputFiles.find(file => file.path.endsWith('.js')).text;
 const stylesheet = bundle.outputFiles.find(file => file.path.endsWith('.css'))?.text || '';
+const account = { id: 'own-position', symbol: 'ETH/USDT', side: 'SHORT', leverage: 5,
+  size: '1.25', entryPrice: '2000', markPrice: '2030', unrealizedPnl: '-37.50', roe: '-7.5' };
 const token = 'isolated-private-card-browser-fixture';
 let server, browser, reads = 0, denyAt = Infinity;
 const report = { fixtureOnly: true, scope: 'isolated actual React P&L dialog and PNG; not chart E2E or production', checks: [] };
@@ -44,13 +50,19 @@ async function main() {
   server = http.createServer((request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     if (request.method !== 'GET') { response.writeHead(403); response.end(); return; }
-    if (request.url === '/') {
+    if (request.url === '/' || request.url === '/account') {
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
-      response.end(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated card QA — synthetic fixture</title><link rel="stylesheet" href="/bundle.css"></head><body><p>QA fixture — not real account results</p><div id="root"></div><script>localStorage.setItem('exchange_token',${JSON.stringify(token)});window.__fixture=${JSON.stringify(fixture)};</script><script src="/bundle.js"></script></body></html>`);
+      response.end(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated card QA — synthetic fixture</title><link rel="stylesheet" href="/bundle.css"></head><body><p>QA fixture — not real account results</p><div id="root"></div><script>localStorage.setItem('exchange_token',${JSON.stringify(token)});window.__fixture=${JSON.stringify(fixture)};window.__account=${JSON.stringify(request.url === '/account' ? account : null)};</script><script src="/bundle.js"></script></body></html>`);
     } else if (request.url === '/bundle.js') {
       response.setHeader('Content-Type', 'application/javascript'); response.end(javascript);
     } else if (request.url === '/bundle.css') {
       response.setHeader('Content-Type', 'text/css'); response.end(stylesheet);
+    } else if (request.url === '/api/v1/futures/positions' && request.headers.authorization === `Bearer ${token}`) {
+      response.writeHead(200, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify([account]));
+    } else if (request.url === '/api/v1/referral/me' && request.headers.authorization === `Bearer ${token}`) {
+      response.writeHead(200, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify({ referralCode: 'Qa8pL4' }));
     } else if (request.url === `/api/v1/private-trading/cards/${fixture.id}`) {
       reads++;
       const allowed = request.headers.authorization === `Bearer ${token}` && reads < denyAt;
@@ -64,18 +76,20 @@ async function main() {
   for (const width of [1440, 390]) {
     reads = 0; denyAt = Infinity;
     const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 1000 }, acceptDownloads: true });
-    await context.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
+    await context.route('**/*', route => (route.request().url().startsWith(origin + '/') || route.request().url().startsWith('data:')) ? route.continue() : route.abort());
     const page = await context.newPage(); const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(origin);
     const image = page.locator('dialog.private-card-dialog img');
     await image.waitFor(); await page.waitForFunction(() => document.querySelector('dialog img')?.complete);
+    await page.waitForFunction(() => document.querySelector('dialog button.primary')?.disabled === false);
+    await image.evaluate(img => img.decode());
     // ONE PLACE PINS THE SIZE. The renderer's own constants are the contract;
     // the preview and the downloaded file are then both checked against them,
     // so a future change to the card cannot leave a stale number behind here.
     const exportSize = await page.evaluate(() => [window.__cardRenderer.PRIVATE_RESULT_CARD_WIDTH, window.__cardRenderer.PRIVATE_RESULT_CARD_HEIGHT]);
-    assert.deepEqual(exportSize, [1080, 1215], 'P&L card export contract is 1080x1215');
-    assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight]), exportSize);
+    assert.deepEqual(exportSize, [1260, 1950], 'PNG is three times the 420×650 artwork');
+    assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight]), [420, 650]);
     const geometry = await page.evaluate(() => {
       const dialog = document.querySelector('dialog'), image = dialog.querySelector('img'), footer = dialog.querySelector('footer');
       return { modal: dialog.matches(':modal'), dialog: dialog.getBoundingClientRect().toJSON(), image: image.getBoundingClientRect().toJSON(), footer: footer.getBoundingClientRect().toJSON(), width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth };
@@ -89,7 +103,7 @@ async function main() {
     // Measure actual SVG text layout; checking the attribute alone misses baseline/overflow regressions.
     const typography = await page.evaluate(() => {
       const host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;pointer-events:none';
+      host.style.cssText = 'position:fixed;left:-20000px;top:0;width:420px;pointer-events:none';
       document.body.append(host);
       const field = name => host.querySelector(`[data-field="${name}"]`);
       try {
@@ -107,7 +121,7 @@ async function main() {
         result.openLabel = field('valuation-label').textContent;
         host.innerHTML = window.__cardRenderer.privateResultCardSvg({...window.__fixture,roiPercent:'-123456789123456789.99'});
         const long = field('roi-line').getBBox();
-        result.longRoiRight = 80 + long.x + long.width;
+        result.longRoiRight = long.x + long.width;
         result.longNumberSize = getComputedStyle(field('roi-number')).fontSize;
         result.longUnitSize = getComputedStyle(field('roi-unit')).fontSize;
         return result;
@@ -117,29 +131,27 @@ async function main() {
     assert(Math.abs(typography.numberY - typography.unitY) < .1);
     assert(Math.abs(typography.numberHeight - typography.unitHeight) < .1);
     assert.equal(typography.entry, '77,736.20'); assert.equal(typography.valuation, '78,526.70');
-    assert.equal(typography.entryLabel, 'Цена Входа'); assert.equal(typography.openLabel, 'Рыночная цена');
+    assert.equal(typography.entryLabel, 'Цена входа'); assert.equal(typography.openLabel, 'Рыночная цена');
     assert.equal(typography.closedLabel, 'Цена выхода');
-    assert(typography.profitGap >= 20);
-    assert(typography.longRoiRight <= 1000, 'Long ROI and its equal-size percent must fit together');
+    assert(typography.profitGap >= 5);
+    assert(typography.longRoiRight <= 394, 'Long ROI and its equal-size percent must fit together');
     assert.equal(typography.longNumberSize, typography.longUnitSize);
     report.checks.push({ name: `equal-percent-two-decimal-prices-${width}`, passed: true, typography });
-    /* The preview is the card's own SVG now, not a rasterised PNG, so it can
-       no longer be read as base64 bytes. The GUARANTEE is unchanged — preview
-       and export must be one and the same frozen snapshot — and is checked
-       where it now lives, in two halves that together say what the single
-       byte comparison used to say:
-         1. the preview really is this snapshot as the renderer draws it, and
-         2. the downloaded PNG is that same snapshot rasterised.
-       Both still come from the one privateResultCardSvg. */
-    const previewSvg = await page.evaluate(async () => {
-      const img = document.querySelector('dialog.private-card-dialog img');
-      if (!img.src.startsWith('blob:')) throw new Error(`preview is not a blob SVG: ${img.src.slice(0, 40)}`);
-      return (await fetch(img.src)).text();
-    });
-    assert.equal(previewSvg, await page.evaluate(() => window.__cardRenderer.privateResultCardSvg(window.__fixture)),
-      'Preview must be the frozen snapshot exactly as the card renderer draws it');
-    const preview = Buffer.from(await page.evaluate(async () => (await window.__cardRenderer.privateResultCardDataUrl(
-      await window.__cardRenderer.privateResultCardPng(window.__fixture))).split(',')[1]), 'base64');
+    // Independently rasterize the displayed, fully resolved artwork.
+    const preview = Buffer.from(await image.evaluate(async img => {
+      await img.decode();
+      const svg = await (await fetch(img.src)).text();
+      if (!svg.includes('Qa8pL4') || !svg.includes('data-field="pnl-history"')) throw Error('Missing frozen data or personalized footer');
+      // Decode the preview source at the export size, independently of the
+      // CSS/device scale used by Chromium for the small on-screen image.
+      const full = new Image();
+      full.src = img.src;
+      await full.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1260; canvas.height = 1950;
+      canvas.getContext('2d').drawImage(full, 0, 0, 1260, 1950);
+      return canvas.toDataURL('image/png').split(',')[1];
+    }), 'base64');
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Сохранить PNG' }).click();
     const download = await downloadPromise;
@@ -147,11 +159,30 @@ async function main() {
     const bytes = fs.readFileSync(target);
     assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], exportSize,
       `downloaded PNG is ${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`);
-    assert.equal(bytes.compare(preview), 0, 'The downloaded PNG must be the previewed snapshot, rasterised');
+    const actualPixels = PNG.sync.read(bytes).data;
+    const previewPixels = PNG.sync.read(preview).data;
+    if (!actualPixels.equals(previewPixels)) fs.writeFileSync(path.join(out, 'expected-'+width+'.png'), preview);
+    assert(actualPixels.equals(previewPixels), 'Every RGBA pixel of the download must match the 3× preview');
+    function qrTarget(png) {
+      const { width, height, data } = PNG.sync.read(png);
+      assert.equal(data[3], 0, 'The rounded corner must be transparent');
+      return jsQR(new Uint8ClampedArray(data), width, height)?.data;
+    }
+    assert.equal(qrTarget(bytes), 'https://voltextech.net/Qa8pL4');
     assert.equal(reads, 2, 'Actual export must authorize both rendering and delivery');
     assert.equal(download.suggestedFilename(), 'VOLTEX-BTCUSDT-historical.png');
     assert.deepEqual(errors, []);
     report.checks.push({ name: `actual-dialog-export-${width}`, passed: true, geometry, sha256: createHash('sha256').update(bytes).digest('hex') });
+    await page.evaluate(() => {
+      localStorage.setItem('exchange_referral_region', 'ru');
+      window.dispatchEvent(new Event('voltex:referral-region'));
+    });
+    await image.evaluate(img => img.decode());
+    const ruDownload = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Сохранить PNG'}).click();
+    const ruFile = await (await ruDownload).path();
+    assert.equal(qrTarget(fs.readFileSync(ruFile)), 'https://ru.voltextech.net/Qa8pL4');
+    report.checks.push({name: `decoded-both-referral-regions-${width}`, passed: true});
     // An additional clearly synthetic open-state example uses the real PNG renderer.
     const openImage = await page.evaluate(async () => window.__cardRenderer.privateResultCardDataUrl(
       await window.__cardRenderer.privateResultCardPng(Object.freeze({...window.__fixture,mode:'DEMO_LIVE',status:'OPEN',label:'Симуляция'})),
@@ -165,6 +196,36 @@ async function main() {
     await page.waitForFunction(() => window.__qaErrors.some(error => error.status === 403));
     assert.equal(reads, 2); assert.equal(leaked, false);
     report.checks.push({ name: `delivery-revocation-${width}`, passed: true });
+    const matrix = await page.evaluate(() => {
+      const cases = [['BTC', 'LONG', 'OPEN'], ['ETH', 'SHORT', 'CLOSED'], ['SOL', 'LONG', 'CLOSED'],
+        ['XRP', 'SHORT', 'OPEN'], ['ADA', 'LONG', 'OPEN'], ['BNB', 'SHORT', 'CLOSED']];
+      return cases.map(([base, side, status], i) => {
+        const pnl = i % 2 ? '-123456789.12' : '123456789.12';
+        const svg = window.__cardRenderer.privateResultCardSvg({...window.__fixture, symbol: base+'USDT', side, status, pnl});
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+        const field = name => doc.querySelector('[data-field="'+name+'"]').textContent;
+        return { base, logo: !!doc.querySelector('g[aria-label="'+base+'"] svg'), side: field('side'),
+          price: field('valuation-label'), sign: field('profit-number').charAt(0), bag: !!doc.querySelector('[data-artwork="money-bag"] #bag-body'),
+          headerMarks: doc.querySelectorAll('[mask="url(#planet)"]').length };
+      });
+    });
+    for (const [i, row] of matrix.entries()) {
+      assert(row.logo && row.bag && row.headerMarks === 1);
+      assert.equal(row.sign, i % 2 ? '-' : '+');
+      assert.equal(row.side, i % 2 ? 'Short' : 'Long');
+      assert.equal(row.price, [0, 3, 4].includes(i) ? 'Рыночная цена' : 'Цена выхода');
+    }
+    report.checks.push({name: `asset-position-matrix-${width}`, passed: true, matrix});
+    await page.goto(origin+'/account');
+    await page.waitForFunction(() => document.querySelector('dialog button.primary')?.disabled === false);
+    const accountSvg = await image.evaluate(async img => (await fetch(img.src)).text());
+    for (const value of ['ETHUSDT', 'Short', '-37.50', '-7.50', '1.250 ETH', 'История PnL недоступна']) assert(accountSvg.includes(value), value);
+    assert(!/Учебная|Модельная позиция|Исторический расчёт|Расчёт по котировкам|data-field="source"/i.test(accountSvg));
+    const accountDownload = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Сохранить PNG'}).click();
+    const accountPng = fs.readFileSync(await (await accountDownload).path());
+    assert.equal(qrTarget(accountPng),'https://ru.voltextech.net/Qa8pL4');
+    report.checks.push({name: `account-row-loss-open-${width}`, passed: true});
     await context.close();
   }
   report.rendererSha256 = createHash('sha256').update(fs.readFileSync(path.join(frontend, 'src/lib/privateResultCard.ts'))).digest('hex');
