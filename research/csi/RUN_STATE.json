@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-12-01T07:32:27.916Z",
+  "updated_at_utc": "2026-12-01T08:10:28.616Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -116,7 +116,7 @@
       "holdout_ic": 0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones and CSI_Bottom are all saved in the owner account as new scripts and checked on charts (CSI_Bottom: 2026-12-01, saved source equals the file by SHA-256)",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom and CSI_Top are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
   "ready_for_live_trading": false,
   "unresolved": [
     "compile the 4 Pine scripts in TradingView",
@@ -124,7 +124,8 @@
     "trading bot only after a rule passes testing and paper trading",
     "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
     "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
-    "not done: ETH/BTC indicators on ETHBTC, alerts, a saved layout with the CSI indicators"
+    "not done: ETH/BTC indicators on ETHBTC, alerts, a saved layout with the CSI indicators",
+    "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04"
   ],
   "systems_v2": {
     "cycle": {

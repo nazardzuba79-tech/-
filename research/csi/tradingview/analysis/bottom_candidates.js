@@ -48,7 +48,7 @@ function describe(ev, date, close, ext, sinceYear) {
 }
 
 // ---------------- BTC ----------------
-if (require.main !== module) { module.exports = { conditions, events, zigzag }; return; }
+if (require.main !== module) { module.exports = { conditions, events, zigzag, sma, ema, rsiWilder, mondayOf, sundayOf, dayDiff, r2, parseHeader }; return; }
 const L =fs.readFileSync(pricePath, 'utf8').trim().split('\n'); const R = L.slice(1, -1).map((l) => l.split(','));
 const date = R.map((r) => r[0]), close = R.map((r) => +r[4]), volume = R.map((r) => +r[5]);
 const ext = zigzag(close); const { K, cnt } = conditions(date, close, volume);
