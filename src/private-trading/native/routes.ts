@@ -1,3 +1,4 @@
+import { CardReadTiming } from './cardTransport';
 import { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { createHash } from 'crypto';
@@ -162,7 +163,18 @@ export function nativeDemoRoutes(service:NativeDemoService,actor:(res:Response)=
    * the same owner gate as every other native route.
    */
   r.post('/quote',handle((req,res)=>service.priceQuote(actor(res),nativeQuoteSchema.parse(req.body) as NativeQuoteInput)));
-  r.post('/cards',handle((req,res)=>service.card(actor(res),z.object({positionId:key}).strict().parse(req.body).positionId)));
+  r.post('/cards',handle(async (req,res)=>{
+    const id=z.object({positionId:key}).strict().parse(req.body).positionId;
+    const timing=new CardReadTiming();
+    const card=await service.card(actor(res),id,undefined,timing);
+    const allowedOrigin = res.get('Access-Control-Allow-Origin');
+    if (allowedOrigin && allowedOrigin === req.get('Origin')) {
+      res.setHeader('Timing-Allow-Origin', allowedOrigin);
+      res.vary('Origin');
+    }
+    res.setHeader('Server-Timing',timing.header(res.locals.cardRequestStart));
+    return card;
+  }));
   r.get('/cards/:revision/:positionId',handle((req,res)=>service.card(actor(res),z.string().min(8).max(280).regex(/^[a-zA-Z0-9:_-]+$/).parse(req.params.positionId),z.coerce.number().int().positive().parse(req.params.revision))));
   r.use((e:unknown,_req:Request,res:Response,next:NextFunction)=>{
     if(e instanceof DemoEngineError){

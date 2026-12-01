@@ -219,7 +219,7 @@ dbDescribe('native demo real TEST PostgreSQL persistence', () => {
     const state=await realState(f.user.id);
     f.market.price='50070';
     const card=await cold.service.card(f.actor,selected.id);
-    expect(scoped.mock.calls).toEqual([[f.actor,selected.id,undefined]]);
+    expect(scoped.mock.calls).toEqual([[f.actor,selected.id,undefined,undefined]]);
     expect(quote.mock.calls.map(([symbol])=>symbol)).toEqual(['BTCUSDT']);
     expect(card.valuationPrice).toBe('50070');
     const pinned=await cold.service.card(f.actor,card.id.split(':')[2],card.revision);

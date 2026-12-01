@@ -1,3 +1,4 @@
+import type { CardReadTiming } from './cardTransport';
 import { commandCheck, commandScope } from './commandScope';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { createHash } from 'crypto';
@@ -83,8 +84,8 @@ const forward=(stored:NativeAccount):NativeAccount=>{
 };
 export const commandHash=(v:unknown):string=>createHash('sha256').update(JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x)).digest('hex');
 export interface NativeRepository {
-  cardPosition?(actor:OwnerSession,positionId:string,revision?:number):Promise<CardPositionSource|null>;
-  cardRevisionIsCurrent?(actor:OwnerSession,revision:number):Promise<boolean>;
+  cardPosition?(actor:OwnerSession,positionId:string,revision?:number,timing?:CardReadTiming):Promise<CardPositionSource|null>;
+  cardRevisionIsCurrent?(actor:OwnerSession,revision:number,timing?:CardReadTiming):Promise<boolean>;
   /** Repositories using the same DB client share scheduling, never financial state. */
   readonly commandLaneScope?: object;
   live?(actor:OwnerSession):Promise<NativeLiveProjection|null>;
@@ -243,11 +244,14 @@ export class PrismaNativeRepository implements NativeRepository {
     // leaving it out would understate the collateral.
     return rows.map(r=>({asset:r.asset,available:r.available.toString(),locked:r.locked.toString()}));
   }
-  async cardRevisionIsCurrent(actor:OwnerSession,revision:number){
+  async cardRevisionIsCurrent(actor:OwnerSession,revision:number,timing?:CardReadTiming){
+    const start=performance.now();
     const [head]=await Promise.all([this.db.nativeDemoAccount.findUnique({where:{userId:actor.userId},select:{revision:true}}),this.owner(this.db,actor)]);
+    timing?.addSql(start);
     return head?.revision===revision;
   }
-  async cardPosition(actor:OwnerSession,id:string,revision?:number):Promise<CardPositionSource|null>{
+  async cardPosition(actor:OwnerSession,id:string,revision?:number,timing?:CardReadTiming):Promise<CardPositionSource|null>{
+    const start=performance.now();
     await this.owner(this.db,actor);
     const version = revision === undefined
       ? Prisma.sql`(SELECT "revision" FROM "NativeDemoAccount" WHERE "userId"=${actor.userId})` : Prisma.sql`${revision}`;
@@ -261,6 +265,7 @@ export class PrismaNativeRepository implements NativeRepository {
       FROM "NativeDemoRevision" r CROSS JOIN LATERAL jsonb_array_elements(r.payload#>'{snapshot,positions}') AS positions(position)
       WHERE r."userId"=${actor.userId} AND r."revision"=${version} AND position->>'id'=${id} LIMIT 1`);
     await this.owner(this.db,actor);
+    timing?.addSql(start);
     if(!record)return null;
     const state=migrateDemoState({...emptyDemoState('0',record.time),version:1,positions:[record.position]});
     return {...record,position:state.positions[0]};

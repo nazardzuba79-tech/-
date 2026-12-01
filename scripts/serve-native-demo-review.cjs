@@ -215,7 +215,7 @@ if(fixture){
   app.get('/api/v1/market/derivatives/:baseAsset',(_req,res)=>res.json({available:false,reason:'ISOLATED_FIXTURE'}));
   app.get('/api/v1/market/external/rankings',(_req,res)=>res.json({source:'isolated-fixture',rankings:[]}));
 }
-app.get('/api/v1/me',(_req,res)=>res.json({id:'preview-only',email:'preview.invalid',displayName:'Demo Preview',phone:null,country:null,avatarUrl:null,isAdmin:true,kycStatus:'NOT_STARTED',twoFactorEnabled:false,createdAt:new Date(started).toISOString()}));
+app.get('/api/v1/me',(_req,res)=>res.json({id:'preview-only',email:'preview.invalid',referralCode:'Qa8pL4',displayName:'Demo Preview',phone:null,country:null,avatarUrl:null,isAdmin:true,kycStatus:'NOT_STARTED',twoFactorEnabled:false,createdAt:new Date(started).toISOString()}));
 app.get('/api/v1/copy-trading/marketplace',asyncRoute(async(req,res)=>{
   if(!requestSession(req))return res.status(401).json({error:'Preview session required'});
   const[nazar,ksenia]=await Promise.all([copyPerformance.get('nazar'),copyPerformance.get('ksenia')]);

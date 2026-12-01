@@ -86,6 +86,7 @@ import { isTestAssetPairOrSymbol } from './services/testMarkets/testAssetConfig'
 import { stocksTestCashRouter } from './api/routes/stocksTestCash';
 import { VtaDemoSales } from './services/testMarkets/VtaDemoSales';
 import { privateTradingRouter } from './api/routes/privateTrading';
+import { mountCardTransport } from './private-trading/native/cardTransport';
 import { createNativeLimitPass } from './private-trading/native/limitPass';
 import { PrivateTradingService } from './private-trading/service';
 import { PrivateTradingStore } from './private-trading/store';
@@ -240,7 +241,9 @@ const analyticsDataService = new AnalyticsDataService(
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: process.env.ALLOWED_ORIGINS?.split(',') ?? [] }));
+const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') ?? [];
+mountCardTransport(app, allowedOrigins);
+app.use(cors({ origin: allowedOrigins }));
 app.use('/api/v1/me/avatar', express.json({ limit: '1mb' }));
 app.use(express.json({ limit: '100kb' }));
 

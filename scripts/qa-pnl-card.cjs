@@ -118,7 +118,10 @@ async function session(width, matrix=false) {
     const response=await context.request.get(local);
     await route.fulfill({response});
   });
-  await context.route('**/api/v1/referral/me', route => route.fulfill({ json: { referralCode: 'Qa8pL4' } }));
+  await context.route('**/api/v1/referral/me', route => {
+    report.errors.push('Card requested referral rewards despite an available profile code');
+    return route.fulfill({ status: 503, json: {} });
+  });
   await context.routeWebSocket('**/*', s => s.close());
   const page = await context.newPage(); activePage = page; page.setDefaultTimeout(30000);
   page.on('pageerror', e => report.errors.push(String(e.message)));
