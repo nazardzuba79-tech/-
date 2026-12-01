@@ -3815,3 +3815,11 @@ withdrawal was placed.
 - How the editor was driven this time (for the next agent): code passed inline as `String.raw` with a SHA-256 check; Monaco editor found through the React fiber and filled with `executeEdits`; the first save through the "Save script" dialog; the second save needed a click into the code and Ctrl+S, because the unsaved-state Save button did not react to a click.
 - Not done: TradingView "CSI Сигнал" still has Ukrainian labels and its four alerts; no paper record with leverage; no independent validation.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: paper record with leverage x5 and x10 started; work cut short by the usage limit (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner said to continue with the list (paper record with leverage, bot with leverage, ETH/SOL, labels) and that no exchange is connected to ATAS or TradingView; he trades only on the exchange itself.
+- Done: `research/csi/tradingview/paper_leverage/` (frozen_rule.json, paper_leverage.js, auto_update.js, update.cmd, STATUS_UA.md, status.json). Accounts X1 (no leverage), X5_M10, X10_M5; Binance BTCUSDT perpetual 1h bars and real funding; start 2026-12-02 00:00 UTC; steps already in the market at the start are not opened, each waits for a fresh entry. `--selfcheck exports/big` reproduces the history result exactly (26.1% / −70.4% / 4 and 21.9% / −63.3% / 24). Windows task "CSI Paper Leverage Update" daily at 10:40, tested once by hand (exit 0, saved to git). `today/today.js` now shows the three leverage accounts.
+- Not done (stopped by the usage limit): the same leverage test on ETH and SOL; a futures mode with leverage in the bot (testnet first, keys entered by the owner); manual and README sections about the paper leverage record; RUN_STATE entry; a new backup tag and refresh of the laptop zip and bundle; BUY/TAKE labels in the TradingView "CSI Сигнал".
+- Preserved from other agents: everything.
