@@ -3803,3 +3803,15 @@ withdrawal was placed.
 - Not changed: TradingView scripts and alerts (still Ukrainian step names), manual and reports (still describe the old label names in places).
 - An empty ATAS tab "CSI тест D1" is left over from the trend scan; there is no tool to close a tab, the owner can close it by hand.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: "CSI Плечо" for TradingView with alerts (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner said "Так, зроби" to a TradingView version with alerts. New private script "CSI Плечо" in his account: id `USER;39753b844ed4437faad49f4c21a58410`, version 2.0, source `research/csi/tradingview/pine/CSI_Plecho.pine` (v1.1, sha256 `67441d97…d702d05c`; the saved source equals the file except CRLF). Version 1.0 plotted the liquidation prices as plots, which stretched the price scale; 1.1 draws them as lines on the last bar and keeps the values in the data window.
+- Texts as the owner asked: step labels BUY 33% / 67% / 100%, TAKE 33% / 67%, TAKE 100%, LIQ x5; table, inputs and alert texts in Russian.
+- Layout "CSI Індикатори" (`/chart/BHFTzPbV/`): chart 2 (BINANCE:BTCUSDT.P 1h) now holds "CSI Плечо" (x5, margin 10%, table at the bottom left) and "CSI Трейдер"; the "CSI Сигнал" instance was removed from that chart only, because it drew the same steps a second time. Charts 0 and 1 unchanged. Layout saved.
+- Check on the chart: the position series of "CSI Плечо" equals that of "CSI Сигнал" on all 400 loaded bars; the liquidation series equals entry × 0.805 on 179 bars; the table was read on screen with one open step (entry 61198, liquidation 49265, exit level 57751, −2.8% of the account at the exit level).
+- Alerts created through the dialog on BINANCE:BTCUSDT.P, 1h, once per bar, open-ended, app + popup + sound: BUY, BUY добавить, TAKE, TAKE 100%. The account now has 21 alerts. No LIQ alert: it depends on the leverage input and the exchange reports a liquidation itself.
+- How the editor was driven this time (for the next agent): code passed inline as `String.raw` with a SHA-256 check; Monaco editor found through the React fiber and filled with `executeEdits`; the first save through the "Save script" dialog; the second save needed a click into the code and Ctrl+S, because the unsaved-state Save button did not react to a click.
+- Not done: TradingView "CSI Сигнал" still has Ukrainian labels and its four alerts; no paper record with leverage; no independent validation.
+- Preserved from other agents: everything.

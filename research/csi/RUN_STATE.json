@@ -406,13 +406,15 @@
       "conclusion": "no rule built from ATAS built-in indicators beats or improves E3; nothing changes in the product"
     },
     "leverage": {
-      "updated_utc": "2026-12-01T18:39:17.982Z",
+      "updated_utc": "2026-12-01T18:57:38.431Z",
       "report": "research/csi/tradingview/RESULTS_LEVERAGE_UA.md",
       "plan": "research/csi/tradingview/PREREGISTRATION_LEVERAGE.md",
       "owner_leverage": "x5 and x10 (said 2026-12-01)",
       "result_real_perp_2019_12_to_2026_11": "no leverage 22.4%/yr dd -51.7%; isolated x5 with 10% of the account as margin per step 26.1%/yr dd -70.4%, 4 liquidations; isolated x10 with 5% per step 21.9%/yr dd -63.3%, 24 liquidations; 20% and more per step ends near -90..-100%; cross x5 -20.5%/yr dd -99.5%; cross x10 wiped on 2020-06-02",
       "indicator": "ATAS script \"CSI Плече\" (id 094b545c-d8f8-40eb-8119-cf285af5b9ef, source atas/CSI_Plecho.atas.pine): E3 steps plus entry, liquidation price and rule exit level for each step, position size; ATAS tab \"CSI Плече\" with two 1H charts (x5 margin 10%, x10 margin 5%), templates \"CSI Плече x5 1H\" and \"CSI Плече x10 1H\"",
-      "not_done": "no TradingView version, no alerts, no paper record with leverage, no independent validation; the bot still trades spot-style without leverage in paper mode"
+      "not_done": "no paper record with leverage, no independent validation; the bot still trades without leverage in paper mode; TradingView \"CSI Сигнал\" labels not changed",
+      "tradingview": "script \"CSI Плечо\" id USER;39753b844ed4437faad49f4c21a58410, version 2.0 (file pine/CSI_Plecho.pine v1.1, sha256 67441d97c229bb6102236d5cdfc36fcc9a25889cb40df450cc1e06c4d702d05c; saved source equal except CRLF); on layout \"CSI Індикатори\" chart 2 (BINANCE:BTCUSDT.P 1h) with table at bottom left, where it replaced the \"CSI Сигнал\" instance; 0 mismatches of the position series against \"CSI Сигнал\" on 400 bars; 4 alerts on BINANCE:BTCUSDT.P 1h (BUY, BUY добавить, TAKE, TAKE 100%), once per bar, open-ended; 21 alerts in the account",
+      "labels": "owner asked 2026-12-01: short English step labels (BUY 33%, TAKE 100%, LIQ x5), Russian tables and settings; applied in ATAS \"CSI Плечо\" and \"CSI Сигнал\" and in TradingView \"CSI Плечо\"; TradingView \"CSI Сигнал\" and its alerts still use the Ukrainian step names"
     }
   }
 }
