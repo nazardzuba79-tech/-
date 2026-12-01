@@ -513,6 +513,11 @@
       "suiteCount": 6,
       "tests": 125,
       "description": "Targeted follow-up on the final profile entry point, including the unchanged shared API fingerprint, Copy Trading dependency coverage, public navigation opt-out, account and Futures authorization. Overlaps the targeted test total."
+    },
+    "futuresWiringRegression": {
+      "suites": 10,
+      "tests": 209,
+      "description": "Original full-page fingerprint restored by reversing exactly one profile-reader import and one navigation prop. Guest and admin navigation, chart, ticket and account controls remain covered."
     }
   }
 }

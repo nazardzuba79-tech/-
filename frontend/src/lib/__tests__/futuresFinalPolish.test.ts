@@ -258,6 +258,7 @@ function mount(file: string, overrides: Record<string, any> = {}) {
       const component = components[label] ?? (components[label] = () => null);
       return { [label]: component };
     }
+    if (name.endsWith('/resultCardProfile')) return { loadFuturesProfile: async () => ({ isAdmin: false, avatarUrl: null }) };
     if (name.endsWith('/balanceInvalidation')) return { onSpendableBalancesChanged: () => () => {} };
     if (name.endsWith('/useSwipeTabs')) return { useSwipeTabs: () => {} }; // phone swipe between tabs (2026-11-04): touch-only, no part of these handoffs
     return req(name);

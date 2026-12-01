@@ -128,9 +128,16 @@ function restorePhoneReference(source, pairs) {
   return source;
 }
 
-function restoreFuturesSwipe(source) {
+function restoreFuturesWiring(source) {
   // GitHub Actions Windows checks out sources as CRLF; compare LF-normalized audited bytes.
   source = source.replace(/\r\n/g, '\n');
+  // The result dialog reuses the signed profile read through one navigation prop.
+  // Restore exactly those two additions before checking the original full-page digest.
+  const profileImport = "import { loadFuturesProfile } from '../lib/resultCardProfile';\n";
+  const profileNav = '      <Nav\n        active="/futures"\n        loadProfile={loadFuturesProfile}\n';
+  expect(source.split(profileImport)).toHaveLength(2);
+  expect(source.split(profileNav)).toHaveLength(2);
+  source = source.replace(profileImport, '').replace(profileNav, '      <Nav\n        active="/futures"\n');
   // 2026-11-04 mobile gesture enhancement only. Undo exactly these additions
   // before enforcing the historic full-page semantic fingerprint: all order,
   // balance, account and trading callbacks must stay byte-equivalent.
@@ -555,7 +562,7 @@ test.each([
     // before, and no other function in this module changed.
     "698c91b891d7e62f5e8c526983687499b1fa1cc4e77532760747a9b182673519"
   ]
-])('%s matches the audited integration fingerprint',(name,hash)=>expect(semantic(name === 'components/OrderBookPanel.tsx' ? restoreBookPresentation(read(name)) : name === 'components/FuturesOrderForm.tsx' ? restoreFormPresentation(restorePhoneReference(read(name), PHONE_REFERENCE_FORM)) : name === 'components/FuturesAccountSummary.tsx' ? restoreAccountActions(read(name)) : name === 'pages/FuturesPage.tsx' ? restoreFuturesSwipe(restorePhoneReference(read(name), PHONE_REFERENCE_PAGE)) : read(name))).toBe(hash));
+])('%s matches the audited integration fingerprint',(name,hash)=>expect(semantic(name === 'components/OrderBookPanel.tsx' ? restoreBookPresentation(read(name)) : name === 'components/FuturesOrderForm.tsx' ? restoreFormPresentation(restorePhoneReference(read(name), PHONE_REFERENCE_FORM)) : name === 'components/FuturesAccountSummary.tsx' ? restoreAccountActions(read(name)) : name === 'pages/FuturesPage.tsx' ? restoreFuturesWiring(restorePhoneReference(read(name), PHONE_REFERENCE_PAGE)) : read(name))).toBe(hash));
 test('every new stylesheet selector is Futures-scoped',()=>{
  const css=read('pages/trade-terminal/FuturesTerminal.css');
  const selectors=[]; require('postcss').parse(css).walkRules(rule=>selectors.push(...rule.selectors));
