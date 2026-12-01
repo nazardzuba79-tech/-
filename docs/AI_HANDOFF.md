@@ -3589,3 +3589,13 @@ withdrawal was placed.
 - `research/csi/tradingview/MANUAL_UA.md`: plain-Ukrainian manual — what is in the layout, how to read the panel, the one rule that passed testing (200-day regime, with its numbers and limits), daily routine, short-timeframe use of CSI Трейдер as an execution tool, what is and is not proven, alerts, paper trading, why no bot yet. Three statements were checked against the price data before writing (zone state at bottoms; bottom signals inside the strong loading zone: 7 of 10, 3 of them near a bottom; first close below the 200-day average came 15–71% below each of the eight tops).
 - Not done: alerts were not created in the owner's account (a standing rule there needs his explicit yes; the manual lists the seven conditions and the steps); the two ETH/BTC indicators on ETHBTC; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: seven TradingView alerts for "CSI Система" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, seven alerts were created in his TradingView account through the site's own Create Alert dialog, on BITSTAMP:BTCUSD 1D, source "CSI Система" v1.0: Режим: угору, Режим: униз, Сигнал дна, Сигнал перегріву, Початок сильної загрузки, Початок сильної розгрузки, Pi Cycle Top. Each: once per bar close, open-ended, notifications app + pop-up + sound (the dialog's defaults); no email, no webhook. The account had no alerts before.
+- Verified by reading the account's alert list afterwards: 7 alerts, all active, all with the settings above.
+- Incident, stated to the owner: one click with a stale button reference opened Bar Replay (its date dialog and the replay practice-trading panel) instead of the alert dialog. It was cancelled and closed at once; no order of any kind was placed, nothing was saved by it, and the layout was checked afterwards.
+- `MANUAL_UA.md` section 6 now describes the alerts and how to manage them.
+- Not done: ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.

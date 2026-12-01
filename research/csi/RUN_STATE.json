@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-12-01T09:04:11.098Z",
+  "updated_at_utc": "2026-12-01T09:14:22.634Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -124,7 +124,7 @@
     "trading bot only after a rule passes testing and paper trading",
     "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
     "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
-    "not done: alerts in the owner account (needs his explicit yes; steps are in tradingview/MANUAL_UA.md), ETH/BTC indicators on ETHBTC; the layout CSI Індикатори (CSI Система, CSI Зони циклу, CSI Шкала циклу, CSI Трейдер) is saved in the owner account",
+    "not done: ETH/BTC indicators on ETHBTC",
     "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04"
   ],
   "systems_v2": {
@@ -205,6 +205,7 @@
       "1h/15m entries",
       "cycle tops",
       "altcoins"
-    ]
+    ],
+    "alerts": "seven CSI Система alerts on BITSTAMP:BTCUSD 1D, once per bar close, open-ended, created 2026-12-01 with the owner's consent; bound to script v1.0"
   }
 }
