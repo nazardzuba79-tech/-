@@ -1,0 +1,150 @@
+//@version=6
+// CSI Дно — сім відкритих, загальновідомих ознак капітуляції ринку і складений сигнал із них.
+//
+// Усі значення беруться із ЗАКРИТИХ денних і тижневих барів, тому індикатор не перемальовується
+// і на графіках від 1 хвилини до 1 дня показує те саме. Сигнал з'являється на наступному барі після дня,
+// коли умови виконалися. На графіках, старших за день (3D, тиждень), бар показує найбільшу кількість ознак
+// серед днів цього бара, тому короткі сигнали там не губляться.
+//
+// Ознаки: денний RSI нижче 30 під 200-денною середньою; тижневий RSI нижче 30; множник Маєра нижче 0.6;
+// падіння від історичного максимуму на 70% і більше; день паніки (потрійний обсяг і падіння на 10%);
+// тижневе закриття під нижньою смугою Боллінджера; перетин Pi Cycle Bottom.
+//
+// Це опис стану ринку, а НЕ порада купувати і не обіцянка прибутку. На історії BTC складений сигнал
+// стояв біля п'яти великих доньїв із семи, але половина його спрацювань була не біля дна, і після сигналу
+// ціна нерідко падала ще на 20-45%. Подробиці: research/csi/tradingview/RESULTS_BOTTOM_UA.md.
+indicator("CSI Дно", shorttitle = "CSI Дно", overlay = true)
+
+// ---------- Налаштування ----------
+minCnt   = input.int(3, "Скільки ознак одночасно потрібно для сигналу", minval = 1, maxval = 7)
+showBg   = input.bool(true, "Фон, поки діє сигнал")
+showWeak = input.bool(true, "Слабкий фон, коли ознак на одну менше")
+showMark = input.bool(true, "Позначка початку сигналу")
+showTbl  = input.bool(true, "Таблиця ознак")
+tblPos   = input.string("Вгорі праворуч", "Де показувати таблицю", options = ["Вгорі праворуч", "Внизу праворуч", "Вгорі ліворуч", "Внизу ліворуч"])
+
+// ---------- Тижневі значення (лише закриті тижні) ----------
+f_week() =>
+    float rsiW  = ta.rsi(close, 14)
+    float basis = ta.sma(close, 20)
+    float lower = basis - 2 * ta.stdev(close, 20)
+    [close[1], rsiW[1], lower[1]]
+
+// ---------- Стан на початок дня: попередній закритий день і попередній закритий тиждень ----------
+// Рахується на денних барах. Повертає кількість виконаних ознак, їх перелік одним числом і самі значення.
+f_day() =>
+    [wC, wRsi, wLow] = request.security(syminfo.tickerid, "W", f_week(), lookahead = barmerge.lookahead_on)
+    float s200 = ta.sma(close, 200)
+    float e150 = ta.ema(close, 150)
+    float s471 = ta.sma(close, 471)
+    float rsiD = ta.rsi(close, 14)
+    float vAvg = ta.sma(volume, 30)
+    var float ath = close
+    ath := math.max(ath, close)
+    bool panic = not na(vAvg[1]) and volume > 3 * vAvg[1] and close <= close[1] * 0.9
+    float dC      = close[1]
+    float d200    = s200[1]
+    float dRsi    = rsiD[1]
+    float dAth    = ath[1]
+    float mayer   = dC / d200
+    float fromAth = (dC / dAth - 1) * 100
+    float piBot   = e150[1] / (0.745 * s471[1])
+    bool k1 = not na(dRsi) and not na(d200) and dRsi < 30 and dC < d200
+    bool k2 = not na(wRsi) and wRsi < 30
+    bool k3 = not na(mayer) and mayer < 0.6
+    bool k4 = not na(dAth) and bar_index[1] >= 365 and dC <= dAth * 0.3
+    bool k5 = panic[1]
+    bool k6 = not na(wLow) and wC < wLow
+    bool k7 = not na(piBot) and piBot <= 1
+    float cnt  = (k1 ? 1 : 0) + (k2 ? 1 : 0) + (k3 ? 1 : 0) + (k4 ? 1 : 0) + (k5 ? 1 : 0) + (k6 ? 1 : 0) + (k7 ? 1 : 0)
+    float mask = (k1 ? 1 : 0) + (k2 ? 2 : 0) + (k3 ? 4 : 0) + (k4 ? 8 : 0) + (k5 ? 16 : 0) + (k6 ? 32 : 0) + (k7 ? 64 : 0)
+    [cnt, mask, dRsi, wRsi, mayer, fromAth, piBot, wC / wLow]
+
+// ---------- Перенесення на графік ----------
+bool htf = timeframe.in_seconds() > 86400
+float cntBar  = na   // найбільша кількість ознак серед днів бара (на графіках до 1 дня це просто кількість)
+float cntNow  = na   // кількість ознак за останній закритий день
+float maskNow = na
+float dRsi    = na
+float wRsi    = na
+float mayer   = na
+float fromAth = na
+float piBot   = na
+float wRatio  = na
+if htf
+    [aCnt, aMask, aRsi, aWRsi, aMayer, aAth, aPi, aWr] = request.security_lower_tf(syminfo.tickerid, "D", f_day())
+    if aCnt.size() > 0
+        cntBar  := aCnt.max()
+        cntNow  := aCnt.last()
+        maskNow := aMask.last()
+        dRsi    := aRsi.last()
+        wRsi    := aWRsi.last()
+        mayer   := aMayer.last()
+        fromAth := aAth.last()
+        piBot   := aPi.last()
+        wRatio  := aWr.last()
+else
+    [c0, m0, r0, wr0, my0, fa0, pb0, wq0] = request.security(syminfo.tickerid, "D", f_day(), lookahead = barmerge.lookahead_on)
+    cntBar  := c0
+    cntNow  := c0
+    maskNow := m0
+    dRsi    := r0
+    wRsi    := wr0
+    mayer   := my0
+    fromAth := fa0
+    piBot   := pb0
+    wRatio  := wq0
+
+int cnt  = int(nz(cntBar))
+int cntD = int(nz(cntNow))
+int mk   = int(nz(maskNow))
+bool k1 = mk % 2 == 1
+bool k2 = int(mk / 2) % 2 == 1
+bool k3 = int(mk / 4) % 2 == 1
+bool k4 = int(mk / 8) % 2 == 1
+bool k5 = int(mk / 16) % 2 == 1
+bool k6 = int(mk / 32) % 2 == 1
+bool k7 = int(mk / 64) % 2 == 1
+
+bool sig   = cnt >= minCnt
+bool weak  = cnt == minCnt - 1 and cnt > 0
+bool start = sig and not sig[1]
+
+bgcolor(showBg and sig ? color.new(color.green, 78) : showWeak and weak ? color.new(color.teal, 90) : na, title = "Фон сигналу")
+plotshape(showMark and start, "Початок сигналу", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 0), text = "дно?", textcolor = color.white, size = size.small)
+
+plot(cnt, "Скільки ознак виконано", display = display.data_window)
+plot(dRsi, "Денний RSI", display = display.data_window)
+plot(wRsi, "Тижневий RSI", display = display.data_window)
+plot(mayer, "Множник Маєра", display = display.data_window)
+plot(fromAth, "Від історичного максимуму, %", display = display.data_window)
+plot(piBot, "Pi Cycle Bottom", display = display.data_window)
+
+// ---------- Таблиця ----------
+f_num(float x, string fmt) => na(x) ? "мало історії" : str.tostring(x, fmt)
+f_row(table t, int r, string name, string val, bool on) =>
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(t, 1, r, val, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(t, 2, r, on ? "ТАК" : "ні", bgcolor = on ? color.green : color.new(color.gray, 75), text_color = color.white, text_size = size.small)
+
+string tblWhere = tblPos == "Внизу праворуч" ? position.bottom_right : tblPos == "Вгорі ліворуч" ? position.top_left : tblPos == "Внизу ліворуч" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 3, 9, border_width = 1)
+if barstate.islast and showTbl
+    table.cell(tb, 0, 0, "CSI Дно · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "ознак: " + str.tostring(cntD) + " з 7", bgcolor = sig ? color.green : weak ? color.teal : color.gray, text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, 0, sig ? "СИГНАЛ" : "", bgcolor = sig ? color.green : color.gray, text_color = color.white, text_size = size.small)
+    f_row(tb, 1, "Денний RSI нижче 30 під 200-денною", f_num(dRsi, "#.#"), k1)
+    f_row(tb, 2, "Тижневий RSI нижче 30", f_num(wRsi, "#.#"), k2)
+    f_row(tb, 3, "Маєр нижче 0.6", f_num(mayer, "#.##"), k3)
+    f_row(tb, 4, "Падіння від максимуму 70% і більше", f_num(fromAth, "#.#") + "%", k4)
+    f_row(tb, 5, "День паніки (обсяг ×3 і −10%)", k5 ? "був учора" : "не було", k5)
+    f_row(tb, 6, "Тиждень під нижньою смугою Боллінджера", f_num(wRatio, "#.##"), k6)
+    f_row(tb, 7, "Pi Cycle Bottom (1 і менше)", f_num(piBot, "#.##"), k7)
+    table.cell(tb, 0, 8, "Це опис ринку, а не порада купувати", text_halign = text.align_left, text_size = size.tiny, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 8, "", text_size = size.tiny, bgcolor = chart.bg_color)
+    table.cell(tb, 2, 8, "", text_size = size.tiny, bgcolor = chart.bg_color)
+
+// ---------- Сповіщення (ставте «Один раз за бар, після закриття») ----------
+alertcondition(start, "Початок сигналу дна", "CSI Дно: одночасно виконано потрібну кількість ознак капітуляції, {{ticker}}")
+alertcondition(sig[1] and not sig, "Кінець сигналу дна", "CSI Дно: сигнал вимкнувся, {{ticker}}")
+alertcondition(k5, "День паніки", "CSI Дно: учора був день паніки (потрійний обсяг і падіння на 10%), {{ticker}}")

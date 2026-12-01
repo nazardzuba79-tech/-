@@ -1,0 +1,1677 @@
+{
+ "meta": {
+  "prices": "exports/btcusd_bitstamp_1d_20261201_snap2.csv",
+  "days": 5551,
+  "first": "2011-08-18",
+  "last": "2026-11-30"
+ },
+ "extremes": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "close": 11.7
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-20",
+   "close": 2.24
+  },
+  {
+   "type": "top",
+   "date": "2013-04-09",
+   "close": 229
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-16",
+   "close": 68.09
+  },
+  {
+   "type": "top",
+   "date": "2013-04-24",
+   "close": 149
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-06",
+   "close": 66.34
+  },
+  {
+   "type": "top",
+   "date": "2013-11-29",
+   "close": 1132
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-14",
+   "close": 171.41
+  },
+  {
+   "type": "top",
+   "date": "2017-12-16",
+   "close": 19187.78
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-15",
+   "close": 3179.54
+  },
+  {
+   "type": "top",
+   "date": "2019-06-26",
+   "close": 12920.54
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-12",
+   "close": 4841.67
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "close": 63564.48
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-20",
+   "close": 29786.58
+  },
+  {
+   "type": "top",
+   "date": "2021-11-08",
+   "close": 67559
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-21",
+   "close": 15766
+  },
+  {
+   "type": "top",
+   "date": "2025-10-06",
+   "close": 124728
+  }
+ ],
+ "btc": {
+  "K1": {
+   "events": 26,
+   "near_bottom": 5,
+   "near_top": 2,
+   "share_near_bottom_pct": 19.23,
+   "bottoms_total": 7,
+   "bottoms_covered": 5,
+   "covered": [
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2022-11-21"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2021-07-20"
+   ],
+   "median_after_365d_pct": 47.91,
+   "median_worst_within_1y_pct": -25.57,
+   "last_event": "2026-11-12",
+   "rows": [
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2013-10-02",
+     "close": 103.85,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 260.79,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2014-03-27",
+     "close": 474,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -47.69,
+     "worst_within_1y_pct": -63.84
+    },
+    {
+     "date": "2014-07-30",
+     "close": 563.84,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -48.92,
+     "worst_within_1y_pct": -69.6
+    },
+    {
+     "date": "2014-12-18",
+     "close": 312.67,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -27,
+     "near_top": null,
+     "after_365d_pct": 47.91,
+     "worst_within_1y_pct": -45.18
+    },
+    {
+     "date": "2015-04-14",
+     "close": 215.8,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 96.45,
+     "worst_within_1y_pct": -2.82
+    },
+    {
+     "date": "2015-08-18",
+     "close": 224.8,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 153.96,
+     "worst_within_1y_pct": -6.71
+    },
+    {
+     "date": "2018-02-05",
+     "close": 6874.27,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -50.08,
+     "worst_within_1y_pct": -53.75
+    },
+    {
+     "date": "2018-06-12",
+     "close": 6557.67,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 24.68,
+     "worst_within_1y_pct": -51.51
+    },
+    {
+     "date": "2018-11-14",
+     "close": 5595.91,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -31,
+     "near_top": null,
+     "after_365d_pct": 54.34,
+     "worst_within_1y_pct": -43.18
+    },
+    {
+     "date": "2019-09-26",
+     "close": 8055.03,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 32.71,
+     "worst_within_1y_pct": -39.89
+    },
+    {
+     "date": "2019-11-21",
+     "close": 7611.51,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 145.52,
+     "worst_within_1y_pct": -36.39
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2021-05-19",
+     "close": 36780.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2021-04-13",
+     "after_365d_pct": -17.65,
+     "worst_within_1y_pct": -22.02
+    },
+    {
+     "date": "2022-01-07",
+     "close": 41535.66,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -59.2,
+     "worst_within_1y_pct": -62.04
+    },
+    {
+     "date": "2022-05-09",
+     "close": 30082,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -8.08,
+     "worst_within_1y_pct": -47.59
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    },
+    {
+     "date": "2022-08-28",
+     "close": 19557,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 33.47,
+     "worst_within_1y_pct": -19.38
+    },
+    {
+     "date": "2022-11-09",
+     "close": 15877,
+     "near_bottom": "2022-11-21",
+     "days_from_bottom": -12,
+     "near_top": null,
+     "after_365d_pct": 131.11,
+     "worst_within_1y_pct": -0.7
+    },
+    {
+     "date": "2023-08-17",
+     "close": 26642,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 121.02,
+     "worst_within_1y_pct": -5.58
+    },
+    {
+     "date": "2024-07-04",
+     "close": 57045,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 89.38,
+     "worst_within_1y_pct": -5.42
+    },
+    {
+     "date": "2024-08-05",
+     "close": 54014,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 111.3,
+     "worst_within_1y_pct": -0.11
+    },
+    {
+     "date": "2025-11-17",
+     "close": 92102,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2025-10-06",
+     "after_365d_pct": -29.56,
+     "worst_within_1y_pct": -36.46
+    },
+    {
+     "date": "2026-01-31",
+     "close": 78635,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -25.57
+    },
+    {
+     "date": "2026-06-02",
+     "close": 66668.6,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -12.21
+    },
+    {
+     "date": "2026-11-12",
+     "close": 71374.07,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -17.6
+    }
+   ]
+  },
+  "K2": {
+   "events": 5,
+   "near_bottom": 2,
+   "near_top": 0,
+   "share_near_bottom_pct": 40,
+   "bottoms_total": 7,
+   "bottoms_covered": 2,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2020-03-12",
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 81.96,
+   "median_worst_within_1y_pct": -1.01,
+   "last_event": "2026-02-08",
+   "rows": [
+    {
+     "date": "2011-11-28",
+     "close": 2.66,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 353.76,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2015-01-18",
+     "close": 211.85,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": 4,
+     "near_top": null,
+     "after_365d_pct": 81.96,
+     "worst_within_1y_pct": -1.01
+    },
+    {
+     "date": "2018-12-16",
+     "close": 3193.78,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": 1,
+     "near_top": null,
+     "after_365d_pct": 115.49,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2022-06-19",
+     "close": 20552.82,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 30.6,
+     "worst_within_1y_pct": -23.29
+    },
+    {
+     "date": "2026-02-08",
+     "close": 70283,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -16.73
+    }
+   ]
+  },
+  "K3": {
+   "events": 5,
+   "near_bottom": 3,
+   "near_top": 0,
+   "share_near_bottom_pct": 60,
+   "bottoms_total": 7,
+   "bottoms_covered": 3,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 76.21,
+   "median_worst_within_1y_pct": -29.77,
+   "last_event": "2022-06-13",
+   "rows": [
+    {
+     "date": "2015-01-04",
+     "close": 264,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -10,
+     "near_top": null,
+     "after_365d_pct": 64.46,
+     "worst_within_1y_pct": -35.07
+    },
+    {
+     "date": "2018-06-22",
+     "close": 6050.45,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 76.21,
+     "worst_within_1y_pct": -47.45
+    },
+    {
+     "date": "2018-11-24",
+     "close": 3785.65,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -21,
+     "near_top": null,
+     "after_365d_pct": 82.49,
+     "worst_within_1y_pct": -16.01
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    }
+   ]
+  },
+  "K4": {
+   "events": 9,
+   "near_bottom": 5,
+   "near_top": 0,
+   "share_near_bottom_pct": 55.56,
+   "bottoms_total": 7,
+   "bottoms_covered": 5,
+   "covered": [
+    "2013-04-16",
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12"
+   ],
+   "missed": [
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 54.34,
+   "median_worst_within_1y_pct": -16.83,
+   "last_event": "2023-03-10",
+   "rows": [
+    {
+     "date": "2013-04-16",
+     "close": 68.09,
+     "near_bottom": "2013-04-16",
+     "days_from_bottom": 0,
+     "near_top": "2013-04-09",
+     "after_365d_pct": 678.04,
+     "worst_within_1y_pct": -2.57
+    },
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2014-10-04",
+     "close": 326.21,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -26.86,
+     "worst_within_1y_pct": -47.45
+    },
+    {
+     "date": "2014-12-16",
+     "close": 329.05,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -29,
+     "near_top": null,
+     "after_365d_pct": 38.54,
+     "worst_within_1y_pct": -47.91
+    },
+    {
+     "date": "2018-11-14",
+     "close": 5595.91,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -31,
+     "near_top": null,
+     "after_365d_pct": 54.34,
+     "worst_within_1y_pct": -43.18
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2022-06-18",
+     "close": 18956.8,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 38.95,
+     "worst_within_1y_pct": -16.83
+    },
+    {
+     "date": "2022-08-26",
+     "close": 20250,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 28.43,
+     "worst_within_1y_pct": -22.14
+    },
+    {
+     "date": "2023-03-10",
+     "close": 20220,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 238.59,
+     "worst_within_1y_pct": 0
+    }
+   ]
+  },
+  "K5": {
+   "events": 23,
+   "near_bottom": 6,
+   "near_top": 4,
+   "share_near_bottom_pct": 26.09,
+   "bottoms_total": 7,
+   "bottoms_covered": 6,
+   "covered": [
+    "2013-04-16",
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2022-11-21"
+   ],
+   "missed": [
+    "2021-07-20"
+   ],
+   "median_after_365d_pct": 54.34,
+   "median_worst_within_1y_pct": -29.77,
+   "last_event": "2026-02-05",
+   "rows": [
+    {
+     "date": "2012-01-19",
+     "close": 6.22,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 150.32,
+     "worst_within_1y_pct": -31.99
+    },
+    {
+     "date": "2013-04-10",
+     "close": 162,
+     "near_bottom": "2013-04-16",
+     "days_from_bottom": -6,
+     "near_top": "2013-04-09",
+     "after_365d_pct": 124.15,
+     "worst_within_1y_pct": -59.05
+    },
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2013-10-02",
+     "close": 103.85,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 260.79,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2013-12-18",
+     "close": 519.75,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2013-11-29",
+     "after_365d_pct": -39.84,
+     "worst_within_1y_pct": -39.84
+    },
+    {
+     "date": "2014-04-10",
+     "close": 363.12,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -35.01,
+     "worst_within_1y_pct": -52.8
+    },
+    {
+     "date": "2015-01-13",
+     "close": 227,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 90.59,
+     "worst_within_1y_pct": -24.49
+    },
+    {
+     "date": "2016-01-15",
+     "close": 360,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 127.3,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2016-08-02",
+     "close": 540.03,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 400.62,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2017-01-06",
+     "close": 893.89,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 1818.54,
+     "worst_within_1y_pct": -12.9
+    },
+    {
+     "date": "2017-12-22",
+     "close": 14009.79,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2017-12-16",
+     "after_365d_pct": -71.58,
+     "worst_within_1y_pct": -77.3
+    },
+    {
+     "date": "2018-11-14",
+     "close": 5595.91,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -31,
+     "near_top": null,
+     "after_365d_pct": 54.34,
+     "worst_within_1y_pct": -43.18
+    },
+    {
+     "date": "2019-06-27",
+     "close": 11153.74,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2019-06-26",
+     "after_365d_pct": -17.89,
+     "worst_within_1y_pct": -56.59
+    },
+    {
+     "date": "2019-09-24",
+     "close": 8536.82,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 19.87,
+     "worst_within_1y_pct": -43.28
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2020-09-03",
+     "close": 10160,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 392.37,
+     "worst_within_1y_pct": -0.35
+    },
+    {
+     "date": "2021-05-19",
+     "close": 36780.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2021-04-13",
+     "after_365d_pct": -17.65,
+     "worst_within_1y_pct": -22.02
+    },
+    {
+     "date": "2021-09-07",
+     "close": 46866.82,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -58.87,
+     "worst_within_1y_pct": -59.91
+    },
+    {
+     "date": "2022-01-21",
+     "close": 36495.46,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -37.57,
+     "worst_within_1y_pct": -56.8
+    },
+    {
+     "date": "2022-05-09",
+     "close": 30082,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -8.08,
+     "worst_within_1y_pct": -47.59
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    },
+    {
+     "date": "2022-11-09",
+     "close": 15877,
+     "near_bottom": "2022-11-21",
+     "days_from_bottom": -12,
+     "near_top": null,
+     "after_365d_pct": 131.11,
+     "worst_within_1y_pct": -0.7
+    },
+    {
+     "date": "2026-02-05",
+     "close": 62795,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -6.8
+    }
+   ]
+  },
+  "K6": {
+   "events": 9,
+   "near_bottom": 4,
+   "near_top": 1,
+   "share_near_bottom_pct": 44.44,
+   "bottoms_total": 7,
+   "bottoms_covered": 4,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2022-11-21"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2021-07-20"
+   ],
+   "median_after_365d_pct": 80.82,
+   "median_worst_within_1y_pct": -19.85,
+   "last_event": "2025-11-16",
+   "rows": [
+    {
+     "date": "2014-09-21",
+     "close": 399.55,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -43.4,
+     "worst_within_1y_pct": -57.1
+    },
+    {
+     "date": "2015-01-18",
+     "close": 211.85,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": 4,
+     "near_top": null,
+     "after_365d_pct": 81.96,
+     "worst_within_1y_pct": -1.01
+    },
+    {
+     "date": "2018-11-25",
+     "close": 3938.89,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -20,
+     "near_top": null,
+     "after_365d_pct": 80.82,
+     "worst_within_1y_pct": -19.28
+    },
+    {
+     "date": "2019-11-24",
+     "close": 6908.36,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 166.1,
+     "worst_within_1y_pct": -29.92
+    },
+    {
+     "date": "2020-03-15",
+     "close": 5343.64,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 3,
+     "near_top": null,
+     "after_365d_pct": 941.32,
+     "worst_within_1y_pct": -5.81
+    },
+    {
+     "date": "2022-05-15",
+     "close": 31295.03,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -13.19,
+     "worst_within_1y_pct": -49.62
+    },
+    {
+     "date": "2022-11-13",
+     "close": 16310,
+     "near_bottom": "2022-11-21",
+     "days_from_bottom": -8,
+     "near_top": null,
+     "after_365d_pct": 123.7,
+     "worst_within_1y_pct": -3.34
+    },
+    {
+     "date": "2025-04-06",
+     "close": 78342,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -12.11,
+     "worst_within_1y_pct": -19.85
+    },
+    {
+     "date": "2025-11-16",
+     "close": 94187,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2025-10-06",
+     "after_365d_pct": -31.18,
+     "worst_within_1y_pct": -37.86
+    }
+   ]
+  },
+  "K7": {
+   "events": 3,
+   "near_bottom": 2,
+   "near_top": 0,
+   "share_near_bottom_pct": 66.67,
+   "bottoms_total": 7,
+   "bottoms_covered": 2,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2020-03-12",
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 85.99,
+   "median_worst_within_1y_pct": -4.01,
+   "last_event": "2022-07-13",
+   "rows": [
+    {
+     "date": "2015-01-16",
+     "close": 208.03,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": 2,
+     "near_top": null,
+     "after_365d_pct": 85.99,
+     "worst_within_1y_pct": -4.01
+    },
+    {
+     "date": "2018-12-16",
+     "close": 3193.78,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": 1,
+     "near_top": null,
+     "after_365d_pct": 115.49,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2022-07-13",
+     "close": 20232.35,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 55.55,
+     "worst_within_1y_pct": -22.08
+    }
+   ]
+  },
+  "S2": {
+   "events": 16,
+   "near_bottom": 4,
+   "near_top": 2,
+   "share_near_bottom_pct": 25,
+   "bottoms_total": 7,
+   "bottoms_covered": 4,
+   "covered": [
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 28.43,
+   "median_worst_within_1y_pct": -29.92,
+   "last_event": "2026-02-05",
+   "rows": [
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2013-10-02",
+     "close": 103.85,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 260.79,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2014-04-10",
+     "close": 363.12,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -35.01,
+     "worst_within_1y_pct": -52.8
+    },
+    {
+     "date": "2014-09-21",
+     "close": 399.55,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -43.4,
+     "worst_within_1y_pct": -57.1
+    },
+    {
+     "date": "2014-12-18",
+     "close": 312.67,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -27,
+     "near_top": null,
+     "after_365d_pct": 47.91,
+     "worst_within_1y_pct": -45.18
+    },
+    {
+     "date": "2018-11-14",
+     "close": 5595.91,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -31,
+     "near_top": null,
+     "after_365d_pct": 54.34,
+     "worst_within_1y_pct": -43.18
+    },
+    {
+     "date": "2019-11-24",
+     "close": 6908.36,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 166.1,
+     "worst_within_1y_pct": -29.92
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2021-05-19",
+     "close": 36780.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2021-04-13",
+     "after_365d_pct": -17.65,
+     "worst_within_1y_pct": -22.02
+    },
+    {
+     "date": "2022-01-21",
+     "close": 36495.46,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -37.57,
+     "worst_within_1y_pct": -56.8
+    },
+    {
+     "date": "2022-05-09",
+     "close": 30082,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -8.08,
+     "worst_within_1y_pct": -47.59
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    },
+    {
+     "date": "2022-08-26",
+     "close": 20250,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 28.43,
+     "worst_within_1y_pct": -22.14
+    },
+    {
+     "date": "2023-03-10",
+     "close": 20220,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 238.59,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2025-11-17",
+     "close": 92102,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": "2025-10-06",
+     "after_365d_pct": -29.56,
+     "worst_within_1y_pct": -36.46
+    },
+    {
+     "date": "2026-02-05",
+     "close": 62795,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -6.8
+    }
+   ]
+  },
+  "S3": {
+   "events": 10,
+   "near_bottom": 5,
+   "near_top": 0,
+   "share_near_bottom_pct": 50,
+   "bottoms_total": 7,
+   "bottoms_covered": 5,
+   "covered": [
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2022-11-21"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2021-07-20"
+   ],
+   "median_after_365d_pct": 64.46,
+   "median_worst_within_1y_pct": -19.38,
+   "last_event": "2022-11-09",
+   "rows": [
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2014-10-04",
+     "close": 326.21,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -26.86,
+     "worst_within_1y_pct": -47.45
+    },
+    {
+     "date": "2015-01-04",
+     "close": 264,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -10,
+     "near_top": null,
+     "after_365d_pct": 64.46,
+     "worst_within_1y_pct": -35.07
+    },
+    {
+     "date": "2015-04-14",
+     "close": 215.8,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 96.45,
+     "worst_within_1y_pct": -2.82
+    },
+    {
+     "date": "2015-08-18",
+     "close": 224.8,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 153.96,
+     "worst_within_1y_pct": -6.71
+    },
+    {
+     "date": "2018-11-14",
+     "close": 5595.91,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -31,
+     "near_top": null,
+     "after_365d_pct": 54.34,
+     "worst_within_1y_pct": -43.18
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    },
+    {
+     "date": "2022-08-28",
+     "close": 19557,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 33.47,
+     "worst_within_1y_pct": -19.38
+    },
+    {
+     "date": "2022-11-09",
+     "close": 15877,
+     "near_bottom": "2022-11-21",
+     "days_from_bottom": -12,
+     "near_top": null,
+     "after_365d_pct": 131.11,
+     "worst_within_1y_pct": -0.7
+    }
+   ]
+  }
+ },
+ "benchmark": {
+  "Warm buy (звичайний сигнал)": {
+   "events": 13,
+   "near_bottom": 5,
+   "near_top": 0,
+   "share_near_bottom_pct": 38.46,
+   "bottoms_total": 7,
+   "bottoms_covered": 5,
+   "covered": [
+    "2013-07-06",
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2021-07-20"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": -33.39,
+   "median_worst_within_1y_pct": -40.07,
+   "last_event": "2026-02-05",
+   "rows": [
+    {
+     "date": "2013-07-05",
+     "close": 66.93,
+     "near_bottom": "2013-07-06",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 841.28,
+     "worst_within_1y_pct": -0.88
+    },
+    {
+     "date": "2014-03-27",
+     "close": 474,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -47.69,
+     "worst_within_1y_pct": -63.84
+    },
+    {
+     "date": "2014-10-03",
+     "close": 358.74,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -33.39,
+     "worst_within_1y_pct": -52.22
+    },
+    {
+     "date": "2015-01-04",
+     "close": 264,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -10,
+     "near_top": null,
+     "after_365d_pct": 64.46,
+     "worst_within_1y_pct": -35.07
+    },
+    {
+     "date": "2018-02-05",
+     "close": 6874.27,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -50.08,
+     "worst_within_1y_pct": -53.75
+    },
+    {
+     "date": "2018-03-29",
+     "close": 7088.38,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -42.3,
+     "worst_within_1y_pct": -55.14
+    },
+    {
+     "date": "2018-06-28",
+     "close": 5848.33,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 111.25,
+     "worst_within_1y_pct": -45.63
+    },
+    {
+     "date": "2018-11-20",
+     "close": 4352,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -25,
+     "near_top": null,
+     "after_365d_pct": 85.86,
+     "worst_within_1y_pct": -26.94
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2021-06-21",
+     "close": 31634.16,
+     "near_bottom": "2021-07-20",
+     "days_from_bottom": -29,
+     "near_top": null,
+     "after_365d_pct": -34.53,
+     "worst_within_1y_pct": -40.07
+    },
+    {
+     "date": "2022-01-22",
+     "close": 35091.11,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -35.26,
+     "worst_within_1y_pct": -55.07
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    },
+    {
+     "date": "2026-02-05",
+     "close": 62795,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": null,
+     "worst_within_1y_pct": -6.8
+    }
+   ]
+  },
+  "Warm buy (сильний сигнал)": {
+   "events": 8,
+   "near_bottom": 4,
+   "near_top": 0,
+   "share_near_bottom_pct": 50,
+   "bottoms_total": 7,
+   "bottoms_covered": 4,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15",
+    "2020-03-12",
+    "2021-07-20"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": -22.08,
+   "median_worst_within_1y_pct": -36.36,
+   "last_event": "2022-06-13",
+   "rows": [
+    {
+     "date": "2014-04-02",
+     "close": 439,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -42.31,
+     "worst_within_1y_pct": -60.95
+    },
+    {
+     "date": "2014-10-04",
+     "close": 326.21,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -26.86,
+     "worst_within_1y_pct": -47.45
+    },
+    {
+     "date": "2015-01-13",
+     "close": 227,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": -1,
+     "near_top": null,
+     "after_365d_pct": 90.59,
+     "worst_within_1y_pct": -24.49
+    },
+    {
+     "date": "2018-03-29",
+     "close": 7088.38,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": -42.3,
+     "worst_within_1y_pct": -55.14
+    },
+    {
+     "date": "2018-11-24",
+     "close": 3785.65,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -21,
+     "near_top": null,
+     "after_365d_pct": 82.49,
+     "worst_within_1y_pct": -16.01
+    },
+    {
+     "date": "2020-03-12",
+     "close": 4841.67,
+     "near_bottom": "2020-03-12",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 1082.88,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2021-07-20",
+     "close": 29786.58,
+     "near_bottom": "2021-07-20",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": -22.08,
+     "worst_within_1y_pct": -36.36
+    },
+    {
+     "date": "2022-06-13",
+     "close": 22450.43,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 15.52,
+     "worst_within_1y_pct": -29.77
+    }
+   ]
+  },
+  "DCA (сильний сигнал)": {
+   "events": 3,
+   "near_bottom": 2,
+   "near_top": 0,
+   "share_near_bottom_pct": 66.67,
+   "bottoms_total": 7,
+   "bottoms_covered": 2,
+   "covered": [
+    "2015-01-14",
+    "2018-12-15"
+   ],
+   "missed": [
+    "2013-04-16",
+    "2013-07-06",
+    "2020-03-12",
+    "2021-07-20",
+    "2022-11-21"
+   ],
+   "median_after_365d_pct": 92.07,
+   "median_worst_within_1y_pct": -14.7,
+   "last_event": "2022-06-19",
+   "rows": [
+    {
+     "date": "2015-01-14",
+     "close": 171.41,
+     "near_bottom": "2015-01-14",
+     "days_from_bottom": 0,
+     "near_top": null,
+     "after_365d_pct": 150.6,
+     "worst_within_1y_pct": 0
+    },
+    {
+     "date": "2018-11-26",
+     "close": 3727.34,
+     "near_bottom": "2018-12-15",
+     "days_from_bottom": -19,
+     "near_top": null,
+     "after_365d_pct": 92.07,
+     "worst_within_1y_pct": -14.7
+    },
+    {
+     "date": "2022-06-19",
+     "close": 20552.82,
+     "near_bottom": null,
+     "days_from_bottom": null,
+     "near_top": null,
+     "after_365d_pct": 30.6,
+     "worst_within_1y_pct": -23.29
+    }
+   ]
+  }
+ },
+ "coins": {
+  "ETH": {
+   "first": "2017-08-17",
+   "events": 8,
+   "near_bottom": 4,
+   "near_top": 0,
+   "bottoms_total": 7,
+   "bottoms_covered": 4,
+   "median_after_365d_pct": 41.46,
+   "median_worst_within_1y_pct": -39.1,
+   "last_event": "2026-02-05"
+  },
+  "BNB": {
+   "first": "2017-11-06",
+   "events": 5,
+   "near_bottom": 4,
+   "near_top": 0,
+   "bottoms_total": 6,
+   "bottoms_covered": 3,
+   "median_after_365d_pct": 77.54,
+   "median_worst_within_1y_pct": -27.44,
+   "last_event": "2022-06-13"
+  },
+  "SOL": {
+   "first": "2020-08-11",
+   "events": 5,
+   "near_bottom": 0,
+   "near_top": 0,
+   "bottoms_total": 4,
+   "bottoms_covered": 0,
+   "median_after_365d_pct": 735.49,
+   "median_worst_within_1y_pct": -16.45,
+   "last_event": "2026-06-02"
+  },
+  "XRP": {
+   "first": "2018-05-04",
+   "events": 8,
+   "near_bottom": 3,
+   "near_top": 0,
+   "bottoms_total": 5,
+   "bottoms_covered": 3,
+   "median_after_365d_pct": 180.04,
+   "median_worst_within_1y_pct": -18.86,
+   "last_event": "2026-11-10"
+  },
+  "DOGE": {
+   "first": "2019-07-05",
+   "events": 6,
+   "near_bottom": 1,
+   "near_top": 0,
+   "bottoms_total": 5,
+   "bottoms_covered": 1,
+   "median_after_365d_pct": -15.67,
+   "median_worst_within_1y_pct": -41.36,
+   "last_event": "2026-11-12"
+  },
+  "ADA": {
+   "first": "2018-04-17",
+   "events": 14,
+   "near_bottom": 3,
+   "near_top": 1,
+   "bottoms_total": 6,
+   "bottoms_covered": 3,
+   "median_after_365d_pct": 61.99,
+   "median_worst_within_1y_pct": -38.05,
+   "last_event": "2026-10-29"
+  },
+  "LTC": {
+   "first": "2017-12-13",
+   "events": 13,
+   "near_bottom": 6,
+   "near_top": 0,
+   "bottoms_total": 6,
+   "bottoms_covered": 6,
+   "median_after_365d_pct": 26.37,
+   "median_worst_within_1y_pct": -28.08,
+   "last_event": "2026-06-02"
+  },
+  "LINK": {
+   "first": "2019-01-16",
+   "events": 7,
+   "near_bottom": 3,
+   "near_top": 0,
+   "bottoms_total": 8,
+   "bottoms_covered": 3,
+   "median_after_365d_pct": 72.6,
+   "median_worst_within_1y_pct": -27.92,
+   "last_event": "2026-06-03"
+  },
+  "AVAX": {
+   "first": "2020-09-22",
+   "events": 9,
+   "near_bottom": 1,
+   "near_top": 1,
+   "bottoms_total": 4,
+   "bottoms_covered": 1,
+   "median_after_365d_pct": -49.88,
+   "median_worst_within_1y_pct": -52.37,
+   "last_event": "2026-11-20"
+  },
+  "TRX": {
+   "first": "2018-06-11",
+   "events": 3,
+   "near_bottom": 2,
+   "near_top": 0,
+   "bottoms_total": 5,
+   "bottoms_covered": 2,
+   "median_after_365d_pct": 152.61,
+   "median_worst_within_1y_pct": -32.45,
+   "last_event": "2020-03-12"
+  }
+ },
+ "choice": "S3",
+ "today": {
+  "date": "2026-11-30",
+  "conditions_met": 1,
+  "which": [
+   "K1"
+  ]
+ }
+}

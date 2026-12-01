@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-12-01T07:04:48.939Z",
+  "updated_at_utc": "2026-12-01T07:32:27.916Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -116,15 +116,15 @@
       "holdout_ic": 0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime and CSI_Cycle_Scale saved in the owner account; CSI_Trader (editor showed no errors, not on a chart, not saved) and CSI_Cycle_Zones (offline parse only, never compiled in TradingView) are NOT saved",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones and CSI_Bottom are all saved in the owner account as new scripts and checked on charts (CSI_Bottom: 2026-12-01, saved source equals the file by SHA-256)",
   "ready_for_live_trading": false,
   "unresolved": [
     "compile the 4 Pine scripts in TradingView",
     "forward ledger not updated since 2026-09-23",
     "trading bot only after a rule passes testing and paper trading",
-    "local session after the owner signs in to TradingView: everything in research/csi/tradingview/TODO_LOCAL_UA.md (compile and verify CSI_Cycle_Zones.pine and CSI_Trader.pine, save as new 'CSI ...' scripts, export remaining Pifagor scripts, 3D, longer-history symbol)",
-    "repainting of closed Pifagor marks: needs a second snapshot",
-    "no short-timeframe (1h/15m) rule has passed any test; 15m data absent"
+    "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
+    "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
+    "not done: ETH/BTC indicators on ETHBTC, alerts, a saved layout with the CSI indicators"
   ],
   "systems_v2": {
     "cycle": {

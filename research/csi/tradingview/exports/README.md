@@ -60,3 +60,9 @@ Volume, Opportunity, Nazar V1, Nazar V2, Pi Pi, div, GLOBAL, Pifagor_ALTS 3.7 st
 | `btcusd_bitstamp_1d_20261201_batchC.csv`, `btcusd_bitstamp_3d_20261201_batchC.csv` | 1 день, 3 дні | ETH/BTC HERO, ETH/BTC BEST, Global mini+, Warm buy overlay, Trap line (private), BUY MORE (safety trade), Mfi 3.2, Big guy. ETH/BTC BEST на 3D видає помилку |
 
 Не зібрано: «Pifagor 02 Forever sma» і «Pifagor 14 Global mini» (доступу немає); індикатори ETH/BTC на парі ETHBTC.
+
+## csi_bottom_chart_count_20261201.txt і csi_bottom_chart_count_3d_20261201.txt
+
+- Кількість виконаних ознак індикатора «CSI Дно», прочитана з графіка BITSTAMP:BTCUSD 01.12.2026: перший файл — 1 день (5552 бари), другий — 3 дні (1864 бари).
+- Формат: список `РРРРММДД:кількість`; новий запис з'являється щоразу, коли кількість змінюється. Між записами кількість та сама.
+- Навіщо: `analysis/bottom_chart_check.js` звіряє ці числа з незалежним розрахунком. Подробиці — `RESULTS_BOTTOM_UA.md`.
