@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-12-01T08:14:54.490Z",
+  "updated_at_utc": "2026-12-01T09:04:11.098Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -116,7 +116,7 @@
       "holdout_ic": 0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom and CSI_Top are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom, CSI_Top and the combined panel CSI_System are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
   "ready_for_live_trading": false,
   "unresolved": [
     "compile the 4 Pine scripts in TradingView",
@@ -124,7 +124,7 @@
     "trading bot only after a rule passes testing and paper trading",
     "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
     "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
-    "not done: ETH/BTC indicators on ETHBTC, alerts (the layout CSI Індикатори with all six CSI indicators was saved in the owner account on 2026-12-01)",
+    "not done: alerts in the owner account (needs his explicit yes; steps are in tradingview/MANUAL_UA.md), ETH/BTC indicators on ETHBTC; the layout CSI Індикатори (CSI Система, CSI Зони циклу, CSI Шкала циклу, CSI Трейдер) is saved in the owner account",
     "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04"
   ],
   "systems_v2": {
@@ -186,5 +186,25 @@
     "regime": "negative: walk-forward not passed",
     "tactical": "negative: walk-forward not passed",
     "trend200_baseline": "most robust simple rule: lower drawdown than buy&hold in every tested window"
+  },
+  "product_v1": {
+    "date": "2026-12-01",
+    "manual": "research/csi/tradingview/MANUAL_UA.md",
+    "layout": "CSI Індикатори",
+    "scripts": [
+      "CSI Система",
+      "CSI Режим ринку",
+      "CSI Шкала циклу",
+      "CSI Трейдер",
+      "CSI Зони циклу",
+      "CSI Дно",
+      "CSI Вершина"
+    ],
+    "tested_rule": "daily close above the 200-day SMA on BTC (paper trading in progress)",
+    "no_tested_edge": [
+      "1h/15m entries",
+      "cycle tops",
+      "altcoins"
+    ]
   }
 }

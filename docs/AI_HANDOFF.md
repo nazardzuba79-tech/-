@@ -3578,3 +3578,14 @@ withdrawal was placed.
 - Verified by reloading the layout by its address: three charts, six indicators, every one running.
 - Not done: alerts; the two ETH/BTC indicators on ETHBTC; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: combined panel "CSI Система", final layout, trading manual (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request.
+- The owner asked for a finished product instead of interim results. No new statistical test was run and no new claim is made; this is an integration of parts already tested.
+- `research/csi/tradingview/pine/CSI_System.pine` (Pine v6, "CSI Система"): one table with the 200-day regime, the cycle zone, the count of bottom conditions and the count of overheating conditions; same formulas and thresholds as CSI Режим ринку (200-day rule only), CSI Зони циклу (default inputs), CSI Дно and CSI Вершина; closed daily and weekly bars only; seven alert conditions. Saved to the owner's TradingView account as a new script; saved source equals the file by SHA-256.
+- Chart checks on BITSTAMP:BTCUSD: 1D, 5,552 bars — bottom count, overheating count, zone, fixed loading and unloading counts equal the plots of CSI Дно, CSI Вершина and CSI Зони циклу on the same chart, and the regime and the 200-day average equal a recomputation from the chart's own bars: 0 differences in every column. 3D (1,864 bars) and 1W (799): counts equal the maximum of the daily values per bar, regime and zone equal the last day of the bar, 0 differences. 1h (15,301 bars) and 15m (15,300): every bar equals the daily value.
+- Layout "CSI Індикатори" (created earlier today, the owner's three older layouts untouched) rearranged and saved, then verified by reloading it: left BITSTAMP:BTCUSD 1D — CSI Система; top right 1D — CSI Зони циклу (the "2 роки × множник" line hidden in this layout) and CSI Шкала циклу; bottom right BINANCE:BTCUSDT.P 1h — CSI Трейдер.
+- `research/csi/tradingview/MANUAL_UA.md`: plain-Ukrainian manual — what is in the layout, how to read the panel, the one rule that passed testing (200-day regime, with its numbers and limits), daily routine, short-timeframe use of CSI Трейдер as an execution tool, what is and is not proven, alerts, paper trading, why no bot yet. Three statements were checked against the price data before writing (zone state at bottoms; bottom signals inside the strong loading zone: 7 of 10, 3 of them near a bottom; first close below the 200-day average came 15–71% below each of the eight tops).
+- Not done: alerts were not created in the owner's account (a standing rule there needs his explicit yes; the manual lists the seven conditions and the steps); the two ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
