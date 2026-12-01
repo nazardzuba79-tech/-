@@ -1,4 +1,3 @@
-import { createProfileReferral } from './profileReferral';
 import { browserFetch as fetch } from './browserActivity';
 import { createReadCoalescer } from './readCoalescer';
 import type { SyntheticCopyTradingResponse } from './syntheticCopyTrading';
@@ -675,13 +674,6 @@ export interface AdminKycMaterialRequest {
   closedOutcome: 'APPROVED' | 'REJECTED' | 'SUPERSEDED' | null;
 }
 
-const profileReferral = createProfileReferral(getToken);
-onSessionChange(profileReferral.clear);
-
-export function getCardReferralCode() {
-  return profileReferral.read(api.getMe, api.getReferralMe);
-}
-
 export const api = {
   // Read-only modeled strategy history on the normal backend. The legacy
   // internal simulation controls remain separate and cannot reset these ledgers.
@@ -1037,14 +1029,14 @@ export const api = {
 
   // Read-only — see referral.ts's doc comment on the backend. The actual
   // reward payout happens inside DepositService, never here.
-  getReferralMe: () => profileReferral.observe(() =>
+  getReferralMe: () =>
     request<{
       referralCode: string;
       rewardPercent: number;
       referredCount: number;
       rewardsByAsset: { asset: string; amount: string }[];
       recentRewards: { id: string; asset: string; amount: string; createdAt: string }[];
-    }>('/referral/me')),
+    }>('/referral/me'),
 
   // Live cross-exchange spread comparison (Binance/OKX/Kraken) — see
   // ArbitrageService's doc comment on the backend for what this is and
@@ -1189,9 +1181,8 @@ export const api = {
     }>(`/market/external/trades/${pairToSlug(pair)}?limit=${limit}`),
 
   // Account
-  getMe: () => profileReferral.observe(() =>
+  getMe: () =>
     request<{
-      referralCode?: string;
       id: string;
       email: string;
       displayName: string | null;
@@ -1202,7 +1193,7 @@ export const api = {
       kycStatus: 'NOT_STARTED' | 'PENDING' | 'APPROVED' | 'REJECTED';
       twoFactorEnabled: boolean;
       createdAt: string;
-    }>('/me')),
+    }>('/me'),
 
   getSyntheticCopyTrading: () => request<SyntheticCopyTradingResponse>('/copy-trading/synthetic'),
 

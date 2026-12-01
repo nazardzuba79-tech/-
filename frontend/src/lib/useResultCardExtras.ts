@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import latin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import cyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
-import { api, getCardReferralCode, getToken, onSessionChange } from './api';
+import { api, getToken, onSessionChange } from './api';
+import { getCardReferralCode } from './resultCardProfile';
 import { assetMetadataStore } from './assetMetadataStore';
 import { browserFetch } from './browserActivity';
 import { cardAssetMarks, cardBase } from './privateCardArtwork';

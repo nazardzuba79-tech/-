@@ -15,7 +15,7 @@ import { TopGainersTicker } from './TopGainersTicker';
 import type { LiveQuote } from '../lib/liveMarketTypes';
 import { prefetchCopyMarketplace } from '../lib/useCopyMarketplace';
 
-export function Nav({active,middle,rightExtra,onTickerSelect,tickerHrefFor,hideTicker,staticTicker,tickerSymbols,tickerFitToWidth,futuresReference,quoteAsset,terminalSwitch,readProfile=true}:{active:string;readProfile?:boolean;middle?:ReactNode;rightExtra?:ReactNode;onTickerSelect?:(pair:string)=>void;tickerHrefFor?:(pair:string)=>string;hideTicker?:boolean;staticTicker?:boolean;tickerSymbols?:string[];tickerFitToWidth?:boolean;futuresReference?:ReadonlyMap<string,LiveQuote>;quoteAsset?:string;
+export function Nav({active,middle,rightExtra,onTickerSelect,tickerHrefFor,hideTicker,staticTicker,tickerSymbols,tickerFitToWidth,futuresReference,quoteAsset,terminalSwitch,loadProfile=api.getMe,readProfile=true}:{active:string;readProfile?:boolean;loadProfile?:typeof api.getMe;middle?:ReactNode;rightExtra?:ReactNode;onTickerSelect?:(pair:string)=>void;tickerHrefFor?:(pair:string)=>string;hideTicker?:boolean;staticTicker?:boolean;tickerSymbols?:string[];tickerFitToWidth?:boolean;futuresReference?:ReadonlyMap<string,LiveQuote>;quoteAsset?:string;
   /** A trading terminal's «Спот / Фьючерсы» switch. Phones show it in the header (TerminalMobileHeader.css); desktop keeps the menu. */
   terminalSwitch?:ReactNode}) {
   const navigate=useNavigate(),location=useLocation(),{t,lang}=useLanguage();
@@ -50,7 +50,7 @@ export function Nav({active,middle,rightExtra,onTickerSelect,tickerHrefFor,hideT
   useEffect(()=>setMobileOpen(false),[location.pathname]);
   // Academy and Help promise no API request on open, so they pass
   // readProfile={false}: the menu then shows the plain avatar and no admin link.
-  useEffect(()=>{if(!getToken()||!readProfile)return;api.getMe().then(me=>{setIsAdmin(me.isAdmin);setAvatarUrl(me.avatarUrl);}).catch(()=>{});},[]);
+  useEffect(()=>{if(!getToken()||!readProfile)return;loadProfile().then(me=>{setIsAdmin(me.isAdmin);setAvatarUrl(me.avatarUrl);}).catch(()=>{});},[readProfile,loadProfile]);
   useEffect(()=>{if(!profileMenuOpen)return;function handler(e:MouseEvent){if(profileMenuRef.current&&!profileMenuRef.current.contains(e.target as Node))setProfileMenuOpen(false);}document.addEventListener('mousedown',handler);return()=>document.removeEventListener('mousedown',handler);},[profileMenuOpen]);
   // The server session is ended too (a remembered one would otherwise stay
   // valid for weeks); the browser is signed out at once either way.

@@ -60,7 +60,7 @@ async function fixture() {
   throw Error('Run nativeDemo.integration.test.ts against this local database first');
 }
 
-async function bundle(checkout, api) {
+async function bundle(checkout, api, candidate) {
   const front = path.join(checkout,'frontend');
   const req = createRequire(path.join(front,'package.json'));
   const esbuild = req('esbuild');
@@ -74,7 +74,8 @@ async function bundle(checkout, api) {
       import {useResultCardExtras} from './src/lib/useResultCardExtras';
       import {buildReferralLink} from './src/lib/referralLinks';
       import {useReferralRegion} from './src/lib/useReferralRegion';
-      window.setup=async (token)=>{setToken(token);await api.getMe();};
+      ${candidate ? "import {loadFuturesProfile as loadProfile} from './src/lib/resultCardProfile';" : "const loadProfile=api.getMe;"}
+      window.setup=async (token)=>{setToken(token);await loadProfile();};
       window.capture=id=>nativeDemoApi.card(id);
       window.extras=()=>new Promise(resolve=>{
         const el=document.createElement('div');document.body.appendChild(el);const root=createRoot(el);
@@ -136,7 +137,7 @@ async function option(browser, checkout, candidate, ctx) {
   app.use('/api/v1/private-trading/native',nativeDemoRoutes(service,()=>ctx.actor));
   const api=await listen(app);
   try{
-    source=await bundle(checkout,api.origin);
+    source=await bundle(checkout,api.origin,candidate);
     const results=[];
     for(const width of [1440,390]){
       const context=await browser.newContext({viewport:{width,height:900},hasTouch:width===390});

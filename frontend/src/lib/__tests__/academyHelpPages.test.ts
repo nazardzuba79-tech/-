@@ -267,5 +267,6 @@ test('«Академия» is a tab of the site header: lit for guests, and the 
 test('Nav skips its profile read when asked, and only then', () => {
   const nav = readFileSync(resolve(frontend, 'src/components/Nav.tsx'), 'utf8');
   expect(nav).toContain('readProfile=true}');
-  expect(nav).toContain('if(!getToken()||!readProfile)return;api.getMe()');
+  expect(nav).toContain('loadProfile=api.getMe');
+  expect(nav).toContain('if(!getToken()||!readProfile)return;loadProfile()');
 });
