@@ -211,6 +211,46 @@
     "alerts": "13 alerts on BITSTAMP:BTCUSD created 2026-12-01 with the owner's consent: seven from CSI Система (1D) and six from CSI Тренд (4H); once per bar, open-ended; bound to script versions 1.0",
     "candidates": "1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20: same return as the 200-day rule with smaller drawdown on history; candidates only",
     "layout_charts": "1D CSI Система; 4H CSI Тренд; 1h CSI Трейдер",
-    "paper": "paper/ and paper_da/ updated daily at 10:00 by the task CSI Paper Trading Update; paper_swing/ updated daily at 10:20 by the task CSI Paper Swing Update"
+    "paper": "paper/ and paper_da/ updated daily at 10:00 by the task CSI Paper Trading Update; paper_swing/ updated daily at 10:20 by the task CSI Paper Swing Update",
+    "combined_signal": {
+      "updated_utc": "2026-12-01T12:27:21.864Z",
+      "name": "CSI Сигнал (E3)",
+      "status": "candidate: passed the pre-registered history check (attempt 35); forward paper record paper_signal/ starts 2026-12-02",
+      "history_2016_2026": {
+        "total_pct": 14531.6,
+        "cagr_pct": 57.9,
+        "maxdd_pct": -40.6,
+        "ratio": 1.43,
+        "changes": 844,
+        "changes_per_year": 77.3,
+        "turnover_per_year": 28.5,
+        "avg_exposure_pct": 45,
+        "steps": {
+          "buy": 164,
+          "add": 278,
+          "reduce": 238,
+          "exit": 164
+        }
+      },
+      "tradingview": {
+        "script": "CSI Сигнал v1.0",
+        "script_id": "USER;28aee51df60142c3b51a3d306c96addb",
+        "layout": "CSI Індикатори: chart 4h BITSTAMP:BTCUSD (CSI Тренд removed from the chart, script and its 6 alerts kept), chart 1h BINANCE:BTCUSDT.P (table off)",
+        "alerts": "none yet: need the owner's yes"
+      },
+      "atas": {
+        "script": "CSI Сигнал (ATAS Script)",
+        "script_id": "f5e0d048-257a-433f-9a8d-007d8a12ed22",
+        "tab": "CSI BTC: 4H (400 days, signal + position panel), 1H (120 days, signal + flow), 15m (flow)",
+        "templates": [
+          "CSI Сигнал 4H",
+          "CSI Потік 1H",
+          "CSI Потік 15m"
+        ],
+        "not_checked": "no screenshot check: ATAS was minimised; values and labels were read as numbers"
+      },
+      "order_flow_test": "attempts 36-40, none passed (RESULTS_ORDERFLOW_UA.md)",
+      "experiments_attempts_used": 40
+    }
   }
 }

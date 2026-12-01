@@ -1,0 +1,46 @@
+{
+ "updated_utc": "2026-12-01T12:24:13Z",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "days_since_start": 0,
+ "last_closed_4h_bar": "2026-12-01T08:00Z",
+ "last_close": 61159,
+ "rule_now": {
+  "d1_donchian": 0,
+  "h4_supertrend": 1,
+  "h4_donchian": 0,
+  "exposure_pct": 33
+ },
+ "accounts": {
+  "E3": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "exposure_pct": 0,
+   "exposure_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null,
+   "last_step": null
+  },
+  "200D only": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "exposure_pct": 0,
+   "exposure_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null,
+   "last_step": null
+  },
+  "buy and hold": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "exposure_pct": 0,
+   "exposure_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null,
+   "last_step": null
+  }
+ },
+ "verdict": "ще зарано"
+}

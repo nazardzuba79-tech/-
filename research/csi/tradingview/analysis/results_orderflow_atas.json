@@ -1,0 +1,140 @@
+{
+ "source": "ATAS X chart BTCUSDT@Bybit 4H, 2022-10-24..2026-12-01, script atas/CSI_OrderFlow_Test.cs run with scripts_preview on 2026-12-01",
+ "plan": "PREREGISTRATION_ORDERFLOW.md",
+ "cost": 0.0015,
+ "window_bars": 42,
+ "first_bar_evaluated": 300,
+ "results": {
+  "hold": {
+   "cagr_pct": 37.3913,
+   "maxdd_pct": -54.763,
+   "ratio": 0.6828,
+   "changes_per_year": 0.252,
+   "avg_exposure_pct": 100,
+   "half1_cagr_pct": 142.4591,
+   "half1_maxdd_pct": -30.1008,
+   "half1_ratio": 4.7327,
+   "half2_cagr_pct": -22.2944,
+   "half2_maxdd_pct": -54.763,
+   "half2_ratio": -0.4071
+  },
+  "E3": {
+   "cagr_pct": 22.9261,
+   "maxdd_pct": -30.0727,
+   "ratio": 0.7624,
+   "changes_per_year": 81.4094,
+   "avg_exposure_pct": 44.948,
+   "half1_cagr_pct": 66.2697,
+   "half1_maxdd_pct": -21.9792,
+   "half1_ratio": 3.0151,
+   "half2_cagr_pct": -9.2291,
+   "half2_maxdd_pct": -30.0727,
+   "half2_ratio": -0.3069
+  },
+  "V1": {
+   "cagr_pct": 3.1487,
+   "maxdd_pct": -52.1249,
+   "ratio": 0.0604,
+   "changes_per_year": 107.3696,
+   "avg_exposure_pct": 24.7632,
+   "half1_cagr_pct": 25.3867,
+   "half1_maxdd_pct": -30.3346,
+   "half1_ratio": 0.8369,
+   "half2_cagr_pct": -15.1566,
+   "half2_maxdd_pct": -35.3948,
+   "half2_ratio": -0.4282
+  },
+  "V2": {
+   "cagr_pct": -16.6599,
+   "maxdd_pct": -60.5562,
+   "ratio": -0.2751,
+   "changes_per_year": 223.3087,
+   "avg_exposure_pct": 24.8668,
+   "half1_cagr_pct": -4.9525,
+   "half1_maxdd_pct": -32.0416,
+   "half1_ratio": -0.1546,
+   "half2_cagr_pct": -26.9318,
+   "half2_maxdd_pct": -48.4602,
+   "half2_ratio": -0.5558
+  },
+  "V3": {
+   "cagr_pct": 16.4521,
+   "maxdd_pct": -30.3619,
+   "ratio": 0.5419,
+   "changes_per_year": 166.3473,
+   "avg_exposure_pct": 42.261,
+   "half1_cagr_pct": 52.7019,
+   "half1_maxdd_pct": -24.887,
+   "half1_ratio": 2.1176,
+   "half2_cagr_pct": -11.2761,
+   "half2_maxdd_pct": -30.3619,
+   "half2_ratio": -0.3714
+  },
+  "V4": {
+   "cagr_pct": 5.7096,
+   "maxdd_pct": -44.7445,
+   "ratio": 0.1276,
+   "changes_per_year": 306.2303,
+   "avg_exposure_pct": 47.6389,
+   "half1_cagr_pct": 44.8641,
+   "half1_maxdd_pct": -24.3093,
+   "half1_ratio": 1.8456,
+   "half2_cagr_pct": -22.9372,
+   "half2_maxdd_pct": -43.4924,
+   "half2_ratio": -0.5274
+  },
+  "V5": {
+   "cagr_pct": -20.7353,
+   "maxdd_pct": -68.6627,
+   "ratio": -0.302,
+   "changes_per_year": 127.785,
+   "avg_exposure_pct": 18.3481,
+   "half1_cagr_pct": -15.7254,
+   "half1_maxdd_pct": -44.3669,
+   "half1_ratio": -0.3544,
+   "half2_cagr_pct": -25.4505,
+   "half2_maxdd_pct": -45.6392,
+   "half2_ratio": -0.5576
+  }
+ },
+ "extras": {
+  "closed_bars": 8995,
+  "e3_position_changes": 333,
+  "bars_delta7d_positive": 2975,
+  "bars_oi_rising": 4845,
+  "bars_without_oi": 38,
+  "first_bar_of_second_half": 4647
+ },
+ "verdict": {
+  "V1": {
+   "drawdown_not_worse": false,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "V2": {
+   "drawdown_not_worse": false,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "V3": {
+   "drawdown_not_worse": false,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "V4": {
+   "drawdown_not_worse": false,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "V5": {
+   "drawdown_not_worse": false,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  }
+ }
+}

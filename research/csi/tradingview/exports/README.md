@@ -79,3 +79,9 @@ Volume, Opportunity, Nazar V1, Nazar V2, Pi Pi, div, GLOBAL, Pifagor_ALTS 3.7 st
 - Стовпчики: `time, open, high, low, close, volume`. Час — початок бара за Гринвічем. Записано лише закриті бари.
 - SHA-256: Bitstamp `14ce0edd55ed479c0def215404f8c52ccddee69b3d3890590781debe5f6ec50f`, Binance `d3e82e296c54cd05d9a25aee461614191cd946573cac8807804ea64adfb3314e`.
 - Навіщо: перевірка трендових правил, `RESULTS_SWING_UA.md`.
+
+## Бари 4 години з Bybit (01.12.2026)
+
+- `btcusdt_bybit_perp_4h_20261201.csv` — безстроковий контракт BTCUSDT біржі Bybit, бари 4 години з відкритого API Bybit, 2020-03-25 08:00 … 2026-12-01 08:00 за Гринвічем, 14 653 закриті бари, пропусків немає. Стовпці: час, відкриття, максимум, мінімум, закриття, обсяг.
+- Як отримано: `analysis/fetch_bybit_4h.js`.
+- Навіщо: додаткова перевірка зведеного сигналу на іншій біржі і звірка індикатора ATAS, `RESULTS_ENSEMBLE_UA.md`.
