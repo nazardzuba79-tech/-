@@ -67,7 +67,10 @@
     "BNSOL",
     "XAUT",
     "USDT",
-    "U"
+    "U",
+    "USDSOLD",
+    "KGST",
+    "RWUSD"
   ],
   "not_coins_note": "stablecoins, fiat, wrapped or staked duplicates and gold tokens. Tokenised stocks (tickers ending in B, listed on Binance from 2026-06-11) are excluded too: the list stock_tokens_seen plus any new ticker ending in B seen with fewer than 95 days of history. They were NOT excluded in the registered history check, where they appear only in the second half of 2026; a sensitivity run without them is in the report.",
   "btc_ath_before_start": 124658.54,
@@ -202,5 +205,6 @@
     "IGVB",
     "SOXXB",
     "TTWOB"
-  ]
+  ],
+  "changes_before_start": "2026-12-01, before the first day of the record: USDSOLD, KGST and RWUSD added to not_coins and the order of trades on a rebalance day fixed (sells first), both after the independent validation (validation/VALIDATION_PORTFOLIO.md, defects D1 and D2). The rule itself is unchanged."
 }

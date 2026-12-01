@@ -1,0 +1,1024 @@
+{
+ "exclusion_list_differences": {
+  "only_author_excludes": [
+   "USTC"
+  ],
+  "only_validator_excludes": [
+   "KGST",
+   "RWUSD",
+   "USDSOLD"
+  ]
+ },
+ "curve_comparison": {
+  "mine": {
+   "P2": {
+    "label": "P2",
+    "days": 3256,
+    "final_mine": 6.2426,
+    "final_author": 6.2365,
+    "max_rel_diff_pct": 1.06,
+    "max_at": "2020-08-23",
+    "first_day_over_0_5pct": [
+     "2018-05-04",
+     0.63
+    ],
+    "daily_return_corr": 0.99994
+   },
+   "EW": {
+    "label": "EW",
+    "days": 3256,
+    "final_mine": 0.1872,
+    "final_author": 0.2105,
+    "max_rel_diff_pct": -13.15,
+    "max_at": "2018-09-17",
+    "first_day_over_0_5pct": [
+     "2018-03-02",
+     0.56
+    ],
+    "daily_return_corr": 0.9996
+   }
+  },
+  "mine_author_list": {
+   "P2": {
+    "label": "P2",
+    "days": 3256,
+    "final_mine": 6.193,
+    "final_author": 6.2365,
+    "max_rel_diff_pct": -0.96,
+    "max_at": "2020-11-27",
+    "first_day_over_0_5pct": [
+     "2018-05-04",
+     0.63
+    ],
+    "daily_return_corr": 0.99996
+   },
+   "EW": {
+    "label": "EW",
+    "days": 3256,
+    "final_mine": 0.1848,
+    "final_author": 0.2105,
+    "max_rel_diff_pct": -13.15,
+    "max_at": "2018-09-17",
+    "first_day_over_0_5pct": [
+     "2018-03-02",
+     0.56
+    ],
+    "daily_return_corr": 0.99961
+   }
+  },
+  "mine_author_orders": {
+   "P2": {
+    "label": "P2",
+    "days": 3256,
+    "final_mine": 6.2865,
+    "final_author": 6.2365,
+    "max_rel_diff_pct": 0.88,
+    "max_at": "2019-05-28",
+    "first_day_over_0_5pct": [
+     "2019-05-20",
+     0.51
+    ],
+    "daily_return_corr": 0.99999
+   },
+   "EW": {
+    "label": "EW",
+    "days": 3256,
+    "final_mine": 0.2132,
+    "final_author": 0.2105,
+    "max_rel_diff_pct": 1.34,
+    "max_at": "2019-05-28",
+    "first_day_over_0_5pct": [
+     "2019-05-14",
+     0.64
+    ],
+    "daily_return_corr": 0.99999
+   }
+  },
+  "mine_author_list_and_orders": {
+   "P2": {
+    "label": "P2",
+    "days": 3256,
+    "final_mine": 6.2365,
+    "final_author": 6.2365,
+    "max_rel_diff_pct": 0,
+    "max_at": "2019-01-30",
+    "first_day_over_0_5pct": null,
+    "daily_return_corr": 1
+   },
+   "EW": {
+    "label": "EW",
+    "days": 3256,
+    "final_mine": 0.2105,
+    "final_author": 0.2105,
+    "max_rel_diff_pct": 0,
+    "max_at": "2020-09-29",
+    "first_day_over_0_5pct": null,
+    "daily_return_corr": 1
+   }
+  }
+ },
+ "trace": {
+  "mine": {
+   "whole": {
+    "EW": {
+     "annual_pct": -17.14,
+     "maxdd_pct": -96.23,
+     "ratio": -0.178,
+     "total_pct": -81.28
+    },
+    "P2": {
+     "annual_pct": 22.81,
+     "maxdd_pct": -57.53,
+     "ratio": 0.396,
+     "total_pct": 524.26
+    }
+   },
+   "half1": {
+    "EW": {
+     "annual_pct": 26.63,
+     "maxdd_pct": -91.65,
+     "ratio": 0.291,
+     "total_pct": 157.16
+    },
+    "P2": {
+     "annual_pct": 68.38,
+     "maxdd_pct": -56.76,
+     "ratio": 1.205,
+     "total_pct": 703.86
+    }
+   },
+   "half2": {
+    "EW": {
+     "annual_pct": -41.33,
+     "maxdd_pct": -93.37,
+     "ratio": -0.443,
+     "total_pct": -92.73
+    },
+    "P2": {
+     "annual_pct": -5.02,
+     "maxdd_pct": -53.22,
+     "ratio": -0.094,
+     "total_pct": -22.36
+    }
+   },
+   "all_hold": true
+  },
+  "mine_author_list": {
+   "whole": {
+    "EW": {
+     "annual_pct": -17.25,
+     "maxdd_pct": -96.23,
+     "ratio": -0.179,
+     "total_pct": -81.52
+    },
+    "P2": {
+     "annual_pct": 22.7,
+     "maxdd_pct": -57.53,
+     "ratio": 0.395,
+     "total_pct": 519.3
+    }
+   },
+   "half1": {
+    "EW": {
+     "annual_pct": 26.23,
+     "maxdd_pct": -91.76,
+     "ratio": 0.286,
+     "total_pct": 153.91
+    },
+    "P2": {
+     "annual_pct": 68.05,
+     "maxdd_pct": -56.76,
+     "ratio": 1.199,
+     "total_pct": 697.46
+    }
+   },
+   "half2": {
+    "EW": {
+     "annual_pct": -41.33,
+     "maxdd_pct": -93.37,
+     "ratio": -0.443,
+     "total_pct": -92.73
+    },
+    "P2": {
+     "annual_pct": -5.02,
+     "maxdd_pct": -53.22,
+     "ratio": -0.094,
+     "total_pct": -22.36
+    }
+   },
+   "all_hold": true
+  },
+  "mine_author_orders": {
+   "whole": {
+    "EW": {
+     "annual_pct": -15.92,
+     "maxdd_pct": -96.17,
+     "ratio": -0.166,
+     "total_pct": -78.68
+    },
+    "P2": {
+     "annual_pct": 22.9,
+     "maxdd_pct": -57.54,
+     "ratio": 0.398,
+     "total_pct": 528.65
+    }
+   },
+   "half1": {
+    "EW": {
+     "annual_pct": 30.28,
+     "maxdd_pct": -90.59,
+     "ratio": 0.334,
+     "total_pct": 188.12
+    },
+    "P2": {
+     "annual_pct": 68.68,
+     "maxdd_pct": -56.59,
+     "ratio": 1.214,
+     "total_pct": 709.56
+    }
+   },
+   "half2": {
+    "EW": {
+     "annual_pct": -41.14,
+     "maxdd_pct": -93.26,
+     "ratio": -0.441,
+     "total_pct": -92.61
+    },
+    "P2": {
+     "annual_pct": -5.02,
+     "maxdd_pct": -53.24,
+     "ratio": -0.094,
+     "total_pct": -22.36
+    }
+   },
+   "all_hold": true
+  },
+  "mine_author_list_and_orders": {
+   "whole": {
+    "EW": {
+     "annual_pct": -16.04,
+     "maxdd_pct": -96.17,
+     "ratio": -0.167,
+     "total_pct": -78.95
+    },
+    "P2": {
+     "annual_pct": 22.79,
+     "maxdd_pct": -57.54,
+     "ratio": 0.396,
+     "total_pct": 523.65
+    }
+   },
+   "half1": {
+    "EW": {
+     "annual_pct": 29.88,
+     "maxdd_pct": -90.71,
+     "ratio": 0.329,
+     "total_pct": 184.52
+    },
+    "P2": {
+     "annual_pct": 68.34,
+     "maxdd_pct": -56.59,
+     "ratio": 1.208,
+     "total_pct": 703.12
+    }
+   },
+   "half2": {
+    "EW": {
+     "annual_pct": -41.14,
+     "maxdd_pct": -93.26,
+     "ratio": -0.441,
+     "total_pct": -92.61
+    },
+    "P2": {
+     "annual_pct": -5.02,
+     "maxdd_pct": -53.24,
+     "ratio": -0.094,
+     "total_pct": -22.36
+    }
+   },
+   "all_hold": true
+  }
+ },
+ "basket_members_only_author": [
+  "2019-05 USDSOLDUSDT"
+ ],
+ "basket_members_only_validator": [],
+ "ew_invested_share_author_orders": {
+  "2018": {
+   "avg": 0.959,
+   "min": 0.831
+  },
+  "2019": {
+   "avg": 0.997,
+   "min": 0.955
+  },
+  "2020": {
+   "avg": 0.996,
+   "min": 0.963
+  },
+  "2021": {
+   "avg": 0.999,
+   "min": 0.985
+  },
+  "2022": {
+   "avg": 1,
+   "min": 0.998
+  },
+  "2023": {
+   "avg": 0.998,
+   "min": 0.988
+  },
+  "2024": {
+   "avg": 0.997,
+   "min": 0.961
+  },
+  "2025": {
+   "avg": 0.994,
+   "min": 0.942
+  },
+  "2026": {
+   "avg": 0.997,
+   "min": 0.968
+  }
+ },
+ "start_sensitivity": {
+  "starts": 72,
+  "dd_smaller_than_EW": 72,
+  "ratio_beats_EW": 72,
+  "ratio_beats_BTC": 26,
+  "p2_annual_positive": 48,
+  "rows": [
+   {
+    "start": "2018-01-01",
+    "P2": [
+     22.81,
+     -57.53,
+     0.396
+    ],
+    "EW": [
+     -17.14,
+     -96.23,
+     -0.178
+    ],
+    "BTC": [
+     17.9,
+     -81.18,
+     0.22
+    ]
+   },
+   {
+    "start": "2018-07-01",
+    "P2": [
+     21.03,
+     -57.53,
+     0.366
+    ],
+    "EW": [
+     -15.21,
+     -96.23,
+     -0.158
+    ],
+    "BTC": [
+     30.35,
+     -76.63,
+     0.396
+    ]
+   },
+   {
+    "start": "2019-01-01",
+    "P2": [
+     28.2,
+     -57.53,
+     0.49
+    ],
+    "EW": [
+     -3.79,
+     -96.23,
+     -0.039
+    ],
+    "BTC": [
+     42.04,
+     -76.63,
+     0.549
+    ]
+   },
+   {
+    "start": "2019-07-01",
+    "P2": [
+     25.29,
+     -57.53,
+     0.44
+    ],
+    "EW": [
+     -13.93,
+     -96.23,
+     -0.145
+    ],
+    "BTC": [
+     25.78,
+     -76.63,
+     0.336
+    ]
+   },
+   {
+    "start": "2020-01-01",
+    "P2": [
+     32.23,
+     -57.53,
+     0.56
+    ],
+    "EW": [
+     -3,
+     -96.23,
+     -0.031
+    ],
+    "BTC": [
+     35.73,
+     -76.63,
+     0.466
+    ]
+   },
+   {
+    "start": "2020-07-01",
+    "P2": [
+     27.82,
+     -57.53,
+     0.483
+    ],
+    "EW": [
+     -6.99,
+     -96.23,
+     -0.073
+    ],
+    "BTC": [
+     33.91,
+     -76.63,
+     0.443
+    ]
+   },
+   {
+    "start": "2021-01-01",
+    "P2": [
+     19.75,
+     -57.53,
+     0.343
+    ],
+    "EW": [
+     -18.43,
+     -96.23,
+     -0.191
+    ],
+    "BTC": [
+     12.98,
+     -76.63,
+     0.169
+    ]
+   },
+   {
+    "start": "2021-07-01",
+    "P2": [
+     -4,
+     -57.53,
+     -0.069
+    ],
+    "EW": [
+     -35.91,
+     -95.41,
+     -0.376
+    ],
+    "BTC": [
+     10.27,
+     -76.63,
+     0.134
+    ]
+   },
+   {
+    "start": "2022-01-01",
+    "P2": [
+     -5.02,
+     -53.22,
+     -0.094
+    ],
+    "EW": [
+     -41.33,
+     -93.37,
+     -0.443
+    ],
+    "BTC": [
+     5.28,
+     -66.93,
+     0.079
+    ]
+   },
+   {
+    "start": "2022-07-01",
+    "P2": [
+     -1.95,
+     -53.22,
+     -0.037
+    ],
+    "EW": [
+     -23.56,
+     -84.66,
+     -0.278
+    ],
+    "BTC": [
+     28.08,
+     -52.97,
+     0.53
+    ]
+   },
+   {
+    "start": "2023-01-01",
+    "P2": [
+     4.26,
+     -53.22,
+     0.08
+    ],
+    "EW": [
+     -16.62,
+     -84.66,
+     -0.196
+    ],
+    "BTC": [
+     38.69,
+     -52.97,
+     0.73
+    ]
+   },
+   {
+    "start": "2023-07-01",
+    "P2": [
+     2.93,
+     -53.22,
+     0.055
+    ],
+    "EW": [
+     -23.5,
+     -84.66,
+     -0.278
+    ],
+    "BTC": [
+     21.63,
+     -52.97,
+     0.408
+    ]
+   }
+  ]
+ },
+ "donchian_neighbours": {
+  "10/5": {
+   "whole": {
+    "annual_pct": 12.39,
+    "maxdd_pct": -67.27,
+    "ratio": 0.184,
+    "total_pct": 183.24
+   },
+   "half1": {
+    "annual_pct": 50.95,
+    "maxdd_pct": -61.61,
+    "ratio": 0.827,
+    "total_pct": 419.26
+   },
+   "half2": {
+    "annual_pct": -11.61,
+    "maxdd_pct": -56.02,
+    "ratio": -0.207,
+    "total_pct": -45.46
+   }
+  },
+  "15/7": {
+   "whole": {
+    "annual_pct": 18.79,
+    "maxdd_pct": -63.03,
+    "ratio": 0.298,
+    "total_pct": 364.05
+   },
+   "half1": {
+    "annual_pct": 55.21,
+    "maxdd_pct": -60.01,
+    "ratio": 0.92,
+    "total_pct": 480.38
+   },
+   "half2": {
+    "annual_pct": -4.45,
+    "maxdd_pct": -49.92,
+    "ratio": -0.089,
+    "total_pct": -20.06
+   }
+  },
+  "20/10": {
+   "whole": {
+    "annual_pct": 22.81,
+    "maxdd_pct": -57.53,
+    "ratio": 0.396,
+    "total_pct": 524.26
+   },
+   "half1": {
+    "annual_pct": 68.38,
+    "maxdd_pct": -56.76,
+    "ratio": 1.205,
+    "total_pct": 703.86
+   },
+   "half2": {
+    "annual_pct": -5.02,
+    "maxdd_pct": -53.22,
+    "ratio": -0.094,
+    "total_pct": -22.36
+   }
+  },
+  "30/15": {
+   "whole": {
+    "annual_pct": 22.7,
+    "maxdd_pct": -60.26,
+    "ratio": 0.377,
+    "total_pct": 519.47
+   },
+   "half1": {
+    "annual_pct": 68.66,
+    "maxdd_pct": -57.65,
+    "ratio": 1.191,
+    "total_pct": 709.2
+   },
+   "half2": {
+    "annual_pct": -5.3,
+    "maxdd_pct": -52.05,
+    "ratio": -0.102,
+    "total_pct": -23.46
+   }
+  },
+  "40/20": {
+   "whole": {
+    "annual_pct": 17.67,
+    "maxdd_pct": -68.82,
+    "ratio": 0.257,
+    "total_pct": 326.55
+   },
+   "half1": {
+    "annual_pct": 64.53,
+    "maxdd_pct": -55.57,
+    "ratio": 1.161,
+    "total_pct": 632.87
+   },
+   "half2": {
+    "annual_pct": -10.43,
+    "maxdd_pct": -53.6,
+    "ratio": -0.195,
+    "total_pct": -41.82
+   }
+  },
+  "55/20": {
+   "whole": {
+    "annual_pct": 16.25,
+    "maxdd_pct": -63.74,
+    "ratio": 0.255,
+    "total_pct": 282.85
+   },
+   "half1": {
+    "annual_pct": 53.2,
+    "maxdd_pct": -53.28,
+    "ratio": 0.998,
+    "total_pct": 450.78
+   },
+   "half2": {
+    "annual_pct": -7.14,
+    "maxdd_pct": -47.91,
+    "ratio": -0.149,
+    "total_pct": -30.51
+   }
+  }
+ },
+ "yearly_lag": {
+  "2018": {
+   "base": -12.7,
+   "one_day_later": -11.2,
+   "two_days_later": -32.1
+  },
+  "2019": {
+   "base": 3.5,
+   "one_day_later": 3.5,
+   "two_days_later": 5.9
+  },
+  "2020": {
+   "base": 137.7,
+   "one_day_later": 166.7,
+   "two_days_later": 158.2
+  },
+  "2021": {
+   "base": 273.9,
+   "one_day_later": 311.4,
+   "two_days_later": 250.1
+  },
+  "2022": {
+   "base": -34.1,
+   "one_day_later": -34.8,
+   "two_days_later": -35.9
+  },
+  "2023": {
+   "base": 60.1,
+   "one_day_later": 62.2,
+   "two_days_later": 55.6
+  },
+  "2024": {
+   "base": -9.3,
+   "one_day_later": -11.9,
+   "two_days_later": -19.1
+  },
+  "2025": {
+   "base": -19.9,
+   "one_day_later": -25.1,
+   "two_days_later": -23
+  },
+  "2026": {
+   "base": 1.1,
+   "one_day_later": -9.2,
+   "two_days_later": -8.9
+  }
+ },
+ "start2020_one_day_later_cost030_delist0": {
+  "whole": {
+   "EW": {
+    "annual_pct": -8.67,
+    "maxdd_pct": -97.18,
+    "ratio": -0.089,
+    "total_pct": -46.6
+   },
+   "P2": {
+    "annual_pct": 30.62,
+    "maxdd_pct": -62.73,
+    "ratio": 0.488,
+    "total_pct": 534.46
+   },
+   "BTC": {
+    "annual_pct": 35.69,
+    "maxdd_pct": -76.63,
+    "ratio": 0.466,
+    "total_pct": 725.38
+   }
+  },
+  "half1": {
+   "EW": {
+    "annual_pct": 212.95,
+    "maxdd_pct": -68.35,
+    "ratio": 3.116,
+    "total_pct": 880.89
+   },
+   "P2": {
+    "annual_pct": 225.25,
+    "maxdd_pct": -33.2,
+    "ratio": 6.785,
+    "total_pct": 959.56
+   },
+   "BTC": {
+    "annual_pct": 152.8,
+    "maxdd_pct": -53.6,
+    "ratio": 2.851,
+    "total_pct": 539.91
+   }
+  },
+  "half2": {
+   "EW": {
+    "annual_pct": -45.22,
+    "maxdd_pct": -95.03,
+    "ratio": -0.476,
+    "total_pct": -94.81
+   },
+   "P2": {
+    "annual_pct": -10.2,
+    "maxdd_pct": -61.47,
+    "ratio": -0.166,
+    "total_pct": -41.08
+   },
+   "BTC": {
+    "annual_pct": 4.57,
+    "maxdd_pct": -67.03,
+    "ratio": 0.068,
+    "total_pct": 24.54
+   }
+  },
+  "conditions": {
+   "dd_smaller_than_EW": true,
+   "ratio_beats_EW_and_BTC_whole": true,
+   "ratio_beats_EW_each_half": true
+  },
+  "all_hold": true
+ },
+ "since_2022": {
+  "P2": {
+   "annual_pct": -5.02,
+   "maxdd_pct": -53.22,
+   "ratio": -0.094,
+   "total_pct": -22.36
+  },
+  "BTC": {
+   "annual_pct": 5.28,
+   "maxdd_pct": -66.93,
+   "ratio": 0.079,
+   "total_pct": 28.79
+  }
+ },
+ "capacity_usd_at_1pct_of_smallest_member_volume": {
+  "2018": {
+   "worst_month": 43370,
+   "median_month": 229793
+  },
+  "2019": {
+   "worst_month": 27294,
+   "median_month": 114115
+  },
+  "2020": {
+   "worst_month": 215113,
+   "median_month": 647306
+  },
+  "2021": {
+   "worst_month": 2634784,
+   "median_month": 20760345
+  },
+  "2022": {
+   "worst_month": 3082491,
+   "median_month": 9951317
+  },
+  "2023": {
+   "worst_month": 2229555,
+   "median_month": 3651744
+  },
+  "2024": {
+   "worst_month": 7001227,
+   "median_month": 10006022
+  },
+  "2025": {
+   "worst_month": 5623611,
+   "median_month": 7995140
+  },
+  "2026": {
+   "worst_month": 1603883,
+   "median_month": 2907186
+  }
+ },
+ "starts_where_P2_ratio_beats_BTC": [
+  "2018-01",
+  "2018-02",
+  "2018-03",
+  "2018-08",
+  "2018-09",
+  "2018-10",
+  "2018-11",
+  "2019-06",
+  "2019-07",
+  "2019-08",
+  "2019-09",
+  "2019-10",
+  "2019-11",
+  "2019-12",
+  "2020-01",
+  "2020-02",
+  "2020-03",
+  "2020-05",
+  "2020-06",
+  "2020-07",
+  "2020-08",
+  "2020-11",
+  "2020-12",
+  "2021-01",
+  "2021-02",
+  "2021-03"
+ ],
+ "starts_where_P2_ratio_loses_to_BTC": [
+  "2018-04",
+  "2018-05",
+  "2018-06",
+  "2018-07",
+  "2018-12",
+  "2019-01",
+  "2019-02",
+  "2019-03",
+  "2019-04",
+  "2019-05",
+  "2020-04",
+  "2020-09",
+  "2020-10",
+  "2021-04",
+  "2021-05",
+  "2021-06",
+  "2021-07",
+  "2021-08",
+  "2021-09",
+  "2021-10",
+  "2021-11",
+  "2021-12",
+  "2022-01",
+  "2022-02",
+  "2022-03",
+  "2022-04",
+  "2022-05",
+  "2022-06",
+  "2022-07",
+  "2022-08",
+  "2022-09",
+  "2022-10",
+  "2022-11",
+  "2022-12",
+  "2023-01",
+  "2023-02",
+  "2023-03",
+  "2023-04",
+  "2023-05",
+  "2023-06",
+  "2023-07",
+  "2023-08",
+  "2023-09",
+  "2023-10",
+  "2023-11",
+  "2023-12"
+ ],
+ "btc_donchian_20_10": {
+  "whole": {
+   "base": {
+    "annual_pct": 33.77,
+    "maxdd_pct": -54.25,
+    "ratio": 0.622,
+    "total_pct": 1237.69
+   },
+   "one_day_later": {
+    "annual_pct": 33.77,
+    "maxdd_pct": -60.06,
+    "ratio": 0.562,
+    "total_pct": 1238.03
+   }
+  },
+  "half1": {
+   "base": {
+    "annual_pct": 75.96,
+    "maxdd_pct": -37.69,
+    "ratio": 2.015,
+    "total_pct": 858.7
+   },
+   "one_day_later": {
+    "annual_pct": 69.23,
+    "maxdd_pct": -34.86,
+    "ratio": 1.986,
+    "total_pct": 720.19
+   }
+  },
+  "half2": {
+   "base": {
+    "annual_pct": 7.01,
+    "maxdd_pct": -39.25,
+    "ratio": 0.179,
+    "total_pct": 39.53
+   },
+   "one_day_later": {
+    "annual_pct": 10.47,
+    "maxdd_pct": -41.65,
+    "ratio": 0.251,
+    "total_pct": 63.14
+   }
+  },
+  "from_2020": {
+   "base": {
+    "annual_pct": 37.52,
+    "maxdd_pct": -54.25,
+    "ratio": 0.692,
+    "total_pct": 805.39
+   }
+  }
+ },
+ "extreme_moves_inside_basket_50": [
+  [
+   "LUNAUSDT#1",
+   "2022-05-11",
+   17.46,
+   1.0769
+  ],
+  [
+   "LUNAUSDT#1",
+   "2022-05-12",
+   1.0769,
+   0.00032
+  ],
+  [
+   "LUNAUSDT#1",
+   "2022-05-13",
+   0.00032,
+   0.00005
+  ],
+  [
+   "OMUSDT",
+   "2025-04-13",
+   6.2606,
+   1.0092
+  ],
+  [
+   "DEXEUSDT",
+   "2026-07-21",
+   35.473,
+   6.2
+  ],
+  [
+   "SNDKBUSDT",
+   "2026-11-20",
+   748.96,
+   81.01
+  ]
+ ]
+}

@@ -3729,3 +3729,13 @@ withdrawal was placed.
 - `MANUAL_UA.md` v1.6 (sections 3е, 3є), `README_UA.md`, `START_HERE.md`, `RESEARCH_PROGRAM_UA.md` (outcome of every stage and what the project ends with), `RUN_STATE.json`, `experiments.jsonl` updated.
 - In progress at the time of writing: an independent validator for the altcoin portfolio rule P2 (it had passed before the validation practice was adopted).
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: independent validation of the altcoin portfolio rule; scanner fixes before its start (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- A separate agent re-implemented rule P2 from the plan before seeing the author's numbers (`validation/portfolio_validator.js`, `validation/portfolio_extra.js`, `validation/VALIDATION_PORTFOLIO.md`). The run was interrupted once by the usage limit and resumed.
+- Reproduced: P2 22.81%/yr and −57.53% (author 22.8%, −57.5%); with two of the author's choices imitated the daily equity curves match exactly. The registered criterion holds under one-day delay, doubled cost, delisted coins worth zero, baskets of 20 and 50, start in 2020.
+- Caveats that change the message to the owner, now in `RESULTS_SPEC_PORTFOLIO_UA.md` and `MANUAL_UA.md` v1.7: the same Donchian 20/10 on BTC alone gives 33.8%/yr with −54.3% drawdown, better than P2 on every measure (+7.0% vs −5.0% a year since 2022); P2 has been below its 2021-09-06 high ever since; it beats BTC's ratio in 26 of 72 start months and in none from 2021-04; without its ten best coins it makes 5.9%/yr; 20/10 is the best of six neighbouring settings.
+- Defects found in `analysis/portfolio_backtest.js`, none changing the conclusion: D1 the rebalance processes orders by target weight, so buys can be starved of cash (flatters the EW benchmark: −16.0% instead of −17.1%/yr); D2 three stable or pegged bases not excluded. The backtest file is left as registered; the scanner `portfolio/portfolio_scan.js` and `portfolio/frozen_rule.json` were fixed before the first day of the paper record (noted in the rule file).
+- The TradingView script "CSI Портфель" is unchanged; its header quotes the history numbers without this caveat.
+- Preserved from other agents: everything.
