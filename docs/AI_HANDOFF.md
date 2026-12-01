@@ -3531,3 +3531,9 @@ withdrawal was placed.
 - Verification: each of the three calculations was re-implemented independently from a text spec by a separate agent that had no access to the reference code or results (`analysis/cycle_study_check.py`, `csi_zones_check.py`, `tv_backtest_short_check.py`); the compare scripts report 0 differences on 3157, 8436 and 838 values. Not run: any TradingView compile or chart check; 15-minute data (none in the repository).
 - `TODO_LOCAL_UA.md` lists what a local session must do after the owner signs in: export the 17 accessible remaining Pifagor scripts, a second snapshot for the repaint check, the 3D timeframe and a longer-history symbol, compile and verify `CSI_Trader.pine` and `CSI_Cycle_Zones.pine` against listed expected values, save them as new scripts named "CSI …".
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: both new Pine scripts pass the TradingView editor's compile check (local session, guest mode)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only this entry changed.
+- `research/csi/tradingview/pine/CSI_Cycle_Zones.pine` (written by the cloud session, not compiled there) and `pine/CSI_Trader.pine` were loaded into the TradingView Pine Editor in the desktop app's browser without signing in. The editor's background compile reported no errors or warnings for either; a deliberately broken line was reported as an error, so the check is live.
+- Not done: neither script has been put on a chart, checked at runtime or saved to the owner's account — TradingView requires a signed-in account for that, and the sign-in in the built-in browser did not persist. Items 1–4 of `research/csi/tradingview/TODO_LOCAL_UA.md` are still open and wait for the owner to sign in.
