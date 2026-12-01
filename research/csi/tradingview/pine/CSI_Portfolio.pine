@@ -1,0 +1,101 @@
+//@version=6
+// CSI Портфель v1.0 — правило набору альткоїна в інвестиційний портфель, графік 1 день.
+// Правило (єдине з п'яти, що пройшло перевірку): монету тримають лише поки її денний Donchian 20/10 «у ринку».
+//   НАБИРАТИ — день закрився вище найвищої ціни 20 попередніх днів
+//   ВИЙТИ    — день закрився нижче найнижчої ціни 10 попередніх днів
+// Частка однієї монети: 1/30 суми, відведеної під портфель альткоїнів (у перевірці кошик з 30 монет).
+//
+// Перевірка: усі монети Binance до USDT разом зі знятими з торгів, кошик 30 монет з найбільшим обсягом,
+// 2018-2026, комісія 0.15%. Правило: 22.8% на рік, найбільша просадка -57.5%.
+// Той самий кошик без правила: -16% на рік, просадка -96%. BTC: 17.9% на рік, просадка -81%.
+// З 2022 року правило теж у мінусі: -5% на рік (кошик без правила -41% на рік, BTC +5% на рік).
+// Тобто правило не робить альткоїни прибутковими в поганий період; воно не дає втратити майже все.
+// Це кандидат: перевірок у проєкті було багато. Подробиці: RESULTS_SPEC_PORTFOLIO_UA.md.
+//
+// Стан береться лише із ЗАКРИТИХ днів, індикатор не перемальовується. Дивитися на графіках до 1 дня.
+// Написи це кроки правила, а НЕ порада конкретній людині і не обіцянка прибутку.
+indicator("CSI Портфель", shorttitle = "CSI Портфель", overlay = true, max_labels_count = 500)
+
+showLbl  = input.bool(true, "Написи кроків на графіку")
+showLv   = input.bool(true, "Рівні входу і виходу")
+showBg   = input.bool(true, "Фон, коли монета в ринку")
+showTbl  = input.bool(true, "Таблиця")
+tblPos   = input.string("Вгорі праворуч", "Де показувати таблицю", options = ["Вгорі праворуч", "Внизу праворуч", "Вгорі ліворуч", "Внизу ліворуч"])
+btcSym   = input.symbol("BINANCE:BTCUSDT", "BTC для довідки")
+
+f_donch(int nIn, int nOut) =>
+    var int on = 0
+    float hh = ta.highest(high, nIn)[1]
+    float ll = ta.lowest(low, nOut)[1]
+    if not na(hh)
+        if on == 0 and close > hh
+            on := 1
+        else if on == 1 and close < ll
+            on := 0
+    on
+
+// Монета: лише закриті дні
+f_coin() =>
+    float dOn = f_donch(20, 10)
+    float hi  = ta.highest(high, 20)
+    float lo  = ta.lowest(low, 10)
+    [dOn[1], hi[1], lo[1]]
+
+// BTC для довідки: режим 200 днів і відстань від історичного максимуму (за закриттями)
+f_btc() =>
+    var float ath = na
+    ath := na(ath) ? close : math.max(ath, close)
+    float s200 = ta.sma(close, 200)
+    float up = na(s200) ? na : close > s200 ? 1.0 : 0.0
+    [up[1], (close / ath - 1)[1] * 100]
+
+[st0, hi20, lo10] = request.security(syminfo.tickerid, "D", f_coin(), lookahead = barmerge.lookahead_on)
+[btcUp, btcDd] = request.security(btcSym, "D", f_btc(), lookahead = barmerge.lookahead_on)
+
+bool ok = timeframe.in_seconds() <= 86400
+bool ready = ok and not na(st0)
+bool inMkt = ready and st0 > 0.5
+bool wasReady = ready[1]
+bool wasIn = inMkt[1]
+int step = ready and wasReady and inMkt and not wasIn ? 1 : ready and wasReady and not inMkt and wasIn ? 2 : 0
+
+plot(showLv and ready and not inMkt ? hi20 : na, "Набирати, якщо день закриється вище", color = color.new(color.teal, 30), style = plot.style_linebr)
+plot(showLv and inMkt ? lo10 : na, "Вийти, якщо день закриється нижче", color = color.new(color.orange, 10), style = plot.style_linebr, linewidth = 2)
+bgcolor(showBg and inMkt ? color.new(color.green, 90) : na, title = "Фон: монета в ринку")
+
+if showLbl and step == 1
+    label.new(bar_index, low, "НАБИРАТИ", style = label.style_label_up, color = color.new(color.green, 0), textcolor = color.white, size = size.small, yloc = yloc.belowbar)
+if showLbl and step == 2
+    label.new(bar_index, high, "ВИЙТИ", style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = size.small, yloc = yloc.abovebar)
+
+plot(ready ? st0 : na, "Стан (1 у ринку)", display = display.data_window)
+plot(ready ? step : na, "Крок (1 набирати, 2 вийти)", display = display.data_window)
+
+var int lastStep = 0
+var int lastStepTime = na
+if step != 0
+    lastStep := step
+    lastStepTime := time
+
+string tblWhere = tblPos == "Внизу праворуч" ? position.bottom_right : tblPos == "Вгорі ліворуч" ? position.top_left : tblPos == "Внизу ліворуч" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 2, 7, border_width = 1)
+f_l(int r, string a) =>
+    table.cell(tb, 0, r, a, text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+if barstate.islast and showTbl
+    table.cell(tb, 0, 0, "CSI Портфель · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "за закритими днями", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    f_l(1, "Монета за правилом")
+    table.cell(tb, 1, 1, not ok ? "лише до 1 дня" : not ready ? "мало історії" : inMkt ? "У РИНКУ · тримати" : "ПОЗА РИНКОМ · гроші", text_size = size.normal, bgcolor = not ready ? color.gray : inMkt ? color.green : color.new(color.red, 20), text_color = color.white)
+    f_l(2, inMkt ? "Вийти, якщо день закриється нижче" : "Набирати, якщо день закриється вище")
+    table.cell(tb, 1, 2, not ready ? "-" : str.tostring(inMkt ? lo10 : hi20, format.mintick), text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    f_l(3, "Останній крок")
+    table.cell(tb, 1, 3, (lastStep == 1 ? "НАБИРАТИ" : lastStep == 2 ? "ВИЙТИ" : "ще не було") + (na(lastStepTime) ? "" : " · " + str.format_time(lastStepTime, "dd.MM.yyyy", "UTC")), text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    f_l(4, "BTC проти середньої за 200 днів")
+    table.cell(tb, 1, 4, na(btcUp) ? "-" : btcUp > 0.5 ? "вище" : "нижче", text_size = size.small, bgcolor = na(btcUp) ? color.gray : btcUp > 0.5 ? color.green : color.new(color.red, 20), text_color = color.white)
+    f_l(5, "BTC від історичного максимуму")
+    table.cell(tb, 1, 5, na(btcDd) ? "-" : str.tostring(btcDd, "#.0") + "%" + (btcDd <= -50 ? " · зона набору" : ""), text_size = size.small, bgcolor = na(btcDd) ? color.gray : btcDd <= -50 ? color.new(color.teal, 0) : chart.bg_color, text_color = na(btcDd) or btcDd <= -50 ? color.white : chart.fg_color)
+    table.cell(tb, 0, 6, "Частка монети 1/30 портфеля. Кроки правила, не порада", text_halign = text.align_left, text_size = size.tiny, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 6, "", text_size = size.tiny, bgcolor = chart.bg_color)
+
+alertcondition(step == 1, "НАБИРАТИ", "CSI Портфель: НАБИРАТИ {{ticker}}. День закрився вище максимуму 20 днів")
+alertcondition(step == 2, "ВИЙТИ", "CSI Портфель: ВИЙТИ {{ticker}}. День закрився нижче мінімуму 10 днів")

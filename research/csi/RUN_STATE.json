@@ -273,6 +273,29 @@
       "gates": "live needs i_understand_real_money=true in config.json (owner only), keys in keys.local.json (owner only), and a passed testnet selftest",
       "not_verified": "Bybit private API path (signing, order create, executions) was never run: no keys; only public endpoints were called",
       "never": "Claude does not enter keys, does not switch to live, does not place orders"
+    },
+    "spec_portfolio": {
+      "updated_utc": "2026-12-01T13:23:25.780Z",
+      "report": "research/csi/tradingview/RESULTS_SPEC_PORTFOLIO_UA.md",
+      "shorts": "A1-A3 failed (attempts 41-43)",
+      "intraday": "B1-B5 failed, all negative even at 0.05% cost except one asset (attempts 44-48)",
+      "altcoin_portfolio": "P2 passed (attempt 50): coin held only while its daily Donchian 20/10 is in the market; 2018-2026 22.8%/yr, max drawdown -57.5%; 2022-2026 -5%/yr",
+      "accumulation": "D2 (buy only when BTC is 50% or more below its high) slightly better than plain monthly buying; descriptive",
+      "tradingview_script": {
+        "name": "CSI Портфель v1.0",
+        "id": "USER;a87c1a9bc2cc42238a4e86c653a270ba",
+        "file": "pine/CSI_Portfolio.pine",
+        "on_layout": false,
+        "alerts": "none"
+      },
+      "scanner": "portfolio/ (frozen rule, paper record from 2026-12-02), Windows task \"CSI Portfolio Scan\" daily 10:35",
+      "experiments_attempts_used": 56
+    },
+    "backup": {
+      "made_utc": "2026-12-01T13:23:25.780Z",
+      "github_tag": "csi-backup-20261201",
+      "local_archive": "C:\\Users\\nazar\\Downloads\\CSI TradingView — зібрані дані\\CSI резервна копія 2026-12-01.zip",
+      "guide": "research/csi/START_HERE.md"
     }
   }
 }

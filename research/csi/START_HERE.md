@@ -1,0 +1,46 @@
+# CSI: start here (for Claude, Codex or any later session)
+
+Written 2026-12-01 by Claude at the owner's request: "make a copy so that Codex or you can continue later". This file is the map. Details are in the files it points to. The owner reads Ukrainian only and is not a programmer; everything written for him is in plain Ukrainian (`*_UA.md`).
+
+## Where everything is
+
+| What | Where |
+|---|---|
+| Repository | `nazardzuba79-tech/-`, branch `claude/intelligent-mendel-mlpslf` (no pull request by the owner's rule). Local clone: `C:\Users\nazar\VOLTEX-CSI` |
+| All CSI indicator work | `research/csi/tradingview/` |
+| Owner's manual (what exists, how to use it) | `research/csi/tradingview/MANUAL_UA.md` |
+| Index of files and reports | `research/csi/tradingview/README_UA.md` |
+| Chronological log of every task | `docs/AI_HANDOFF.md` (append an entry after each task) |
+| Machine-readable state | `research/csi/RUN_STATE.json` (block `product_v1`) |
+| Every hypothesis ever tested (56 so far) | `research/csi/v1/experiments/experiments.jsonl` |
+| Backup | Git tag `csi-backup-20261201` on GitHub; zip archive and git bundle on the laptop in `C:\Users\nazar\Downloads\CSI TradingView — зібрані дані\` |
+
+## What exists in the owner's accounts and on his laptop
+
+- **TradingView** (Premium, his account): scripts "CSI Сигнал", "CSI Портфель", "CSI Система", "CSI Тренд", "CSI Трейдер", "CSI Режим ринку", "CSI Шкала циклу", "CSI Зони циклу", "CSI Дно", "CSI Вершина". Sources: `tradingview/pine/*.pine` (the saved scripts equal these files). Layout "CSI Індикатори" (`/chart/BHFTzPbV/`). 17 alerts on BITSTAMP:BTCUSD. Script ids are in `RUN_STATE.json`.
+- **ATAS X**: tab "CSI BTC" (4H, 1H, 15m charts of BTCUSDT@Bybit), script indicator "CSI Сигнал" (source `tradingview/atas/CSI_Signal.atas.pine`), chart templates "CSI Сигнал 4H", "CSI Потік 1H", "CSI Потік 15m". ATAS is driven through its own local MCP server; see `docs/AI_HANDOFF.md` entry "ATAS X connected".
+- **Windows scheduled tasks** (all headless, all paper, no real money): "CSI Paper Trading Update" 10:00, "CSI Paper Swing Update" 10:20, "CSI Paper Signal Update" 10:25, "CSI Portfolio Scan" 10:35, "CSI Bot" every 15 minutes.
+- **Bot**: `tradingview/bot/` (`README_UA.md` there). Runs in paper mode. Exchange modes exist but were never run: there are no keys here.
+
+## What is established (short)
+
+- BTC: the combined signal "CSI Сигнал" (share of three trend rules in market) gives about the return of buy-and-hold with half the drawdown on 2016–2026 history; a candidate, forward paper record in `tradingview/paper_signal/`.
+- Altcoins: holding a coin only while its daily Donchian 20/10 is in the market ("CSI Портфель") turned a losing basket into a positive one on 2018–2026 history with delisted coins included, but it is negative since 2022; forward paper record in `tradingview/portfolio/`.
+- Failed and reported as failed: shorts, every intraday rule on 15m/1h (30 rules), order-flow additions from ATAS, top detection, the 200-day regime on altcoins.
+
+## Rules of the project (the owner's, still in force)
+
+1. Answer in plain Ukrainian. No profit promises. Failed attempts are shown next to successful ones.
+2. Every test: plan committed before data and calculation (`PREREGISTRATION_*.md`), cost 0.15% per trade, benchmarks buy-and-hold and the 200-day rule, no parameter fitting, halves of the period checked separately.
+3. New scripts are created as new, named "CSI …". The owner's own saved scripts, layouts, ATAS tabs and alerts are never deleted or edited. Nothing is published. Nothing is bought.
+4. Since 2026-12-01 the owner does not want to be asked about routine project steps: decide, do, report.
+5. Never: enter keys or passwords, place orders, switch the bot to real money. Those are the owner's own actions.
+6. Do not touch `src/`, `frontend/`, `prisma/` of the main product. Frozen paper rules (`paper/`, `paper_da/`, `paper_swing/frozen_rule.json`, `paper_signal/frozen_rule.json`, `portfolio/frozen_rule.json`) are never changed.
+
+## How to continue
+
+1. `git pull --rebase --autostash` on the branch; read the last entries of `docs/AI_HANDOFF.md`.
+2. Node.js 24 is installed on the laptop; Python is not. All analysis is plain Node without packages.
+3. To re-run a check, the commands are in the header comment of each file in `tradingview/analysis/`.
+4. Large data files are not in git: `tradingview/exports/big/` (re-download with `analysis/fetch_binance_perp.js` and `analysis/fetch_binance_spot_all_1d.js`; checksums in `tradingview/exports/README.md`). A copy is inside the laptop archive.
+5. To restore the repository from the laptop backup without GitHub: `git clone "<path to>\CSI git bundle 2026-12-01.bundle" -b claude/intelligent-mendel-mlpslf`.

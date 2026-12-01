@@ -85,3 +85,20 @@ Volume, Opportunity, Nazar V1, Nazar V2, Pi Pi, div, GLOBAL, Pifagor_ALTS 3.7 st
 - `btcusdt_bybit_perp_4h_20261201.csv` — безстроковий контракт BTCUSDT біржі Bybit, бари 4 години з відкритого API Bybit, 2020-03-25 08:00 … 2026-12-01 08:00 за Гринвічем, 14 653 закриті бари, пропусків немає. Стовпці: час, відкриття, максимум, мінімум, закриття, обсяг.
 - Як отримано: `analysis/fetch_bybit_4h.js`.
 - Навіщо: додаткова перевірка зведеного сигналу на іншій біржі і звірка індикатора ATAS, `RESULTS_ENSEMBLE_UA.md`.
+
+## Великі файли, які лежать лише на комп'ютері (01.12.2026)
+
+Тека `exports/big/` у git не зберігається: файли великі. Їх можна завантажити заново програмами `analysis/fetch_binance_perp.js` (безстрокові контракти Binance BTCUSDT, ETHUSDT, SOLUSDT: бари 1 година і 15 хвилин, плата за фінансування) і `analysis/fetch_binance_spot_all_1d.js` (денні бари всіх пар Binance до USDT, разом зі знятими з торгів). Кінець даних: 2026-11-30. Копія цих файлів є в архіві на комп'ютері (див. `research/csi/START_HERE.md`).
+
+| Файл | Байтів | SHA-256 |
+|---|---|---|
+| `binance_spot_usdt_all_1d_20261130.json.gz` | 11608281 | `e5fc67debde237c01a9796d525d22ad20dd0d7dd2d046877ecce530a93a40a99` |
+| `btcusdt_binance_perp_15m_20261130.csv.gz` | 6229925 | `4146ab23ad5eada8dc6d7db0d8de07e2d8138cba73b6c74fc03f38d02809a745` |
+| `btcusdt_binance_perp_1h_20261130.csv.gz` | 1638386 | `60e03cd69dda65d843182bb962fcc8ecab870e5130fa6ade174c8fe53f4f2765` |
+| `btcusdt_binance_perp_funding_20261130.csv` | 199053 | `bb903e15d818bf451c170ca5c0ec467a75f1636eccedb76a8407e38d4436a999` |
+| `ethusdt_binance_perp_15m_20261130.csv.gz` | 6059026 | `d7d543822c1465eda32407d16704262960306a87be5fecc5a34defe7046d6239` |
+| `ethusdt_binance_perp_1h_20261130.csv.gz` | 1592107 | `bf5f933a272053631c615e8718913478ba6f6c9021663d7ae09efa3a4414bb94` |
+| `ethusdt_binance_perp_funding_20261130.csv` | 193148 | `2e32c7b4db7aac85ef9e91f382321b62bd705b4896112e6505c8c7fbf7d60444` |
+| `solusdt_binance_perp_15m_20261130.csv.gz` | 4583343 | `b77c2affea50778082339f843575998a1f38f55d52c666f8dc83480b84782998` |
+| `solusdt_binance_perp_1h_20261130.csv.gz` | 1225178 | `42a8543f3fc30d5694cd6fae5f768c5bae20d441c6d2b295dbd8f355f438fbc1` |
+| `solusdt_binance_perp_funding_20261130.csv` | 174074 | `26015cce08e9a65c3402e856be34fa64243a39dcc3c1ec7ba5bd37e9c5b63480` |

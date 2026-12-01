@@ -3683,3 +3683,19 @@ withdrawal was placed.
 - `MANUAL_UA.md` v1.3 (section 9 rewritten, section 7 updated), `README_UA.md`, `RUN_STATE.json` updated.
 - Not done: alerts in ATAS; screenshot check of the ATAS charts (ATAS was minimised); bot on an always-on machine.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: shorts, intraday rules, altcoin portfolio; "CSI Портфель"; backup (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed (a line I had added to the root `.gitignore` was taken back; the ignore rule now lives in `research/csi/tradingview/exports/.gitignore`). No pull request.
+- Owner's request: weak statistics, no shorts; wants speculation on 15m/1h on top assets and an altcoin investment portfolio on D1; later in the turn: make a backup so Codex or Claude can continue.
+- Plan `PREREGISTRATION_SPEC_PORTFOLIO.md` committed before data and calculation (`871bb50`). Sixteen checks, attempts 41–56. Report `RESULTS_SPEC_PORTFOLIO_UA.md`.
+- Shorts on the three trend rules (4h, Binance perpetuals BTC/ETH/SOL, funding included): A1–A3 all worse than long-only on BTC; none passed.
+- Intraday long/short on 1h and 15m: B1–B5 all lose in both halves on all three assets at 0.15% cost; four of five lose at 0.05% too; none passed. 30 intraday rules tested in the project so far, none passed.
+- Altcoin portfolio on daily bars, all Binance USDT pairs incl. 257 delisted, point-in-time top 30 by volume, 2018–2026: equal-weight basket −16%/yr (max drawdown −96%); P2 (coin held only while its daily Donchian 20/10 is in the market) +22.8%/yr (−57.5%), the only one of five that passed; in 2022–2026 it is −5%/yr. Accumulation variants (descriptive): buying only when BTC is 50% or more below its high slightly better than plain monthly buying.
+- Deviations stated in the report: basket share is 1 / (number of basket coins) when fewer than 30 coins exist (early 2018–2019); tokenised stocks listed on Binance from June 2026 were in the registered run and are excluded in the scanner (sensitivity run: same numbers).
+- New TradingView script "CSI Портфель" v1.0 (`pine/CSI_Portfolio.pine`, id `USER;a87c1a9bc2cc42238a4e86c653a270ba`); saved source equals the file except for CRLF line ends. Checked on BITSTAMP:BTCUSD 1D against an independent calculation on the same bars: 343 days, 0 mismatches (a small check). It is not on any layout and has no alerts.
+- New `portfolio/`: `portfolio_scan.js` (daily list of the basket, steps, levels; paper record of P2 with two benchmarks from 2026-12-02), `frozen_rule.json`, `auto_update.js`, Windows task "CSI Portfolio Scan" daily 10:35. One unattended run ended with code 0 and pushed.
+- Nothing new was built for intraday speculation (nothing passed) and the bot has no short mode (shorts failed).
+- Backup: `research/csi/START_HERE.md` (map for any later agent), git tag `csi-backup-20261201` pushed, and on the laptop in `C:\Users\nazar\Downloads\CSI TradingView — зібрані дані\`: a zip of `research/csi/tradingview` with the large local data, and a git bundle of the branch.
+- Not verified: the look of the ATAS charts (ATAS minimised); the bot's exchange code path (no keys).
+- Preserved from other agents: everything.

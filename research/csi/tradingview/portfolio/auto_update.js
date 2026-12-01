@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Unattended daily run for Windows Task Scheduler (no window, no pause).
-// 1. Runs portfolio_scan.js, which recomputes the paper status of the combined signal E3 (CSI Сигнал) from public bars.
-// 2. If that succeeded and the status changed, saves STATUS_UA.md and status.json to git in one commit and pushes.
+// 1. Runs portfolio_scan.js, which scans the altcoin basket and continues the paper record of the rule P2.
+// 2. If that succeeded and the status changed, saves STATUS_UA.md, state.json and ledger.jsonl to git in one commit and pushes.
 //    Never forces, never rewrites history. The frozen rule file and the programs are never touched.
 // 3. Appends everything to auto_update.log next to this file (not tracked by git).
 // Exit code: 0 = fine; 1 = the update failed (nothing saved); 2 = update fine, git step failed.
