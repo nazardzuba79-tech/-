@@ -1,0 +1,51 @@
+{
+ "updated_utc": "2026-12-01T19:10:51Z",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "pretend_start": null,
+ "last_closed_4h_bar": "2026-12-01T12:00Z",
+ "days_since_start": 0,
+ "price": 60993.6,
+ "rules_now": [
+  0,
+  1,
+  0
+ ],
+ "accounts": {
+  "X1": {
+   "equity_usd": 10000,
+   "result_pct": 0,
+   "maxdd_pct": 0,
+   "trades": 0,
+   "liquidations": 0,
+   "waiting_for_fresh_entry": [],
+   "open": []
+  },
+  "X5_M10": {
+   "equity_usd": 10000,
+   "result_pct": 0,
+   "maxdd_pct": 0,
+   "trades": 0,
+   "liquidations": 0,
+   "waiting_for_fresh_entry": [],
+   "open": []
+  },
+  "X10_M5": {
+   "equity_usd": 10000,
+   "result_pct": 0,
+   "maxdd_pct": 0,
+   "trades": 0,
+   "liquidations": 0,
+   "waiting_for_fresh_entry": [],
+   "open": []
+  }
+ },
+ "last_events": {
+  "X1": [],
+  "X5_M10": [],
+  "X10_M5": []
+ },
+ "verdicts": {
+  "X5_M10": "too early",
+  "X10_M5": "too early"
+ }
+}
