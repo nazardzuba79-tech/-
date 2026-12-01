@@ -3751,3 +3751,13 @@ withdrawal was placed.
 - The last source update to the saved script timed out; whether it was stored is unknown. `atas/CSI_IndicatorScan.cs` in the repo is one revision behind the working version.
 - To continue after ATAS is restarted: one preview at a time, portions of at most 8 classes, check ATAS memory before each run, skip classes that time out; then the 1H chart, the registered selection and strategy step, the report `RESULTS_ATAS_SCAN_UA.md`.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: ATAS indicator scan resumed, 118 of 237 classes measured on 4H, second ATAS failure (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner reopened ATAS after the first incident. The scanner (ATAS script "CSI Сканер індикаторів") now takes a `Spec` setting (`q=Class1,Class2` measure, `o=...` measure plus selection and strategy check, `n=` list classes) and prints one line per numeric series. The copy in `research/csi/tradingview/atas/CSI_IndicatorScan.cs` is still the old revision; the current source exists only inside ATAS.
+- Raw results so far: `research/csi/tradingview/analysis/atas_scan_raw_4h.txt` (BTCUSDT@Bybit 4H, 8,996 bars, research part 2022-12-13..2025-09-19, holdout to 2026-11-26). Classes ACBW to MacdLeader, except the ones listed at the end of that file. Nothing is selected and no strategy is tested yet; the 1H chart is not started.
+- Found while measuring: child indicators are fully calculated before the parent starts, so the scanner reads final values, not values as of each bar. Indicators that write into past bars get fake predictive power: Fractals (rank IC 0.10 to 0.12 at one bar) and the Ichimoku lagging line (series 3, rank IC -0.82 at 30 bars). They are marked LOOKAHEAD in the raw file and must not enter the selection. Every class that comes out informative still needs a repaint check before it is used.
+- Incident: a run with MacdVW, MaDifference, MaEnvelope, MarketFacilitation, MarketPower, McClellanOscillator, MeanDev, MFI hit the 30-second limit, kept computing for about four minutes, and ATAS crashed at 19:32:58 Kyiv time (Windows log: coreclr.dll, exception 0xc00000fd, stack overflow). ATAS was started again but stops at its sign-in window, which only the owner passes. Nothing else was running in parallel this time.
+- Unresolved: finish 4H (about 119 classes, the order-flow ones one per run, MarketPower and MarketFacilitation left out), repeat on 1H, registered selection and strategy check on the holdout, report `RESULTS_ATAS_SCAN_UA.md`, composite indicator, sync of the scanner source into the repo.
+- Preserved from other agents: everything.
