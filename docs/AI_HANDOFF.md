@@ -3793,3 +3793,13 @@ withdrawal was placed.
 - Practical note: ATAS keeps script sources as files in `%APPDATA%\ATAS X\Scripts`; editing the file and calling `scripts_compile` reloads the script, so small edits need no full resend of the source.
 - Not done: TradingView version of "CSI Плече", alerts, a paper record with leverage, independent validation; the three steps are modelled as separate positions (on an exchange they merge into one). The bot is unchanged (paper mode, no leverage). Frozen rules untouched.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: indicator texts per the owner's wish: short English step labels, Russian tables (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner looked at the ATAS tab "CSI Плече" and asked for small labels, written simply in English ("take 100%", "buy 100%"), and for the rest of the indicator text in Russian. Applied to both ATAS scripts: step labels are now `BUY 33%` / `BUY 67%` / `BUY 100%` (share added), `TAKE 33%` / `TAKE 67%` (share closed), `TAKE 100%` (everything closed), `LIQ x5` (a step liquidated); tables, setting titles and alert texts are in Russian; tables moved to the top centre so the price scale does not cut them.
+- "CSI Плече" was renamed to "CSI Плечо" in the ATAS library (same id 094b545c-d8f8-40eb-8119-cf285af5b9ef); its plot titles are Russian too. In "CSI Сигнал" (ATAS) the plot titles were left in Ukrainian on purpose: renaming them would reset the per-series settings stored on the charts and in templates. The pre-change source is kept as `atas/CSI_Signal.atas.before_ru_20261201.pine`.
+- The rule logic is unchanged in both scripts; only texts and one helper variable (`stepAmt`) for the label. Checked by screenshots on the 1H and 4H charts. Templates re-saved: "CSI Сигнал 4H", "CSI Зведений 1H", "CSI Плече x5 1H", "CSI Плече x10 1H".
+- Not changed: TradingView scripts and alerts (still Ukrainian step names), manual and reports (still describe the old label names in places).
+- An empty ATAS tab "CSI тест D1" is left over from the trend scan; there is no tool to close a tab, the owner can close it by hand.
+- Preserved from other agents: everything.
