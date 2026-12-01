@@ -1,0 +1,60 @@
+{
+ "updated_utc": "2026-12-01T09:28:19Z",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "days_since_start": 0,
+ "last_closed_4h_bar": "2026-12-01T04:00Z",
+ "last_closed_day": "2026-11-30",
+ "last_close": 59539.14,
+ "accounts": {
+  "D1 Donchian 20/10": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "position": 0,
+   "position_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null
+  },
+  "4H Donchian 55/20": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "position": 0,
+   "position_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null
+  },
+  "4H Supertrend 10/3": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "position": 0,
+   "position_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null
+  },
+  "200D only": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "position": 0,
+   "position_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null
+  },
+  "buy and hold": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "position": 0,
+   "position_changes": 0,
+   "decision_bars": 0,
+   "last_change_at": null
+  }
+ },
+ "verdict": {
+  "D1 Donchian 20/10": "ще зарано",
+  "4H Donchian 55/20": "ще зарано",
+  "4H Supertrend 10/3": "ще зарано"
+ }
+}

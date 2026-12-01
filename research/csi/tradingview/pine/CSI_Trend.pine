@@ -1,0 +1,119 @@
+//@version=6
+// CSI Тренд — три трендові правила-КАНДИДАТИ, які пройшли перевірку на історії BTC:
+//   1 день:    Donchian 20/10  (вхід: закриття вище найвищого максимуму 20 попередніх днів;
+//                               вихід: закриття нижче найнижчого мінімуму 10 попередніх днів)
+//   4 години:  Supertrend (ATR 10, множник 3)
+//   4 години:  Donchian 55/20 (те саме на 4-годинних барах із 55 і 20 барами)
+//
+// Що показала перевірка (2016-2026, комісія 0.15% за кожну зміну позиції, лише «в ринку» або «поза ринком»):
+// дохідність приблизно як у правила 200 днів, а найбільша просадка менша: -45..-52% проти -67%.
+// Плата за це — більше угод (10-50 на рік) і втрачена частина сильних бичачих років.
+// Це КАНДИДАТИ, а не доведені правила: перевірок у проєкті було багато, і частина успіхів може бути випадковою.
+// Подробиці: research/csi/tradingview/RESULTS_SWING_UA.md.
+//
+// Стан береться лише із ЗАКРИТИХ барів 4 годин і 1 дня, тому індикатор не перемальовується.
+// «У ринку» означає: правило вирішило так за закриттям останнього бара; діяти треба було б на відкритті поточного.
+// Дивитися на графіках від 1 хвилини до 4 годин. На графіку 1 день видно лише денне правило.
+// Це опис стану правил, а НЕ порада купувати чи продавати і не обіцянка прибутку.
+indicator("CSI Тренд", shorttitle = "CSI Тренд", overlay = true)
+
+// ---------- Налаштування ----------
+showSt   = input.bool(true, "Лінія Supertrend (4 години)")
+showCh4  = input.bool(false, "Канал Donchian 55/20 (4 години)")
+showChD  = input.bool(false, "Канал Donchian 20/10 (1 день)")
+showMark = input.bool(true, "Позначки зміни стану")
+showTbl  = input.bool(true, "Таблиця")
+tblPos   = input.string("Вгорі праворуч", "Де показувати таблицю", options = ["Вгорі праворуч", "Внизу праворуч", "Вгорі ліворуч", "Внизу ліворуч"])
+
+// Правило Donchian: 1 = у ринку, 0 = поза ринком. Рішення за закриттям бара.
+f_donch(int nIn, int nOut) =>
+    var int on = 0
+    float hh = ta.highest(high, nIn)[1]
+    float ll = ta.lowest(low, nOut)[1]
+    if not na(hh)
+        if on == 0 and close > hh
+            on := 1
+        else if on == 1 and close < ll
+            on := 0
+    on
+
+// ---------- 4 години (лише закриті бари) ----------
+f_h4() =>
+    [stLine, stDir] = ta.supertrend(3, 10)
+    float stOn = stDir < 0 ? 1.0 : 0.0
+    float dOn  = f_donch(55, 20)
+    float hi   = ta.highest(high, 55)
+    float lo   = ta.lowest(low, 20)
+    [stOn[1], dOn[1], stLine[1], hi[1], lo[1]]
+
+// ---------- 1 день (лише закриті дні) ----------
+f_d1() =>
+    float dOn = f_donch(20, 10)
+    float hi  = ta.highest(high, 20)
+    float lo  = ta.lowest(low, 10)
+    [dOn[1], hi[1], lo[1]]
+
+[h4St0, h4D0, h4Line0, h4Hi0, h4Lo0] = request.security(syminfo.tickerid, "240", f_h4(), lookahead = barmerge.lookahead_on)
+[d1D0, d1Hi0, d1Lo0] = request.security(syminfo.tickerid, "D", f_d1(), lookahead = barmerge.lookahead_on)
+
+bool ok4 = timeframe.in_seconds() <= 14400
+bool okD = timeframe.in_seconds() <= 86400
+float h4St = ok4 ? h4St0 : na
+float h4D  = ok4 ? h4D0 : na
+float d1D  = okD ? d1D0 : na
+
+bool stOn = not na(h4St) and h4St > 0.5
+bool d4On = not na(h4D) and h4D > 0.5
+bool ddOn = not na(d1D) and d1D > 0.5
+int nOn = (stOn ? 1 : 0) + (d4On ? 1 : 0) + (ddOn ? 1 : 0)
+
+// ---------- Малювання ----------
+plot(showSt and ok4 ? h4Line0 : na, "Supertrend 4 години", color = stOn ? color.green : color.red, linewidth = 2)
+plot(showCh4 and ok4 ? h4Hi0 : na, "4 години: максимум 55 барів", color = color.new(color.teal, 40))
+plot(showCh4 and ok4 ? h4Lo0 : na, "4 години: мінімум 20 барів", color = color.new(color.maroon, 40))
+plot(showChD and okD ? d1Hi0 : na, "1 день: максимум 20 днів", color = color.new(color.blue, 30))
+plot(showChD and okD ? d1Lo0 : na, "1 день: мінімум 10 днів", color = color.new(color.purple, 30))
+
+bool stUp = stOn and not stOn[1] and not na(h4St[1])
+bool stDn = not stOn and stOn[1] and not na(h4St)
+bool d4Up = d4On and not d4On[1] and not na(h4D[1])
+bool d4Dn = not d4On and d4On[1] and not na(h4D)
+bool ddUp = ddOn and not ddOn[1] and not na(d1D[1])
+bool ddDn = not ddOn and ddOn[1] and not na(d1D)
+plotshape(showMark and stUp, "Supertrend 4г: у ринок", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 0), text = "ST", textcolor = color.white, size = size.tiny)
+plotshape(showMark and stDn, "Supertrend 4г: з ринку", style = shape.labeldown, location = location.abovebar, color = color.new(color.red, 0), text = "ST", textcolor = color.white, size = size.tiny)
+plotshape(showMark and d4Up, "Donchian 4г: у ринок", style = shape.triangleup, location = location.belowbar, color = color.new(color.teal, 0), size = size.tiny)
+plotshape(showMark and d4Dn, "Donchian 4г: з ринку", style = shape.triangledown, location = location.abovebar, color = color.new(color.maroon, 0), size = size.tiny)
+plotshape(showMark and ddUp, "Donchian 1д: у ринок", style = shape.labelup, location = location.belowbar, color = color.new(color.blue, 0), text = "D", textcolor = color.white, size = size.tiny)
+plotshape(showMark and ddDn, "Donchian 1д: з ринку", style = shape.labeldown, location = location.abovebar, color = color.new(color.purple, 0), text = "D", textcolor = color.white, size = size.tiny)
+
+plot(h4St, "Стан: Supertrend 4 години (1 у ринку)", display = display.data_window)
+plot(h4D, "Стан: Donchian 55/20, 4 години (1 у ринку)", display = display.data_window)
+plot(d1D, "Стан: Donchian 20/10, 1 день (1 у ринку)", display = display.data_window)
+
+// ---------- Таблиця ----------
+f_cell(table t, int r, string name, float st, bool avail) =>
+    bool on = not na(st) and st > 0.5
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(t, 1, r, not avail ? "лише до 4 годин" : na(st) ? "мало історії" : on ? "У РИНКУ" : "поза ринком", text_size = size.small, bgcolor = not avail or na(st) ? color.gray : on ? color.green : color.new(color.red, 20), text_color = color.white)
+
+string tblWhere = tblPos == "Внизу праворуч" ? position.bottom_right : tblPos == "Вгорі ліворуч" ? position.top_left : tblPos == "Внизу ліворуч" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 2, 6, border_width = 1)
+if barstate.islast and showTbl
+    table.cell(tb, 0, 0, "CSI Тренд · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "за закритими барами", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    f_cell(tb, 1, "1 день: Donchian 20/10", d1D, okD)
+    f_cell(tb, 2, "4 години: Supertrend 10/3", h4St, ok4)
+    f_cell(tb, 3, "4 години: Donchian 55/20", h4D, ok4)
+    table.cell(tb, 0, 4, "Скільки правил із трьох у ринку", text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 4, ok4 ? str.tostring(nOn) + " з 3" : "-", text_size = size.small, bgcolor = nOn == 3 ? color.green : nOn == 0 ? color.new(color.red, 20) : color.orange, text_color = color.white)
+    table.cell(tb, 0, 5, "Правила-кандидати, не доведені. Не порада", text_halign = text.align_left, text_size = size.tiny, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 5, "", text_size = size.tiny, bgcolor = chart.bg_color)
+
+// ---------- Сповіщення (ставте «Один раз за бар, після закриття») ----------
+alertcondition(stUp, "Supertrend 4г: у ринок", "CSI Тренд: Supertrend 4 години перейшов у стан «у ринку», {{ticker}}")
+alertcondition(stDn, "Supertrend 4г: з ринку", "CSI Тренд: Supertrend 4 години перейшов у стан «поза ринком», {{ticker}}")
+alertcondition(d4Up, "Donchian 4г: у ринок", "CSI Тренд: Donchian 55/20 на 4 годинах перейшов у стан «у ринку», {{ticker}}")
+alertcondition(d4Dn, "Donchian 4г: з ринку", "CSI Тренд: Donchian 55/20 на 4 годинах перейшов у стан «поза ринком», {{ticker}}")
+alertcondition(ddUp, "Donchian 1д: у ринок", "CSI Тренд: Donchian 20/10 на 1 дні перейшов у стан «у ринку», {{ticker}}")
+alertcondition(ddDn, "Donchian 1д: з ринку", "CSI Тренд: Donchian 20/10 на 1 дні перейшов у стан «поза ринком», {{ticker}}")

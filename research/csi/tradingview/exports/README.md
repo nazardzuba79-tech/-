@@ -72,3 +72,10 @@ Volume, Opportunity, Nazar V1, Nazar V2, Pi Pi, div, GLOBAL, Pifagor_ALTS 3.7 st
 - Кількість виконаних ознак індикатора «CSI Вершина» на графіку BITSTAMP:BTCUSD 01.12.2026: перший файл — 1 день (5552 бари), другий — 3 дні (1864 бари). Формат той самий, що у файлів `csi_bottom_chart_count_*`.
 - Файли записано з незалежного розрахунку після того, як їхня контрольна сума SHA-256 збіглася з рядом, прочитаним із графіка (1 день: `4090f4af…8d1e13`, 3 дні: `af7fa667…ccd279`).
 - Навіщо: `analysis/top_chart_check.js`. Подробиці — `RESULTS_TOP_UA.md`.
+
+## btcusd_bitstamp_4h_20261201.csv і btcusdt_binance_spot_4h_20261201.csv
+
+- Бари по 4 години з відкритих API бірж, без ключів. Bitstamp BTC/USD: 30 494 бари з 01.01.2013 по 01.12.2026, пропусків немає (`analysis/fetch_bitstamp_4h.js`). Binance BTCUSDT: 20 343 бари з 17.08.2017, вісім пропусків.
+- Стовпчики: `time, open, high, low, close, volume`. Час — початок бара за Гринвічем. Записано лише закриті бари.
+- SHA-256: Bitstamp `14ce0edd55ed479c0def215404f8c52ccddee69b3d3890590781debe5f6ec50f`, Binance `d3e82e296c54cd05d9a25aee461614191cd946573cac8807804ea64adfb3314e`.
+- Навіщо: перевірка трендових правил, `RESULTS_SWING_UA.md`.

@@ -1,0 +1,32 @@
+{
+  "name": "CSI swing candidates",
+  "version": 1,
+  "plan": "PREREGISTRATION_PAPER_SWING.md",
+  "origin": "the three rules that passed PREREGISTRATION_SWING.md on history; attempt 34 of the project, so a chance result is possible; history counts for nothing here",
+  "data": "Bitstamp BTCUSD bars from the public API, UTC: 4-hour bars (step 14400) and daily bars (step 86400)",
+  "data_endpoint": "https://www.bitstamp.net/api/v2/ohlc/btcusd/",
+  "start_utc": "2026-12-02T00:00:00Z",
+  "start_equity_usd": 10000,
+  "start_position": 0,
+  "cost_per_position_change": 0.0015,
+  "execution": "decision at the close of bar t sets the position for bar t+1, executed at the open of bar t+1; only bars that open at or after start_utc are decision bars; only closed bars are used",
+  "positions": "long or flat only, no leverage, no shorts",
+  "accounts": {
+    "D1 Donchian 20/10": "daily bars; enter when close > highest high of the previous 20 days; exit when close < lowest low of the previous 10 days",
+    "4H Donchian 55/20": "4-hour bars; enter when close > highest high of the previous 55 bars; exit when close < lowest low of the previous 20 bars",
+    "4H Supertrend 10/3": "4-hour bars; in the market while Supertrend (Wilder ATR 10, factor 3, as ta.supertrend in TradingView) is in the up state",
+    "200D only": "benchmark: in the market when the daily close is above the simple mean of the last 200 daily closes; daily execution",
+    "buy and hold": "benchmark: bought at the open of the first daily bar after start_utc, one cost"
+  },
+  "warm_up": "rule states at the start are computed from at least 730 days of earlier bars",
+  "evaluation": {
+    "min_days": 365,
+    "min_position_changes_per_rule": 12,
+    "compared_with": "200D only",
+    "confirmed": "max drawdown smaller than 200D only AND annualised return divided by max drawdown better than 200D only, over the same days",
+    "if_both_negative": "the second condition then reads: the rule lost less than 200D only",
+    "verdict_day": "the first day on which both minimums are met; taken once per rule; later recalculations are reference only",
+    "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+  },
+  "limits": "no hash-chained ledger: the record is recomputed from public exchange data each time, so later revisions of old bars by the exchange would change it; no slippage, no funding"
+}

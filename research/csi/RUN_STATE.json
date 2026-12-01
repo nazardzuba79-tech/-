@@ -1,7 +1,7 @@
 {
   "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-12-01T09:14:22.634Z",
+  "updated_at_utc": "2026-12-01T09:31:16.791Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -116,7 +116,7 @@
       "holdout_ic": 0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom, CSI_Top and the combined panel CSI_System are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom, CSI_Top the combined panel CSI_System and CSI_Trend (three swing candidates) are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
   "ready_for_live_trading": false,
   "unresolved": [
     "compile the 4 Pine scripts in TradingView",
@@ -125,7 +125,8 @@
     "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
     "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
     "not done: ETH/BTC indicators on ETHBTC",
-    "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04"
+    "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04",
+    "three swing candidates (1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20) passed the history test of attempt 34; paper forward test starts 2026-12-02 in tradingview/paper_swing (manual update); alerts for CSI Тренд not created"
   ],
   "systems_v2": {
     "cycle": {
@@ -193,6 +194,7 @@
     "layout": "CSI Індикатори",
     "scripts": [
       "CSI Система",
+      "CSI Тренд",
       "CSI Режим ринку",
       "CSI Шкала циклу",
       "CSI Трейдер",
@@ -206,6 +208,8 @@
       "cycle tops",
       "altcoins"
     ],
-    "alerts": "seven CSI Система alerts on BITSTAMP:BTCUSD 1D, once per bar close, open-ended, created 2026-12-01 with the owner's consent; bound to script v1.0"
+    "alerts": "seven CSI Система alerts on BITSTAMP:BTCUSD 1D, once per bar close, open-ended, created 2026-12-01 with the owner's consent; bound to script v1.0",
+    "candidates": "1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20: same return as the 200-day rule with smaller drawdown on history; candidates only",
+    "layout_charts": "1D CSI Система; 4H CSI Тренд; 1h CSI Трейдер"
   }
 }
