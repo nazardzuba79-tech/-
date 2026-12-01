@@ -719,7 +719,7 @@ async function mobileTicketLayout(width, height) {
       };
     }, sel);
     assert(g.scroll <= g.page + 1, 'Mobile ticket creates page-level horizontal overflow');
-    assert(g.artwork.right <= g.deposit.left, 'Deposit obscures the brand');
+    assert(g.brand.right <= g.deposit.left, 'Deposit obscures the brand');
     assert(g.margin.bottom <= g.tabs.top && g.tabs.bottom <= g.price.top, 'Margin/tabs overlap the price input');
     assert(g.summaryBeforeSubmit, 'Order actions precede the order summary in the form');
     // The existing mobile sticky actions follow the summary in document flow,
