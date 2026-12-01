@@ -1,0 +1,2093 @@
+{
+ "plan": "PREREGISTRATION_SPEC_PORTFOLIO.md",
+ "cost_main": 0.0015,
+ "cost_reference": 0.0005,
+ "assets": {
+  "btcusdt": {
+   "first_bar": "2019-09-08T17:00:00.000Z",
+   "eval_from": "2020-04-05T17:00:00.000Z",
+   "eval_to": "2026-11-30T23:00:00.000Z",
+   "bars_1h": 63367,
+   "bars_15m": 253465,
+   "funding_rows": 7917,
+   "results": {
+    "hold": {
+     "c15": {
+      "main": {
+       "total_pct": 306.8,
+       "cagr_pct": 23.5,
+       "maxdd_pct": -79.1,
+       "ratio": 0.3,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 74.3
+      },
+      "half1": {
+       "total_pct": 159.1,
+       "cagr_pct": 33.1,
+       "maxdd_pct": -79.1,
+       "ratio": 0.42,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 50.5
+      },
+      "half2": {
+       "total_pct": 56.5,
+       "cagr_pct": 14.4,
+       "maxdd_pct": -56.5,
+       "ratio": 0.26,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 23.8
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 307.6,
+       "cagr_pct": 23.5,
+       "maxdd_pct": -79.1,
+       "ratio": 0.3,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 74.3
+      },
+      "half1": {
+       "total_pct": 159.6,
+       "cagr_pct": 33.2,
+       "maxdd_pct": -79.1,
+       "ratio": 0.42,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 50.5
+      },
+      "half2": {
+       "total_pct": 56.8,
+       "cagr_pct": 14.5,
+       "maxdd_pct": -56.5,
+       "ratio": 0.26,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 23.8
+      }
+     }
+    },
+    "L": {
+     "c15": {
+      "main": {
+       "total_pct": 291.7,
+       "cagr_pct": 22.8,
+       "maxdd_pct": -51.2,
+       "ratio": 0.45,
+       "changes_per_year": 78,
+       "turnover_per_year": 28.7,
+       "avg_abs_exposure_pct": 46,
+       "funding_paid_pct": 48.9
+      },
+      "half1": {
+       "total_pct": 177.5,
+       "cagr_pct": 35.9,
+       "maxdd_pct": -51.2,
+       "ratio": 0.7,
+       "changes_per_year": 73,
+       "turnover_per_year": 27.6,
+       "avg_abs_exposure_pct": 46,
+       "funding_paid_pct": 35.5
+      },
+      "half2": {
+       "total_pct": 41,
+       "cagr_pct": 10.9,
+       "maxdd_pct": -31,
+       "ratio": 0.35,
+       "changes_per_year": 84,
+       "turnover_per_year": 30,
+       "avg_abs_exposure_pct": 45,
+       "funding_paid_pct": 13.3
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 374.3,
+       "cagr_pct": 26.4,
+       "maxdd_pct": -48.5,
+       "ratio": 0.54,
+       "changes_per_year": 78,
+       "turnover_per_year": 28.7,
+       "avg_abs_exposure_pct": 46,
+       "funding_paid_pct": 48.9
+      },
+      "half1": {
+       "total_pct": 204.2,
+       "cagr_pct": 39.7,
+       "maxdd_pct": -48.5,
+       "ratio": 0.82,
+       "changes_per_year": 73,
+       "turnover_per_year": 27.6,
+       "avg_abs_exposure_pct": 46,
+       "funding_paid_pct": 35.5
+      },
+      "half2": {
+       "total_pct": 55.9,
+       "cagr_pct": 14.3,
+       "maxdd_pct": -29.6,
+       "ratio": 0.48,
+       "changes_per_year": 84,
+       "turnover_per_year": 30,
+       "avg_abs_exposure_pct": 45,
+       "funding_paid_pct": 13.3
+      }
+     }
+    },
+    "A1": {
+     "c15": {
+      "main": {
+       "total_pct": 72.9,
+       "cagr_pct": 8.6,
+       "maxdd_pct": -51.4,
+       "ratio": 0.17,
+       "changes_per_year": 100,
+       "turnover_per_year": 55.9,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 35.4
+      },
+      "half1": {
+       "total_pct": 77.5,
+       "cagr_pct": 18.8,
+       "maxdd_pct": -51.4,
+       "ratio": 0.37,
+       "changes_per_year": 93,
+       "turnover_per_year": 53.3,
+       "avg_abs_exposure_pct": 60,
+       "funding_paid_pct": 28.2
+      },
+      "half2": {
+       "total_pct": -2.6,
+       "cagr_pct": -0.8,
+       "maxdd_pct": -47.1,
+       "ratio": -0.02,
+       "changes_per_year": 107,
+       "turnover_per_year": 58.5,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 7.2
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 150.8,
+       "cagr_pct": 14.8,
+       "maxdd_pct": -49.5,
+       "ratio": 0.3,
+       "changes_per_year": 100,
+       "turnover_per_year": 55.9,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 35.4
+      },
+      "half1": {
+       "total_pct": 111.9,
+       "cagr_pct": 25.3,
+       "maxdd_pct": -49.5,
+       "ratio": 0.51,
+       "changes_per_year": 93,
+       "turnover_per_year": 53.3,
+       "avg_abs_exposure_pct": 60,
+       "funding_paid_pct": 28.2
+      },
+      "half2": {
+       "total_pct": 18.3,
+       "cagr_pct": 5.2,
+       "maxdd_pct": -39.8,
+       "ratio": 0.13,
+       "changes_per_year": 107,
+       "turnover_per_year": 58.5,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 7.2
+      }
+     }
+    },
+    "A2": {
+     "c15": {
+      "main": {
+       "total_pct": 132.7,
+       "cagr_pct": 13.5,
+       "maxdd_pct": -64.4,
+       "ratio": 0.21,
+       "changes_per_year": 93,
+       "turnover_per_year": 44.2,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 45.9
+      },
+      "half1": {
+       "total_pct": 94.8,
+       "cagr_pct": 22.2,
+       "maxdd_pct": -64.4,
+       "ratio": 0.34,
+       "changes_per_year": 86,
+       "turnover_per_year": 42.4,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 34.3
+      },
+      "half2": {
+       "total_pct": 19.3,
+       "cagr_pct": 5.5,
+       "maxdd_pct": -41.4,
+       "ratio": 0.13,
+       "changes_per_year": 101,
+       "turnover_per_year": 46.1,
+       "avg_abs_exposure_pct": 53,
+       "funding_paid_pct": 11.7
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 212.2,
+       "cagr_pct": 18.7,
+       "maxdd_pct": -62.6,
+       "ratio": 0.3,
+       "changes_per_year": 93,
+       "turnover_per_year": 44.2,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 45.9
+      },
+      "half1": {
+       "total_pct": 124.4,
+       "cagr_pct": 27.5,
+       "maxdd_pct": -62.6,
+       "ratio": 0.44,
+       "changes_per_year": 86,
+       "turnover_per_year": 42.4,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 34.3
+      },
+      "half2": {
+       "total_pct": 39.1,
+       "cagr_pct": 10.4,
+       "maxdd_pct": -35.2,
+       "ratio": 0.3,
+       "changes_per_year": 101,
+       "turnover_per_year": 46.1,
+       "avg_abs_exposure_pct": 53,
+       "funding_paid_pct": 11.7
+      }
+     }
+    },
+    "A3": {
+     "c15": {
+      "main": {
+       "total_pct": 113,
+       "cagr_pct": 12,
+       "maxdd_pct": -71.1,
+       "ratio": 0.17,
+       "changes_per_year": 87,
+       "turnover_per_year": 35.8,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 42.3
+      },
+      "half1": {
+       "total_pct": 70,
+       "cagr_pct": 17.3,
+       "maxdd_pct": -71.1,
+       "ratio": 0.24,
+       "changes_per_year": 79,
+       "turnover_per_year": 32.6,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 31.6
+      },
+      "half2": {
+       "total_pct": 25.2,
+       "cagr_pct": 7,
+       "maxdd_pct": -45.9,
+       "ratio": 0.15,
+       "changes_per_year": 95,
+       "turnover_per_year": 39.2,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 10.7
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 170.5,
+       "cagr_pct": 16.1,
+       "maxdd_pct": -70.2,
+       "ratio": 0.23,
+       "changes_per_year": 87,
+       "turnover_per_year": 35.8,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 42.3
+      },
+      "half1": {
+       "total_pct": 89.5,
+       "cagr_pct": 21.2,
+       "maxdd_pct": -70.2,
+       "ratio": 0.3,
+       "changes_per_year": 79,
+       "turnover_per_year": 32.6,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 31.6
+      },
+      "half2": {
+       "total_pct": 42.7,
+       "cagr_pct": 11.3,
+       "maxdd_pct": -41.5,
+       "ratio": 0.27,
+       "changes_per_year": 95,
+       "turnover_per_year": 39.2,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 10.7
+      }
+     }
+    },
+    "B1": {
+     "c15": {
+      "main": {
+       "total_pct": -96.6,
+       "cagr_pct": -39.9,
+       "maxdd_pct": -98.1,
+       "ratio": -0.41,
+       "changes_per_year": 206,
+       "turnover_per_year": 219.9,
+       "avg_abs_exposure_pct": 62,
+       "funding_paid_pct": 20.4
+      },
+      "half1": {
+       "total_pct": -89.8,
+       "cagr_pct": -49.6,
+       "maxdd_pct": -94.1,
+       "ratio": -0.53,
+       "changes_per_year": 210,
+       "turnover_per_year": 223,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 17.1
+      },
+      "half2": {
+       "total_pct": -66.8,
+       "cagr_pct": -28.2,
+       "maxdd_pct": -70.5,
+       "ratio": -0.4,
+       "changes_per_year": 202,
+       "turnover_per_year": 216.7,
+       "avg_abs_exposure_pct": 63,
+       "funding_paid_pct": 3.3
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -85.3,
+       "cagr_pct": -25,
+       "maxdd_pct": -93.1,
+       "ratio": -0.27,
+       "changes_per_year": 206,
+       "turnover_per_year": 219.9,
+       "avg_abs_exposure_pct": 62,
+       "funding_paid_pct": 20.4
+      },
+      "half1": {
+       "total_pct": -78.5,
+       "cagr_pct": -37,
+       "maxdd_pct": -89.3,
+       "ratio": -0.41,
+       "changes_per_year": 210,
+       "turnover_per_year": 223,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 17.1
+      },
+      "half2": {
+       "total_pct": -31.5,
+       "cagr_pct": -10.8,
+       "maxdd_pct": -48.3,
+       "ratio": -0.22,
+       "changes_per_year": 202,
+       "turnover_per_year": 216.7,
+       "avg_abs_exposure_pct": 63,
+       "funding_paid_pct": 3.3
+      }
+     }
+    },
+    "B2": {
+     "c15": {
+      "main": {
+       "total_pct": -99.4,
+       "cagr_pct": -53.5,
+       "maxdd_pct": -99.6,
+       "ratio": -0.54,
+       "changes_per_year": 189,
+       "turnover_per_year": 377.7,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 14
+      },
+      "half1": {
+       "total_pct": -92.9,
+       "cagr_pct": -54.8,
+       "maxdd_pct": -94.9,
+       "ratio": -0.58,
+       "changes_per_year": 178,
+       "turnover_per_year": 355,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 11.7
+      },
+      "half2": {
+       "total_pct": -91.4,
+       "cagr_pct": -52.1,
+       "maxdd_pct": -93.7,
+       "ratio": -0.56,
+       "changes_per_year": 201,
+       "turnover_per_year": 400.7,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 2.3
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -92.3,
+       "cagr_pct": -32,
+       "maxdd_pct": -95.7,
+       "ratio": -0.33,
+       "changes_per_year": 189,
+       "turnover_per_year": 377.7,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 14
+      },
+      "half1": {
+       "total_pct": -76.7,
+       "cagr_pct": -35.4,
+       "maxdd_pct": -85.8,
+       "ratio": -0.41,
+       "changes_per_year": 178,
+       "turnover_per_year": 355,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 11.7
+      },
+      "half2": {
+       "total_pct": -67.2,
+       "cagr_pct": -28.5,
+       "maxdd_pct": -79,
+       "ratio": -0.36,
+       "changes_per_year": 201,
+       "turnover_per_year": 400.7,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 2.3
+      }
+     }
+    },
+    "B3": {
+     "c15": {
+      "main": {
+       "total_pct": -99.9,
+       "cagr_pct": -65.9,
+       "maxdd_pct": -99.9,
+       "ratio": -0.66,
+       "changes_per_year": 538,
+       "turnover_per_year": 558.5,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 10.7
+      },
+      "half1": {
+       "total_pct": -97.8,
+       "cagr_pct": -68.4,
+       "maxdd_pct": -98.1,
+       "ratio": -0.7,
+       "changes_per_year": 521,
+       "turnover_per_year": 541.4,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 8.9
+      },
+      "half2": {
+       "total_pct": -96.4,
+       "cagr_pct": -63.1,
+       "maxdd_pct": -96.5,
+       "ratio": -0.65,
+       "changes_per_year": 556,
+       "turnover_per_year": 575.9,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 1.8
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -96.8,
+       "cagr_pct": -40.3,
+       "maxdd_pct": -97.7,
+       "ratio": -0.41,
+       "changes_per_year": 538,
+       "turnover_per_year": 558.5,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 10.7
+      },
+      "half1": {
+       "total_pct": -86.9,
+       "cagr_pct": -45.7,
+       "maxdd_pct": -91.9,
+       "ratio": -0.5,
+       "changes_per_year": 521,
+       "turnover_per_year": 541.4,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 8.9
+      },
+      "half2": {
+       "total_pct": -75.4,
+       "cagr_pct": -34.4,
+       "maxdd_pct": -78.1,
+       "ratio": -0.44,
+       "changes_per_year": 556,
+       "turnover_per_year": 575.9,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 1.8
+      }
+     }
+    },
+    "B4": {
+     "c15": {
+      "main": {
+       "total_pct": -96.9,
+       "cagr_pct": -40.8,
+       "maxdd_pct": -97.2,
+       "ratio": -0.42,
+       "changes_per_year": 356,
+       "turnover_per_year": 355.8,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 9.9
+      },
+      "half1": {
+       "total_pct": -83.7,
+       "cagr_pct": -42.1,
+       "maxdd_pct": -85.3,
+       "ratio": -0.49,
+       "changes_per_year": 350,
+       "turnover_per_year": 349.9,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 8.3
+      },
+      "half2": {
+       "total_pct": -81.2,
+       "cagr_pct": -39.5,
+       "maxdd_pct": -82.5,
+       "ratio": -0.48,
+       "changes_per_year": 362,
+       "turnover_per_year": 361.6,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 1.6
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -67.2,
+       "cagr_pct": -15.4,
+       "maxdd_pct": -76.8,
+       "ratio": -0.2,
+       "changes_per_year": 356,
+       "turnover_per_year": 355.8,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 9.9
+      },
+      "half1": {
+       "total_pct": -47.8,
+       "cagr_pct": -17.8,
+       "maxdd_pct": -71,
+       "ratio": -0.25,
+       "changes_per_year": 350,
+       "turnover_per_year": 349.9,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 8.3
+      },
+      "half2": {
+       "total_pct": -37.2,
+       "cagr_pct": -13,
+       "maxdd_pct": -50.5,
+       "ratio": -0.26,
+       "changes_per_year": 362,
+       "turnover_per_year": 361.6,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 1.6
+      }
+     }
+    },
+    "B5": {
+     "c15": {
+      "main": {
+       "total_pct": -99.8,
+       "cagr_pct": -60.6,
+       "maxdd_pct": -99.8,
+       "ratio": -0.61,
+       "changes_per_year": 694,
+       "turnover_per_year": 696.8,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 6.5
+      },
+      "half1": {
+       "total_pct": -94.6,
+       "cagr_pct": -58.3,
+       "maxdd_pct": -94.8,
+       "ratio": -0.62,
+       "changes_per_year": 702,
+       "turnover_per_year": 705.2,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 6.3
+      },
+      "half2": {
+       "total_pct": -96.3,
+       "cagr_pct": -62.8,
+       "maxdd_pct": -96.4,
+       "ratio": -0.65,
+       "changes_per_year": 687,
+       "turnover_per_year": 688.4,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 0.2
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -78.9,
+       "cagr_pct": -20.9,
+       "maxdd_pct": -86.3,
+       "ratio": -0.24,
+       "changes_per_year": 694,
+       "turnover_per_year": 696.8,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 6.5
+      },
+      "half1": {
+       "total_pct": -43,
+       "cagr_pct": -15.5,
+       "maxdd_pct": -62.4,
+       "ratio": -0.25,
+       "changes_per_year": 702,
+       "turnover_per_year": 705.2,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 6.3
+      },
+      "half2": {
+       "total_pct": -63,
+       "cagr_pct": -25.9,
+       "maxdd_pct": -65.7,
+       "ratio": -0.39,
+       "changes_per_year": 687,
+       "turnover_per_year": 688.4,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 0.2
+      }
+     }
+    }
+   },
+   "now": {
+    "L": 0,
+    "A1": -0.6666666666666666,
+    "A2": -0.6666666666666666,
+    "A3": -0.6666666666666666
+   }
+  },
+  "ethusdt": {
+   "first_bar": "2019-11-27T07:00:00.000Z",
+   "eval_from": "2020-06-24T07:00:00.000Z",
+   "eval_to": "2026-11-30T23:00:00.000Z",
+   "bars_1h": 61457,
+   "bars_15m": 245825,
+   "funding_rows": 7683,
+   "results": {
+    "hold": {
+     "c15": {
+      "main": {
+       "total_pct": 199.7,
+       "cagr_pct": 18.6,
+       "maxdd_pct": -81.7,
+       "ratio": 0.23,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 81.9
+      },
+      "half1": {
+       "total_pct": 273.7,
+       "cagr_pct": 50.6,
+       "maxdd_pct": -81.7,
+       "ratio": 0.62,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 58.3
+      },
+      "half2": {
+       "total_pct": -20.1,
+       "cagr_pct": -6.7,
+       "maxdd_pct": -68.6,
+       "ratio": -0.1,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 23.6
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 200.3,
+       "cagr_pct": 18.6,
+       "maxdd_pct": -81.7,
+       "ratio": 0.23,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 81.9
+      },
+      "half1": {
+       "total_pct": 274.5,
+       "cagr_pct": 50.7,
+       "maxdd_pct": -81.7,
+       "ratio": 0.62,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 58.3
+      },
+      "half2": {
+       "total_pct": -19.9,
+       "cagr_pct": -6.7,
+       "maxdd_pct": -68.6,
+       "ratio": -0.1,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.3,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 23.6
+      }
+     }
+    },
+    "L": {
+     "c15": {
+      "main": {
+       "total_pct": 134.8,
+       "cagr_pct": 14.2,
+       "maxdd_pct": -49.7,
+       "ratio": 0.29,
+       "changes_per_year": 81,
+       "turnover_per_year": 29.9,
+       "avg_abs_exposure_pct": 43,
+       "funding_paid_pct": 58.5
+      },
+      "half1": {
+       "total_pct": 152.5,
+       "cagr_pct": 33.4,
+       "maxdd_pct": -42.5,
+       "ratio": 0.78,
+       "changes_per_year": 82,
+       "turnover_per_year": 30.1,
+       "avg_abs_exposure_pct": 45,
+       "funding_paid_pct": 44.9
+      },
+      "half2": {
+       "total_pct": -7.1,
+       "cagr_pct": -2.3,
+       "maxdd_pct": -49.7,
+       "ratio": -0.05,
+       "changes_per_year": 81,
+       "turnover_per_year": 29.8,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 13.6
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 184.7,
+       "cagr_pct": 17.7,
+       "maxdd_pct": -47.6,
+       "ratio": 0.37,
+       "changes_per_year": 81,
+       "turnover_per_year": 29.9,
+       "avg_abs_exposure_pct": 43,
+       "funding_paid_pct": 58.5
+      },
+      "half1": {
+       "total_pct": 178.3,
+       "cagr_pct": 37.5,
+       "maxdd_pct": -39.2,
+       "ratio": 0.96,
+       "changes_per_year": 82,
+       "turnover_per_year": 30.1,
+       "avg_abs_exposure_pct": 45,
+       "funding_paid_pct": 44.9
+      },
+      "half2": {
+       "total_pct": 2.3,
+       "cagr_pct": 0.7,
+       "maxdd_pct": -47.6,
+       "ratio": 0.01,
+       "changes_per_year": 81,
+       "turnover_per_year": 29.8,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 13.6
+      }
+     }
+    },
+    "A1": {
+     "c15": {
+      "main": {
+       "total_pct": -35.7,
+       "cagr_pct": -6.6,
+       "maxdd_pct": -77.5,
+       "ratio": -0.09,
+       "changes_per_year": 106,
+       "turnover_per_year": 58.1,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 47.2
+      },
+      "half1": {
+       "total_pct": -15,
+       "cagr_pct": -4.9,
+       "maxdd_pct": -64.7,
+       "ratio": -0.08,
+       "changes_per_year": 105,
+       "turnover_per_year": 57.5,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 39.1
+      },
+      "half2": {
+       "total_pct": -24.4,
+       "cagr_pct": -8.3,
+       "maxdd_pct": -51.6,
+       "ratio": -0.16,
+       "changes_per_year": 107,
+       "turnover_per_year": 58.9,
+       "avg_abs_exposure_pct": 60,
+       "funding_paid_pct": 8.2
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -6.4,
+       "cagr_pct": -1,
+       "maxdd_pct": -70.7,
+       "ratio": -0.01,
+       "changes_per_year": 106,
+       "turnover_per_year": 58.1,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 47.2
+      },
+      "half1": {
+       "total_pct": 2.3,
+       "cagr_pct": 0.7,
+       "maxdd_pct": -61.3,
+       "ratio": 0.01,
+       "changes_per_year": 105,
+       "turnover_per_year": 57.5,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 39.1
+      },
+      "half2": {
+       "total_pct": -8.6,
+       "cagr_pct": -2.8,
+       "maxdd_pct": -43.9,
+       "ratio": -0.06,
+       "changes_per_year": 107,
+       "turnover_per_year": 58.9,
+       "avg_abs_exposure_pct": 60,
+       "funding_paid_pct": 8.2
+      }
+     }
+    },
+    "A2": {
+     "c15": {
+      "main": {
+       "total_pct": 121.4,
+       "cagr_pct": 13.1,
+       "maxdd_pct": -68.3,
+       "ratio": 0.19,
+       "changes_per_year": 97,
+       "turnover_per_year": 45.8,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 57.2
+      },
+      "half1": {
+       "total_pct": 135,
+       "cagr_pct": 30.4,
+       "maxdd_pct": -57.8,
+       "ratio": 0.53,
+       "changes_per_year": 95,
+       "turnover_per_year": 43.2,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 45.4
+      },
+      "half2": {
+       "total_pct": -5.9,
+       "cagr_pct": -1.9,
+       "maxdd_pct": -49.9,
+       "ratio": -0.04,
+       "changes_per_year": 99,
+       "turnover_per_year": 48.5,
+       "avg_abs_exposure_pct": 54,
+       "funding_paid_pct": 11.8
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 197.5,
+       "cagr_pct": 18.5,
+       "maxdd_pct": -61.5,
+       "ratio": 0.3,
+       "changes_per_year": 97,
+       "turnover_per_year": 45.8,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 57.2
+      },
+      "half1": {
+       "total_pct": 170.1,
+       "cagr_pct": 36.2,
+       "maxdd_pct": -55.1,
+       "ratio": 0.66,
+       "changes_per_year": 95,
+       "turnover_per_year": 43.2,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 45.4
+      },
+      "half2": {
+       "total_pct": 10.1,
+       "cagr_pct": 3,
+       "maxdd_pct": -46.3,
+       "ratio": 0.07,
+       "changes_per_year": 99,
+       "turnover_per_year": 48.5,
+       "avg_abs_exposure_pct": 54,
+       "funding_paid_pct": 11.8
+      }
+     }
+    },
+    "A3": {
+     "c15": {
+      "main": {
+       "total_pct": 212.8,
+       "cagr_pct": 19.4,
+       "maxdd_pct": -58.8,
+       "ratio": 0.33,
+       "changes_per_year": 87,
+       "turnover_per_year": 35.1,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 54.2
+      },
+      "half1": {
+       "total_pct": 136.5,
+       "cagr_pct": 30.7,
+       "maxdd_pct": -55,
+       "ratio": 0.56,
+       "changes_per_year": 88,
+       "turnover_per_year": 34.2,
+       "avg_abs_exposure_pct": 51,
+       "funding_paid_pct": 44.4
+      },
+      "half2": {
+       "total_pct": 32,
+       "cagr_pct": 9,
+       "maxdd_pct": -38.1,
+       "ratio": 0.24,
+       "changes_per_year": 88,
+       "turnover_per_year": 36.3,
+       "avg_abs_exposure_pct": 48,
+       "funding_paid_pct": 9.7
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 292.4,
+       "cagr_pct": 23.7,
+       "maxdd_pct": -56.1,
+       "ratio": 0.42,
+       "changes_per_year": 87,
+       "turnover_per_year": 35.1,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 54.2
+      },
+      "half1": {
+       "total_pct": 164.2,
+       "cagr_pct": 35.3,
+       "maxdd_pct": -53.2,
+       "ratio": 0.66,
+       "changes_per_year": 88,
+       "turnover_per_year": 34.2,
+       "avg_abs_exposure_pct": 51,
+       "funding_paid_pct": 44.4
+      },
+      "half2": {
+       "total_pct": 48.4,
+       "cagr_pct": 13.1,
+       "maxdd_pct": -35.5,
+       "ratio": 0.37,
+       "changes_per_year": 88,
+       "turnover_per_year": 36.3,
+       "avg_abs_exposure_pct": 48,
+       "funding_paid_pct": 9.7
+      }
+     }
+    },
+    "B1": {
+     "c15": {
+      "main": {
+       "total_pct": -90.5,
+       "cagr_pct": -30.7,
+       "maxdd_pct": -96.1,
+       "ratio": -0.32,
+       "changes_per_year": 205,
+       "turnover_per_year": 216.6,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 37.3
+      },
+      "half1": {
+       "total_pct": -71.9,
+       "cagr_pct": -32.6,
+       "maxdd_pct": -88,
+       "ratio": -0.37,
+       "changes_per_year": 209,
+       "turnover_per_year": 220,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 31.2
+      },
+      "half2": {
+       "total_pct": -66.4,
+       "cagr_pct": -28.7,
+       "maxdd_pct": -72.7,
+       "ratio": -0.4,
+       "changes_per_year": 200,
+       "turnover_per_year": 213.2,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 6.2
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -61.8,
+       "cagr_pct": -13.9,
+       "maxdd_pct": -90.2,
+       "ratio": -0.15,
+       "changes_per_year": 205,
+       "turnover_per_year": 216.6,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 37.3
+      },
+      "half1": {
+       "total_pct": -42.9,
+       "cagr_pct": -16,
+       "maxdd_pct": -79.9,
+       "ratio": -0.2,
+       "changes_per_year": 209,
+       "turnover_per_year": 220,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 31.2
+      },
+      "half2": {
+       "total_pct": -33.1,
+       "cagr_pct": -11.8,
+       "maxdd_pct": -62.6,
+       "ratio": -0.19,
+       "changes_per_year": 200,
+       "turnover_per_year": 213.2,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 6.2
+      }
+     }
+    },
+    "B2": {
+     "c15": {
+      "main": {
+       "total_pct": -98.8,
+       "cagr_pct": -50,
+       "maxdd_pct": -99.5,
+       "ratio": -0.5,
+       "changes_per_year": 191,
+       "turnover_per_year": 381.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 26.2
+      },
+      "half1": {
+       "total_pct": -84.8,
+       "cagr_pct": -44.3,
+       "maxdd_pct": -92.9,
+       "ratio": -0.48,
+       "changes_per_year": 184,
+       "turnover_per_year": 367.6,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 22.5
+      },
+      "half2": {
+       "total_pct": -92.4,
+       "cagr_pct": -55.1,
+       "maxdd_pct": -94.6,
+       "ratio": -0.58,
+       "changes_per_year": 198,
+       "turnover_per_year": 395,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 3.7
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -86.5,
+       "cagr_pct": -26.7,
+       "maxdd_pct": -96.1,
+       "ratio": -0.28,
+       "changes_per_year": 191,
+       "turnover_per_year": 381.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 26.2
+      },
+      "half1": {
+       "total_pct": -50.2,
+       "cagr_pct": -19.5,
+       "maxdd_pct": -80.8,
+       "ratio": -0.24,
+       "changes_per_year": 184,
+       "turnover_per_year": 367.6,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 22.5
+      },
+      "half2": {
+       "total_pct": -72.8,
+       "cagr_pct": -33.3,
+       "maxdd_pct": -84.7,
+       "ratio": -0.39,
+       "changes_per_year": 198,
+       "turnover_per_year": 395,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 3.7
+      }
+     }
+    },
+    "B3": {
+     "c15": {
+      "main": {
+       "total_pct": -99.8,
+       "cagr_pct": -60.8,
+       "maxdd_pct": -99.8,
+       "ratio": -0.61,
+       "changes_per_year": 530,
+       "turnover_per_year": 550.1,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 27.2
+      },
+      "half1": {
+       "total_pct": -93.8,
+       "cagr_pct": -57.8,
+       "maxdd_pct": -95.5,
+       "ratio": -0.61,
+       "changes_per_year": 523,
+       "turnover_per_year": 542.9,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 21.9
+      },
+      "half2": {
+       "total_pct": -96.2,
+       "cagr_pct": -63.7,
+       "maxdd_pct": -96.2,
+       "ratio": -0.66,
+       "changes_per_year": 537,
+       "turnover_per_year": 557.5,
+       "avg_abs_exposure_pct": 57,
+       "funding_paid_pct": 5.3
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -91.7,
+       "cagr_pct": -32.1,
+       "maxdd_pct": -95,
+       "ratio": -0.34,
+       "changes_per_year": 530,
+       "turnover_per_year": 550.1,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 27.2
+      },
+      "half1": {
+       "total_pct": -64.2,
+       "cagr_pct": -27.3,
+       "maxdd_pct": -79.1,
+       "ratio": -0.35,
+       "changes_per_year": 523,
+       "turnover_per_year": 542.9,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 21.9
+      },
+      "half2": {
+       "total_pct": -76.9,
+       "cagr_pct": -36.5,
+       "maxdd_pct": -77,
+       "ratio": -0.47,
+       "changes_per_year": 537,
+       "turnover_per_year": 557.5,
+       "avg_abs_exposure_pct": 57,
+       "funding_paid_pct": 5.3
+      }
+     }
+    },
+    "B4": {
+     "c15": {
+      "main": {
+       "total_pct": -96.5,
+       "cagr_pct": -40.6,
+       "maxdd_pct": -97.3,
+       "ratio": -0.42,
+       "changes_per_year": 351,
+       "turnover_per_year": 351.5,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 15.8
+      },
+      "half1": {
+       "total_pct": -76.2,
+       "cagr_pct": -36,
+       "maxdd_pct": -82.6,
+       "ratio": -0.44,
+       "changes_per_year": 345,
+       "turnover_per_year": 344.9,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 12.4
+      },
+      "half2": {
+       "total_pct": -85.3,
+       "cagr_pct": -44.9,
+       "maxdd_pct": -85.3,
+       "ratio": -0.53,
+       "changes_per_year": 358,
+       "turnover_per_year": 358,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 3.4
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -66.2,
+       "cagr_pct": -15.5,
+       "maxdd_pct": -79.3,
+       "ratio": -0.2,
+       "changes_per_year": 351,
+       "turnover_per_year": 351.5,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 15.8
+      },
+      "half1": {
+       "total_pct": -27.7,
+       "cagr_pct": -9.6,
+       "maxdd_pct": -67.4,
+       "ratio": -0.14,
+       "changes_per_year": 345,
+       "turnover_per_year": 344.9,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 12.4
+      },
+      "half2": {
+       "total_pct": -53.3,
+       "cagr_pct": -21.1,
+       "maxdd_pct": -56.8,
+       "ratio": -0.37,
+       "changes_per_year": 358,
+       "turnover_per_year": 358,
+       "avg_abs_exposure_pct": 21,
+       "funding_paid_pct": 3.4
+      }
+     }
+    },
+    "B5": {
+     "c15": {
+      "main": {
+       "total_pct": -99.7,
+       "cagr_pct": -60.3,
+       "maxdd_pct": -99.7,
+       "ratio": -0.6,
+       "changes_per_year": 683,
+       "turnover_per_year": 684.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 7.3
+      },
+      "half1": {
+       "total_pct": -92.2,
+       "cagr_pct": -54.8,
+       "maxdd_pct": -92.4,
+       "ratio": -0.59,
+       "changes_per_year": 688,
+       "turnover_per_year": 688.7,
+       "avg_abs_exposure_pct": 22,
+       "funding_paid_pct": 6.8
+      },
+      "half2": {
+       "total_pct": -96.6,
+       "cagr_pct": -65.1,
+       "maxdd_pct": -96.7,
+       "ratio": -0.67,
+       "changes_per_year": 678,
+       "turnover_per_year": 680,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 0.5
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -78.4,
+       "cagr_pct": -21.2,
+       "maxdd_pct": -86,
+       "ratio": -0.25,
+       "changes_per_year": 683,
+       "turnover_per_year": 684.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 7.3
+      },
+      "half1": {
+       "total_pct": -28.6,
+       "cagr_pct": -9.9,
+       "maxdd_pct": -55.7,
+       "ratio": -0.18,
+       "changes_per_year": 688,
+       "turnover_per_year": 688.7,
+       "avg_abs_exposure_pct": 22,
+       "funding_paid_pct": 6.8
+      },
+      "half2": {
+       "total_pct": -69.8,
+       "cagr_pct": -31,
+       "maxdd_pct": -74,
+       "ratio": -0.42,
+       "changes_per_year": 678,
+       "turnover_per_year": 680,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 0.5
+      }
+     }
+    }
+   },
+   "now": {
+    "L": 0,
+    "A1": -0.6666666666666666,
+    "A2": -0.6666666666666666,
+    "A3": -0.6666666666666666
+   }
+  },
+  "solusdt": {
+   "first_bar": "2020-09-14T07:00:00.000Z",
+   "eval_from": "2021-04-12T07:00:00.000Z",
+   "eval_to": "2026-11-30T23:00:00.000Z",
+   "bars_1h": 54449,
+   "bars_15m": 217796,
+   "funding_rows": 6884,
+   "results": {
+    "hold": {
+     "c15": {
+      "main": {
+       "total_pct": 168.3,
+       "cagr_pct": 19.1,
+       "maxdd_pct": -95.4,
+       "ratio": 0.2,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": -7.7
+      },
+      "half1": {
+       "total_pct": 314.5,
+       "cagr_pct": 65.6,
+       "maxdd_pct": -95.4,
+       "ratio": 0.69,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.4,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": -20.1
+      },
+      "half2": {
+       "total_pct": -35.4,
+       "cagr_pct": -14.4,
+       "maxdd_pct": -78.2,
+       "ratio": -0.18,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.4,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 12.4
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 168.9,
+       "cagr_pct": 19.2,
+       "maxdd_pct": -95.4,
+       "ratio": 0.2,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.2,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": -7.7
+      },
+      "half1": {
+       "total_pct": 315.3,
+       "cagr_pct": 65.7,
+       "maxdd_pct": -95.4,
+       "ratio": 0.69,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.4,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": -20.1
+      },
+      "half2": {
+       "total_pct": -35.3,
+       "cagr_pct": -14.3,
+       "maxdd_pct": -78.2,
+       "ratio": -0.18,
+       "changes_per_year": 0,
+       "turnover_per_year": 0.4,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 12.4
+      }
+     }
+    },
+    "L": {
+     "c15": {
+      "main": {
+       "total_pct": 579.8,
+       "cagr_pct": 40.5,
+       "maxdd_pct": -63.4,
+       "ratio": 0.64,
+       "changes_per_year": 80,
+       "turnover_per_year": 28.9,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 24.6
+      },
+      "half1": {
+       "total_pct": 566.3,
+       "cagr_pct": 96,
+       "maxdd_pct": -63.4,
+       "ratio": 1.51,
+       "changes_per_year": 78,
+       "turnover_per_year": 27.8,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 14.5
+      },
+      "half2": {
+       "total_pct": 1.9,
+       "cagr_pct": 0.7,
+       "maxdd_pct": -49,
+       "ratio": 0.01,
+       "changes_per_year": 82,
+       "turnover_per_year": 30.2,
+       "avg_abs_exposure_pct": 39,
+       "funding_paid_pct": 10.1
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 700.5,
+       "cagr_pct": 44.6,
+       "maxdd_pct": -62.1,
+       "ratio": 0.72,
+       "changes_per_year": 80,
+       "turnover_per_year": 28.9,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 24.6
+      },
+      "half1": {
+       "total_pct": 620.8,
+       "cagr_pct": 101.6,
+       "maxdd_pct": -62.1,
+       "ratio": 1.64,
+       "changes_per_year": 78,
+       "turnover_per_year": 27.8,
+       "avg_abs_exposure_pct": 40,
+       "funding_paid_pct": 14.5
+      },
+      "half2": {
+       "total_pct": 11,
+       "cagr_pct": 3.8,
+       "maxdd_pct": -47.1,
+       "ratio": 0.08,
+       "changes_per_year": 82,
+       "turnover_per_year": 30.2,
+       "avg_abs_exposure_pct": 39,
+       "funding_paid_pct": 10.1
+      }
+     }
+    },
+    "A1": {
+     "c15": {
+      "main": {
+       "total_pct": -16.8,
+       "cagr_pct": -3.2,
+       "maxdd_pct": -79.2,
+       "ratio": -0.04,
+       "changes_per_year": 107,
+       "turnover_per_year": 57.5,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 61.9
+      },
+      "half1": {
+       "total_pct": 16.2,
+       "cagr_pct": 5.5,
+       "maxdd_pct": -79.2,
+       "ratio": 0.07,
+       "changes_per_year": 105,
+       "turnover_per_year": 56.5,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 51.7
+      },
+      "half2": {
+       "total_pct": -28.5,
+       "cagr_pct": -11.2,
+       "maxdd_pct": -64.8,
+       "ratio": -0.17,
+       "changes_per_year": 110,
+       "turnover_per_year": 58.5,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 10.2
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 15,
+       "cagr_pct": 2.5,
+       "maxdd_pct": -76.9,
+       "ratio": 0.03,
+       "changes_per_year": 107,
+       "turnover_per_year": 57.5,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 61.9
+      },
+      "half1": {
+       "total_pct": 36.3,
+       "cagr_pct": 11.6,
+       "maxdd_pct": -76.9,
+       "ratio": 0.15,
+       "changes_per_year": 105,
+       "turnover_per_year": 56.5,
+       "avg_abs_exposure_pct": 58,
+       "funding_paid_pct": 51.7
+      },
+      "half2": {
+       "total_pct": -15.6,
+       "cagr_pct": -5.9,
+       "maxdd_pct": -59.3,
+       "ratio": -0.1,
+       "changes_per_year": 110,
+       "turnover_per_year": 58.5,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 10.2
+      }
+     }
+    },
+    "A2": {
+     "c15": {
+      "main": {
+       "total_pct": 158.7,
+       "cagr_pct": 18.4,
+       "maxdd_pct": -71.4,
+       "ratio": 0.26,
+       "changes_per_year": 101,
+       "turnover_per_year": 48.6,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 66.7
+      },
+      "half1": {
+       "total_pct": 335.8,
+       "cagr_pct": 68.6,
+       "maxdd_pct": -68,
+       "ratio": 1.01,
+       "changes_per_year": 97,
+       "turnover_per_year": 47,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 55.2
+      },
+      "half2": {
+       "total_pct": -40.7,
+       "cagr_pct": -16.9,
+       "maxdd_pct": -71.4,
+       "ratio": -0.24,
+       "changes_per_year": 105,
+       "turnover_per_year": 50.4,
+       "avg_abs_exposure_pct": 54,
+       "funding_paid_pct": 11.5
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 240.2,
+       "cagr_pct": 24.3,
+       "maxdd_pct": -67.5,
+       "ratio": 0.36,
+       "changes_per_year": 101,
+       "turnover_per_year": 48.6,
+       "avg_abs_exposure_pct": 55,
+       "funding_paid_pct": 66.7
+      },
+      "half1": {
+       "total_pct": 397.6,
+       "cagr_pct": 76.7,
+       "maxdd_pct": -66.7,
+       "ratio": 1.15,
+       "changes_per_year": 97,
+       "turnover_per_year": 47,
+       "avg_abs_exposure_pct": 56,
+       "funding_paid_pct": 55.2
+      },
+      "half2": {
+       "total_pct": -31.6,
+       "cagr_pct": -12.6,
+       "maxdd_pct": -67.5,
+       "ratio": -0.19,
+       "changes_per_year": 105,
+       "turnover_per_year": 50.4,
+       "avg_abs_exposure_pct": 54,
+       "funding_paid_pct": 11.5
+      }
+     }
+    },
+    "A3": {
+     "c15": {
+      "main": {
+       "total_pct": 201.2,
+       "cagr_pct": 21.6,
+       "maxdd_pct": -73.6,
+       "ratio": 0.29,
+       "changes_per_year": 91,
+       "turnover_per_year": 36.6,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 66
+      },
+      "half1": {
+       "total_pct": 286.2,
+       "cagr_pct": 61.5,
+       "maxdd_pct": -73.6,
+       "ratio": 0.84,
+       "changes_per_year": 85,
+       "turnover_per_year": 35.1,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 55.4
+      },
+      "half2": {
+       "total_pct": -22.1,
+       "cagr_pct": -8.5,
+       "maxdd_pct": -63.8,
+       "ratio": -0.13,
+       "changes_per_year": 97,
+       "turnover_per_year": 38.2,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 10.6
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 270.4,
+       "cagr_pct": 26.2,
+       "maxdd_pct": -72.5,
+       "ratio": 0.36,
+       "changes_per_year": 91,
+       "turnover_per_year": 36.6,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 66
+      },
+      "half1": {
+       "total_pct": 326.5,
+       "cagr_pct": 67.3,
+       "maxdd_pct": -72.5,
+       "ratio": 0.93,
+       "changes_per_year": 85,
+       "turnover_per_year": 35.1,
+       "avg_abs_exposure_pct": 50,
+       "funding_paid_pct": 55.4
+      },
+      "half2": {
+       "total_pct": -13.2,
+       "cagr_pct": -4.9,
+       "maxdd_pct": -61,
+       "ratio": -0.08,
+       "changes_per_year": 97,
+       "turnover_per_year": 38.2,
+       "avg_abs_exposure_pct": 49,
+       "funding_paid_pct": 10.6
+      }
+     }
+    },
+    "B1": {
+     "c15": {
+      "main": {
+       "total_pct": -99.3,
+       "cagr_pct": -58.7,
+       "maxdd_pct": -99.4,
+       "ratio": -0.59,
+       "changes_per_year": 221,
+       "turnover_per_year": 231,
+       "avg_abs_exposure_pct": 62,
+       "funding_paid_pct": 38.8
+      },
+      "half1": {
+       "total_pct": -94.2,
+       "cagr_pct": -63.6,
+       "maxdd_pct": -95.7,
+       "ratio": -0.66,
+       "changes_per_year": 216,
+       "turnover_per_year": 225,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 30
+      },
+      "half2": {
+       "total_pct": -88.2,
+       "cagr_pct": -53.2,
+       "maxdd_pct": -90.9,
+       "ratio": -0.58,
+       "changes_per_year": 226,
+       "turnover_per_year": 237.1,
+       "avg_abs_exposure_pct": 63,
+       "funding_paid_pct": 8.9
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -97.5,
+       "cagr_pct": -48,
+       "maxdd_pct": -98,
+       "ratio": -0.49,
+       "changes_per_year": 221,
+       "turnover_per_year": 231,
+       "avg_abs_exposure_pct": 62,
+       "funding_paid_pct": 38.8
+      },
+      "half1": {
+       "total_pct": -89.1,
+       "cagr_pct": -54.4,
+       "maxdd_pct": -92.6,
+       "ratio": -0.59,
+       "changes_per_year": 216,
+       "turnover_per_year": 225,
+       "avg_abs_exposure_pct": 61,
+       "funding_paid_pct": 30
+      },
+      "half2": {
+       "total_pct": -77,
+       "cagr_pct": -40.6,
+       "maxdd_pct": -84.2,
+       "ratio": -0.48,
+       "changes_per_year": 226,
+       "turnover_per_year": 237.1,
+       "avg_abs_exposure_pct": 63,
+       "funding_paid_pct": 8.9
+      }
+     }
+    },
+    "B2": {
+     "c15": {
+      "main": {
+       "total_pct": -99.9,
+       "cagr_pct": -70.3,
+       "maxdd_pct": -99.9,
+       "ratio": -0.7,
+       "changes_per_year": 198,
+       "turnover_per_year": 395.5,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 24.1
+      },
+      "half1": {
+       "total_pct": -95.5,
+       "cagr_pct": -66.6,
+       "maxdd_pct": -99,
+       "ratio": -0.67,
+       "changes_per_year": 186,
+       "turnover_per_year": 370.8,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 14.7
+      },
+      "half2": {
+       "total_pct": -97.7,
+       "cagr_pct": -73.6,
+       "maxdd_pct": -98.3,
+       "ratio": -0.75,
+       "changes_per_year": 210,
+       "turnover_per_year": 420.5,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 9.4
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -99,
+       "cagr_pct": -55.9,
+       "maxdd_pct": -99.5,
+       "ratio": -0.56,
+       "changes_per_year": 198,
+       "turnover_per_year": 395.5,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 24.1
+      },
+      "half1": {
+       "total_pct": -87,
+       "cagr_pct": -51.6,
+       "maxdd_pct": -98.2,
+       "ratio": -0.53,
+       "changes_per_year": 186,
+       "turnover_per_year": 370.8,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 14.7
+      },
+      "half2": {
+       "total_pct": -92.3,
+       "cagr_pct": -59.8,
+       "maxdd_pct": -94.9,
+       "ratio": -0.63,
+       "changes_per_year": 210,
+       "turnover_per_year": 420.5,
+       "avg_abs_exposure_pct": 100,
+       "funding_paid_pct": 9.4
+      }
+     }
+    },
+    "B3": {
+     "c15": {
+      "main": {
+       "total_pct": -99.9,
+       "cagr_pct": -73,
+       "maxdd_pct": -99.9,
+       "ratio": -0.73,
+       "changes_per_year": 569,
+       "turnover_per_year": 582.3,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 22.2
+      },
+      "half1": {
+       "total_pct": -97.9,
+       "cagr_pct": -74.7,
+       "maxdd_pct": -98.4,
+       "ratio": -0.76,
+       "changes_per_year": 549,
+       "turnover_per_year": 563.1,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 14.6
+      },
+      "half2": {
+       "total_pct": -97,
+       "cagr_pct": -71.3,
+       "maxdd_pct": -97.3,
+       "ratio": -0.73,
+       "changes_per_year": 588,
+       "turnover_per_year": 601.8,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 7.5
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -98.3,
+       "cagr_pct": -51.7,
+       "maxdd_pct": -98.8,
+       "ratio": -0.52,
+       "changes_per_year": 569,
+       "turnover_per_year": 582.3,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 22.2
+      },
+      "half1": {
+       "total_pct": -89.8,
+       "cagr_pct": -55.5,
+       "maxdd_pct": -94.3,
+       "ratio": -0.59,
+       "changes_per_year": 549,
+       "turnover_per_year": 563.1,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 14.6
+      },
+      "half2": {
+       "total_pct": -83.8,
+       "cagr_pct": -47.6,
+       "maxdd_pct": -88.5,
+       "ratio": -0.54,
+       "changes_per_year": 588,
+       "turnover_per_year": 601.8,
+       "avg_abs_exposure_pct": 59,
+       "funding_paid_pct": 7.5
+      }
+     }
+    },
+    "B4": {
+     "c15": {
+      "main": {
+       "total_pct": -99.4,
+       "cagr_pct": -59.4,
+       "maxdd_pct": -99.6,
+       "ratio": -0.6,
+       "changes_per_year": 379,
+       "turnover_per_year": 378.6,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 16.4
+      },
+      "half1": {
+       "total_pct": -88.3,
+       "cagr_pct": -53.2,
+       "maxdd_pct": -93.3,
+       "ratio": -0.57,
+       "changes_per_year": 368,
+       "turnover_per_year": 368.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 11.6
+      },
+      "half2": {
+       "total_pct": -94.7,
+       "cagr_pct": -64.7,
+       "maxdd_pct": -94.7,
+       "ratio": -0.68,
+       "changes_per_year": 389,
+       "turnover_per_year": 389,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 4.8
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": -94.7,
+       "cagr_pct": -40.7,
+       "maxdd_pct": -97.1,
+       "ratio": -0.42,
+       "changes_per_year": 379,
+       "turnover_per_year": 378.6,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 16.4
+      },
+      "half1": {
+       "total_pct": -66.8,
+       "cagr_pct": -32.4,
+       "maxdd_pct": -86.2,
+       "ratio": -0.38,
+       "changes_per_year": 368,
+       "turnover_per_year": 368.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 11.6
+      },
+      "half2": {
+       "total_pct": -84.1,
+       "cagr_pct": -48,
+       "maxdd_pct": -84.1,
+       "ratio": -0.57,
+       "changes_per_year": 389,
+       "turnover_per_year": 389,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 4.8
+      }
+     }
+    },
+    "B5": {
+     "c15": {
+      "main": {
+       "total_pct": -97.1,
+       "cagr_pct": -46.6,
+       "maxdd_pct": -98,
+       "ratio": -0.48,
+       "changes_per_year": 684,
+       "turnover_per_year": 685.9,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 12.7
+      },
+      "half1": {
+       "total_pct": -71.9,
+       "cagr_pct": -36.3,
+       "maxdd_pct": -82.6,
+       "ratio": -0.44,
+       "changes_per_year": 680,
+       "turnover_per_year": 680.6,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 11.6
+      },
+      "half2": {
+       "total_pct": -89.6,
+       "cagr_pct": -55.3,
+       "maxdd_pct": -91.9,
+       "ratio": -0.6,
+       "changes_per_year": 689,
+       "turnover_per_year": 691.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 1.1
+      }
+     },
+     "c05": {
+      "main": {
+       "total_pct": 39.5,
+       "cagr_pct": 6.1,
+       "maxdd_pct": -63.2,
+       "ratio": 0.1,
+       "changes_per_year": 684,
+       "turnover_per_year": 685.9,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 12.7
+      },
+      "half1": {
+       "total_pct": 91.3,
+       "cagr_pct": 25.9,
+       "maxdd_pct": -46.9,
+       "ratio": 0.55,
+       "changes_per_year": 680,
+       "turnover_per_year": 680.6,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 11.6
+      },
+      "half2": {
+       "total_pct": -27.1,
+       "cagr_pct": -10.6,
+       "maxdd_pct": -63.2,
+       "ratio": -0.17,
+       "changes_per_year": 689,
+       "turnover_per_year": 691.3,
+       "avg_abs_exposure_pct": 23,
+       "funding_paid_pct": 1.1
+      }
+     }
+    }
+   },
+   "now": {
+    "L": 0.3333333333333333,
+    "A1": 0,
+    "A2": 0,
+    "A3": -0.3333333333333333
+   }
+  }
+ },
+ "verdict": {
+  "A1": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "drawdown_smaller_than_hold": true,
+   "passed": false
+  },
+  "A2": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "drawdown_smaller_than_hold": true,
+   "passed": false
+  },
+  "A3": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": true,
+   "drawdown_smaller_than_hold": true,
+   "passed": false
+  },
+  "B1": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "positive_in_both_halves": false,
+   "passed": false
+  },
+  "B2": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "positive_in_both_halves": false,
+   "passed": false
+  },
+  "B3": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "positive_in_both_halves": false,
+   "passed": false
+  },
+  "B4": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "positive_in_both_halves": false,
+   "passed": false
+  },
+  "B5": {
+   "ratio_better_than_L_main": false,
+   "ratio_better_than_L_both_halves": false,
+   "repeats_on_other_asset": false,
+   "positive_in_both_halves": false,
+   "passed": false
+  }
+ }
+}
