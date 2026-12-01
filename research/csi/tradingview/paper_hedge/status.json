@@ -1,0 +1,47 @@
+{
+ "updated_utc": "2026-12-01T13:37:07Z",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "days_since_start": 0,
+ "decision_bars": 0,
+ "last_closed_4h_bar": "2026-12-01T08:00Z",
+ "spot_close": 61222.53,
+ "perp_close": 61198.4,
+ "rule_now": {
+  "e3_exposure_pct": 33,
+  "hedge_short_pct": 67
+ },
+ "funding_last_rate_pct": 0.0095,
+ "funding_last_7_days_pct": 0.129,
+ "funding_7_days_as_yearly_pct": 6.7,
+ "accounts": {
+  "S0": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "changes": 0,
+   "funding_received_usd": 0
+  },
+  "S1": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "changes": 0,
+   "funding_received_usd": 0
+  },
+  "K1": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "changes": 0,
+   "funding_received_usd": 0
+  },
+  "K2": {
+   "equity": 10000,
+   "change_pct": 0,
+   "max_drawdown_pct": 0,
+   "changes": 0,
+   "funding_received_usd": 0
+  }
+ },
+ "verdict": "ще зарано"
+}
