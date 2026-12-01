@@ -236,7 +236,7 @@
         "script": "CSI Сигнал v1.0",
         "script_id": "USER;28aee51df60142c3b51a3d306c96addb",
         "layout": "CSI Індикатори: chart 4h BITSTAMP:BTCUSD (CSI Тренд removed from the chart, script and its 6 alerts kept), chart 1h BINANCE:BTCUSDT.P (table off)",
-        "alerts": "none yet: need the owner's yes"
+        "alerts": "4 alerts created 2026-12-01 after the owner's yes: КУПИТИ, ДОКУПИТИ, ЗАФІКСУВАТИ ЧАСТИНУ, ВИЙТИ on BITSTAMP:BTCUSD 4H, once per bar, open-ended, app + pop-up + sound, no email or webhook; account total 17"
       },
       "atas": {
         "script": "CSI Сигнал (ATAS Script)",

@@ -3659,3 +3659,14 @@ withdrawal was placed.
 - Not verified: how the ATAS charts look on screen (ATAS was minimised, screenshots were refused; only numbers and labels were read). The ATAS live-bar behaviour was reasoned from the generated code, not observed on a live bar close.
 - Not done: alerts for "CSI Сигнал" in TradingView and ATAS; daily automatic update of `paper_signal`; any bot.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: four TradingView alerts for "CSI Сигнал" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, four alerts were created in his TradingView account through the site's own dialog on BITSTAMP:BTCUSD 4H, source "CSI Сигнал" v1.0: КУПИТИ, ДОКУПИТИ, ЗАФІКСУВАТИ ЧАСТИНУ, ВИЙТИ. The fifth condition of the script ("any change") was not used, it would only duplicate the four.
+- Verified from the account's alert list: 17 alerts in total; the four new ones are active, resolution 240, once per bar (`on_first_fire`, `auto_deactivate: false`), no expiration, pop-up, push and sound on, email and webhook off. Layout "CSI Індикатори" unchanged and saved (1D CSI Система; 4h CSI Сигнал; 1h CSI Сигнал + CSI Трейдер).
+- Slip, no effect: the first click on "Create manually" landed after the menu had closed and opened the symbol search of the 4h chart; it was closed with Escape, nothing was changed (symbols and intervals checked). After that every click was guarded by a check of the page state.
+- The six older "CSI Тренд" alerts now overlap with the new four; they were left as they are (owner's decision).
+- `MANUAL_UA.md` section 6, `README_UA.md`, `RUN_STATE.json` updated.
+- Not done: alerts in ATAS; daily automatic update of `paper_signal`; screenshot check of the ATAS charts; any bot.
+- Preserved from other agents: everything.
