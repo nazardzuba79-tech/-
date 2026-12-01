@@ -14,14 +14,15 @@ Written 2026-12-01 by Claude at the owner's request: "make a copy so that Codex 
 | Machine-readable state | `research/csi/RUN_STATE.json` (block `product_v1`) |
 | Research programme (what comes next and why) | `research/csi/RESEARCH_PROGRAM_UA.md` |
 | Independent validation reports | `research/csi/tradingview/validation/` |
-| Every hypothesis ever tested (60 so far) | `research/csi/v1/experiments/experiments.jsonl` |
+| One page with today's state of every rule and paper account | `research/csi/tradingview/today/TODAY_UA.md` (rebuilt daily 10:45) |
+| Every hypothesis ever tested (68 so far) | `research/csi/v1/experiments/experiments.jsonl` |
 | Backup | Git tag `csi-backup-20261201` on GitHub; zip archive and git bundle on the laptop in `C:\Users\nazar\Downloads\CSI TradingView — зібрані дані\` |
 
 ## What exists in the owner's accounts and on his laptop
 
 - **TradingView** (Premium, his account): scripts "CSI Сигнал", "CSI Портфель", "CSI Система", "CSI Тренд", "CSI Трейдер", "CSI Режим ринку", "CSI Шкала циклу", "CSI Зони циклу", "CSI Дно", "CSI Вершина". Sources: `tradingview/pine/*.pine` (the saved scripts equal these files). Layout "CSI Індикатори" (`/chart/BHFTzPbV/`). 17 alerts on BITSTAMP:BTCUSD. Script ids are in `RUN_STATE.json`.
 - **ATAS X**: tab "CSI BTC" (4H, 1H, 15m charts of BTCUSDT@Bybit), script indicator "CSI Сигнал" (source `tradingview/atas/CSI_Signal.atas.pine`), chart templates "CSI Сигнал 4H", "CSI Потік 1H", "CSI Потік 15m". ATAS is driven through its own local MCP server; see `docs/AI_HANDOFF.md` entry "ATAS X connected".
-- **Windows scheduled tasks** (all headless, all paper, no real money): "CSI Paper Trading Update" 10:00, "CSI Paper Swing Update" 10:20, "CSI Paper Signal Update" 10:25, "CSI Paper Hedge Update" 10:30, "CSI Portfolio Scan" 10:35, "CSI Bot" every 15 minutes.
+- **Windows scheduled tasks** (all headless, all paper, no real money): "CSI Paper Trading Update" 10:00, "CSI Paper Swing Update" 10:20, "CSI Paper Signal Update" 10:25, "CSI Paper Hedge Update" 10:30, "CSI Portfolio Scan" 10:35, "CSI Today Page" 10:45, "CSI Bot" every 15 minutes.
 - **Bot**: `tradingview/bot/` (`README_UA.md` there). Runs in paper mode. Exchange modes exist but were never run: there are no keys here.
 
 ## What is established (short)
@@ -29,7 +30,7 @@ Written 2026-12-01 by Claude at the owner's request: "make a copy so that Codex 
 - BTC: the combined signal "CSI Сигнал" (share of three trend rules in market) gives about the return of buy-and-hold with half the drawdown on 2016–2026 history; a candidate, forward paper record in `tradingview/paper_signal/`.
 - Altcoins: holding a coin only while its daily Donchian 20/10 is in the market ("CSI Портфель") turned a losing basket into a positive one on 2018–2026 history with delisted coins included, but it is negative since 2022; forward paper record in `tradingview/portfolio/`.
 - Not a price forecast: spot always held plus a signal-sized short on the perpetual (the short earns funding) beat the same signal with idle cash on BTC and ETH and failed on SOL; pure funding carry was positive every year on BTC since 2020; forward paper record in `tradingview/paper_hedge/`.
-- Failed and reported as failed: volatility sizing, shorts, every intraday rule on 15m/1h (30 rules), order-flow additions from ATAS, top detection, the 200-day regime on altcoins.
+- Failed and reported as failed: funding carry across many coins, breadth filters, time-of-day rule, a walk-forward model on flow features, fixed-weight combinations of the passed parts, volatility sizing, shorts, every intraday rule on 15m/1h (30 rules), order-flow additions from ATAS, top detection, the 200-day regime on altcoins.
 
 ## Rules of the project (the owner's, still in force)
 

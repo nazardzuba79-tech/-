@@ -3713,3 +3713,19 @@ withdrawal was placed.
 - `MANUAL_UA.md` v1.5 (new section 3д), `README_UA.md`, `START_HERE.md`, `RUN_STATE.json`, `experiments.jsonl` updated.
 - Next by the programme: stage 2 (funding across all perpetuals), each stage with its own plan before data.
 - Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: stages 2–5 and 7 of the research programme; one-page daily status (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: "work until it is finished". The rest of the programme in `research/csi/RESEARCH_PROGRAM_UA.md` was carried out. Plan `PREREGISTRATION_STAGES_2_7.md` committed before calculation (`f537dbf`); attempts 61–68; report `RESULTS_STAGES_2_7_UA.md`.
+- Stage 2, funding carry across many coins (212 basket coins with a Binance perpetual, daily bars, 2020-04..2026-11): BTC alone 11.7%/yr with −0.5% max drawdown at daily marks; top 10 by volume 7.4%/yr, −12.4%; top 10 by trailing funding 10.4%/yr, −8.9%. Both failed. Single coins paid up to −94% funding in one month.
+- Stage 3, breadth of the altcoin basket as a filter for BTC: both rules failed (the filter removes a third of the signal's return and does not reduce drawdown).
+- Stage 4, time of day and day of week: no stable hour-of-day pattern (rank correlation between halves −0.05 BTC, −0.36 ETH, −0.06 SOL); the out-of-sample 8-hour rule failed.
+- Stage 5, information in 13 hourly flow features: steady weak mean reversion (rank IC −0.03..−0.06 for past returns, range position, neighbour's return, hourly taker flow; funding against the next 24h); the walk-forward ridge model failed after costs on all three assets (out-of-sample rank IC about 0).
+- Stage 7, fixed-weight mixes of the passed parts: both failed the registered criterion (not better than each part); descriptive: a third in funding carry lowers the mix's drawdown to −31%.
+- Not done, with reasons in the report: tick-level trade data (hourly flow information does not cover costs; tick features live on shorter horizons), order-book recording (needs an always-on machine).
+- New `today/` (one page with every rule's state and all paper accounts, built from the other status files; no network), Windows task "CSI Today Page" daily 10:45; one unattended run ended with code 0 and pushed.
+- Stage 2 data (`exports/big/perp_many/`, one JSON per coin) and `exports/big/hedge_series_btc.json` are local only, like the other large files.
+- `MANUAL_UA.md` v1.6 (sections 3е, 3є), `README_UA.md`, `START_HERE.md`, `RESEARCH_PROGRAM_UA.md` (outcome of every stage and what the project ends with), `RUN_STATE.json`, `experiments.jsonl` updated.
+- In progress at the time of writing: an independent validator for the altcoin portfolio rule P2 (it had passed before the validation practice was adopted).
+- Preserved from other agents: everything.

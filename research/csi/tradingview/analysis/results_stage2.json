@@ -1,0 +1,319 @@
+{
+ "plan": "PREREGISTRATION_STAGES_2_7.md",
+ "period": [
+  "2020-04-06",
+  "2026-11-30"
+ ],
+ "split": "2023-08-03",
+ "coins_with_perpetual": 212,
+ "coins_without": 12,
+ "results": {
+  "C3": {
+   "main": {
+    "total_pct": 108.6,
+    "cagr_pct": 11.7,
+    "maxdd_pct": -0.5,
+    "ratio": 22.58,
+    "worst_month_pct": -0.3,
+    "turnover_per_year": 0.2,
+    "avg_coins": 1,
+    "distinct_coins": 1,
+    "by_year_pct": {
+     "2020": 11.8,
+     "2021": 35.8,
+     "2022": 4.2,
+     "2023": 8.1,
+     "2024": 12.7,
+     "2025": 5.3,
+     "2026": 3.1
+    }
+   },
+   "half1": {
+    "total_pct": 64.5,
+    "cagr_pct": 16.2,
+    "maxdd_pct": -0.5,
+    "ratio": 31.22,
+    "worst_month_pct": -0.3,
+    "turnover_per_year": 0.3,
+    "avg_coins": 1,
+    "distinct_coins": 1,
+    "by_year_pct": {
+     "2020": 11.8,
+     "2021": 35.8,
+     "2022": 4.2,
+     "2023": 4.3
+    }
+   },
+   "half2": {
+    "total_pct": 26.4,
+    "cagr_pct": 7.3,
+    "maxdd_pct": -0.4,
+    "ratio": 17.09,
+    "worst_month_pct": -0.2,
+    "turnover_per_year": 0.3,
+    "avg_coins": 1,
+    "distinct_coins": 1,
+    "by_year_pct": {
+     "2023": 3.6,
+     "2024": 12.7,
+     "2025": 5.3,
+     "2026": 3.1
+    }
+   }
+  },
+  "C4": {
+   "main": {
+    "total_pct": 119.1,
+    "cagr_pct": 12.5,
+    "maxdd_pct": -0.8,
+    "ratio": 15.45,
+    "worst_month_pct": -0.6,
+    "turnover_per_year": 0.2,
+    "avg_coins": 2,
+    "distinct_coins": 2,
+    "by_year_pct": {
+     "2020": 15.6,
+     "2021": 40.4,
+     "2022": 2.4,
+     "2023": 8.3,
+     "2024": 13.3,
+     "2025": 5.1,
+     "2026": 2.5
+    }
+   },
+   "half1": {
+    "total_pct": 72.8,
+    "cagr_pct": 17.9,
+    "maxdd_pct": -0.8,
+    "ratio": 22.08,
+    "worst_month_pct": -0.6,
+    "turnover_per_year": 0.3,
+    "avg_coins": 2,
+    "distinct_coins": 2,
+    "by_year_pct": {
+     "2020": 15.6,
+     "2021": 40.4,
+     "2022": 2.4,
+     "2023": 4.3
+    }
+   },
+   "half2": {
+    "total_pct": 26.4,
+    "cagr_pct": 7.3,
+    "maxdd_pct": -0.5,
+    "ratio": 14.22,
+    "worst_month_pct": -0.2,
+    "turnover_per_year": 0.3,
+    "avg_coins": 2,
+    "distinct_coins": 2,
+    "by_year_pct": {
+     "2023": 3.8,
+     "2024": 13.3,
+     "2025": 5.1,
+     "2026": 2.5
+    }
+   }
+  },
+  "C1": {
+   "main": {
+    "total_pct": 61,
+    "cagr_pct": 7.4,
+    "maxdd_pct": -12.4,
+    "ratio": 0.6,
+    "worst_month_pct": -5.4,
+    "turnover_per_year": 4.7,
+    "avg_coins": 10,
+    "distinct_coins": 68,
+    "by_year_pct": {
+     "2020": 14.8,
+     "2021": 48.2,
+     "2022": -9.3,
+     "2023": 2.5,
+     "2024": 12.9,
+     "2025": 0.5,
+     "2026": -1.5
+    }
+   },
+   "half1": {
+    "total_pct": 49.4,
+    "cagr_pct": 12.8,
+    "maxdd_pct": -11.3,
+    "ratio": 1.14,
+    "worst_month_pct": -5.4,
+    "turnover_per_year": 5.2,
+    "avg_coins": 10,
+    "distinct_coins": 42,
+    "by_year_pct": {
+     "2020": 14.8,
+     "2021": 48.2,
+     "2022": -9.3,
+     "2023": 1.9
+    }
+   },
+   "half2": {
+    "total_pct": 7.5,
+    "cagr_pct": 2.2,
+    "maxdd_pct": -4.1,
+    "ratio": 0.54,
+    "worst_month_pct": -2.5,
+    "turnover_per_year": 4.4,
+    "avg_coins": 10,
+    "distinct_coins": 44,
+    "by_year_pct": {
+     "2023": 0.6,
+     "2024": 12.9,
+     "2025": 0.5,
+     "2026": -1.5
+    }
+   }
+  },
+  "C2": {
+   "main": {
+    "total_pct": 92.9,
+    "cagr_pct": 10.4,
+    "maxdd_pct": -8.9,
+    "ratio": 1.17,
+    "worst_month_pct": -5.4,
+    "turnover_per_year": 12.7,
+    "avg_coins": 9.7,
+    "distinct_coins": 127,
+    "by_year_pct": {
+     "2020": 20.2,
+     "2021": 58.7,
+     "2022": 1.4,
+     "2023": 10.2,
+     "2024": 17.3,
+     "2025": 4.1,
+     "2026": -4.4
+    }
+   },
+   "half1": {
+    "total_pct": 78.8,
+    "cagr_pct": 19.1,
+    "maxdd_pct": -2.7,
+    "ratio": 7.14,
+    "worst_month_pct": -1.2,
+    "turnover_per_year": 12.9,
+    "avg_coins": 9.5,
+    "distinct_coins": 81,
+    "by_year_pct": {
+     "2020": 20.2,
+     "2021": 58.7,
+     "2022": 1.4,
+     "2023": 5.2
+    }
+   },
+   "half2": {
+    "total_pct": 7.8,
+    "cagr_pct": 2.3,
+    "maxdd_pct": -8.9,
+    "ratio": 0.26,
+    "worst_month_pct": -5.4,
+    "turnover_per_year": 12.7,
+    "avg_coins": 10,
+    "distinct_coins": 81,
+    "by_year_pct": {
+     "2023": 4.9,
+     "2024": 17.3,
+     "2025": 4.1,
+     "2026": -4.4
+    }
+   }
+  }
+ },
+ "verdict": {
+  "C1": {
+   "drawdown_under_10": false,
+   "positive_both_halves": true,
+   "ratio_better_than_btc_main": false,
+   "ratio_better_than_btc_both_halves": false,
+   "passed": false
+  },
+  "C2": {
+   "drawdown_under_10": true,
+   "positive_both_halves": true,
+   "ratio_better_than_btc_main": false,
+   "ratio_better_than_btc_both_halves": false,
+   "passed": false
+  }
+ },
+ "worst_funding_months": [
+  [
+   "TRBUSDT",
+   "2023-09",
+   -93.9
+  ],
+  [
+   "DEXEUSDT",
+   "2026-07",
+   -88.3
+  ],
+  [
+   "COTIUSDT",
+   "2026-08",
+   -58.7
+  ],
+  [
+   "BLZUSDT",
+   "2023-08",
+   -58.5
+  ],
+  [
+   "LPTUSDT",
+   "2023-08",
+   -57.4
+  ],
+  [
+   "KITEUSDT",
+   "2026-03",
+   -53.1
+  ],
+  [
+   "ENSOUSDT",
+   "2026-02",
+   -49.3
+  ],
+  [
+   "LOOMUSDT",
+   "2023-10",
+   -48
+  ],
+  [
+   "FTTUSDT",
+   "2022-11",
+   -47.2
+  ],
+  [
+   "AXSUSDT",
+   "2026-01",
+   -44.9
+  ]
+ ],
+ "best_funding_months": [
+  [
+   "ALPHAUSDT",
+   "2021-02",
+   16.8
+  ],
+  [
+   "FTMUSDT",
+   "2021-02",
+   16.7
+  ],
+  [
+   "EGLDUSDT",
+   "2021-02",
+   16.5
+  ],
+  [
+   "IOTAUSDT",
+   "2021-02",
+   16.4
+  ],
+  [
+   "1INCHUSDT",
+   "2021-02",
+   16.3
+  ]
+ ]
+}

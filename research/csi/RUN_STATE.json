@@ -367,6 +367,18 @@
       "validation": "independent validator: reproduced within 0.16 pp, no defect; PASS for K1 and K2 on BTC on condition that the short is collateralised by spot or by about 50% margin; main weakness: the edge equals funding on the hedged part (7.0%/yr whole, 3.7-4.9% in 2025-2026) and vanishes if idle cash earns about 5-7%/yr; report validation/VALIDATION_HEDGE_CARRY.md",
       "programme": "research/csi/RESEARCH_PROGRAM_UA.md",
       "experiments_attempts_used": 60
+    },
+    "stages_2_7": {
+      "updated_utc": "2026-12-01T14:14:42.088Z",
+      "report": "research/csi/tradingview/RESULTS_STAGES_2_7_UA.md",
+      "stage2": "C1, C2 failed: carry on many coins worse than BTC alone (attempts 61-62)",
+      "stage3": "W1, W2 failed (63-64)",
+      "stage4": "no stable hour-of-day pattern; T1 failed (65)",
+      "stage5": "steady weak mean reversion in 1h features (rank IC 0.03-0.06); walk-forward ridge model failed after costs (66)",
+      "stage7": "Z1, Z2 failed the criterion (67-68)",
+      "not_done": "tick-level trade data (argued in the report), order-book recording (needs an always-on machine)",
+      "today_page": "today/TODAY_UA.md, Windows task \"CSI Today Page\" daily 10:45",
+      "experiments_attempts_used": 68
     }
   }
 }
