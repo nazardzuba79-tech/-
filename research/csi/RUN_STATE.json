@@ -404,6 +404,15 @@
       "trend_rules": "attempts 73-74 FAILED: D1 composite of the eight best research rules -24.1% on the holdout vs hold -18.2% and Donchian 20/10 -10.9%; 4H has no candidates (research part is one bull market)",
       "momentum_family": "attempt 75: MOM5 real on unseen 2016-2020 (ratio 2.23 vs hold 1.57) but weaker than E3 (3.10); attempt 76 FAILED: E8 = half E3 + half MOM5 is worse than E3 on 2016-2026 and in both halves (1.19 vs 1.43; 2.92 vs 3.10; 0.42 vs 0.47), 133 changes a year",
       "conclusion": "no rule built from ATAS built-in indicators beats or improves E3; nothing changes in the product"
+    },
+    "leverage": {
+      "updated_utc": "2026-12-01T18:39:17.982Z",
+      "report": "research/csi/tradingview/RESULTS_LEVERAGE_UA.md",
+      "plan": "research/csi/tradingview/PREREGISTRATION_LEVERAGE.md",
+      "owner_leverage": "x5 and x10 (said 2026-12-01)",
+      "result_real_perp_2019_12_to_2026_11": "no leverage 22.4%/yr dd -51.7%; isolated x5 with 10% of the account as margin per step 26.1%/yr dd -70.4%, 4 liquidations; isolated x10 with 5% per step 21.9%/yr dd -63.3%, 24 liquidations; 20% and more per step ends near -90..-100%; cross x5 -20.5%/yr dd -99.5%; cross x10 wiped on 2020-06-02",
+      "indicator": "ATAS script \"CSI Плече\" (id 094b545c-d8f8-40eb-8119-cf285af5b9ef, source atas/CSI_Plecho.atas.pine): E3 steps plus entry, liquidation price and rule exit level for each step, position size; ATAS tab \"CSI Плече\" with two 1H charts (x5 margin 10%, x10 margin 5%), templates \"CSI Плече x5 1H\" and \"CSI Плече x10 1H\"",
+      "not_done": "no TradingView version, no alerts, no paper record with leverage, no independent validation; the bot still trades spot-style without leverage in paper mode"
     }
   }
 }

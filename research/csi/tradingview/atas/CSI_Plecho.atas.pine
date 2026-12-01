@@ -1,0 +1,290 @@
+//@version=5
+// CSI Плече v1.0 для ATAS (ATAS Script). Автор: Claude для власника репозиторію.
+// Той самий сигнал, що в «CSI Сигнал» (три трендові правила, PREREGISTRATION_ENSEMBLE.md), але для торгівлі з плечем
+// на ф'ючерсі з ізольованою маржею: кожне з трьох правил це окремий крок зі своєю заставою.
+//   1) Donchian 20/10 на 1 дні   2) Supertrend 10/3 на 4 годинах   3) Donchian 55/20 на 4 годинах
+// Для кожного кроку показує ціну входу, ціну ліквідації при обраному плечі і рівень, на якому правило вийде.
+// Ціна ліквідації рахується наближено: вхід x (1 - 1/плече + 0.5%). На біржі вона залежить від тарифу і може відрізнятися.
+// Перевірка на історії (PREREGISTRATION_LEVERAGE.md, RESULTS_LEVERAGE_UA.md): плече не додає переваги, воно збільшує розмір.
+// Назви кроків це кроки правила, а не порада. Нічого не перемальовується.
+indicator("CSI Плече", overlay=true, max_labels_count=500)
+
+int    levIn   = input.int(5, "Плече", minval=1, maxval=50)
+float  marIn   = input.float(10.0, "Застава на один крок, % депозиту", minval=0.5, maxval=33.0)
+float  depIn   = input.float(1000.0, "Депозит, USDT", minval=1.0)
+bool   showLv  = input.bool(true, "Рівні виходу і ціни ліквідації")
+bool   showTbl = input.bool(true, "Таблиця")
+
+f_maxLast(a, n, skip) =>
+    float m = na
+    int sz = array.size(a) - skip
+    if sz >= n
+        m := array.get(a, sz - 1)
+        for k = sz - n to sz - 1
+            m := math.max(m, array.get(a, k))
+    m
+
+f_minLast(a, n, skip) =>
+    float m = na
+    int sz = array.size(a) - skip
+    if sz >= n
+        m := array.get(a, sz - 1)
+        for k = sz - n to sz - 1
+            m := math.min(m, array.get(a, k))
+    m
+
+f_p(x) =>
+    na(x) ? "-" : str.tostring(math.round(x))
+
+f_1(x) =>
+    na(x) ? "-" : str.tostring(math.round(x * 10) / 10)
+
+var int   bId = na
+var float bH  = na
+var float bL  = na
+var float bC  = na
+var float pC4 = na
+var int   nTr    = 0
+var float trSum  = 0.0
+var float atr    = na
+var float fu     = na
+var float fl     = na
+var bool  stUp   = false
+var bool  stInit = false
+var hs4 = array.new_float()
+var ls4 = array.new_float()
+var ids4 = array.new_int()
+var int d4On = 0
+var bool  dStarted = false
+var float dH = na
+var float dL = na
+var float dC = na
+var hsD = array.new_float()
+var lsD = array.new_float()
+var idsD = array.new_int()
+var int d1On = 0
+var int expo    = 0
+var int stepBar = na
+var int stepVal = 0
+var int ready   = 0
+// ---- ціни входу кроків і позначки ліквідації
+var float e1 = na
+var float e2 = na
+var float e3 = na
+var bool  q1 = false
+var bool  q2 = false
+var bool  q3 = false
+var int   liqCount = 0
+
+f_dayNum(y, m, d) =>
+    int yy = m <= 2 ? y - 1 : y
+    int mm = m <= 2 ? m + 9 : m - 3
+    int era = int(math.floor(yy / 400.0))
+    int yoe = yy - era * 400
+    int doy = int(math.floor((153 * mm + 2) / 5.0)) + d - 1
+    int doe = yoe * 365 + int(math.floor(yoe / 4.0)) - int(math.floor(yoe / 100.0)) + doy
+    era * 146097 + doe
+
+int id4 = f_dayNum(int(year), int(month), int(dayofmonth)) * 6 + int(math.floor(hour / 4.0))
+
+if na(bId) or id4 != bId
+    if not na(bId)
+        int  o1 = d1On
+        bool o2 = stUp
+        int  o3 = d4On
+        float tr = na(pC4) ? bH - bL : math.max(bH - bL, math.abs(bH - pC4), math.abs(bL - pC4))
+        nTr := nTr + 1
+        if nTr <= 10
+            trSum := trSum + tr
+            if nTr == 10
+                atr := trSum / 10
+        else
+            atr := (atr * 9 + tr) / 10
+        if not na(atr)
+            float mid = (bH + bL) / 2
+            float bu = mid + 3 * atr
+            float bl = mid - 3 * atr
+            if not stInit
+                fu := bu
+                fl := bl
+                stUp := false
+                stInit := true
+            else
+                float nfu = (bu < fu or pC4 > fu) ? bu : fu
+                float nfl = (bl > fl or pC4 < fl) ? bl : fl
+                if stUp
+                    stUp := not (bC < nfl)
+                else
+                    stUp := bC > nfu
+                fu := nfu
+                fl := nfl
+        int n4 = array.size(ids4)
+        bool dup4 = n4 > 0 and array.get(ids4, n4 - 1) == bId
+        float hh4 = f_maxLast(hs4, 55, dup4 ? 1 : 0)
+        float ll4 = f_minLast(ls4, 20, dup4 ? 1 : 0)
+        if not na(hh4)
+            if d4On == 0 and bC > hh4
+                d4On := 1
+            else if d4On == 1 and bC < ll4
+                d4On := 0
+        if not dup4
+            array.push(hs4, bH)
+            array.push(ls4, bL)
+            array.push(ids4, bId)
+            if array.size(hs4) > 60
+                array.shift(hs4)
+                array.shift(ls4)
+                array.shift(ids4)
+        int k6 = bId % 6
+        if k6 == 0
+            dStarted := true
+            dH := bH
+            dL := bL
+        else if dStarted
+            dH := math.max(dH, bH)
+            dL := math.min(dL, bL)
+        if dStarted
+            dC := bC
+        if dStarted and k6 == 5
+            int nD = array.size(idsD)
+            bool dupD = nD > 0 and array.get(idsD, nD - 1) == bId
+            float hhD = f_maxLast(hsD, 20, dupD ? 1 : 0)
+            float llD = f_minLast(lsD, 10, dupD ? 1 : 0)
+            if not na(hhD)
+                if d1On == 0 and dC > hhD
+                    d1On := 1
+                else if d1On == 1 and dC < llD
+                    d1On := 0
+                ready := 1
+            if not dupD
+                array.push(hsD, dH)
+                array.push(lsD, dL)
+                array.push(idsD, bId)
+                if array.size(hsD) > 25
+                    array.shift(hsD)
+                    array.shift(lsD)
+                    array.shift(idsD)
+        pC4 := bC
+        // входи й виходи окремих кроків: вхід за ціною відкриття першого бара після сигналу
+        if d1On == 1 and o1 == 0
+            e1 := open
+            q1 := false
+        if d1On == 0
+            e1 := na
+            q1 := false
+        if stUp and not o2
+            e2 := open
+            q2 := false
+        if not stUp
+            e2 := na
+            q2 := false
+        if d4On == 1 and o3 == 0
+            e3 := open
+            q3 := false
+        if d4On == 0
+            e3 := na
+            q3 := false
+        int newExpo = d1On + (stUp ? 1 : 0) + d4On
+        if newExpo != expo
+            stepBar := bar_index
+            if newExpo > expo
+                stepVal := expo == 0 ? 1 : 2
+            else
+                stepVal := newExpo == 0 ? 4 : 3
+            expo := newExpo
+    bId := id4
+    bH := high
+    bL := low
+    bC := close
+else
+    bH := math.max(bH, high)
+    bL := math.min(bL, low)
+    bC := close
+
+int step = (not na(stepBar) and bar_index == stepBar and ready == 1) ? stepVal : 0
+
+// ---- ціни ліквідації кроків, що зараз у ринку
+float liqK = 1.0 - 1.0 / levIn + 0.005
+float lq1 = (not na(e1) and not q1) ? e1 * liqK : na
+float lq2 = (not na(e2) and not q2) ? e2 * liqK : na
+float lq3 = (not na(e3) and not q3) ? e3 * liqK : na
+bool newLiq = false
+if not na(lq1) and low <= lq1
+    q1 := true
+    newLiq := true
+if not na(lq2) and low <= lq2
+    q2 := true
+    newLiq := true
+if not na(lq3) and low <= lq3
+    q3 := true
+    newLiq := true
+if newLiq and ready == 1
+    liqCount := liqCount + 1
+
+float stLine = stInit ? (stUp ? fl : fu) : na
+float exit4  = d4On == 1 ? f_minLast(ls4, 20, 0) : na
+float exitD  = d1On == 1 ? f_minLast(lsD, 10, 0) : na
+float exitS  = stUp ? fl : na
+plot(showLv ? stLine : na, "Supertrend 4 год", stUp ? color.new(color.green, 0) : color.new(color.red, 0))
+plot(showLv ? exit4 : na, "Вихід Donchian 4 год", color.new(color.purple, 20))
+plot(showLv ? exitD : na, "Вихід Donchian 1 день", color.new(color.orange, 20))
+plot(showLv ? lq1 : na, "Ліквідація кроку Donchian 1 день", color.new(color.red, 30))
+plot(showLv ? lq2 : na, "Ліквідація кроку Supertrend", color.new(color.red, 30))
+plot(showLv ? lq3 : na, "Ліквідація кроку Donchian 4 год", color.new(color.red, 30))
+
+string pNow = str.tostring(expo) + " з 3"
+if step == 1
+    label.new(bar_index, low, "КУПИТИ · крок " + pNow, style=label.style_label_up, color=color.new(color.green, 0), textcolor=color.white, size=size.small)
+if step == 2
+    label.new(bar_index, low, "ДОКУПИТИ · кроків " + pNow, style=label.style_label_up, color=color.new(color.teal, 0), textcolor=color.white, size=size.small)
+if step == 3
+    label.new(bar_index, high, "ЗАКРИТИ КРОК · лишилось " + pNow, style=label.style_label_down, color=color.new(color.orange, 0), textcolor=color.white, size=size.small)
+if step == 4
+    label.new(bar_index, high, "ВИЙТИ ПОВНІСТЮ", style=label.style_label_down, color=color.new(color.red, 0), textcolor=color.white, size=size.small)
+if newLiq and ready == 1
+    label.new(bar_index, low, "ЛІКВІДАЦІЯ КРОКУ x" + str.tostring(levIn), style=label.style_label_up, color=color.new(color.red, 0), textcolor=color.white, size=size.small)
+
+alertcondition(step == 1, "CSI Плече: КУПИТИ", "CSI Плече: відкрити перший крок")
+alertcondition(step == 2, "CSI Плече: ДОКУПИТИ", "CSI Плече: відкрити ще один крок")
+alertcondition(step == 3, "CSI Плече: ЗАКРИТИ КРОК", "CSI Плече: закрити один крок")
+alertcondition(step == 4, "CSI Плече: ВИЙТИ ПОВНІСТЮ", "CSI Плече: закрити все")
+
+var table t = table.new(position.top_center, 4, 7, bgcolor=color.new(color.black, 20), border_width=1)
+if barstate.islast and showTbl
+    bool a1 = not na(e1) and not q1
+    bool a2 = not na(e2) and not q2
+    bool a3 = not na(e3) and not q3
+    int nAct = (a1 ? 1 : 0) + (a2 ? 1 : 0) + (a3 ? 1 : 0)
+    float r1 = a1 and not na(exitD) ? math.max(-marIn, marIn * levIn * (exitD / e1 - 1)) : 0.0
+    float r2 = a2 and not na(exitS) ? math.max(-marIn, marIn * levIn * (exitS / e2 - 1)) : 0.0
+    float r3 = a3 and not na(exit4) ? math.max(-marIn, marIn * levIn * (exit4 / e3 - 1)) : 0.0
+    float notPct = nAct * marIn * levIn
+    float nearLiq = math.max(a1 ? lq1 : 0.0, math.max(a2 ? lq2 : 0.0, a3 ? lq3 : 0.0))
+    table.cell(t, 0, 0, "CSI Плече x" + str.tostring(levIn), text_color=color.white)
+    table.cell(t, 1, 0, "Вхід", text_color=color.silver)
+    table.cell(t, 2, 0, "Ліквід.", text_color=color.silver)
+    table.cell(t, 3, 0, "Вихід", text_color=color.silver)
+    table.cell(t, 0, 1, "Donchian 1д", text_color=d1On == 1 ? color.lime : color.silver)
+    table.cell(t, 1, 1, d1On == 1 ? f_p(e1) : "нема", text_color=color.white)
+    table.cell(t, 2, 1, d1On == 1 ? (q1 ? "ліквід." : f_p(lq1)) : "-", text_color=color.red)
+    table.cell(t, 3, 1, d1On == 1 ? f_p(exitD) : "-", text_color=color.orange)
+    table.cell(t, 0, 2, "Supertrend 4г", text_color=stUp ? color.lime : color.silver)
+    table.cell(t, 1, 2, stUp ? f_p(e2) : "нема", text_color=color.white)
+    table.cell(t, 2, 2, stUp ? (q2 ? "ліквід." : f_p(lq2)) : "-", text_color=color.red)
+    table.cell(t, 3, 2, stUp ? f_p(exitS) : "-", text_color=color.orange)
+    table.cell(t, 0, 3, "Donchian 4г", text_color=d4On == 1 ? color.lime : color.silver)
+    table.cell(t, 1, 3, d4On == 1 ? f_p(e3) : "нема", text_color=color.white)
+    table.cell(t, 2, 3, d4On == 1 ? (q3 ? "ліквід." : f_p(lq3)) : "-", text_color=color.red)
+    table.cell(t, 3, 3, d4On == 1 ? f_p(exit4) : "-", text_color=color.orange)
+    table.cell(t, 0, 4, ready == 1 ? "Кроків: " + str.tostring(nAct) + " з 3" : "мало історії", text_color=color.white)
+    table.cell(t, 1, 4, "застава " + f_1(nAct * marIn) + "%", text_color=color.white)
+    table.cell(t, 2, 4, "поз. " + f_p(notPct) + "%", text_color=color.white)
+    table.cell(t, 3, 4, f_p(depIn * notPct / 100) + " USDT", text_color=color.white)
+    table.cell(t, 0, 5, "На рівнях виходу", text_color=color.silver)
+    table.cell(t, 1, 5, nAct > 0 ? f_1(r1 + r2 + r3) + "%" : "-", text_color=(r1 + r2 + r3) >= 0 ? color.lime : color.red)
+    table.cell(t, 2, 5, nAct > 0 ? f_p(depIn * (r1 + r2 + r3) / 100) + " USDT" : "-", text_color=color.white)
+    table.cell(t, 3, 5, "", text_color=color.white)
+    table.cell(t, 0, 6, "Найближча ліквід.", text_color=color.silver)
+    table.cell(t, 1, 6, nAct > 0 ? f_p(nearLiq) : "-", text_color=color.red)
+    table.cell(t, 2, 6, nAct > 0 ? f_1((nearLiq / close - 1) * 100) + "%" : "-", text_color=color.red)
+    table.cell(t, 3, 6, "ліквідацій: " + str.tostring(liqCount), text_color=color.silver)

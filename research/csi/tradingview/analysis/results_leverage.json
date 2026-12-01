@@ -1,0 +1,2144 @@
+{
+ "plan": "PREREGISTRATION_LEVERAGE.md",
+ "maintenance_margin": 0.005,
+ "perp": {
+  "data": "Binance BTCUSDT perpetual, 1h bars, real funding",
+  "from": "2019-12-01T00:00Z",
+  "to": "2026-11-30T00:00Z",
+  "cost_0_15": {
+   "cross": {
+    "x1": {
+     "main": {
+      "total_pct": 310.5,
+      "cagr_pct": 22.4,
+      "maxdd_pct": -51.7,
+      "ratio": 0.43,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -16.2,
+      "by_year": {
+       "2019": -5.9,
+       "2020": 178.9,
+       "2021": 16.2,
+       "2022": -32.2,
+       "2023": 57.1,
+       "2024": 51,
+       "2025": -5.3,
+       "2026": -11.7
+      }
+     },
+     "half1": {
+      "total_pct": 178.3,
+      "cagr_pct": 34,
+      "maxdd_pct": -51.7,
+      "ratio": 0.66,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -16.2,
+      "by_year": {
+       "2019": -5.9,
+       "2020": 178.9,
+       "2021": 16.2,
+       "2022": -32.2,
+       "2023": 34.5
+      }
+     },
+     "half2": {
+      "total_pct": 47.5,
+      "cagr_pct": 11.7,
+      "maxdd_pct": -31.3,
+      "ratio": 0.38,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -6.6,
+      "by_year": {
+       "2023": 16.8,
+       "2024": 51,
+       "2025": -5.3,
+       "2026": -11.7
+      }
+     }
+    },
+    "x2": {
+     "main": {
+      "total_pct": 496.7,
+      "cagr_pct": 29.1,
+      "maxdd_pct": -80,
+      "ratio": 0.36,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -31,
+      "by_year": {
+       "2019": -11.6,
+       "2020": 464,
+       "2021": -1.4,
+       "2022": -56.9,
+       "2023": 122.2,
+       "2024": 93.2,
+       "2025": -12.3,
+       "2026": -25.3
+      }
+     },
+     "half1": {
+      "total_pct": 256,
+      "cagr_pct": 43.8,
+      "maxdd_pct": -80,
+      "ratio": 0.55,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -31,
+      "by_year": {
+       "2019": -11.6,
+       "2020": 464,
+       "2021": -1.4,
+       "2022": -56.9,
+       "2023": 67.9
+      }
+     },
+     "half2": {
+      "total_pct": 67.6,
+      "cagr_pct": 15.9,
+      "maxdd_pct": -53.5,
+      "ratio": 0.3,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -13.7,
+      "by_year": {
+       "2023": 32.4,
+       "2024": 93.2,
+       "2025": -12.3,
+       "2026": -25.3
+      }
+     }
+    },
+    "x3": {
+     "main": {
+      "total_pct": 293.6,
+      "cagr_pct": 21.6,
+      "maxdd_pct": -92.9,
+      "ratio": 0.23,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -44.3,
+      "by_year": {
+       "2019": -17.1,
+       "2020": 827,
+       "2021": -34.4,
+       "2022": -74.4,
+       "2023": 189.9,
+       "2024": 117.8,
+       "2025": -20.4,
+       "2026": -39.3
+      }
+     },
+     "half1": {
+      "total_pct": 156.8,
+      "cagr_pct": 30.9,
+      "maxdd_pct": -92.9,
+      "ratio": 0.33,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -44.3,
+      "by_year": {
+       "2019": -17.1,
+       "2020": 827,
+       "2021": -34.4,
+       "2022": -74.4,
+       "2023": 99
+      }
+     },
+     "half2": {
+      "total_pct": 53.3,
+      "cagr_pct": 13,
+      "maxdd_pct": -69.4,
+      "ratio": 0.19,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -21.1,
+      "by_year": {
+       "2023": 45.7,
+       "2024": 117.8,
+       "2025": -20.4,
+       "2026": -39.3
+      }
+     }
+    },
+    "x5": {
+     "main": {
+      "total_pct": -79.9,
+      "cagr_pct": -20.5,
+      "maxdd_pct": -99.5,
+      "ratio": -0.21,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -66.1,
+      "by_year": {
+       "2019": -27.6,
+       "2020": 1499.5,
+       "2021": -86.5,
+       "2022": -92.8,
+       "2023": 306.6,
+       "2024": 102.6,
+       "2025": -38.5,
+       "2026": -64.6
+      }
+     },
+     "half1": {
+      "total_pct": -72,
+      "cagr_pct": -30.5,
+      "maxdd_pct": -99.5,
+      "ratio": -0.31,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -66.1,
+      "by_year": {
+       "2019": -27.6,
+       "2020": 1499.5,
+       "2021": -86.5,
+       "2022": -92.8,
+       "2023": 149.6
+      }
+     },
+     "half2": {
+      "total_pct": -28.2,
+      "cagr_pct": -9,
+      "maxdd_pct": -90.1,
+      "ratio": -0.1,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -36.8,
+      "by_year": {
+       "2023": 62.9,
+       "2024": 102.6,
+       "2025": -38.5,
+       "2026": -64.6
+      }
+     }
+    },
+    "x10": {
+     "main": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 85,
+      "liquidations": 1,
+      "wiped_at": "2020-06-02T15:00Z",
+      "worst_episode_pct": -32.8,
+      "by_year": {
+       "2019": -50.7,
+       "2020": -100
+      }
+     },
+     "half1": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 85,
+      "liquidations": 1,
+      "wiped_at": "2020-06-02T15:00Z",
+      "worst_episode_pct": -32.8,
+      "by_year": {
+       "2019": -50.7,
+       "2020": -100
+      }
+     },
+     "half2": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 80,
+      "liquidations": 1,
+      "wiped_at": "2024-12-05T22:00Z",
+      "worst_episode_pct": -47.9,
+      "by_year": {
+       "2023": 38.1,
+       "2024": -100
+      }
+     }
+    }
+   },
+   "iso": {
+    "x5_margin5": {
+     "main": {
+      "total_pct": 225.1,
+      "cagr_pct": 18.3,
+      "maxdd_pct": -44.8,
+      "ratio": 0.41,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -4.5,
+       "2020": 127,
+       "2021": 16.8,
+       "2022": -26.1,
+       "2023": 42.6,
+       "2024": 38.6,
+       "2025": -3.5,
+       "2026": -8.8
+      }
+     },
+     "half1": {
+      "total_pct": 135.4,
+      "cagr_pct": 27.7,
+      "maxdd_pct": -44.8,
+      "ratio": 0.62,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -4.5,
+       "2020": 127,
+       "2021": 16.8,
+       "2022": -26.1,
+       "2023": 25.9
+      }
+     },
+     "half2": {
+      "total_pct": 38.1,
+      "cagr_pct": 9.7,
+      "maxdd_pct": -24.6,
+      "ratio": 0.39,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 13.3,
+       "2024": 38.6,
+       "2025": -3.5,
+       "2026": -8.8
+      }
+     }
+    },
+    "x5_margin10": {
+     "main": {
+      "total_pct": 407.6,
+      "cagr_pct": 26.1,
+      "maxdd_pct": -70.4,
+      "ratio": 0.37,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.8,
+       "2020": 303.3,
+       "2021": 6.7,
+       "2022": -47.2,
+       "2023": 90.2,
+       "2024": 72.4,
+       "2025": -8.4,
+       "2026": -18.5
+      }
+     },
+     "half1": {
+      "total_pct": 214.1,
+      "cagr_pct": 38.7,
+      "maxdd_pct": -70.4,
+      "ratio": 0.55,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.8,
+       "2020": 303.3,
+       "2021": 6.7,
+       "2022": -47.2,
+       "2023": 51.5
+      }
+     },
+     "half2": {
+      "total_pct": 61.6,
+      "cagr_pct": 14.7,
+      "maxdd_pct": -43.5,
+      "ratio": 0.34,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 25.5,
+       "2024": 72.4,
+       "2025": -8.4,
+       "2026": -18.5
+      }
+     }
+    },
+    "x5_margin20": {
+     "main": {
+      "total_pct": 241.7,
+      "cagr_pct": 19.2,
+      "maxdd_pct": -93.8,
+      "ratio": 0.2,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -17.2,
+       "2020": 800.4,
+       "2021": -37.5,
+       "2022": -76,
+       "2023": 191.5,
+       "2024": 114.9,
+       "2025": -20.8,
+       "2026": -38.4
+      }
+     },
+     "half1": {
+      "total_pct": 123.8,
+      "cagr_pct": 25.9,
+      "maxdd_pct": -93.8,
+      "ratio": 0.28,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -17.2,
+       "2020": 800.4,
+       "2021": -37.5,
+       "2022": -76,
+       "2023": 100.1
+      }
+     },
+     "half2": {
+      "total_pct": 52.7,
+      "cagr_pct": 12.9,
+      "maxdd_pct": -69,
+      "ratio": 0.19,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 45.7,
+       "2024": 114.9,
+       "2025": -20.8,
+       "2026": -38.4
+      }
+     }
+    },
+    "x5_margin33": {
+     "main": {
+      "total_pct": -46.5,
+      "cagr_pct": -8.5,
+      "maxdd_pct": -99.3,
+      "ratio": -0.09,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -27.4,
+       "2020": 1575,
+       "2021": -80.3,
+       "2022": -89.9,
+       "2023": 258.5,
+       "2024": 136.1,
+       "2025": -36.1,
+       "2026": -59
+      }
+     },
+     "half1": {
+      "total_pct": -40.5,
+      "cagr_pct": -13.8,
+      "maxdd_pct": -99.3,
+      "ratio": -0.14,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -27.4,
+       "2020": 1575,
+       "2021": -80.3,
+       "2022": -89.9,
+       "2023": 146.2
+      }
+     },
+     "half2": {
+      "total_pct": -10,
+      "cagr_pct": -3,
+      "maxdd_pct": -85,
+      "ratio": -0.03,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 45.6,
+       "2024": 136.1,
+       "2025": -36.1,
+       "2026": -59
+      }
+     }
+    },
+    "x10_margin5": {
+     "main": {
+      "total_pct": 299.3,
+      "cagr_pct": 21.9,
+      "maxdd_pct": -63.3,
+      "ratio": 0.35,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.8,
+       "2020": 226.3,
+       "2021": -0.4,
+       "2022": -43.5,
+       "2023": 88.8,
+       "2024": 67.6,
+       "2025": -6.1,
+       "2026": -19.9
+      }
+     },
+     "half1": {
+      "total_pct": 152.1,
+      "cagr_pct": 30.3,
+      "maxdd_pct": -63.3,
+      "ratio": 0.48,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.8,
+       "2020": 226.3,
+       "2021": -0.4,
+       "2022": -43.5,
+       "2023": 50.4
+      }
+     },
+     "half2": {
+      "total_pct": 58.4,
+      "cagr_pct": 14,
+      "maxdd_pct": -43.2,
+      "ratio": 0.32,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 25.5,
+       "2024": 67.6,
+       "2025": -6.1,
+       "2026": -19.9
+      }
+     }
+    },
+    "x10_margin10": {
+     "main": {
+      "total_pct": 151.7,
+      "cagr_pct": 14.1,
+      "maxdd_pct": -89.6,
+      "ratio": 0.16,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -17.2,
+       "2020": 485.9,
+       "2021": -38.7,
+       "2022": -70.6,
+       "2023": 186.9,
+       "2024": 101.8,
+       "2025": -16.3,
+       "2026": -40.5
+      }
+     },
+     "half1": {
+      "total_pct": 71.9,
+      "cagr_pct": 16.7,
+      "maxdd_pct": -89.6,
+      "ratio": 0.19,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -17.2,
+       "2020": 485.9,
+       "2021": -38.7,
+       "2022": -70.6,
+       "2023": 96.9
+      }
+     },
+     "half2": {
+      "total_pct": 46.4,
+      "cagr_pct": 11.5,
+      "maxdd_pct": -69.5,
+      "ratio": 0.17,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 45.7,
+       "2024": 101.8,
+       "2025": -16.3,
+       "2026": -40.5
+      }
+     }
+    },
+    "x10_margin20": {
+     "main": {
+      "total_pct": -95.8,
+      "cagr_pct": -36.4,
+      "maxdd_pct": -99.7,
+      "ratio": -0.37,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -32.6,
+       "2020": 770.2,
+       "2021": -88,
+       "2022": -94.2,
+       "2023": 332.3,
+       "2024": 56.5,
+       "2025": -42,
+       "2026": -73.8
+      }
+     },
+     "half1": {
+      "total_pct": -89.2,
+      "cagr_pct": -47.1,
+      "maxdd_pct": -99.6,
+      "ratio": -0.47,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -32.6,
+       "2020": 770.2,
+       "2021": -88,
+       "2022": -94.2,
+       "2023": 163.1
+      }
+     },
+     "half2": {
+      "total_pct": -61,
+      "cagr_pct": -23.6,
+      "maxdd_pct": -94,
+      "ratio": -0.25,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 64.3,
+       "2024": 56.5,
+       "2025": -42,
+       "2026": -73.8
+      }
+     }
+    },
+    "x10_margin33": {
+     "main": {
+      "total_pct": -100,
+      "cagr_pct": -79.5,
+      "maxdd_pct": -100,
+      "ratio": -0.79,
+      "trades_per_year": 82,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -50.1,
+       "2020": 786.7,
+       "2021": -99.5,
+       "2022": -99,
+       "2023": 197.7,
+       "2024": -9.9,
+       "2025": -63.9,
+       "2026": -92.3
+      }
+     },
+     "half1": {
+      "total_pct": -99.9,
+      "cagr_pct": -88.3,
+      "maxdd_pct": -100,
+      "ratio": -0.88,
+      "trades_per_year": 78,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -50.1,
+       "2020": 786.7,
+       "2021": -99.5,
+       "2022": -99,
+       "2023": 164
+      }
+     },
+     "half2": {
+      "total_pct": -97.2,
+      "cagr_pct": -64,
+      "maxdd_pct": -99.6,
+      "ratio": -0.64,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 12.8,
+       "2024": -9.9,
+       "2025": -63.9,
+       "2026": -92.3
+      }
+     }
+    }
+   }
+  },
+  "cost_0_05": {
+   "cross": {
+    "x1": {
+     "main": {
+      "total_pct": 400.2,
+      "cagr_pct": 25.9,
+      "maxdd_pct": -49.1,
+      "ratio": 0.53,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -15.9,
+      "by_year": {
+       "2019": -5.6,
+       "2020": 186,
+       "2021": 19.4,
+       "2022": -30.2,
+       "2023": 61.5,
+       "2024": 55.6,
+       "2025": -2.7,
+       "2026": -9.2
+      }
+     },
+     "half1": {
+      "total_pct": 206.4,
+      "cagr_pct": 37.7,
+      "maxdd_pct": -49.1,
+      "ratio": 0.77,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -15.9,
+      "by_year": {
+       "2019": -5.6,
+       "2020": 186,
+       "2021": 19.4,
+       "2022": -30.2,
+       "2023": 36
+      }
+     },
+     "half2": {
+      "total_pct": 63.3,
+      "cagr_pct": 15,
+      "maxdd_pct": -29.9,
+      "ratio": 0.5,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -6.3,
+      "by_year": {
+       "2023": 18.7,
+       "2024": 55.6,
+       "2025": -2.7,
+       "2026": -9.2
+      }
+     }
+    },
+    "x2": {
+     "main": {
+      "total_pct": 791.8,
+      "cagr_pct": 36.7,
+      "maxdd_pct": -77.7,
+      "ratio": 0.47,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -30.5,
+      "by_year": {
+       "2019": -11,
+       "2020": 493.3,
+       "2021": 4.2,
+       "2022": -54.2,
+       "2023": 134.9,
+       "2024": 105.3,
+       "2025": -7.3,
+       "2026": -20.9
+      }
+     },
+     "half1": {
+      "total_pct": 332.9,
+      "cagr_pct": 52,
+      "maxdd_pct": -77.7,
+      "ratio": 0.67,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -30.5,
+      "by_year": {
+       "2019": -11,
+       "2020": 493.3,
+       "2021": 4.2,
+       "2022": -54.2,
+       "2023": 71.8
+      }
+     },
+     "half2": {
+      "total_pct": 106,
+      "cagr_pct": 22.9,
+      "maxdd_pct": -51.5,
+      "ratio": 0.45,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -13.1,
+      "by_year": {
+       "2023": 36.7,
+       "2024": 105.3,
+       "2025": -7.3,
+       "2026": -20.9
+      }
+     }
+    },
+    "x3": {
+     "main": {
+      "total_pct": 630,
+      "cagr_pct": 32.9,
+      "maxdd_pct": -91.6,
+      "ratio": 0.36,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -43.6,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 901.7,
+       "2021": -28.5,
+       "2022": -71.9,
+       "2023": 215.1,
+       "2024": 139.2,
+       "2025": -13.4,
+       "2026": -33.7
+      }
+     },
+     "half1": {
+      "total_pct": 247.5,
+      "cagr_pct": 42.8,
+      "maxdd_pct": -91.6,
+      "ratio": 0.47,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -43.6,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 901.7,
+       "2021": -28.5,
+       "2022": -71.9,
+       "2023": 105.9
+      }
+     },
+     "half2": {
+      "total_pct": 110.1,
+      "cagr_pct": 23.6,
+      "maxdd_pct": -67.1,
+      "ratio": 0.35,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -20.3,
+      "by_year": {
+       "2023": 53,
+       "2024": 139.2,
+       "2025": -13.4,
+       "2026": -33.7
+      }
+     }
+    },
+    "x5": {
+     "main": {
+      "total_pct": -39.1,
+      "cagr_pct": -6.8,
+      "maxdd_pct": -99.3,
+      "ratio": -0.07,
+      "trades_per_year": 79,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -65.2,
+      "by_year": {
+       "2019": -26.3,
+       "2020": 1736.9,
+       "2021": -84,
+       "2022": -91.5,
+       "2023": 368.7,
+       "2024": 139.6,
+       "2025": -28.9,
+       "2026": -58.7
+      }
+     },
+     "half1": {
+      "total_pct": -51.2,
+      "cagr_pct": -18.5,
+      "maxdd_pct": -99.3,
+      "ratio": -0.19,
+      "trades_per_year": 75,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -65.2,
+      "by_year": {
+       "2019": -26.3,
+       "2020": 1736.9,
+       "2021": -84,
+       "2022": -91.5,
+       "2023": 164.4
+      }
+     },
+     "half2": {
+      "total_pct": 24.7,
+      "cagr_pct": 6.5,
+      "maxdd_pct": -86.2,
+      "ratio": 0.08,
+      "trades_per_year": 83,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -35.5,
+      "by_year": {
+       "2023": 77.2,
+       "2024": 139.6,
+       "2025": -28.9,
+       "2026": -58.7
+      }
+     }
+    },
+    "x10": {
+     "main": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 85,
+      "liquidations": 1,
+      "wiped_at": "2020-06-02T15:00Z",
+      "worst_episode_pct": -31.3,
+      "by_year": {
+       "2019": -48.6,
+       "2020": -100
+      }
+     },
+     "half1": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 85,
+      "liquidations": 1,
+      "wiped_at": "2020-06-02T15:00Z",
+      "worst_episode_pct": -31.3,
+      "by_year": {
+       "2019": -48.6,
+       "2020": -100
+      }
+     },
+     "half2": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 80,
+      "liquidations": 1,
+      "wiped_at": "2024-12-05T22:00Z",
+      "worst_episode_pct": -46.8,
+      "by_year": {
+       "2023": 67.2,
+       "2024": -100
+      }
+     }
+    }
+   },
+   "iso": {
+    "x5_margin5": {
+     "main": {
+      "total_pct": 277.7,
+      "cagr_pct": 20.9,
+      "maxdd_pct": -42.5,
+      "ratio": 0.49,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -4.2,
+       "2020": 131.3,
+       "2021": 19.2,
+       "2022": -24.5,
+       "2023": 45.7,
+       "2024": 41.8,
+       "2025": -1.5,
+       "2026": -6.9
+      }
+     },
+     "half1": {
+      "total_pct": 153.1,
+      "cagr_pct": 30.4,
+      "maxdd_pct": -42.5,
+      "ratio": 0.72,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -4.2,
+       "2020": 131.3,
+       "2021": 19.2,
+       "2022": -24.5,
+       "2023": 27
+      }
+     },
+     "half2": {
+      "total_pct": 49.2,
+      "cagr_pct": 12.1,
+      "maxdd_pct": -23.4,
+      "ratio": 0.52,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 14.7,
+       "2024": 41.8,
+       "2025": -1.5,
+       "2026": -6.9
+      }
+     }
+    },
+    "x5_margin10": {
+     "main": {
+      "total_pct": 585.4,
+      "cagr_pct": 31.7,
+      "maxdd_pct": -67.8,
+      "ratio": 0.47,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.3,
+       "2020": 318.6,
+       "2021": 11.1,
+       "2022": -44.7,
+       "2023": 98.3,
+       "2024": 80.6,
+       "2025": -4.5,
+       "2026": -14.9
+      }
+     },
+     "half1": {
+      "total_pct": 263.3,
+      "cagr_pct": 44.6,
+      "maxdd_pct": -67.8,
+      "ratio": 0.66,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.3,
+       "2020": 318.6,
+       "2021": 11.1,
+       "2022": -44.7,
+       "2023": 54.2
+      }
+     },
+     "half2": {
+      "total_pct": 88.7,
+      "cagr_pct": 19.9,
+      "maxdd_pct": -41.7,
+      "ratio": 0.48,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 28.6,
+       "2024": 80.6,
+       "2025": -4.5,
+       "2026": -14.9
+      }
+     }
+    },
+    "x5_margin20": {
+     "main": {
+      "total_pct": 529.7,
+      "cagr_pct": 30.1,
+      "maxdd_pct": -92.6,
+      "ratio": 0.32,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 868.8,
+       "2021": -32,
+       "2022": -73.6,
+       "2023": 216.7,
+       "2024": 135.9,
+       "2025": -14,
+       "2026": -32.8
+      }
+     },
+     "half1": {
+      "total_pct": 201.7,
+      "cagr_pct": 37.1,
+      "maxdd_pct": -92.6,
+      "ratio": 0.4,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 868.8,
+       "2021": -32,
+       "2022": -73.6,
+       "2023": 107.2
+      }
+     },
+     "half2": {
+      "total_pct": 108.7,
+      "cagr_pct": 23.4,
+      "maxdd_pct": -66.9,
+      "ratio": 0.35,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 52.9,
+       "2024": 135.9,
+       "2025": -14,
+       "2026": -32.8
+      }
+     }
+    },
+    "x5_margin33": {
+     "main": {
+      "total_pct": 40.3,
+      "cagr_pct": 5,
+      "maxdd_pct": -99.1,
+      "ratio": 0.05,
+      "trades_per_year": 86,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -26.1,
+       "2020": 1784.4,
+       "2021": -77.6,
+       "2022": -88.3,
+       "2023": 311.7,
+       "2024": 172.6,
+       "2025": -27.3,
+       "2026": -52.8
+      }
+     },
+     "half1": {
+      "total_pct": -4.9,
+      "cagr_pct": -1.4,
+      "maxdd_pct": -99.1,
+      "ratio": -0.01,
+      "trades_per_year": 83,
+      "liquidations": 4,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -26.1,
+       "2020": 1784.4,
+       "2021": -77.6,
+       "2022": -88.3,
+       "2023": 160.8
+      }
+     },
+     "half2": {
+      "total_pct": 47.6,
+      "cagr_pct": 11.8,
+      "maxdd_pct": -82.9,
+      "ratio": 0.14,
+      "trades_per_year": 88,
+      "liquidations": 0,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 57.8,
+       "2024": 172.6,
+       "2025": -27.3,
+       "2026": -52.8
+      }
+     }
+    },
+    "x10_margin5": {
+     "main": {
+      "total_pct": 433.7,
+      "cagr_pct": 27,
+      "maxdd_pct": -60.3,
+      "ratio": 0.45,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.3,
+       "2020": 238.6,
+       "2021": 3.3,
+       "2022": -40.9,
+       "2023": 96.8,
+       "2024": 75.3,
+       "2025": -2.2,
+       "2026": -16.4
+      }
+     },
+     "half1": {
+      "total_pct": 189.6,
+      "cagr_pct": 35.5,
+      "maxdd_pct": -60.3,
+      "ratio": 0.59,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -8.3,
+       "2020": 238.6,
+       "2021": 3.3,
+       "2022": -40.9,
+       "2023": 53
+      }
+     },
+     "half2": {
+      "total_pct": 84.3,
+      "cagr_pct": 19.1,
+      "maxdd_pct": -41.2,
+      "ratio": 0.46,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 28.6,
+       "2024": 75.3,
+       "2025": -2.2,
+       "2026": -16.4
+      }
+     }
+    },
+    "x10_margin10": {
+     "main": {
+      "total_pct": 352.8,
+      "cagr_pct": 24.1,
+      "maxdd_pct": -87.8,
+      "ratio": 0.27,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 531.3,
+       "2021": -34.1,
+       "2022": -67.9,
+       "2023": 211.4,
+       "2024": 120.9,
+       "2025": -9.2,
+       "2026": -35.2
+      }
+     },
+     "half1": {
+      "total_pct": 127.9,
+      "cagr_pct": 26.5,
+      "maxdd_pct": -87.8,
+      "ratio": 0.3,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -16.3,
+       "2020": 531.3,
+       "2021": -34.1,
+       "2022": -67.9,
+       "2023": 103.7
+      }
+     },
+     "half2": {
+      "total_pct": 98.7,
+      "cagr_pct": 21.7,
+      "maxdd_pct": -66.1,
+      "ratio": 0.33,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 52.9,
+       "2024": 120.9,
+       "2025": -9.2,
+       "2026": -35.2
+      }
+     }
+    },
+    "x10_margin20": {
+     "main": {
+      "total_pct": -85.7,
+      "cagr_pct": -24.3,
+      "maxdd_pct": -99.5,
+      "ratio": -0.24,
+      "trades_per_year": 83,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -31.1,
+       "2020": 919.9,
+       "2021": -86.2,
+       "2022": -92.9,
+       "2023": 410.1,
+       "2024": 90.3,
+       "2025": -31.8,
+       "2026": -68.6
+      }
+     },
+     "half1": {
+      "total_pct": -80.7,
+      "cagr_pct": -37.5,
+      "maxdd_pct": -99.5,
+      "ratio": -0.38,
+      "trades_per_year": 79,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -31.1,
+       "2020": 919.9,
+       "2021": -86.2,
+       "2022": -92.9,
+       "2023": 181.5
+      }
+     },
+     "half2": {
+      "total_pct": -26.1,
+      "cagr_pct": -8.3,
+      "maxdd_pct": -91.3,
+      "ratio": -0.09,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 81.2,
+       "2024": 90.3,
+       "2025": -31.8,
+       "2026": -68.6
+      }
+     }
+    },
+    "x10_margin33": {
+     "main": {
+      "total_pct": -100,
+      "cagr_pct": -73,
+      "maxdd_pct": -100,
+      "ratio": -0.73,
+      "trades_per_year": 82,
+      "liquidations": 24,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -48,
+       "2020": 1044.2,
+       "2021": -99.4,
+       "2022": -98.6,
+       "2023": 295,
+       "2024": 17.6,
+       "2025": -54.2,
+       "2026": -89.8
+      }
+     },
+     "half1": {
+      "total_pct": -99.9,
+      "cagr_pct": -84.7,
+      "maxdd_pct": -100,
+      "ratio": -0.85,
+      "trades_per_year": 78,
+      "liquidations": 18,
+      "wiped_at": null,
+      "by_year": {
+       "2019": -48,
+       "2020": 1044.2,
+       "2021": -99.4,
+       "2022": -98.6,
+       "2023": 195.6
+      }
+     },
+     "half2": {
+      "total_pct": -92.6,
+      "cagr_pct": -52.6,
+      "maxdd_pct": -99.1,
+      "ratio": -0.53,
+      "trades_per_year": 87,
+      "liquidations": 6,
+      "wiped_at": null,
+      "by_year": {
+       "2023": 33.6,
+       "2024": 17.6,
+       "2025": -54.2,
+       "2026": -89.8
+      }
+     }
+    }
+   }
+  },
+  "price_change_pct": 697.8
+ },
+ "bitstamp_approx": {
+  "data": "Bitstamp BTCUSD 4h bars, assumed funding 0.01% per 8h, liquidation checked on 4h lows",
+  "from": "2016-01-01T00:00Z",
+  "to": "2026-11-30T00:00Z",
+  "cost_0_15": {
+   "cross": {
+    "x1": {
+     "main": {
+      "total_pct": 8446.5,
+      "cagr_pct": 50.3,
+      "maxdd_pct": -45.1,
+      "ratio": 1.12,
+      "trades_per_year": 77,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -13.6,
+      "by_year": {
+       "2016": 80,
+       "2017": 449,
+       "2018": -11.9,
+       "2019": 56.8,
+       "2020": 196.2,
+       "2021": 52.8,
+       "2022": -29.2,
+       "2023": 57.3,
+       "2024": 55.2,
+       "2025": -6.4,
+       "2026": -14.4
+      }
+     },
+     "half1": {
+      "total_pct": 5576,
+      "cagr_pct": 109.6,
+      "maxdd_pct": -40.1,
+      "ratio": 2.74,
+      "trades_per_year": 71,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -13.6,
+      "by_year": {
+       "2016": 80,
+       "2017": 449,
+       "2018": -11.9,
+       "2019": 56.8,
+       "2020": 196.2,
+       "2021": 40.4
+      }
+     },
+     "half2": {
+      "total_pct": 50.5,
+      "cagr_pct": 7.8,
+      "maxdd_pct": -42.8,
+      "ratio": 0.18,
+      "trades_per_year": 84,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -7.4,
+      "by_year": {
+       "2021": 8.7,
+       "2022": -29.2,
+       "2023": 57.3,
+       "2024": 55.2,
+       "2025": -6.4,
+       "2026": -14.4
+      }
+     }
+    },
+    "x2": {
+     "main": {
+      "total_pct": 125178.6,
+      "cagr_pct": 92.3,
+      "maxdd_pct": -73.9,
+      "ratio": 1.25,
+      "trades_per_year": 77,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -26.5,
+      "by_year": {
+       "2016": 174.7,
+       "2017": 1933.1,
+       "2018": -26.2,
+       "2019": 105.4,
+       "2020": 578,
+       "2021": 67.6,
+       "2022": -52.6,
+       "2023": 123.2,
+       "2024": 104.3,
+       "2025": -14.1,
+       "2026": -29.9
+      }
+     },
+     "half1": {
+      "total_pct": 88218.4,
+      "cagr_pct": 246.7,
+      "maxdd_pct": -63,
+      "ratio": 3.92,
+      "trades_per_year": 71,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -26.5,
+      "by_year": {
+       "2016": 174.7,
+       "2017": 1933.1,
+       "2018": -26.2,
+       "2019": 105.4,
+       "2020": 578,
+       "2021": 53.9
+      }
+     },
+     "half2": {
+      "total_pct": 41.5,
+      "cagr_pct": 6.6,
+      "maxdd_pct": -68.4,
+      "ratio": 0.1,
+      "trades_per_year": 84,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -15.5,
+      "by_year": {
+       "2021": 8.6,
+       "2022": -52.6,
+       "2023": 123.2,
+       "2024": 104.3,
+       "2025": -14.1,
+       "2026": -29.9
+      }
+     }
+    },
+    "x3": {
+     "main": {
+      "total_pct": 482349.3,
+      "cagr_pct": 117.5,
+      "maxdd_pct": -89.3,
+      "ratio": 1.32,
+      "trades_per_year": 77,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -38.5,
+      "by_year": {
+       "2016": 276.3,
+       "2017": 5403.2,
+       "2018": -41.2,
+       "2019": 132.4,
+       "2020": 1192,
+       "2021": 48.1,
+       "2022": -70,
+       "2023": 192.8,
+       "2024": 138.4,
+       "2025": -22.8,
+       "2026": -44.9
+      }
+     },
+     "half1": {
+      "total_pct": 534049.7,
+      "cagr_pct": 382.1,
+      "maxdd_pct": -77.3,
+      "ratio": 4.95,
+      "trades_per_year": 71,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -38.5,
+      "by_year": {
+       "2016": 276.3,
+       "2017": 5403.2,
+       "2018": -41.2,
+       "2019": 132.4,
+       "2020": 1192,
+       "2021": 46.1
+      }
+     },
+     "half2": {
+      "total_pct": -10.2,
+      "cagr_pct": -2,
+      "maxdd_pct": -83.4,
+      "ratio": -0.02,
+      "trades_per_year": 84,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -24.1,
+      "by_year": {
+       "2021": 0.8,
+       "2022": -70,
+       "2023": 192.8,
+       "2024": 138.4,
+       "2025": -22.8,
+       "2026": -44.9
+      }
+     }
+    },
+    "x5": {
+     "main": {
+      "total_pct": 240729,
+      "cagr_pct": 104.1,
+      "maxdd_pct": -98.8,
+      "ratio": 1.05,
+      "trades_per_year": 77,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -59.2,
+      "by_year": {
+       "2016": 465.2,
+       "2017": 17435.9,
+       "2018": -68,
+       "2019": 102.9,
+       "2020": 2980.4,
+       "2021": -31.8,
+       "2022": -90,
+       "2023": 315.7,
+       "2024": 144.7,
+       "2025": -41.4,
+       "2026": -70.1
+      }
+     },
+     "half1": {
+      "total_pct": 1889650.7,
+      "cagr_pct": 507.7,
+      "maxdd_pct": -92.1,
+      "ratio": 5.51,
+      "trades_per_year": 71,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -59.2,
+      "by_year": {
+       "2016": 465.2,
+       "2017": 17435.9,
+       "2018": -68,
+       "2019": 102.9,
+       "2020": 2980.4,
+       "2021": -4.6
+      }
+     },
+     "half2": {
+      "total_pct": -87.5,
+      "cagr_pct": -31.7,
+      "maxdd_pct": -96.2,
+      "ratio": -0.33,
+      "trades_per_year": 84,
+      "liquidations": 0,
+      "wiped_at": null,
+      "worst_episode_pct": -41.9,
+      "by_year": {
+       "2021": -29.8,
+       "2022": -90,
+       "2023": 315.7,
+       "2024": 144.7,
+       "2025": -41.4,
+       "2026": -70.1
+      }
+     }
+    },
+    "x10": {
+     "main": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 61,
+      "liquidations": 1,
+      "wiped_at": "2017-01-07T00:00Z",
+      "worst_episode_pct": -38.9,
+      "by_year": {
+       "2016": 543.4,
+       "2017": -100
+      }
+     },
+     "half1": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 61,
+      "liquidations": 1,
+      "wiped_at": "2017-01-07T00:00Z",
+      "worst_episode_pct": -38.9,
+      "by_year": {
+       "2016": 543.4,
+       "2017": -100
+      }
+     },
+     "half2": {
+      "total_pct": -100,
+      "cagr_pct": -100,
+      "maxdd_pct": -100,
+      "ratio": -1,
+      "trades_per_year": 88,
+      "liquidations": 1,
+      "wiped_at": "2021-09-07T12:00Z",
+      "worst_episode_pct": -58,
+      "by_year": {
+       "2021": -100
+      }
+     }
+    }
+   },
+   "iso": {
+    "x5_margin5": {
+     "main": {
+      "total_pct": 3600.5,
+      "cagr_pct": 39.2,
+      "maxdd_pct": -37,
+      "ratio": 1.06,
+      "trades_per_year": 85,
+      "liquidations": 3,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 60.4,
+       "2017": 271.1,
+       "2018": -8.7,
+       "2019": 45.3,
+       "2020": 139.3,
+       "2021": 49,
+       "2022": -23.5,
+       "2023": 42.8,
+       "2024": 41.4,
+       "2025": -4.5,
+       "2026": -11
+      }
+     },
+     "half1": {
+      "total_pct": 2521.2,
+      "cagr_pct": 82,
+      "maxdd_pct": -33.4,
+      "ratio": 2.46,
+      "trades_per_year": 80,
+      "liquidations": 2,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 60.4,
+       "2017": 271.1,
+       "2018": -8.7,
+       "2019": 45.3,
+       "2020": 139.3,
+       "2021": 38.8
+      }
+     },
+     "half2": {
+      "total_pct": 41.3,
+      "cagr_pct": 6.5,
+      "maxdd_pct": -35.2,
+      "ratio": 0.19,
+      "trades_per_year": 91,
+      "liquidations": 1,
+      "wiped_at": null,
+      "by_year": {
+       "2021": 7.5,
+       "2022": -23.5,
+       "2023": 42.8,
+       "2024": 41.4,
+       "2025": -4.5,
+       "2026": -11
+      }
+     }
+    },
+    "x5_margin10": {
+     "main": {
+      "total_pct": 37739.7,
+      "cagr_pct": 72.3,
+      "maxdd_pct": -61.4,
+      "ratio": 1.18,
+      "trades_per_year": 85,
+      "liquidations": 3,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 131.1,
+       "2017": 979.6,
+       "2018": -19,
+       "2019": 84.6,
+       "2020": 350.9,
+       "2021": 64.5,
+       "2022": -43.1,
+       "2023": 90.8,
+       "2024": 80.1,
+       "2025": -10,
+       "2026": -22.3
+      }
+     },
+     "half1": {
+      "total_pct": 25302.8,
+      "cagr_pct": 175.9,
+      "maxdd_pct": -53.1,
+      "ratio": 3.31,
+      "trades_per_year": 80,
+      "liquidations": 2,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 131.1,
+       "2017": 979.6,
+       "2018": -19,
+       "2019": 84.6,
+       "2020": 350.9,
+       "2021": 51
+      }
+     },
+     "half2": {
+      "total_pct": 49,
+      "cagr_pct": 7.6,
+      "maxdd_pct": -58.3,
+      "ratio": 0.13,
+      "trades_per_year": 91,
+      "liquidations": 1,
+      "wiped_at": null,
+      "by_year": {
+       "2021": 9,
+       "2022": -43.1,
+       "2023": 90.8,
+       "2024": 80.1,
+       "2025": -10,
+       "2026": -22.3
+      }
+     }
+    },
+    "x5_margin20": {
+     "main": {
+      "total_pct": 425670.5,
+      "cagr_pct": 115.1,
+      "maxdd_pct": -88.9,
+      "ratio": 1.29,
+      "trades_per_year": 85,
+      "liquidations": 3,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 291.2,
+       "2017": 5727.7,
+       "2018": -41,
+       "2019": 130,
+       "2020": 1030.4,
+       "2021": 43.1,
+       "2022": -71.5,
+       "2023": 193.1,
+       "2024": 136.8,
+       "2025": -23.3,
+       "2026": -44.1
+      }
+     },
+     "half1": {
+      "total_pct": 514882,
+      "cagr_pct": 378.9,
+      "maxdd_pct": -75.7,
+      "ratio": 5.01,
+      "trades_per_year": 80,
+      "liquidations": 2,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 291.2,
+       "2017": 5727.7,
+       "2018": -41,
+       "2019": 130,
+       "2020": 1030.4,
+       "2021": 47.1
+      }
+     },
+     "half2": {
+      "total_pct": -17.9,
+      "cagr_pct": -3.5,
+      "maxdd_pct": -84.1,
+      "ratio": -0.04,
+      "trades_per_year": 91,
+      "liquidations": 1,
+      "wiped_at": null,
+      "by_year": {
+       "2021": -3.4,
+       "2022": -71.5,
+       "2023": 193.1,
+       "2024": 136.8,
+       "2025": -23.3,
+       "2026": -44.1
+      }
+     }
+    },
+    "x5_margin33": {
+     "main": {
+      "total_pct": 411661.2,
+      "cagr_pct": 114.4,
+      "maxdd_pct": -97.8,
+      "ratio": 1.17,
+      "trades_per_year": 85,
+      "liquidations": 3,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 456,
+       "2017": 16086.1,
+       "2018": -63.9,
+       "2019": 116,
+       "2020": 2127.5,
+       "2021": -8.7,
+       "2022": -86.4,
+       "2023": 255.2,
+       "2024": 179.5,
+       "2025": -39.3,
+       "2026": -64.9
+      }
+     },
+     "half1": {
+      "total_pct": 1925352.4,
+      "cagr_pct": 509.8,
+      "maxdd_pct": -86.7,
+      "ratio": 5.88,
+      "trades_per_year": 80,
+      "liquidations": 2,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 456,
+       "2017": 16086.1,
+       "2018": -63.9,
+       "2019": 116,
+       "2020": 2127.5,
+       "2021": 23.3
+      }
+     },
+     "half2": {
+      "total_pct": -79.2,
+      "cagr_pct": -25,
+      "maxdd_pct": -94.1,
+      "ratio": -0.27,
+      "trades_per_year": 91,
+      "liquidations": 1,
+      "wiped_at": null,
+      "by_year": {
+       "2021": -28.1,
+       "2022": -86.4,
+       "2023": 255.2,
+       "2024": 179.5,
+       "2025": -39.3,
+       "2026": -64.9
+      }
+     }
+    },
+    "x10_margin5": {
+     "main": {
+      "total_pct": 27483.1,
+      "cagr_pct": 67.4,
+      "maxdd_pct": -55.1,
+      "ratio": 1.22,
+      "trades_per_year": 83,
+      "liquidations": 31,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 124.5,
+       "2017": 861.3,
+       "2018": -16,
+       "2019": 86.7,
+       "2020": 260.9,
+       "2021": 60.5,
+       "2022": -39.5,
+       "2023": 89.5,
+       "2024": 79,
+       "2025": -10.5,
+       "2026": -23.3
+      }
+     },
+     "half1": {
+      "total_pct": 17603.1,
+      "cagr_pct": 158.2,
+      "maxdd_pct": -52,
+      "ratio": 3.04,
+      "trades_per_year": 76,
+      "liquidations": 19,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 124.5,
+       "2017": 861.3,
+       "2018": -16,
+       "2019": 86.7,
+       "2020": 260.9,
+       "2021": 45
+      }
+     },
+     "half2": {
+      "total_pct": 55.9,
+      "cagr_pct": 8.5,
+      "maxdd_pct": -54,
+      "ratio": 0.16,
+      "trades_per_year": 89,
+      "liquidations": 12,
+      "wiped_at": null,
+      "by_year": {
+       "2021": 10.7,
+       "2022": -39.5,
+       "2023": 89.5,
+       "2024": 79,
+       "2025": -10.5,
+       "2026": -23.3
+      }
+     }
+    },
+    "x10_margin10": {
+     "main": {
+      "total_pct": 263745.2,
+      "cagr_pct": 105.8,
+      "maxdd_pct": -84,
+      "ratio": 1.26,
+      "trades_per_year": 83,
+      "liquidations": 31,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 269.4,
+       "2017": 4745.6,
+       "2018": -36.2,
+       "2019": 137.9,
+       "2020": 621.9,
+       "2021": 44.9,
+       "2022": -66.7,
+       "2023": 188.7,
+       "2024": 133.9,
+       "2025": -24.1,
+       "2026": -45.6
+      }
+     },
+     "half1": {
+      "total_pct": 283375.6,
+      "cagr_pct": 329.3,
+      "maxdd_pct": -74.2,
+      "ratio": 4.43,
+      "trades_per_year": 76,
+      "liquidations": 19,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 269.4,
+       "2017": 4745.6,
+       "2018": -36.2,
+       "2019": 137.9,
+       "2020": 621.9,
+       "2021": 44.5
+      }
+     },
+     "half2": {
+      "total_pct": -7.6,
+      "cagr_pct": -1.4,
+      "maxdd_pct": -79.8,
+      "ratio": -0.02,
+      "trades_per_year": 89,
+      "liquidations": 12,
+      "wiped_at": null,
+      "by_year": {
+       "2021": -0.4,
+       "2022": -66.7,
+       "2023": 188.7,
+       "2024": 133.9,
+       "2025": -24.1,
+       "2026": -45.6
+      }
+     }
+    },
+    "x10_margin20": {
+     "main": {
+      "total_pct": 84828.6,
+      "cagr_pct": 85.5,
+      "maxdd_pct": -99.2,
+      "ratio": 0.86,
+      "trades_per_year": 83,
+      "liquidations": 31,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 525.5,
+       "2017": 43452.1,
+       "2018": -72.2,
+       "2019": 98.5,
+       "2020": 1219.3,
+       "2021": -37.5,
+       "2022": -93.3,
+       "2023": 332.5,
+       "2024": 128.6,
+       "2025": -52.8,
+       "2026": -78.2
+      }
+     },
+     "half1": {
+      "total_pct": 2189964.5,
+      "cagr_pct": 524.4,
+      "maxdd_pct": -94.7,
+      "ratio": 5.54,
+      "trades_per_year": 76,
+      "liquidations": 19,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 525.5,
+       "2017": 43452.1,
+       "2018": -72.2,
+       "2019": 98.5,
+       "2020": 1219.3,
+       "2021": 10.4
+      }
+     },
+     "half2": {
+      "total_pct": -96.3,
+      "cagr_pct": -45.4,
+      "maxdd_pct": -97.6,
+      "ratio": -0.47,
+      "trades_per_year": 89,
+      "liquidations": 12,
+      "wiped_at": null,
+      "by_year": {
+       "2021": -46.1,
+       "2022": -93.3,
+       "2023": 332.5,
+       "2024": 128.6,
+       "2025": -52.8,
+       "2026": -78.2
+      }
+     }
+    },
+    "x10_margin33": {
+     "main": {
+      "total_pct": -0.8,
+      "cagr_pct": -0.1,
+      "maxdd_pct": -100,
+      "ratio": 0,
+      "trades_per_year": 82,
+      "liquidations": 31,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 516.6,
+       "2017": 132614.7,
+       "2018": -92.8,
+       "2019": -29.5,
+       "2020": 1707.6,
+       "2021": -88.9,
+       "2022": -98.5,
+       "2023": 177.8,
+       "2024": 71.6,
+       "2025": -74.5,
+       "2026": -93.6
+      }
+     },
+     "half1": {
+      "total_pct": 459980.5,
+      "cagr_pct": 369.1,
+      "maxdd_pct": -98.9,
+      "ratio": 3.73,
+      "trades_per_year": 76,
+      "liquidations": 19,
+      "wiped_at": null,
+      "by_year": {
+       "2016": 516.6,
+       "2017": 132614.7,
+       "2018": -92.8,
+       "2019": -29.5,
+       "2020": 1707.6,
+       "2021": -38.6
+      }
+     },
+     "half2": {
+      "total_pct": -100,
+      "cagr_pct": -79.4,
+      "maxdd_pct": -100,
+      "ratio": -0.79,
+      "trades_per_year": 89,
+      "liquidations": 12,
+      "wiped_at": null,
+      "by_year": {
+       "2021": -85,
+       "2022": -98.5,
+       "2023": 177.8,
+       "2024": 71.6,
+       "2025": -74.5,
+       "2026": -93.6
+      }
+     }
+    }
+   }
+  }
+ }
+}
