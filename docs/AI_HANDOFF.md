@@ -7903,3 +7903,7 @@ Implementation c58faa05673e1974606ca78995eef1f122b1e5b8 connects the listing rou
 ## 2026-11-30 — Codex, Futures result card
 
 Implementation 71a29dec064639a6c20758e814c1c97c935b14d4 integrates the approved Obsidian and Gold artwork in the Futures result dialogs. The original bag3d SVG sits beside PnL. The VOLTEX mark is in the header. The snapshot projections in both private services read position settlements. Trade execution, balances and referral issuance use their existing paths. Isolated terminal screenshots and the exported PNG are in `docs/qa/futures-obsidian/`. Review in the PR before release.
+
+## 2026-12-01 — Codex, Futures result card opening
+
+Implementation dc34d55454f9c87cf3d635b4112e3dbd32c2ccca updates the native card reader, useNativeDemo, NativeDemoControls, PrivateResultCardDialog, and their frontend tests. The approved artwork, financial calculations, ownership checks, and authoritative snapshot creation from PR #735 are preserved. A matching saved revision can be read directly. The dialog reports progress immediately and ignores duplicate or canceled selections. Five targeted suites (154 tests total) passed, as did TypeScript and the 1440/390 px browser checks. The live measurement of an 11.45 s card request predates this follow-up. The change awaits review.
