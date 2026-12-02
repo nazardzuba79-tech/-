@@ -3848,3 +3848,12 @@ withdrawal was placed.
 - Verification workflow: a code reviewer found no look-ahead and three real bugs (O never traded; J2 fill-bar target optimistic; R one bar late) — fixed in v1.1 and rerun, conclusion unchanged; an independent re-implementation from the plan text (`validation/orderflow/`) reproduced A, G1, J2.
 - In progress: a background research workflow over all crypto market areas (trend, alt factors, funding/basis, OI/liquidations, on-chain, whale wallets, events, sentiment, seasonality, microstructure) with a critic and a ranked synthesis; next step is preregistered tests of its top candidates.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: market-wide research survey and first batch R1–R8 (local session, ultracode workflows)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Survey workflow (10 area researchers + critic + synthesis) saved in `analysis/research_*_20261202.json`; ranked 14 candidates, dropped whale-wallet following (no after-cost evidence, label look-ahead), Fear&Greed, Google Trends, MVRV/hash-ribbon rules, many-coin carry, intraday imbalance rules.
+- Plan `PREREGISTRATION_RESEARCH_BATCH1.md` (commit 37ff5c5); one agent per test wrote `analysis/batch1/R*.js`; passes were re-implemented blind (`validate_R1.js`, `validate_R6.js`), numbers matched. Report `RESULTS_RESEARCH_BATCH1_UA.md`, attempts 81–88.
+- Results: R1 weak pass (half-Kelly L*=0.94; x10 liquidated in both parts, x5 −89%/−90%; x2 the only leverage above x1 in both parts); R6 weak pass (+0.40%/position, t=1.17, negative median, negative 2025–2026); R2, R3, R4, R5, R7, R8 fail. R3 has 63% winners and median +11% but catastrophic squeezes; an isolated-margin variant (+1.25% mean) was not registered and can only be recorded forward.
+- Not done: forward paper records for R6 and an R3 isolated-margin variant; batch 2 (idle-cash yield, maker execution cost, funding overheating overlay, options, variance exclusion, COT); whale-wallet watcher as information only; manual/README updates for these results.
+- Preserved from other agents: everything.

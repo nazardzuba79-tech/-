@@ -415,6 +415,24 @@
       "not_done": "no paper record with leverage, no independent validation; the bot still trades without leverage in paper mode; TradingView \"CSI Сигнал\" labels not changed",
       "tradingview": "script \"CSI Плечо\" id USER;39753b844ed4437faad49f4c21a58410, version 2.0 (file pine/CSI_Plecho.pine v1.1, sha256 67441d97c229bb6102236d5cdfc36fcc9a25889cb40df450cc1e06c4d702d05c; saved source equal except CRLF); on layout \"CSI Індикатори\" chart 2 (BINANCE:BTCUSDT.P 1h) with table at bottom left, where it replaced the \"CSI Сигнал\" instance; 0 mismatches of the position series against \"CSI Сигнал\" on 400 bars; 4 alerts on BINANCE:BTCUSDT.P 1h (BUY, BUY добавить, TAKE, TAKE 100%), once per bar, open-ended; 21 alerts in the account",
       "labels": "owner asked 2026-12-01: short English step labels (BUY 33%, TAKE 100%, LIQ x5), Russian tables and settings; applied in ATAS \"CSI Плечо\" and \"CSI Сигнал\" and in TradingView \"CSI Плечо\"; TradingView \"CSI Сигнал\" and its alerts still use the Ukrainian step names"
+    },
+    "research_batch1": {
+      "updated_utc": "2026-12-02T08:19:48.360Z",
+      "report": "research/csi/tradingview/RESULTS_RESEARCH_BATCH1_UA.md",
+      "survey": "research/csi/tradingview/analysis/research_synthesis_20261202.json",
+      "passed_weak": [
+        "R1 leverage cap (x5/x10 destroy the account; up to x2 reasonable)",
+        "R6 extreme negative funding (t=1.17, fading)"
+      ],
+      "failed": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "orderflow_patterns": "96 rules on 5m/15m all fail after costs (attempts 79-80)"
     }
   }
 }

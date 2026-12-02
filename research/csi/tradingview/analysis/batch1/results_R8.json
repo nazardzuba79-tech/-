@@ -1,0 +1,423 @@
+{
+ "test": "R8 ETH/BTC rotation inside CSI Signal (E3)",
+ "plan": "research/csi/tradingview/PREREGISTRATION_RESEARCH_BATCH1.md section R8",
+ "criterion": "holdout (2023-01-01..2026-11-30): CAGR/|maxDD| of R8 > that of the BTC-only benchmark",
+ "passed": false,
+ "deciding": {
+  "R8_holdout_ratio": 0.553,
+  "R8_holdout_cagr_pct": 17.54,
+  "R8_holdout_maxdd_pct": -31.69,
+  "benchmark_holdout_ratio": 0.729,
+  "benchmark_holdout_cagr_pct": 22.11,
+  "benchmark_holdout_maxdd_pct": -30.32
+ },
+ "e3_reproduction_4h_2016_2026": {
+  "cagr_pct": 57.9,
+  "maxdd_pct": -40.6,
+  "changes_per_year": 77.3,
+  "expected": {
+   "cagr_pct": 57.9,
+   "maxdd_pct": -40.6,
+   "changes_per_year": 77.3
+  },
+  "ok": true
+ },
+ "lookahead_truncation_checks": {
+  "checked": 240,
+  "mismatches": 0
+ },
+ "data": {
+  "e3_source": "exports/btcusd_bitstamp_4h_20261201.csv",
+  "e3_4h_bars": 30494,
+  "e3_first": "2013-01-01T00:00Z",
+  "e3_last": "2026-12-01T04:00Z",
+  "dates_without_20utc_bar_used_last_bar": 1,
+  "dates_without_20utc_bar_in_2017_2026": [
+   "2026-12-01"
+  ],
+  "binance_spot": "exports/big/binance_spot_usdt_all_1d_20261130.json.gz (BTCUSDT, ETHUSDT)",
+  "binance_first": "2017-08-17",
+  "binance_last": "2026-11-30"
+ },
+ "ratio_trend_on_share_pct": {
+  "development": 32.7,
+  "holdout": 28
+ },
+ "choices": [
+  "Daily resolution: E3 value at the close of the 20:00 UTC Bitstamp 4h bar of date d (the same 4h E3 series as ensemble_backtest.js; daily close = 00:00 UTC of d+1). If a date has no 20:00 bar, its last 4h bar is used.",
+  "ETH/BTC Donchian 20/10 on the ratio of Binance daily closes ETHUSDT/BTCUSDT, closes only: in trend from the first close above the highest of the previous 20 ratio closes until the first close below the lowest of the previous 10 ratio closes (same logic as swing_backtest.donchian with high=low=close).",
+  "Execution: decision at the close of day d, action at the open of day d+1 (00:00 UTC); both legs (BTC and ETH) are marked with Binance spot daily opens (open[k+1]/open[k]); the final day of the data uses close/open. Benchmark uses the same Binance BTCUSDT prices so the only difference is the ETH rotation.",
+  "Cost: 0.15% x (|change of BTC weight| + |change of ETH weight|), so a full BTC<->ETH switch costs 0.30% of the switched part. Position is opened from cash at the start of each period and closed (with cost) at its end, as in ensemble_backtest.js.",
+  "Constant-fraction convention of ensemble_backtest.js: the target fraction is applied to current equity each day without rebalancing cost (applies equally to R8 and benchmark).",
+  "Periods are holding days: development 2018-01-01..2022-12-31, holdout 2023-01-01..2026-11-30 (decisions made at the close of the previous day). CAGR over days/365.25, max drawdown on daily equity.",
+  "Rows prefixed info_ are informational only and do not enter the decision."
+ ],
+ "results": {
+  "development": {
+   "R8_rotation": {
+    "from": "2018-01-01",
+    "to": "2022-12-31",
+    "days": 1826,
+    "total_pct": 1178.3,
+    "cagr_pct": 66.48,
+    "maxdd_pct": -45.99,
+    "ratio": 1.446,
+    "changes": 358,
+    "changes_per_year": 71.6,
+    "btc_eth_switches": 39,
+    "turnover_per_year": 36.1,
+    "cost_paid_pct_of_start": 215.5,
+    "avg_exposure_pct": 42.1,
+    "eth_share_of_days_in_market_pct": 38.3,
+    "per_year_pct": {
+     "2018": 30.2,
+     "2019": 29.2,
+     "2020": 314.5,
+     "2021": 175.9,
+     "2022": -33.5
+    }
+   },
+   "benchmark_E3_btc_only": {
+    "from": "2018-01-01",
+    "to": "2022-12-31",
+    "days": 1826,
+    "total_pct": 270.7,
+    "cagr_pct": 29.96,
+    "maxdd_pct": -52.19,
+    "ratio": 0.574,
+    "changes": 331,
+    "changes_per_year": 66.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 26.7,
+    "cost_paid_pct_of_start": 60.2,
+    "avg_exposure_pct": 42.1,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2018": -15.4,
+     "2019": 48.3,
+     "2020": 186.9,
+     "2021": 66.1,
+     "2022": -38
+    }
+   },
+   "info_E3_eth_only": {
+    "from": "2018-01-01",
+    "to": "2022-12-31",
+    "days": 1826,
+    "total_pct": 299.5,
+    "cagr_pct": 31.92,
+    "maxdd_pct": -60.71,
+    "ratio": 0.526,
+    "changes": 331,
+    "changes_per_year": 66.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 26.7,
+    "cost_paid_pct_of_start": 59.3,
+    "avg_exposure_pct": 42.1,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2018": -36.3,
+     "2019": -1.8,
+     "2020": 267.9,
+     "2021": 184.5,
+     "2022": -39
+    }
+   },
+   "info_hold_btc": {
+    "from": "2018-01-01",
+    "to": "2022-12-31",
+    "days": 1826,
+    "total_pct": 20.2,
+    "cagr_pct": 3.76,
+    "maxdd_pct": -81.18,
+    "ratio": 0.046,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.2,
+    "cost_paid_pct_of_start": 0.3,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2018": -73.1,
+     "2019": 94.4,
+     "2020": 302,
+     "2021": 59.8,
+     "2022": -64.3
+    }
+   },
+   "info_hold_eth": {
+    "from": "2018-01-01",
+    "to": "2022-12-31",
+    "days": 1826,
+    "total_pct": 62.7,
+    "cagr_pct": 10.22,
+    "maxdd_pct": -93.97,
+    "ratio": 0.109,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.2,
+    "cost_paid_pct_of_start": 0.4,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2018": -82.1,
+     "2019": -1.7,
+     "2020": 470.2,
+     "2021": 399.2,
+     "2022": -67.5
+    }
+   }
+  },
+  "holdout": {
+   "R8_rotation": {
+    "from": "2023-01-01",
+    "to": "2026-11-30",
+    "days": 1430,
+    "total_pct": 88.2,
+    "cagr_pct": 17.54,
+    "maxdd_pct": -31.69,
+    "ratio": 0.553,
+    "changes": 319,
+    "changes_per_year": 81.5,
+    "btc_eth_switches": 34,
+    "turnover_per_year": 41.5,
+    "cost_paid_pct_of_start": 42.3,
+    "avg_exposure_pct": 43.9,
+    "eth_share_of_days_in_market_pct": 32.6,
+    "per_year_pct": {
+     "2023": 31.7,
+     "2024": 38,
+     "2025": 14.9,
+     "2026": -9.8
+    }
+   },
+   "benchmark_E3_btc_only": {
+    "from": "2023-01-01",
+    "to": "2026-11-30",
+    "days": 1430,
+    "total_pct": 118.6,
+    "cagr_pct": 22.11,
+    "maxdd_pct": -30.32,
+    "ratio": 0.729,
+    "changes": 295,
+    "changes_per_year": 75.3,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 30.1,
+    "cost_paid_pct_of_start": 36.7,
+    "avg_exposure_pct": 43.9,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2023": 60.3,
+     "2024": 60.3,
+     "2025": -10.4,
+     "2026": -5.1
+    }
+   },
+   "info_E3_eth_only": {
+    "from": "2023-01-01",
+    "to": "2026-11-30",
+    "days": 1430,
+    "total_pct": 130.6,
+    "cagr_pct": 23.78,
+    "maxdd_pct": -39.37,
+    "ratio": 0.604,
+    "changes": 295,
+    "changes_per_year": 75.3,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 30.1,
+    "cost_paid_pct_of_start": 36.3,
+    "avg_exposure_pct": 43.9,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2023": 33.8,
+     "2024": 81,
+     "2025": 6.9,
+     "2026": -11
+    }
+   },
+   "info_hold_btc": {
+    "from": "2023-01-01",
+    "to": "2026-11-30",
+    "days": 1430,
+    "total_pct": 259.3,
+    "cagr_pct": 38.64,
+    "maxdd_pct": -52.97,
+    "ratio": 0.729,
+    "changes": 1,
+    "changes_per_year": 0.3,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.3,
+    "cost_paid_pct_of_start": 0.7,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2023": 155.2,
+     "2024": 121.3,
+     "2025": -6.3,
+     "2026": -32.1
+    }
+   },
+   "info_hold_eth": {
+    "from": "2023-01-01",
+    "to": "2026-11-30",
+    "days": 1430,
+    "total_pct": 38.8,
+    "cagr_pct": 8.74,
+    "maxdd_pct": -67.55,
+    "ratio": 0.129,
+    "changes": 1,
+    "changes_per_year": 0.3,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.3,
+    "cost_paid_pct_of_start": 0.4,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2023": 90.5,
+     "2024": 46.3,
+     "2025": -11,
+     "2026": -44
+    }
+   }
+  },
+  "info_full_2018_2026": {
+   "R8_rotation": {
+    "from": "2018-01-01",
+    "to": "2026-11-30",
+    "days": 3256,
+    "total_pct": 2306.4,
+    "cagr_pct": 42.88,
+    "maxdd_pct": -46.1,
+    "ratio": 0.93,
+    "changes": 677,
+    "changes_per_year": 75.9,
+    "btc_eth_switches": 73,
+    "turnover_per_year": 38.5,
+    "cost_paid_pct_of_start": 756.4,
+    "avg_exposure_pct": 42.9,
+    "eth_share_of_days_in_market_pct": 35.7,
+    "per_year_pct": {
+     "2018": 30.2,
+     "2019": 29.2,
+     "2020": 314.5,
+     "2021": 175.9,
+     "2022": -33.5,
+     "2023": 31.7,
+     "2024": 38,
+     "2025": 14.9,
+     "2026": -9.8
+    }
+   },
+   "benchmark_E3_btc_only": {
+    "from": "2018-01-01",
+    "to": "2026-11-30",
+    "days": 3256,
+    "total_pct": 710.4,
+    "cagr_pct": 26.45,
+    "maxdd_pct": -52.23,
+    "ratio": 0.506,
+    "changes": 626,
+    "changes_per_year": 70.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 28.2,
+    "cost_paid_pct_of_start": 196.2,
+    "avg_exposure_pct": 42.9,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2018": -15.4,
+     "2019": 48.3,
+     "2020": 186.9,
+     "2021": 66.1,
+     "2022": -38,
+     "2023": 60.3,
+     "2024": 60.3,
+     "2025": -10.4,
+     "2026": -5.1
+    }
+   },
+   "info_E3_eth_only": {
+    "from": "2018-01-01",
+    "to": "2026-11-30",
+    "days": 3256,
+    "total_pct": 821,
+    "cagr_pct": 28.28,
+    "maxdd_pct": -60.71,
+    "ratio": 0.466,
+    "changes": 626,
+    "changes_per_year": 70.2,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 28.2,
+    "cost_paid_pct_of_start": 204.5,
+    "avg_exposure_pct": 42.9,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2018": -36.3,
+     "2019": -1.8,
+     "2020": 267.9,
+     "2021": 184.5,
+     "2022": -39,
+     "2023": 33.8,
+     "2024": 81,
+     "2025": 6.9,
+     "2026": -11
+    }
+   },
+   "info_hold_btc": {
+    "from": "2018-01-01",
+    "to": "2026-11-30",
+    "days": 3256,
+    "total_pct": 333.3,
+    "cagr_pct": 17.88,
+    "maxdd_pct": -81.18,
+    "ratio": 0.22,
+    "changes": 1,
+    "changes_per_year": 0.1,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.1,
+    "cost_paid_pct_of_start": 0.8,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 0,
+    "per_year_pct": {
+     "2018": -73.1,
+     "2019": 94.4,
+     "2020": 302,
+     "2021": 59.8,
+     "2022": -64.2,
+     "2023": 155.6,
+     "2024": 121.3,
+     "2025": -6.3,
+     "2026": -32.1
+    }
+   },
+   "info_hold_eth": {
+    "from": "2018-01-01",
+    "to": "2026-11-30",
+    "days": 3256,
+    "total_pct": 126.5,
+    "cagr_pct": 9.61,
+    "maxdd_pct": -93.97,
+    "ratio": 0.102,
+    "changes": 1,
+    "changes_per_year": 0.1,
+    "btc_eth_switches": 0,
+    "turnover_per_year": 0.1,
+    "cost_paid_pct_of_start": 0.5,
+    "avg_exposure_pct": 100,
+    "eth_share_of_days_in_market_pct": 100,
+    "per_year_pct": {
+     "2018": -82.1,
+     "2019": -1.7,
+     "2020": 470.2,
+     "2021": 399.2,
+     "2022": -67.5,
+     "2023": 90.8,
+     "2024": 46.3,
+     "2025": -11,
+     "2026": -44
+    }
+   }
+  }
+ }
+}

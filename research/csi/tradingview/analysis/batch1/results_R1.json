@@ -1,0 +1,315 @@
+{
+ "test": "R1",
+ "plan": "PREREGISTRATION_RESEARCH_BATCH1.md",
+ "data": "Binance BTCUSDT perpetual 1h bars + real funding history; E3 rules on 4h bars built from them; cross margin, maintenance margin 0.5%, liquidation checked on 1h lows",
+ "cost_per_change": 0.0015,
+ "e3_bitstamp_reproduction": {
+  "cagr_pct": 57.9,
+  "maxdd_pct": -40.6,
+  "changes_per_year": 77.3,
+  "matches_known": true
+ },
+ "engine_reproduction": {
+  "x1": {
+   "mine": [
+    310.5,
+    22.4,
+    -51.7,
+    false
+   ],
+   "ref": [
+    310.5,
+    22.4,
+    -51.7,
+    false
+   ],
+   "same": true
+  },
+  "x2": {
+   "mine": [
+    496.7,
+    29.1,
+    -80,
+    false
+   ],
+   "ref": [
+    496.7,
+    29.1,
+    -80,
+    false
+   ],
+   "same": true
+  },
+  "x5": {
+   "mine": [
+    -79.9,
+    -20.5,
+    -99.5,
+    false
+   ],
+   "ref": [
+    -79.9,
+    -20.5,
+    -99.5,
+    false
+   ],
+   "same": true
+  },
+  "x10": {
+   "mine": [
+    -100,
+    -100,
+    -100,
+    true
+   ],
+   "ref": [
+    -100,
+    -100,
+    -100,
+    true
+   ],
+   "same": true
+  }
+ },
+ "lookahead_check": {
+  "2021-03-17T05:00:00Z": {
+   "bars_compared": 3333,
+   "differences": 0
+  },
+  "2022-12-31T23:00:00Z": {
+   "bars_compared": 7261,
+   "differences": 0
+  },
+  "2024-08-05T13:00:00Z": {
+   "bars_compared": 10757,
+   "differences": 0
+  }
+ },
+ "development": {
+  "from": "2019-12-01T00:00Z",
+  "to": "2022-12-31T23:00Z",
+  "days": 1127,
+  "first_day": "2019-12-01",
+  "last_day": "2022-12-31",
+  "daily_mean_mu": 0.0008755974,
+  "daily_variance_s2": 0.000467368,
+  "daily_sd": 0.0216187,
+  "days_flat_zero_result": 278,
+  "kelly_mu_over_s2": 1.8735,
+  "half_kelly": 0.9367,
+  "L_star": 0.9367,
+  "L_star_capped_at_2": false,
+  "variance_population_for_info": 0.0004669533,
+  "results": {
+   "x1": {
+    "final_account": 2.0698,
+    "total_pct": 107,
+    "cagr_pct": 26.6,
+    "maxdd_pct": -51.6,
+    "ratio": 0.52,
+    "trades_per_year": 75,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2019": -5.9,
+     "2020": 178.9,
+     "2021": 16.2,
+     "2022": -32.2
+    },
+    "first": "2019-12-01T00:00Z",
+    "last": "2022-12-31T23:00Z",
+    "leverage": 1
+   },
+   "xLstar": {
+    "final_account": 2.0248,
+    "total_pct": 102.5,
+    "cagr_pct": 25.7,
+    "maxdd_pct": -49.1,
+    "ratio": 0.52,
+    "trades_per_year": 75,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2019": -5.5,
+     "2020": 164.4,
+     "2021": 16.4,
+     "2022": -30.4
+    },
+    "first": "2019-12-01T00:00Z",
+    "last": "2022-12-31T23:00Z",
+    "leverage": 0.9367
+   },
+   "x2": {
+    "final_account": 2.1207,
+    "total_pct": 112.1,
+    "cagr_pct": 27.6,
+    "maxdd_pct": -79.9,
+    "ratio": 0.35,
+    "trades_per_year": 75,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2019": -11.6,
+     "2020": 464,
+     "2021": -1.4,
+     "2022": -56.9
+    },
+    "first": "2019-12-01T00:00Z",
+    "last": "2022-12-31T23:00Z",
+    "leverage": 2
+   },
+   "x5": {
+    "final_account": 0.1122,
+    "total_pct": -88.8,
+    "cagr_pct": -50.8,
+    "maxdd_pct": -99.5,
+    "ratio": -0.51,
+    "trades_per_year": 75,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2019": -27.6,
+     "2020": 1499.5,
+     "2021": -86.5,
+     "2022": -92.8
+    },
+    "first": "2019-12-01T00:00Z",
+    "last": "2022-12-31T23:00Z",
+    "leverage": 5
+   },
+   "x10": {
+    "final_account": 0,
+    "total_pct": -100,
+    "cagr_pct": -100,
+    "maxdd_pct": -100,
+    "ratio": -1,
+    "trades_per_year": 85,
+    "liquidated": true,
+    "wiped_at": "2020-06-02T15:00Z",
+    "by_year": {
+     "2019": -50.7,
+     "2020": -100
+    },
+    "first": "2019-12-01T00:00Z",
+    "last": "2020-06-02T15:00Z",
+    "leverage": 10
+   }
+  },
+  "contract_price_change_pct": 119.3
+ },
+ "holdout": {
+  "from": "2023-01-01T00:00Z",
+  "to": "2026-11-30T23:00Z",
+  "results": {
+   "x1": {
+    "final_account": 1.9598,
+    "total_pct": 96,
+    "cagr_pct": 18.8,
+    "maxdd_pct": -31.3,
+    "ratio": 0.6,
+    "trades_per_year": 82,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2023": 57.1,
+     "2024": 51,
+     "2025": -5.3,
+     "2026": -12.7
+    },
+    "first": "2023-01-01T00:00Z",
+    "last": "2026-11-30T23:00Z",
+    "leverage": 1
+   },
+   "xLstar": {
+    "final_account": 1.8987,
+    "total_pct": 89.9,
+    "cagr_pct": 17.8,
+    "maxdd_pct": -29.6,
+    "ratio": 0.6,
+    "trades_per_year": 82,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2023": 53.2,
+     "2024": 47.9,
+     "2025": -4.9,
+     "2026": -11.9
+    },
+    "first": "2023-01-01T00:00Z",
+    "last": "2026-11-30T23:00Z",
+    "leverage": 0.9367
+   },
+   "x2": {
+    "final_account": 2.7464,
+    "total_pct": 174.6,
+    "cagr_pct": 29.4,
+    "maxdd_pct": -53.5,
+    "ratio": 0.55,
+    "trades_per_year": 82,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2023": 122.2,
+     "2024": 93.2,
+     "2025": -12.3,
+     "2026": -27.1
+    },
+    "first": "2023-01-01T00:00Z",
+    "last": "2026-11-30T23:00Z",
+    "leverage": 2
+   },
+   "x5": {
+    "final_account": 1.679,
+    "total_pct": 67.9,
+    "cagr_pct": 14.2,
+    "maxdd_pct": -90.1,
+    "ratio": 0.16,
+    "trades_per_year": 82,
+    "liquidated": false,
+    "wiped_at": null,
+    "by_year": {
+     "2023": 306.6,
+     "2024": 102.6,
+     "2025": -38.5,
+     "2026": -66.8
+    },
+    "first": "2023-01-01T00:00Z",
+    "last": "2026-11-30T23:00Z",
+    "leverage": 5
+   },
+   "x10": {
+    "final_account": 0,
+    "total_pct": -100,
+    "cagr_pct": -100,
+    "maxdd_pct": -100,
+    "ratio": -1,
+    "trades_per_year": 79,
+    "liquidated": true,
+    "wiped_at": "2024-12-05T22:00Z",
+    "by_year": {
+     "2023": 284.6,
+     "2024": -100
+    },
+    "first": "2023-01-01T00:00Z",
+    "last": "2024-12-05T22:00Z",
+    "leverage": 10
+   }
+  },
+  "contract_price_change_pct": 260.3
+ },
+ "verdict": {
+  "final_Lstar": 1.8987,
+  "final_x5": 1.679,
+  "final_x10": 0,
+  "Lstar_beats_x5": true,
+  "Lstar_beats_x10": true,
+  "Lstar_not_liquidated": true,
+  "passed": true
+ },
+ "choices": [
+  "Daily result = change of the account from the close of the last 1h bar of one UTC day to the close of the last 1h bar of the next (first day measured from the starting account 1); every calendar day counts, including days out of the market (result 0).",
+  "Variance with n-1 (sample); the population value is shown for information only. Simple (not log) daily returns.",
+  "Holdout runs from an account of 1 on 2023-01-01 00:00 UTC, entering whatever E3 holds at that moment (with cost); development runs the same way from 2019-12-01 00:00 UTC. The holdout end 30.11.2026 is taken inclusive (last 1h bar 2026-11-30 23:00).",
+  "Engine is the cross-margin branch of analysis/leverage_backtest.js unchanged: position is resized only when E3 changes (leverage drifts between changes), fee 0.15% of traded notional, real funding at each 8h settlement on the held notional, liquidation when the account at the 1h low falls to 0.5% of the notional."
+ ]
+}
