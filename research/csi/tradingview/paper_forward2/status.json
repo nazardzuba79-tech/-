@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-02T08:58:54Z",
+ "updated_utc": "2026-12-02T10:09:13Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-02T07:00Z",
+ "last_closed_hour": "2026-12-02T09:00Z",
  "days_since_start": 0,
  "started": false,
  "F1": {
@@ -12,7 +12,7 @@
   "positions_closed": 0,
   "signals_after_start": 0,
   "mean_net_pct": null,
-  "btc_price": 60156.8,
+  "btc_price": 59686.5,
   "last_settlement": {
    "t": "2026-12-02T08:00Z",
    "rate": 0.00002246,
@@ -37,6 +37,46 @@
   "share_positive_pct": null,
   "open": [],
   "waiting_for_entry": [],
+  "excluded": [
+   {
+    "symbol": "MEDIATEKUSDT",
+    "onboard": "2026-12-03T02:35Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "FOXCONNUSDT",
+    "onboard": "2026-12-03T02:40Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "ASEUSDT",
+    "onboard": "2026-12-03T02:45Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   }
+  ],
+  "missing_data": [],
+  "from_saved_copy": [],
+  "late_rename_entries": [],
+  "first_bar_after_launch_day": [],
+  "last_events": [],
+  "closed": [],
+  "skipped": [],
+  "verdict": "too early"
+ },
+ "F3": {
+  "equity_usd": 10000,
+  "result_pct": 0,
+  "maxdd_pct": 0,
+  "events_closed": 0,
+  "liquidations": 0,
+  "skipped_10_open": 0,
+  "skipped_no_price": 0,
+  "mean_event_pct": null,
+  "median_event_pct": null,
+  "share_positive_pct": null,
+  "open": [],
+  "waiting_for_entry": [],
+  "premarket_events": [],
   "excluded": [],
   "missing_data": [],
   "from_saved_copy": [],

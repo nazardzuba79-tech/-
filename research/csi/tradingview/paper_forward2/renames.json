@@ -1,6 +1,7 @@
 {
-  "note": "Ticker changes of existing tokens that Binance announced (they cannot be seen in exchangeInfo). 'live' entries exclude a new contract of record F2 only if added_utc is before that event's entry time. 'history_reference' is used only by the --history reference run; it was compiled from memory of Binance announcements on 2026-12-02 and is not complete.",
+  "note": "Ticker changes of existing tokens that Binance announced (they cannot be seen in exchangeInfo). 'live' entries exclude a new contract of record F2 only if added_utc is before that event's entry time. 'bybit_live' is the same for record F3 (Bybit), and an entry there counts only if the old ticker was a Bybit contract launched earlier. 'history_reference' is used only by the --history reference runs (F2 and F3); it was compiled from memory of Binance announcements on 2026-12-02 and is not complete.",
   "live": [],
+  "bybit_live": [],
   "history_reference": [
     { "symbol": "RENDERUSDT", "from": "RNDRUSDT", "note": "RNDR -> RENDER ticker change, 2024" },
     { "symbol": "POLUSDT", "from": "MATICUSDT", "note": "MATIC -> POL migration, 2024" },

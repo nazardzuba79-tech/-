@@ -42,7 +42,8 @@
       "DOLA",
       "MIM",
       "SDAI",
-      "SUSDS"
+      "SUSDS",
+      "USAT"
     ],
     "wrapped_native_symbols": [
       "ETH",
@@ -429,7 +430,8 @@
       },
       "own_token_symbols": [
         "USDT",
-        "XAUT"
+        "XAUT",
+        "USAT"
       ]
     },
     {
@@ -601,6 +603,158 @@
         "nonce": 97,
         "has_code": false,
         "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "okx-main",
+      "entity": "OKX",
+      "label": "OKX",
+      "chain": "ethereum",
+      "address": "0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x6cc5f688a315f3dc28a7781717a9a798a59fda7b",
+      "source_note": "Etherscan public name tag 'OKX' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Large exchange wallet, a few ERC-20 transfers in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 3767561,
+        "has_code": false,
+        "erc20_transfers_7d": 13
+      }
+    },
+    {
+      "id": "okx-7",
+      "entity": "OKX",
+      "label": "OKX 7",
+      "chain": "ethereum",
+      "address": "0x5041ed759dd4afc3a72b8192c143f72f4724081a",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x5041ed759dd4afc3a72b8192c143f72f4724081a",
+      "source_note": "Etherscan public name tag 'OKX 7' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Mostly quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 2256887,
+        "has_code": false,
+        "erc20_transfers_7d": 2
+      }
+    },
+    {
+      "id": "okx-154",
+      "entity": "OKX",
+      "label": "OKX 154",
+      "chain": "ethereum",
+      "address": "0x4a4aaa0155237881fbd5c34bfae16e985a7b068d",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x4a4aaa0155237881fbd5c34bfae16e985a7b068d",
+      "source_note": "Etherscan public name tag 'OKX 154' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Busy exchange wallet.",
+      "activity_check": {
+        "nonce": 192273,
+        "has_code": false,
+        "erc20_transfers_7d": 8509
+      }
+    },
+    {
+      "id": "okx-193",
+      "entity": "OKX",
+      "label": "OKX 193",
+      "chain": "ethereum",
+      "address": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "source_note": "Etherscan public name tag 'OKX 193' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Very busy exchange hot wallet.",
+      "activity_check": {
+        "nonce": 1319542,
+        "has_code": false,
+        "erc20_transfers_7d": 31024
+      }
+    },
+    {
+      "id": "bybit-cold-1",
+      "entity": "Bybit",
+      "label": "Bybit: Cold Wallet 1",
+      "chain": "ethereum",
+      "address": "0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+      "source_note": "Etherscan public name tag 'Bybit: Cold Wallet 1' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Cold wallet (smart contract); quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "bybit-hot-4",
+      "entity": "Bybit",
+      "label": "Bybit: Hot Wallet 4",
+      "chain": "ethereum",
+      "address": "0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
+      "source_note": "Etherscan public name tag 'Bybit: Hot Wallet 4' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Mostly quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 2250,
+        "has_code": false,
+        "erc20_transfers_7d": 1
+      }
+    },
+    {
+      "id": "bybit-hot-6",
+      "entity": "Bybit",
+      "label": "Bybit: Hot Wallet 6",
+      "chain": "ethereum",
+      "address": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xbaed383ede0e5d9d72430661f3285daa77e9439f",
+      "source_note": "Etherscan public name tag 'Bybit: Hot Wallet 6' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "No ERC-20 transfers in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 72551,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "bybit-2",
+      "entity": "Bybit",
+      "label": "Bybit 2",
+      "chain": "ethereum",
+      "address": "0x88a1493366d48225fc3cefbdae9ebb23e323ade3",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x88a1493366d48225fc3cefbdae9ebb23e323ade3",
+      "source_note": "Etherscan public name tag 'Bybit 2' (page title and 'Public Name Tag' field, opened 2026-12-02)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Mostly quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 325,
+        "has_code": false,
+        "erc20_transfers_7d": 3
       }
     },
     {

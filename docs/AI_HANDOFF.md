@@ -3867,3 +3867,11 @@ withdrawal was placed.
 - Windows tasks: "CSI Paper Forward2 Update" 10:50 and "CSI Whale Watch" 10:55 (cloned from the leverage task). The whale runner was tested once (exit 0, saved to git).
 - Bot (`bot/csi_bot.js`) STATUS_UA.md and `today/today.js` show a whale summary (information only; no trading change) and the F1/F2 rows. Manual v2.1 section 7в, README rows.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: F3 on Bybit and multi-exchange whale report (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: not only Binance — many trade on Bybit and Coinbase. Plan addendum in `PREREGISTRATION_FORWARD_2.md` (commit 1a2f901, before the 2026-12-03 start): F3 = the F2 rule unchanged on new Bybit USDT linear perpetuals (launchTime), own account. Coinbase has no retail perps for new coins, so it enters only the whale report.
+- `paper_forward2/` v2 (frozen_rule version 2): F3 via Bybit v5 public API, own registry sections in seen_contracts.json; F1/F2 unchanged (selfcheck matches R6; pretend start 2026-09-01 gives F1 10320.89, F2 9984.75 as before). Reviewer recomputed four Bybit events from raw data with matching results. Reference `--history f3` 2024–2026 (not evidence): 519 events, 65.5% positive, mean +1.81%, 39 liquidations, +17.6%.
+- `whales/`: listings and prices from Binance, Bybit, OKX and Coinbase with a 10% price check against the contract's CoinGecko price (one same-ticker mismatch, EDGE on Coinbase, correctly rejected); 43 wallets (OKX and Bybit wallets added with Etherscan tags); new `exchange_listed_bought` field, old `binance_listed_bought` kept. Bot status and the daily page now read the new field and show F3.
+- Preserved from other agents: everything.

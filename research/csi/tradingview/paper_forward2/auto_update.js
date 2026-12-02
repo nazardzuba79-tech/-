@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Unattended daily run for Windows Task Scheduler (no window, no pause).
-// 1. Runs paper_forward2.js, which recomputes the paper records F1 and F2 from public Binance data
+// 1. Runs paper_forward2.js, which recomputes the paper records F1, F2 (public Binance data) and F3 (public Bybit data)
 //    and appends newly seen contracts to the registry seen_contracts.json.
 // 2. If that succeeded and something changed, saves STATUS_UA.md, status.json and seen_contracts.json to git in one commit and pushes.
 //    Never forces, never rewrites history. The frozen rule file, the plan, the rename list and the program are never touched.
@@ -42,7 +42,7 @@ function saveToGit() {
   let hour = 'unknown'; try { hour = JSON.parse(fs.readFileSync(path.join(DIR, 'status.json'), 'utf8')).last_closed_hour; } catch (e) { /* keep unknown */ }
   const present = SAVED.filter((f) => fs.existsSync(path.join(DIR, f)));
   const add = git(['add', '--', ...present]); if (add.code !== 0) return 'Не вдалося підготувати файли: ' + add.out;
-  const commit = git(['commit', '-m', `Paper forward 2 (F1, F2): automatic status update (last closed hour ${hour})`, '--', ...present]); if (commit.code !== 0) return 'Не вдалося зберегти зміни: ' + commit.out;
+  const commit = git(['commit', '-m', `Paper forward 2 (F1, F2, F3): automatic status update (last closed hour ${hour})`, '--', ...present]); if (commit.code !== 0) return 'Не вдалося зберегти зміни: ' + commit.out;
   const pull = git(['pull', '--rebase', '--autostash', 'origin', BRANCH], 120000); if (pull.code !== 0) { git(['rebase', '--abort']); return 'Не вдалося отримати чужі зміни з GitHub (збережено лише на комп\'ютері): ' + pull.out; }
   const push = git(['push', 'origin', BRANCH], 120000); if (push.code !== 0) return 'Не вдалося надіслати на GitHub (збережено лише на комп\'ютері): ' + push.out;
   return null;
@@ -51,7 +51,7 @@ function saveToGit() {
 log(`\n=== ${stamp()} початок ===`);
 const run = exec(process.execPath, [path.join(DIR, 'paper_forward2.js')], 10 * 60 * 1000);
 if (run.code !== 0) { log(`Оновлення не вдалося (код ${run.code}): ${run.out.slice(-1500)}`); log(`=== ${stamp()} кінець, код 1 ===`); process.exit(1); }
-let summary = ''; try { const s = JSON.parse(fs.readFileSync(path.join(DIR, 'status.json'), 'utf8')); summary = 'остання закрита година ' + s.last_closed_hour + ', днів від старту ' + s.days_since_start + ', F1 ' + s.F1.result_pct + '% (' + s.F1.positions_closed + ' позицій), F2 ' + s.F2.result_pct + '% (' + s.F2.events_closed + ' подій)'; } catch (e) { summary = 'стан прочитати не вдалося'; }
+let summary = ''; try { const s = JSON.parse(fs.readFileSync(path.join(DIR, 'status.json'), 'utf8')); summary = 'остання закрита година ' + s.last_closed_hour + ', днів від старту ' + s.days_since_start + ', F1 ' + s.F1.result_pct + '% (' + s.F1.positions_closed + ' позицій), F2 ' + s.F2.result_pct + '% (' + s.F2.events_closed + ' подій)' + (s.F3 ? ', F3 ' + s.F3.result_pct + '% (' + s.F3.events_closed + ' подій)' : ''); } catch (e) { summary = 'стан прочитати не вдалося'; }
 log(`Оновлено: ${summary}.`);
 const problem = saveToGit();
 if (problem) { log(problem); log(`=== ${stamp()} кінець, код 2 ===`); process.exit(2); }

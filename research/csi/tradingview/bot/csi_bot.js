@@ -109,9 +109,9 @@ function whaleInfo() {
   let s; try { s = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'whales', 'watch_state.json'), 'utf8')); } catch (e) { return ['## Великі гаманці (лише інформація)', '', '- Звіту ще немає.', '']; }
   const usd = (x) => (Math.abs(x) >= 1e6 ? (x / 1e6).toFixed(2) + ' млн $' : Math.round(x / 1e3) + ' тис. $');
   const L = ['## Великі гаманці (лише інформація, не сигнал)', '', `- Звіт від ${String(s.generated_at || '').replace('T', ' ').slice(0, 16)} UTC за останні ${s.window_hours} год. Бот на нього не торгує.`];
-  const acc = s.accumulation || [], bl = s.binance_listed_bought || [];
+  const acc = s.accumulation || [], bl = s.exchange_listed_bought || s.binance_listed_bought || [];
   L.push(acc.length ? `- Набирають кілька організацій: ${acc.slice(0, 5).map((t) => `${t.symbol} (${usd(t.total_net_usd || 0)})`).join(', ')}.` : '- Токенів, які набирають кілька організацій одночасно, немає.');
-  L.push(bl.length ? `- Отримали і торгуються на Binance: ${bl.slice(0, 5).map((t) => t.symbol).join(', ')}.` : '- Нових покупок фондами монет з Binance за добу немає.');
+  L.push(bl.length ? `- Отримали і торгуються на біржах: ${bl.slice(0, 5).map((t) => `${t.symbol} (${(t.exchanges || ['Binance']).join(', ')})`).join('; ')}.` : '- Покупок фондами монет, що торгуються на Binance, Bybit, OKX чи Coinbase, за добу немає.');
   L.push('- Докладно: ../whales/WATCH_UA.md.', '');
   return L;
 }

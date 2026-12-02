@@ -1,11 +1,12 @@
 {
-  "name": "Forward 2: paper records F1 (sharply negative funding, BTC long) and F2 (capped-loss short of new Binance perpetuals)",
-  "version": 1,
-  "plan": "../PREREGISTRATION_FORWARD_2.md (written 2026-12-02, before the start); F1 = R6 of PREREGISTRATION_RESEARCH_BATCH1.md unchanged (history: analysis/batch1/results_R6.json); F2 = capped-loss variant of R3 (history: analysis/batch1/results_R3.json)",
+  "name": "Forward 2: paper records F1 (sharply negative funding, BTC long), F2 (capped-loss short of new Binance perpetuals) and F3 (the same short on new Bybit perpetuals)",
+  "version": 2,
+  "version_note": "version 2 (2026-12-02, before the start): record F3 added, see the plan addendum; F1, F2, the start and the evaluation are unchanged",
+  "plan": "../PREREGISTRATION_FORWARD_2.md (written 2026-12-02, before the start; F3 in its addendum of the same day, also before the start); F1 = R6 of PREREGISTRATION_RESEARCH_BATCH1.md unchanged (history: analysis/batch1/results_R6.json); F2 = capped-loss variant of R3 (history: analysis/batch1/results_R3.json); F3 = F2 on Bybit",
   "status_of_the_ideas": "neither rule is a proven edge: R6 passed its check only formally (t = 1.17, negative in 2025-2026); the capped-loss R3 variant was not in the check plan, so history cannot count as evidence for it; only days after the start count",
   "start_utc": "2026-12-03T00:00:00Z",
   "start_equity_usd": 10000,
-  "data": "Binance public USDT-M futures API without keys (fapi.binance.com): exchangeInfo, klines (1h and 1d), fundingRate; everything is recomputed from the start on every run",
+  "data": "Binance public USDT-M futures API without keys (fapi.binance.com): exchangeInfo, klines (1h and 1d), fundingRate; for F3 the Bybit public v5 market API without keys (api.bybit.com): instruments-info, kline, funding/history; everything is recomputed from the start on every run",
   "F1": {
     "title": "Sharply negative funding: long BTCUSDT perpetual (R6 without changes)",
     "symbol": "BTCUSDT",
@@ -52,6 +53,37 @@
       "verdicts": ["confirmed on new days", "not confirmed", "too early"]
     },
     "reference_only": "the program can also apply the same rule to perpetuals launched 2024-01-01 .. 2026-11-30 (node paper_forward2.js --history); these numbers are for reference only and are NOT evidence"
+  },
+  "F3": {
+    "title": "Short new Bybit USDT linear perpetuals with capped loss (the F2 rule without changes, on Bybit)",
+    "note": "added 2026-12-02 before the start, see the plan addendum ('Доповнення до старту ... F3' in ../PREREGISTRATION_FORWARD_2.md); the owner: many people avoid Binance and trade on other exchanges",
+    "rule": "everything as in F2 (entry, size, max_concurrent, liquidation, exit, costs, event_result, evaluation); only the exchange, its data and the reading of its contract list differ. Own account of start_equity_usd, independent of F2: a coin launched on both Binance and Bybit is an event in both records",
+    "event": "a new Bybit linear perpetual contract in USDT whose launchTime (from instruments-info) is after start_utc",
+    "universe_reading": "instruments-info?category=linear with status Trading, PreLaunch and Closed (paginated by cursor); contractType == LinearPerpetual and quoteCoin == USDT; symbolType '' or 'innovation' is a token; Bybit marks stocks, ETFs, commodities and FX as symbolType stock / ETF / commodity / forex, they are not token listings and are excluded (any other non-token symbolType too, the same way F2 excludes TRADIFI_PERPETUAL and INDEX); status PreLaunch on Bybit is a pre-market perpetual (isPreListing) that already trades with prices and funding, so it counts from its launchTime, as PREMARKET counts in F2; if Bybit later changes the launchTime, the registry keeps the old value under launch_changes and the latest value is used, as F2 does with onboardDate",
+    "exclusions": {
+      "stablecoins": "the F2 stablecoin list, applied to baseCoin without a multiplier",
+      "multiplier": "Bybit multipliers are stripped before comparing bases: prefixes 10000000/1000000/100000/10000/1000/1M and the suffix 1000 (e.g. SHIB1000)",
+      "leveraged_tokens": "as in F2, against older Bybit token perpetuals",
+      "not_usdt_linear_perpetual": "LinearFutures (dated), USDC contracts, non-token symbolType",
+      "renames": "(a) automatic: the base without multiplier equals the base of an older Bybit USDT token perpetual (any status, including Closed, and every one in the registry); (b) ticker changes listed by hand in renames.json under 'bybit_live' (same reading of added_utc as F2); a hand-listed rename counts only if the old ticker was a Bybit contract launched before the new one"
+    },
+    "entry": "as in F2 with launchTime in place of onboardDate: entry_time = ceil((launchTime + 24h) / 1 day) * 1 day; entry price = close of the Bybit 1d bar (interval D) that closes at entry_time, else the close of the 1h bar (interval 60) that closes then, else the event is skipped as 'no price'",
+    "fee_per_side": 0.0015,
+    "margin_fraction": 0.02,
+    "leverage": 1,
+    "max_concurrent": 10,
+    "liquidation_multiple": 1.995,
+    "hold_days": 7,
+    "funding": "real Bybit funding history (funding/history, any funding interval), every settlement in (entry, exit], priced at the open of the settlement-hour 1h bar, added to the isolated margin (a short receives a positive rate and pays a negative one)",
+    "registry": "seen_contracts.json, own sections: bybit_contracts (every Bybit linear contract with launchTime after start_utc and the time it was first seen), bybit_perpetuals_seen (every USDT linear perpetual seen, for the relaunch exclusion), bybit_event_data (a copy of each F3 event's Bybit data, used only if Bybit stops serving the symbol)",
+    "evaluation": {
+      "min_days": 365,
+      "min_events": 40,
+      "confirmed": "after at least min_days AND at least min_events closed events: mean event result after costs > 0 AND the account above the start equity",
+      "too_early": "before min_days, or fewer than min_events closed events",
+      "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+    },
+    "reference_only": "node paper_forward2.js --history f3 applies the rule to Bybit perpetuals launched 2024-01-01 .. 2026-11-30 (Bybit's list gives launchTime also for closed contracts); REFERENCE ONLY, NOT evidence; written to history_reference_f3.json"
   },
   "limits": "paper only; no slippage, no exchange outages, no order book; liquidation price is the fixed level of the plan, not the exchange formula; prices and funding are recomputed from public data on every run, so a correction of exchange data changes the record"
 }
