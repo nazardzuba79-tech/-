@@ -3875,3 +3875,13 @@ withdrawal was placed.
 - `paper_forward2/` v2 (frozen_rule version 2): F3 via Bybit v5 public API, own registry sections in seen_contracts.json; F1/F2 unchanged (selfcheck matches R6; pretend start 2026-09-01 gives F1 10320.89, F2 9984.75 as before). Reviewer recomputed four Bybit events from raw data with matching results. Reference `--history f3` 2024–2026 (not evidence): 519 events, 65.5% positive, mean +1.81%, 39 liquidations, +17.6%.
 - `whales/`: listings and prices from Binance, Bybit, OKX and Coinbase with a 10% price check against the contract's CoinGecko price (one same-ticker mismatch, EDGE on Coinbase, correctly rejected); 43 wallets (OKX and Bybit wallets added with Etherscan tags); new `exchange_listed_bought` field, old `binance_listed_bought` kept. Bot status and the daily page now read the new field and show F3.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: whale-flow patterns and all-combinations scan (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Plan `PREREGISTRATION_COMBINATIONS.md` (commit 3272c7e) before calculation. Builders wrote `analysis/combo/` (a_backfill_logs.js, a_prices.js, a_events.js, combo_scan.js, fetch_metrics.js); independent verifiers recomputed with their own code (verify_A_*.js, verify_B_recompute.js, verify_B_lookahead.js) and matched. Raw downloads (ERC-20 logs, prices, ETH/SOL OI metrics, ~200 MB) stay in git-ignored `exports/big/combo/`.
+- Part A: 224,709 ERC-20 logs of 21 non-exchange wallets, Ethereum+Arbitrum 2025-06..2026-11. Only Galaxy Digital and Jump Trading ever crossed 250k USD/day; A1 holdout n=20, 7d excess net -5.43%; A3 n=19, +2.28% t=1.0; A2/A4 0 events. All fail.
+- Part B: 5400 rules per coin (C1-C20 singles/pairs/triples, long/short, hold 6/30 4h bars), 0.30% + funding. BTC 1308 eligible, 73 uncorrected (chance ~65), 0 after BH; 0 of 73 pass holdout; ETH/SOL 0. E3 Bitstamp reproduced (57.9%/yr).
+- Minor deviations (no effect on verdict): ETH/SOL OI archive starts 2021-12; LsETH not excluded (2 selection events); MKR lost to delisting; script's chance estimate 33 should be ~65.
+- Report `RESULTS_COMBINATIONS_UA.md`, attempts 89-93, RUN_STATE.combinations, README row.
+- Not done: nothing passed, so no forward record. Preserved from other agents: everything.

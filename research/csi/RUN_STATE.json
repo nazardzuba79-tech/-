@@ -433,6 +433,21 @@
         "R8"
       ],
       "orderflow_patterns": "96 rules on 5m/15m all fail after costs (attempts 79-80)"
+    },
+    "combinations": {
+      "updated_utc": "2026-12-02T11:12:10.683Z",
+      "plan": "research/csi/tradingview/PREREGISTRATION_COMBINATIONS.md",
+      "report": "research/csi/tradingview/RESULTS_COMBINATIONS_UA.md",
+      "attempts": "89-93",
+      "passed": [],
+      "failed": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B 5400-rule scan"
+      ],
+      "note": "Whale part effectively tests only Galaxy Digital and Jump Trading; ETH/SOL OI archive starts 2021-12"
     }
   }
 }
