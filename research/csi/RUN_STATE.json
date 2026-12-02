@@ -466,6 +466,20 @@
       "not_a_rule": 125
     },
     "new_backtests": 0,
-    "next": "top-15 bar-testable patterns in ATAS_KB_UA.md section 7; needs preregistration before any calculation"
+    "next": "done: top-15 tested (atas_top15), all failed"
+  },
+  "atas_top15": {
+    "date": "2026-12-02",
+    "plan": "PREREGISTRATION_ATAS_TOP15.md",
+    "plan_commit": "e0a9aee",
+    "report": "RESULTS_ATAS_TOP15_UA.md",
+    "variants": 55,
+    "trades": 96526,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.108,
+    "attempt": 94,
+    "verdict": "FAIL"
   }
 }

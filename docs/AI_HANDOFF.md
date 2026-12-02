@@ -3906,3 +3906,10 @@ withdrawal was placed.
 - Status of items: 227 already tested here with no after-cost edge, 3 in CSI, 61 testable on bars+delta+OI, 54 need tick footprint (Binance aggTrades), 313 untestable (vague rule 134, order-book history 40, other data 39, indicator without rule 88, other 12), 125 not rules. ATAS publishes almost no measurable profitability; its own examples show no edge.
 - Not read: 3 ATAS e-books (file downloads), 2 marketplace 404s. No new backtests were run; "tested" refers to earlier result files. I corrected one leverage sentence in the summary to match RESULTS_LEVERAGE_UA.md.
 - Next (not started): preregister and test the top-15 bar-testable patterns (section 7). Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: test of the top-15 ATAS patterns (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Plan `PREREGISTRATION_ATAS_TOP15.md` written and critic-reviewed before calculation, committed e0a9aee. 55 variants (15 patterns x direction x timeframe; ATAS-named timeframe where given, else 1h+4h), BTCUSDT perp 2020-03..2026-11 from 5m vision bars, 70/30 split, 0.15% per action + funding, BH q=0.05 over 55, holdout t>=2, ETH/SOL confirmation. Exact formulas from ATAS public indicator code (AtasPlatform/Indicators) where available.
+- Two blind builders (`analysis/atas15/atas15_A.js`, `atas15_B.js`) produced identical trade lists (96,526 trades; `trades_*.csv.gz`); auditor ran truncation and perturbation look-ahead tests: clean. Result: 0 of 55 pass, 0 BH-significant (min p 0.108), 0 lenient passes; mean net -0.33%/trade vs -0.31% for random entries. Report `RESULTS_ATAS_TOP15_UA.md`, attempt 94, RUN_STATE.atas_top15, README row.
+- Known plan-level caveats noted in the report (P03 optimistic bias on 121 of 3,140 trades makes P03 slightly worse when corrected; P03 target ambiguity). Not done: tick/footprint-only patterns (54) need aggTrades reconstruction. Preserved from other agents: everything.
