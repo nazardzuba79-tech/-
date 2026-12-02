@@ -50,6 +50,7 @@ function run(rows, fundingAt, opts, from, to) {
     for (let i = 0; i < 3; i++) { const x = pos[i]; if (x && x.margin + x.q * (l - x.entry) <= MM * x.q * l) { events.push({ t: iso(ms), step: i, what: 'liquidation', price: l, result_of_account: +(-x.margin0 / x.eqAtEntry).toFixed(5) }); pos[i] = null; blocked[i] = true; liquidations++; } }
     const eqLow = equityIso(l); if (eqLow / peak - 1 < mdd) mdd = eqLow / peak - 1;
     eq = equityIso(c); if (eq > peak) peak = eq;
+    if (opts.onBar) opts.onBar(ms, eq);
   }
   const yrs = first === null ? 0 : (last - first) / (365.25 * DAY); const cagr = yrs > 0 && eq > 0 ? Math.pow(eq, 1 / yrs) - 1 : 0;
   const B4 = B.length ? B[B.length - 1] : null;
@@ -58,6 +59,9 @@ function run(rows, fundingAt, opts, from, to) {
     rules_now: B4 ? R.map((p) => p[p.length - 1]) : null, events };
 }
 const VARIANTS = { X1: { L: 1, f: 1 / 3 }, X5_M10: { L: 5, f: 0.10 }, X10_M5: { L: 10, f: 0.05 } };
+
+// other programs may use the engine without starting an update
+if (require.main !== module) { module.exports = { run, agg4, rulesOf, VARIANTS, STEP_NAMES }; return; }
 
 // ---- self-check against the history result
 if (process.argv[2] === '--selfcheck') {

@@ -3823,3 +3823,12 @@ withdrawal was placed.
 - Done: `research/csi/tradingview/paper_leverage/` (frozen_rule.json, paper_leverage.js, auto_update.js, update.cmd, STATUS_UA.md, status.json). Accounts X1 (no leverage), X5_M10, X10_M5; Binance BTCUSDT perpetual 1h bars and real funding; start 2026-12-02 00:00 UTC; steps already in the market at the start are not opened, each waits for a fresh entry. `--selfcheck exports/big` reproduces the history result exactly (26.1% / −70.4% / 4 and 21.9% / −63.3% / 24). Windows task "CSI Paper Leverage Update" daily at 10:40, tested once by hand (exit 0, saved to git). `today/today.js` now shows the three leverage accounts.
 - Not done (stopped by the usage limit): the same leverage test on ETH and SOL; a futures mode with leverage in the bot (testnet first, keys entered by the owner); manual and README sections about the paper leverage record; RUN_STATE entry; a new backup tag and refresh of the laptop zip and bundle; BUY/TAKE labels in the TradingView "CSI Сигнал".
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: leverage results for smaller margins per step (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner called the indicator terrible after reading "+26% a year, −70% drawdown, 43% winning trades" and asked how to trade it. Added a descriptive table for smaller margins per step with the same engine: `analysis/leverage_sizes.js`, `analysis/results_leverage_sizes.json`, section "Доповнення 02.12.2026" in `RESULTS_LEVERAGE_UA.md`. x5: margin 1% → 4.8%/yr and −12.1%; 2% → 9.0% and −22.0%; 3% → 12.6% and −30.5%; 5% → 18.3% and −44.8%; 10% → 26.1% and −70.4%. Trade profile at x5: 301 closed steps, 37% winners, average win about 3.2 times the average loss, longest losing streak 15, longest time below the peak 1,080 days.
+- `paper_leverage/paper_leverage.js` got an export guard and an optional `onBar` hook so the analysis can reuse the engine; `--selfcheck` still reproduces the history numbers exactly. The frozen rule is unchanged.
+- ATAS was not running in this session (its local server refused the connection); nothing in ATAS or TradingView was touched.
+- Still not done from the earlier list: ETH and SOL with leverage, a futures mode in the bot, manual and README sections about the leverage paper record, a fresh backup tag and laptop copy.
+- Preserved from other agents: everything.
