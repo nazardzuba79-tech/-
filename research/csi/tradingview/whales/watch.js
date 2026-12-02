@@ -427,7 +427,8 @@ function loadWallets(log) {
 }
 
 // ---------- main collection per chain ----------
-async function collectChain(chainKey, wallets, hours, log) {
+// opts.native === false skips the per-wallet native balance change (alerts.js reads balances itself); default unchanged.
+async function collectChain(chainKey, wallets, hours, log, opts = {}) {
   const chain = CHAINS[chainKey];
   const res = { chain: chainKey, ok: false, endpoints_used: [], logs: [], error: null, nonstandard_logs: 0 };
   const used = new Set(); const t0 = Date.now();
@@ -447,11 +448,11 @@ async function collectChain(chainKey, wallets, hours, log) {
       const key = l.transactionHash + ':' + l.logIndex; if (seen.has(key)) continue; seen.add(key);
       if (!l.topics || l.topics.length !== 3 || !l.data || l.data.length !== 66) { res.nonstandard_logs++; continue; } // ERC-721 etc.
       res.logs.push({ token: l.address.toLowerCase(), from: '0x' + l.topics[1].slice(26).toLowerCase(), to: '0x' + l.topics[2].slice(26).toLowerCase(),
-        raw: BigInt(l.data), tx: l.transactionHash, block: parseInt(l.blockNumber, 16) });
+        raw: BigInt(l.data), tx: l.transactionHash, block: parseInt(l.blockNumber, 16), li: parseInt(l.logIndex, 16) });
     }
     // native balance change over the window (needs historical state; may be unavailable)
     res.native = {};
-    for (const w of wallets) {
+    if (opts.native !== false) for (const w of wallets) {
       try {
         const [a, b] = await Promise.all([rpc(chain, 'eth_getBalance', [w.address, hex(fromBlock - 1)]), rpc(chain, 'eth_getBalance', [w.address, hex(toBlock)])]);
         res.native[w.address] = { start: BigInt(a), end: BigInt(b) };
@@ -821,6 +822,14 @@ async function selftest() {
 }
 
 // ---------- entry ----------
+// Reusable from other programs (alerts.js): require('./watch.js') gives the functions below and runs nothing.
+if (require.main !== module) {
+  module.exports = { CHAINS, CORE_TOKENS, BINANCE_ALIAS, TRANSFER_TOPIC, CATEGORIES, EXCHANGES, EX_NAME, EX_QUOTES, F, rpcStats,
+    sleep, hex, pad32, isAddr, nowIso, readJson, writeJson, formatUnits, cleanSymbol, parseArgs, round, usd, CAT_UA, CHAIN_UA, kyiv,
+    rpc, rpcOnce, getLogs, blockTs, blockAtTime, decodeString, tokenMeta, httpJson, loadCoinGeckoMap, coinGeckoPrices, binanceTickers,
+    loadExchangeBooks, exchangeMatch, bookUsd, loadWallets, collectChain, run, renderMd, selftest };
+  return;
+}
 (async () => {
   const opts = parseArgs(process.argv.slice(2));
   try {

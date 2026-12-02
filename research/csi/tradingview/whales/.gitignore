@@ -2,3 +2,10 @@
 coingecko_cache.json
 token_cache.json
 auto_update.log.old
+# whale alerts: secrets and local run state (never commit telegram.json)
+telegram.json
+alerts.log
+alerts.log.old
+alerts_state.json
+alerts.lock
+*.tmp

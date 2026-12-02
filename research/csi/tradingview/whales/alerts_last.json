@@ -1,0 +1,102 @@
+{
+ "schema": "whale-alerts/1",
+ "is_trade_signal": false,
+ "disclaimer": "Information only. The 18-month test found no profitable whale rule; tokens that market makers received in size on average fell vs BTC over 7 days in the held-back part (-5.43%, 20 cases; the earlier part, 28 cases, was +1.05%). Not a buy or sell instruction.",
+ "generated_at": "2026-12-02T14:14:28Z",
+ "thresholds": {
+  "Q": 0.99,
+  "W1_FLOOR": 250000,
+  "W2_FLOOR": 250000,
+  "W3_FLOOR": 100000,
+  "W4_FLOOR": 1000000,
+  "W5_FLOOR": 250000,
+  "ACTIVE_MIN": 1000,
+  "MIN_HISTORY_DAYS": 90,
+  "W4_MIN_DAYS": 30,
+  "NATIVE_MIN_DAYS": 30,
+  "SCAN_HOURS": 2,
+  "BUCKET_KEEP_H": 74,
+  "NATIVE_MAX_GAP_H": 3,
+  "DAY_MIN_HOURS": 20,
+  "FINALIZE_AFTER_H": 3,
+  "COOLDOWN_H": {
+   "W1": 24,
+   "W2": 72,
+   "W3": 24,
+   "W4": 24,
+   "W5": 24
+  },
+  "KEEP_FIRED_DAYS": 30,
+  "HISTORY_CAP_DAYS": 400,
+  "LIST_MAX": 50,
+  "MAX_NOTIFY": 5,
+  "NATIVE_JUMP_SHARE": 0.5,
+  "NATIVE_GUARD_MIN": 2,
+  "LOCK_STALE_MIN": 20
+ },
+ "last_check": {
+  "at": "2026-12-02T14:14:28Z",
+  "chains": {
+   "ethereum": {
+    "ok": true,
+    "error": null,
+    "from_block": 26542364,
+    "to_block": 26542962,
+    "from_time": "2026-12-02T12:13:59.000Z",
+    "to_time": "2026-12-02T14:13:59.000Z",
+    "transfers": 3740
+   },
+   "arbitrum": {
+    "ok": true,
+    "error": null,
+    "from_block": 529449906,
+    "to_block": 529475910,
+    "from_time": "2026-12-02T12:14:23.000Z",
+    "to_time": "2026-12-02T14:14:23.000Z",
+    "transfers": 43
+   },
+   "base": {
+    "ok": true,
+    "error": null,
+    "from_block": 65116437,
+    "to_block": 65152441,
+    "from_time": "2026-12-02T12:14:23.000Z",
+    "to_time": "2026-12-02T14:14:23.000Z",
+    "transfers": 0
+   }
+  },
+  "new_transfers": 3783,
+  "counted_sides": 2740,
+  "native_checked": 43,
+  "native_moves": 0,
+  "eth_usd": 1660.84,
+  "btc_usd": 59356.24,
+  "w4": {
+   "history_days": 60,
+   "needed": 30,
+   "active": true
+  },
+  "native_history_days": 60,
+  "token_history_days": 548,
+  "baseline": {
+   "built_at": "2026-12-02T14:13:56Z",
+   "backfill": "2025-06-01..2026-11-30"
+  },
+  "fresh_state": true,
+  "days_added_to_history": [],
+  "duration_s": 22,
+  "prices": {
+   "source": "cache 2026-12-02T08:37:12Z",
+   "exchanges": {
+    "binance": true,
+    "bybit": true,
+    "okx": true,
+    "coinbase": true
+   }
+  },
+  "delivery": {
+   "skipped": true
+  }
+ },
+ "alerts": []
+}

@@ -3885,3 +3885,12 @@ withdrawal was placed.
 - Minor deviations (no effect on verdict): ETH/SOL OI archive starts 2021-12; LsETH not excluded (2 selection events); MKR lost to delisting; script's chance estimate 33 should be ~65.
 - Report `RESULTS_COMBINATIONS_UA.md`, attempts 89-93, RUN_STATE.combinations, README row.
 - Not done: nothing passed, so no forward record. Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: hourly whale alerts (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: whale info must alert when something is beyond the usual. Workflow: builder, adversarial verifier (11 issues incl. a high one: a 0x0 balance read created ~2.3B $ fake ETH moves), fixer, re-verifier; then I fixed the three remaining low issues (zero-read check on reference balances, chain guard counts only alert-sized moves, class named next to symbol so a token called "ETH" is not read as native ETH) and re-ran the sandbox fault tests (0 fake moves, 0 alerts).
+- `whales/alerts.js` (hourly, last 2 h, deduped), `baseline.js`/`baseline.json` (own 99th percentiles from the 18-month backfill + 60-day balance snapshots of exchanges and ETH), `history_daily.json` (rolling, past only), `notify.js` (Windows toast; optional Telegram via git-ignored `telegram.json`, `telegram_setup.js`/`.cmd`). Types W1 org move ≥ max(250k $, own p99) or new size; W2 ≥2 orgs same token 72 h; W3 public figure/treasury ≥ max(100k $, own p99); W4 exchange stable/ETH/BTC net ≥ max(1M $, own p99) after 30 days; W5 fund/MM first receives an exchange-listed token. Walk-forward replay: ~2–3 alerts per week. `watch.js` exported behind require.main (selftest passes). Bot whaleInfo() and today.js show alerts of the last 24 h or an УВАГА line if the last check is stale.
+- Task "CSI Whale Alerts" registered (hourly from 18:00 local, IgnoreNew, 15 min limit, interactive logon). One test toast was sent by the builder; nobody confirmed it was visible on screen.
+- Not done: Telegram needs the owner's bot token (owner step); Base history only accumulates from now (W1 new-size/W5 on Base from ~03.2027); hours with the laptop off are not filled in.
+- Preserved from other agents: everything.

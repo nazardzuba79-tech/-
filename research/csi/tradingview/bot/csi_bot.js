@@ -112,7 +112,23 @@ function whaleInfo() {
   const acc = s.accumulation || [], bl = s.exchange_listed_bought || s.binance_listed_bought || [];
   L.push(acc.length ? `- Набирають кілька організацій: ${acc.slice(0, 5).map((t) => `${t.symbol} (${usd(t.total_net_usd || 0)})`).join(', ')}.` : '- Токенів, які набирають кілька організацій одночасно, немає.');
   L.push(bl.length ? `- Отримали і торгуються на біржах: ${bl.slice(0, 5).map((t) => `${t.symbol} (${(t.exchanges || ['Binance']).join(', ')})`).join('; ')}.` : '- Покупок фондами монет, що торгуються на Binance, Bybit, OKX чи Coinbase, за добу немає.');
-  L.push('- Докладно: ../whales/WATCH_UA.md.', '');
+  L.push('- Докладно: ../whales/WATCH_UA.md.');
+  // hourly whale alerts (../whales/alerts_last.json): only shown, never used for a trade
+  const al = readJson(path.join(DIR, '..', 'whales', 'alerts_last.json'), null);
+  if (!al) L.push('- Сповіщень про незвичні рухи ще немає (програма alerts.js ще не запускалась).');
+  else {
+    const day = (al.alerts || []).filter((a) => Date.now() - Date.parse(a.at) <= 24 * 3600 * 1000);
+    // silence must not read as "nothing unusual" when the hourly check is not running or could not read any chain
+    const lc = al.last_check || null; const ageH = lc ? (Date.now() - Date.parse(lc.at)) / 3600000 : Infinity;
+    const anyOk = lc && lc.chains ? Object.values(lc.chains).some((c) => c && c.ok) : false;
+    if (!(ageH <= 3)) L.push(`- УВАГА: сповіщення не перевірялись ${Number.isFinite(ageH) ? Math.floor(ageH) : '?'} год (перевірте завдання «CSI Whale Alerts»). Тиша тут не означає, що нічого незвичного не було.`);
+    else if (!anyOk) L.push(`- УВАГА: остання перевірка сповіщень (${String(lc.at).replace('T', ' ').slice(0, 16)} UTC) не змогла прочитати жодну мережу (немає інтернету або сервери не відповідають). Тиша тут не означає, що нічого незвичного не було.`);
+    else L.push(`- Сповіщення про незвичні рухи за добу: ${day.length} (остання перевірка ${String(lc.at).replace('T', ' ').slice(0, 16)} UTC). Це інформація, не сигнал; бот на них не торгує.`);
+    if (!(ageH <= 3) || !anyOk) L.push(`- Сповіщень за добу у списку: ${day.length}. Це інформація, не сигнал; бот на них не торгує.`);
+    for (const a of day.slice(0, 5)) L.push(`  - ${String(a.at).replace('T', ' ').slice(0, 16)} UTC, ${a.type}: ${a.text}`);
+    L.push('- Усі сповіщення: ../whales/ALERTS_UA.md.');
+  }
+  L.push('');
   return L;
 }
 
