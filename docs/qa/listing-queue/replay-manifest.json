@@ -6,7 +6,7 @@
     {
       "slot": "LQ-01",
       "name": "Miravelle",
-      "pair": "LQMIR/SIMUSDT",
+      "pair": "MRVE/SIMUSDT",
       "seed": "lq20-v1-miravelle-01",
       "regime": "G01",
       "start": "2026-12-20T13:00:00.000Z",
@@ -47,7 +47,7 @@
     {
       "slot": "LQ-02",
       "name": "Velkora",
-      "pair": "LQVKR/SIMUSDT",
+      "pair": "VELK/SIMUSDT",
       "seed": "lq20-v1-velkora-02",
       "regime": "G02",
       "start": "2027-01-09T13:00:00.000Z",
@@ -88,7 +88,7 @@
     {
       "slot": "LQ-03",
       "name": "Orbinth",
-      "pair": "LQORB/SIMUSDT",
+      "pair": "ORBT/SIMUSDT",
       "seed": "lq20-v1-orbinth-03",
       "regime": "G03",
       "start": "2027-01-29T13:00:00.000Z",
@@ -129,7 +129,7 @@
     {
       "slot": "LQ-04",
       "name": "Tessavon",
-      "pair": "LQTSV/SIMUSDT",
+      "pair": "TESV/SIMUSDT",
       "seed": "lq20-v1-tessavon-04",
       "regime": "G04",
       "start": "2027-02-18T13:00:00.000Z",
@@ -170,7 +170,7 @@
     {
       "slot": "LQ-05",
       "name": "Caelvexa",
-      "pair": "LQCVX/SIMUSDT",
+      "pair": "CLVX/SIMUSDT",
       "seed": "lq20-v1-caelvexa-05",
       "regime": "G05",
       "start": "2027-03-10T13:00:00.000Z",
@@ -211,7 +211,7 @@
     {
       "slot": "LQ-06",
       "name": "Ravodel",
-      "pair": "LQRVD/SIMUSDT",
+      "pair": "RAVD/SIMUSDT",
       "seed": "lq20-v1-ravodel-06",
       "regime": "G06",
       "start": "2027-03-30T13:00:00.000Z",
@@ -252,7 +252,7 @@
     {
       "slot": "LQ-07",
       "name": "Marnyx",
-      "pair": "LQMNY/SIMUSDT",
+      "pair": "MNYX/SIMUSDT",
       "seed": "lq20-v1-marnyx-07",
       "regime": "G07",
       "start": "2027-04-19T13:00:00.000Z",
@@ -293,7 +293,7 @@
     {
       "slot": "LQ-08",
       "name": "Orelune",
-      "pair": "LQORL/SIMUSDT",
+      "pair": "LUNE/SIMUSDT",
       "seed": "lq20-v1-orelune-08",
       "regime": "G08",
       "start": "2027-05-09T13:00:00.000Z",
@@ -334,7 +334,7 @@
     {
       "slot": "LQ-09",
       "name": "Solveth",
-      "pair": "LQSVT/SIMUSDT",
+      "pair": "SLVH/SIMUSDT",
       "seed": "lq20-v1-solveth-09",
       "regime": "G09",
       "start": "2027-05-29T13:00:00.000Z",
@@ -375,7 +375,7 @@
     {
       "slot": "LQ-10",
       "name": "Veyrith",
-      "pair": "LQVYR/SIMUSDT",
+      "pair": "VYTH/SIMUSDT",
       "seed": "lq20-v1-veyrith-10",
       "regime": "G10",
       "start": "2027-06-18T13:00:00.000Z",
@@ -416,7 +416,7 @@
     {
       "slot": "LQ-11",
       "name": "Ithravox",
-      "pair": "LQIVX/SIMUSDT",
+      "pair": "IXVO/SIMUSDT",
       "seed": "lq20-v1-ithravox-11",
       "regime": "G11",
       "start": "2027-07-08T13:00:00.000Z",
@@ -457,7 +457,7 @@
     {
       "slot": "LQ-12",
       "name": "Esmoryn",
-      "pair": "LQESM/SIMUSDT",
+      "pair": "ESMY/SIMUSDT",
       "seed": "lq20-v1-esmoryn-12",
       "regime": "G12",
       "start": "2027-07-28T13:00:00.000Z",
@@ -498,7 +498,7 @@
     {
       "slot": "LQ-13",
       "name": "Kinaltre",
-      "pair": "LQKNT/SIMUSDT",
+      "pair": "KNTR/SIMUSDT",
       "seed": "lq20-v1-kinaltre-13",
       "regime": "G13",
       "start": "2027-08-17T13:00:00.000Z",
@@ -539,7 +539,7 @@
     {
       "slot": "LQ-14",
       "name": "Drelphor",
-      "pair": "LQDRP/SIMUSDT",
+      "pair": "DRPH/SIMUSDT",
       "seed": "lq20-v1-drelphor-14",
       "regime": "G14",
       "start": "2027-09-06T13:00:00.000Z",
@@ -580,7 +580,7 @@
     {
       "slot": "LQ-15",
       "name": "Nivessa",
-      "pair": "LQNVS/SIMUSDT",
+      "pair": "NVSA/SIMUSDT",
       "seed": "lq20-v1-nivessa-15",
       "regime": "G15",
       "start": "2027-09-26T13:00:00.000Z",
@@ -621,7 +621,7 @@
     {
       "slot": "LQ-16",
       "name": "Auvrion",
-      "pair": "LQAVR/SIMUSDT",
+      "pair": "AUVR/SIMUSDT",
       "seed": "lq20-v1-auvrion-16",
       "regime": "G16",
       "start": "2027-10-16T13:00:00.000Z",
@@ -662,7 +662,7 @@
     {
       "slot": "LQ-17",
       "name": "Helythra",
-      "pair": "LQHLT/SIMUSDT",
+      "pair": "HLYT/SIMUSDT",
       "seed": "lq20-v1-helythra-17",
       "regime": "G17",
       "start": "2027-11-05T13:00:00.000Z",
@@ -703,7 +703,7 @@
     {
       "slot": "LQ-18",
       "name": "Pelvaris",
-      "pair": "LQPLV/SIMUSDT",
+      "pair": "PVAR/SIMUSDT",
       "seed": "lq20-v1-pelvaris-18",
       "regime": "G18",
       "start": "2027-11-25T13:00:00.000Z",
@@ -744,7 +744,7 @@
     {
       "slot": "LQ-19",
       "name": "Skeloria",
-      "pair": "LQSKL/SIMUSDT",
+      "pair": "SKLO/SIMUSDT",
       "seed": "lq20-v1-skeloria-19",
       "regime": "G19",
       "start": "2027-12-15T13:00:00.000Z",
@@ -785,7 +785,7 @@
     {
       "slot": "LQ-20",
       "name": "Vordalis",
-      "pair": "LQVDS/SIMUSDT",
+      "pair": "VDLS/SIMUSDT",
       "seed": "lq20-v1-vordalis-20",
       "regime": "G20",
       "start": "2028-01-04T13:00:00.000Z",

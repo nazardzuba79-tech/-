@@ -285,6 +285,13 @@ async function run() {
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
       assert.equal(await privateLinks.count(), 20);
+      const catalogue = require('../src/shared/trainingListingDefinitions.json');
+      for (const [i, listing] of catalogue.entries()) {
+        const card = privateLinks.nth(i);
+        assert.ok((await card.innerText()).includes(listing.ticker + '/SIMUSDT'));
+        assert.equal(await card.locator('img').getAttribute('src'), listing.logo);
+        assert.equal(await card.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), true);
+      }
       assert.equal(await privateLinks.first().locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
       assert.equal(await privateLinks.last().locator('time').getAttribute('datetime'), '2028-01-04T13:00:00.000Z');
       const destination = await privateLinks.first().getAttribute('href');

@@ -7919,3 +7919,7 @@ Implementation `817e1bf54b1822a0876b6f250cb11b5cb29db668` follows the released #
 ### 2026-12-01 · Codex · Futures result card metric colors and sizing
 
 Commit `aaeb6b67e0841b8dc569c2dc1caa488c01338f6e` updates `frontend/src/lib/privateResultCard.ts` with regression coverage in `largeNumberPresentation.test.ts` and the portrait geometry assertion in `privateTradingFrontend.test.ts`. The shared preview and PNG renderer fits ROI at 24–50 px and colors each financial number by its displayed sign. It retains the #738 snapshot and the approved artwork. The local Futures fixture passed all four open/closed gain/loss combinations and two long ROI cases at 1440 and 390 px. All eight exported position PNGs had the expected digit colors and a readable referral QR. Awaiting owner review.
+
+## 2026-12-02 — Codex, підготовка PR #732 до публікації
+
+Погоджену реалізацію `3623b35f008ea5aca398c882c1f5f6bf270baddc` узгоджено з `main` після #739 (`1914968082be33247d34a0820dda782151eadee5`). У production адміністратору доступні 20/20 слотів у двох розділах, календар погоджено, усі відліки збережені. Основи компонентів, склад пакета і порядок відкату описано в [процедурі релізу](qa/listing-queue/RELEASE.md#6-оновлення-назв-тикерів-та-логотипів-чинної-черги-732). Зміни поточного проходу стосуються процедури та цієї передачі. Публікація брендингу очікує окремого дозволу власника.
