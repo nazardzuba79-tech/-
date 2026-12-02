@@ -237,6 +237,17 @@ async function run() {
     const panel=queuePage.locator('.listing-queue');
     await panel.locator('li').last().waitFor();
     assert.equal(await panel.locator('li').count(),20);
+    const displayTime = iso => {
+      const utc = new Date(iso).toISOString(), msk = new Date(Date.parse(iso) + 3 * 3600000).toISOString();
+      const day = text => [text.slice(8,10), text.slice(5,7), text.slice(0,4)].join('.');
+      return day(utc) + ' — ' + utc.slice(11,16) + ' UTC / ' +
+        (day(msk) === day(utc) ? '' : day(msk) + ' — ') + msk.slice(11,16) + ' МСК';
+    };
+    const times = await panel.locator('li time').evaluateAll(nodes => nodes.map(t => [t.dateTime, t.textContent]));
+    assert.equal(times.length, 20);
+    for (const [iso, label] of times) assert.equal(label, displayTime(iso));
+    assert.doesNotMatch(await panel.innerText(), /Киев|Київ|Kyiv|Kiev/i);
+    assert.ok((await panel.getByText(/^Следующий запуск:/).innerText()).includes(displayTime(times[0][0])));
     assert.equal(await panel.getByText('Готов к тренировке',{exact:true}).count(),20);
     assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
     for(const width of [1440,390]){
@@ -316,11 +327,19 @@ async function run() {
     check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
 
     await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
-    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
-    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
+    const nextDay = new Date(Math.max(Date.now(), Date.UTC(2026,11,20,13)) + 86400000);
+    nextDay.setUTCHours(22, 15, 0, 0);
+    const newTime = nextDay.toISOString().slice(0,16);
+    await panel.getByLabel('Плановый старт (UTC)',{exact:true}).fill(newTime);
+    assert.equal(await panel.locator('#listing-queue-start-time').innerText(), displayTime(nextDay.toISOString()));
     await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
-    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
+    const previewTimes = await panel.locator('li strong').filter({hasText:'→'}).allTextContents();
+    assert.equal(previewTimes.length,20);
+    for (const [i, label] of previewTimes.entries()) {
+      const expected = new Date(nextDay.getTime() + i * 480 * 3600000).toISOString();
+      assert.equal(label, '→ ' + displayTime(expected));
+    }
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
     await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
