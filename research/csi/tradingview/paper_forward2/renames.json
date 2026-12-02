@@ -1,0 +1,12 @@
+{
+  "note": "Ticker changes of existing tokens that Binance announced (they cannot be seen in exchangeInfo). 'live' entries exclude a new contract of record F2 only if added_utc is before that event's entry time. 'history_reference' is used only by the --history reference run; it was compiled from memory of Binance announcements on 2026-12-02 and is not complete.",
+  "live": [],
+  "history_reference": [
+    { "symbol": "RENDERUSDT", "from": "RNDRUSDT", "note": "RNDR -> RENDER ticker change, 2024" },
+    { "symbol": "POLUSDT", "from": "MATICUSDT", "note": "MATIC -> POL migration, 2024" },
+    { "symbol": "SUSDT", "from": "FTMUSDT", "note": "FTM -> S (Sonic) swap, 2025" },
+    { "symbol": "FORMUSDT", "from": "BNXUSDT", "note": "BNX -> FORM rebrand, 2025" },
+    { "symbol": "AUSDT", "from": "EOSUSDT", "note": "EOS -> A (Vaulta) rebrand, 2025" },
+    { "symbol": "SKYUSDT", "from": "MKRUSDT", "note": "MKR -> SKY migration, 2025" }
+  ]
+}

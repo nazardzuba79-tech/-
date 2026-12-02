@@ -1,0 +1,57 @@
+{
+  "name": "Forward 2: paper records F1 (sharply negative funding, BTC long) and F2 (capped-loss short of new Binance perpetuals)",
+  "version": 1,
+  "plan": "../PREREGISTRATION_FORWARD_2.md (written 2026-12-02, before the start); F1 = R6 of PREREGISTRATION_RESEARCH_BATCH1.md unchanged (history: analysis/batch1/results_R6.json); F2 = capped-loss variant of R3 (history: analysis/batch1/results_R3.json)",
+  "status_of_the_ideas": "neither rule is a proven edge: R6 passed its check only formally (t = 1.17, negative in 2025-2026); the capped-loss R3 variant was not in the check plan, so history cannot count as evidence for it; only days after the start count",
+  "start_utc": "2026-12-03T00:00:00Z",
+  "start_equity_usd": 10000,
+  "data": "Binance public USDT-M futures API without keys (fapi.binance.com): exchangeInfo, klines (1h and 1d), fundingRate; everything is recomputed from the start on every run",
+  "F1": {
+    "title": "Sharply negative funding: long BTCUSDT perpetual (R6 without changes)",
+    "symbol": "BTCUSDT",
+    "lookback_days": 180,
+    "percentile_threshold": 0.10,
+    "hold_hours": 24,
+    "fee_per_side": 0.0015,
+    "leverage": 1,
+    "rule": "at every BTCUSDT funding settlement T: p = share of the settlements in [T-180d, T) (current one excluded) whose rate <= rate(T); ties count against the signal. If p <= 0.10: long without leverage on the whole account, entry at the open of the 1h bar starting at T+1h, exit at the open of the 1h bar at entry+24h. A signal at T while a position is open (T < planned exit) moves the exit to its own entry+24h; same position, nothing added, no extra cost",
+    "costs": "0.15% on entry and 0.15% on exit, subtracted as 0.30% from the position result (as in R6); funding at the real rate for every settlement strictly between entry and exit, priced at the open of the settlement-hour bar (a long pays a positive rate and receives a negative one)",
+    "account": "the account is compounded: each position uses the whole account at its entry; the result of a position is price change + funding - 0.30%",
+    "start_state": "only signals at settlements at or after start_utc count; nothing is open at the start",
+    "evaluation": {
+      "min_days": 365,
+      "confirmed": "after at least min_days: mean result of a closed position after costs > 0 AND at least 30 closed positions AND the account above the start equity",
+      "not_confirmed": "after at least min_days and any part of 'confirmed' fails (including fewer than 30 positions)",
+      "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+    }
+  },
+  "F2": {
+    "title": "Short new Binance USDT-M perpetuals with capped loss (capped variant of R3)",
+    "event": "a new USDT-M perpetual contract on Binance whose onboardDate (futures launch time from exchangeInfo) is after start_utc",
+    "universe_reading": "contractType == PERPETUAL and quoteAsset == USDT; underlyingType COIN or PREMARKET counts (PREMARKET is still a new USDT-M perpetual of a new token); underlyingType INDEX (index contracts) is not a token listing and is excluded; Binance marks stock, commodity, FX and pre-IPO contracts as TRADIFI_PERPETUAL, so they are not PERPETUAL and are excluded",
+    "exclusions": {
+      "stablecoins": "base asset (without a 1000/10000/100000/1000000/1M multiplier prefix) in the stablecoin list of analysis/batch1/R3_common.js: USDT USDC BUSD TUSD USDP PAX DAI UST FDUSD AEUR EURI EUR GBP AUD XUSD USD1 BFUSD USDE RLUSD USDS KGST U RWUSD PYUSD SUSD USDJ IDRT BIDR BVND FRXUSD USDEB",
+      "leveraged_tokens": "base asset ends with UP, DOWN, BULL or BEAR and the rest is the base of another contract",
+      "not_usdt_m_perpetual": "quarterly contracts, COIN-M, USDC/other quote contracts, TRADIFI_PERPETUAL, INDEX",
+      "renames": "(a) automatic: the base asset without multiplier prefix equals the base of an older USDT-M perpetual (re-denomination or relaunch of an existing contract, e.g. 1000000BOB -> BOB); (b) ticker changes announced by Binance (e.g. MATIC -> POL) cannot be seen in exchangeInfo, so they are listed by hand in renames.json under 'live' with the announcement and the time they were added; a hand-listed exclusion counts only if its added_utc is before the entry time of that event, otherwise the event stays in the record and is marked"
+    },
+    "entry": "short at the first daily close (00:00 UTC) after the launch that is at least 24 hours after the launch: entry_time = ceil((onboardDate + 24h) / 1 day) * 1 day; entry price = close of the 1d bar that closes at entry_time (if missing: close of the 1h bar that closes at entry_time; if that is missing too, the event is skipped as 'no price')",
+    "size": "isolated margin = 2% of the current account (cash + value of open positions at the last 1h close), leverage 1, so position = 2% of the account; quantity = margin / entry price",
+    "max_concurrent": 10,
+    "concurrency_reading": "at one moment: funding settlements first, then exits, then entries; entries at the same moment in order of onboardDate, then symbol; an entry is skipped when 10 positions are already open",
+    "liquidation": "if the high of a 1h bar from the entry bar up to the bar before the exit reaches entry x (2 - 0.005) = entry x 1.995, the position is liquidated and its whole margin (including funding already added to it) is lost; nothing more can be lost",
+    "exit": "at the daily close 7 days after entry (exit_time = entry_time + 7 days), price = close of the 1d bar that closes at exit_time; if the contract stopped trading earlier, the last available 1h close is used at the planned exit time and the event is marked",
+    "costs": "fee 0.15% of the notional on entry (paid from cash) and 0.15% of the notional on exit (taken from what comes back); funding at the real rate for every settlement in (entry, exit], priced at the open of the settlement-hour 1h bar, added to the isolated margin (a short receives a positive rate and pays a negative one)",
+    "event_result": "result of an event = (what came back - margin - entry fee) / margin; a liquidation gives -100.15%",
+    "registry": "exchangeInfo shows only current contracts, so every run (not a pretend run) appends each contract with onboardDate after start_utc to seen_contracts.json with the time it was first seen; later runs use the registry together with exchangeInfo, so an event stays even if its contract is removed later",
+    "evaluation": {
+      "min_days": 365,
+      "min_events": 40,
+      "confirmed": "after at least min_days AND at least min_events closed events: mean event result after costs > 0 AND the account above the start equity",
+      "too_early": "before min_days, or fewer than min_events closed events",
+      "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+    },
+    "reference_only": "the program can also apply the same rule to perpetuals launched 2024-01-01 .. 2026-11-30 (node paper_forward2.js --history); these numbers are for reference only and are NOT evidence"
+  },
+  "limits": "paper only; no slippage, no exchange outages, no order book; liquidation price is the fixed level of the plan, not the exchange formula; prices and funding are recomputed from public data on every run, so a correction of exchange data changes the record"
+}

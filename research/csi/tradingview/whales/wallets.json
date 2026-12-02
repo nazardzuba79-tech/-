@@ -1,0 +1,763 @@
+{
+  "_about": "Wallets watched by watch.js. Information only, never a trade trigger. Every address must have a public source. category is one of: fund, market maker, exchange, project treasury, public figure / politically connected. confidence: high = public name tag or official docs for this exact chain; medium = public tag exists but control is not proven, or the same key is reused on another EVM chain; low = indirect (for example only an ENS name). activity_check: what the public RPC showed on date_checked (nonce = outgoing transactions; erc20_transfers_7d = ERC-20 Transfer events in the last ~50,000 Ethereum blocks, about 7 days). own_token_symbols (optional): the project's own tokens; their moves are treasury operations, not purchases, so they are kept out of the accumulation and Binance sections. unsolicited_inflows (optional, true/false): the wallet is a well-known public address that receives airdrops and gifts it did not ask for; its inflows are then kept out of the accumulation and Binance sections (its outflows still count).",
+  "settings": {
+    "hours": 24,
+    "min_usd": 50000,
+    "accumulation_categories": [
+      "fund",
+      "market maker",
+      "project treasury",
+      "public figure / politically connected"
+    ],
+    "min_token_volume_24h_usd": 100000,
+    "stablecoin_symbols": [
+      "USDT",
+      "USDC",
+      "DAI",
+      "USDS",
+      "USDE",
+      "SUSDE",
+      "FDUSD",
+      "USD1",
+      "PYUSD",
+      "TUSD",
+      "BUSD",
+      "RLUSD",
+      "GHO",
+      "CRVUSD",
+      "FRAX",
+      "FRXUSD",
+      "USDD",
+      "LUSD",
+      "USDP",
+      "GUSD",
+      "USDC.E",
+      "USDBC",
+      "USD0",
+      "USDTB",
+      "EURC",
+      "EURT",
+      "USDG",
+      "USDAI",
+      "DOLA",
+      "MIM",
+      "SDAI",
+      "SUSDS"
+    ],
+    "wrapped_native_symbols": [
+      "ETH",
+      "WETH",
+      "WBNB",
+      "BNB",
+      "STETH",
+      "WSTETH",
+      "CBETH",
+      "RETH",
+      "WEETH",
+      "EETH",
+      "METH",
+      "OSETH",
+      "RSETH",
+      "EZETH",
+      "SFRXETH",
+      "FRXETH",
+      "ETHX",
+      "SWETH",
+      "ANKRETH",
+      "WBETH"
+    ]
+  },
+  "wallets": [
+    {
+      "id": "wintermute-1",
+      "entity": "Wintermute",
+      "label": "Wintermute 1",
+      "chain": "ethereum",
+      "address": "0x0000006daea1723962647b7e189d311d757fb793",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x0000006daea1723962647b7e189d311d757fb793",
+      "source_note": "Etherscan public name tag 'Wintermute 1'; also listed on https://etherscan.io/accounts/label/wintermute",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "No ERC-20 transfers in the last ~7 days at check time; may be retired.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "wintermute-2",
+      "entity": "Wintermute",
+      "label": "Wintermute 2",
+      "chain": "ethereum",
+      "address": "0x000002cba8dfb0a86a47a415592835e17fac080a",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x000002cba8dfb0a86a47a415592835e17fac080a",
+      "source_note": "Etherscan public name tag 'Wintermute 2', label 'Wintermute'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Very active historically (415k outgoing transactions) but no ERC-20 transfers in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 415741,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "wintermute-multisig",
+      "entity": "Wintermute",
+      "label": "Wintermute: Multisig",
+      "chain": "ethereum",
+      "address": "0x4f3a120e72c76c22ae802d129f599bfdbc31cb81",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x4f3a120e72c76c22ae802d129f599bfdbc31cb81",
+      "source_note": "Etherscan public name tag 'Wintermute: Multisig'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Smart-contract wallet; quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "jump-trading",
+      "entity": "Jump Trading",
+      "label": "Jump Trading",
+      "chain": "ethereum",
+      "address": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
+      "source_note": "Etherscan public name tag 'Jump Trading'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "",
+      "activity_check": {
+        "nonce": 154871,
+        "has_code": false,
+        "erc20_transfers_7d": 1391
+      }
+    },
+    {
+      "id": "jump-trading-2",
+      "entity": "Jump Trading",
+      "label": "Jump Trading 2",
+      "chain": "ethereum",
+      "address": "0x9507c04b10486547584c37bcbd931b2a4fee9a41",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x9507c04b10486547584c37bcbd931b2a4fee9a41",
+      "source_note": "Etherscan public name tag 'Jump Trading 2'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Smart-contract wallet; quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "a16z",
+      "entity": "a16z (Andreessen Horowitz)",
+      "label": "a16z",
+      "chain": "ethereum",
+      "address": "0x05e793ce0c6027323ac150f6d45c2344d28b6019",
+      "category": "fund",
+      "source_url": "https://etherscan.io/address/0x05e793ce0c6027323ac150f6d45c2344d28b6019",
+      "source_note": "Etherscan public name tag 'a16z'; listed on https://etherscan.io/accounts/label/fund",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 105,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "dwf-labs",
+      "entity": "DWF Labs",
+      "label": "DWF Labs",
+      "chain": "ethereum",
+      "address": "0xd4b69e8d62c880e9dd55d419d5e07435c3538342",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0xd4b69e8d62c880e9dd55d419d5e07435c3538342",
+      "source_note": "Etherscan public name tag 'DWF Labs' (Etherscan category: Fund). DWF Labs describes itself as a market maker and investor.",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 7609,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "galaxy-digital",
+      "entity": "Galaxy Digital",
+      "label": "Galaxy Digital",
+      "chain": "ethereum",
+      "address": "0x15abb66ba754f05cbc0165a64a11cded1543de48",
+      "category": "fund",
+      "source_url": "https://etherscan.io/address/0x15abb66ba754f05cbc0165a64a11cded1543de48",
+      "source_note": "Etherscan public name tag 'Galaxy Digital' (category Fund)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 4079,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "galaxy-otc",
+      "entity": "Galaxy Digital",
+      "label": "Galaxy Digital: OTC",
+      "chain": "ethereum",
+      "address": "0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "source_note": "Etherscan public name tag 'Galaxy Digital: OTC' (OTC trading desk)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "OTC desk: flows are often client trades, not Galaxy's own view.",
+      "activity_check": {
+        "nonce": 23944,
+        "has_code": false,
+        "erc20_transfers_7d": 3
+      }
+    },
+    {
+      "id": "wlfi-multisig",
+      "entity": "World Liberty Financial",
+      "label": "World Liberty: Multisig",
+      "chain": "ethereum",
+      "address": "0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+      "source_note": "Etherscan public name tag 'World Liberty: Multisig' (Safe), re-checked 2026-12-02. Trump-family-linked project; this is its treasury.",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Project treasury of a politically connected project.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 211
+      },
+      "own_token_symbols": [
+        "WLFI",
+        "USD1"
+      ]
+    },
+    {
+      "id": "wlfi-1",
+      "entity": "World Liberty Financial",
+      "label": "World Liberty 1",
+      "chain": "ethereum",
+      "address": "0x97f1f8003ad0fb1c99361170310c65dc84f921e3",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0x97f1f8003ad0fb1c99361170310c65dc84f921e3",
+      "source_note": "Etherscan public name tag 'World Liberty 1' (creator of contracts linked to the World Liberty multisig)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 27,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      },
+      "own_token_symbols": [
+        "WLFI",
+        "USD1"
+      ]
+    },
+    {
+      "id": "donald-trump",
+      "entity": "Donald Trump",
+      "label": "Donald Trump",
+      "chain": "ethereum",
+      "address": "0x94845333028b1204fbe14e1278fd4adde46b22ce",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0x94845333028b1204fbe14e1278fd4adde46b22ce",
+      "source_note": "Etherscan public name tag 'Donald Trump'",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Public tag only; the page does not prove who controls the keys. Receives many unsolicited tokens.",
+      "unsolicited_inflows": true,
+      "activity_check": {
+        "nonce": 28,
+        "has_code": false,
+        "erc20_transfers_7d": 8
+      }
+    },
+    {
+      "id": "justin-sun",
+      "entity": "Justin Sun",
+      "label": "Justin Sun",
+      "chain": "ethereum",
+      "address": "0x3ddfa8ec3052539b6c9549f12cea2c295cff5296",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0x3ddfa8ec3052539b6c9549f12cea2c295cff5296",
+      "source_note": "Etherscan public name tag 'Justin Sun' (TRON founder, public figure, large WLFI investor)",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 2025,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "vitalik",
+      "entity": "Vitalik Buterin",
+      "label": "vitalik.eth",
+      "chain": "ethereum",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "source_note": "ENS name 'vitalik.eth' shown on Etherscan; publicly used by Vitalik Buterin (Ethereum co-founder).",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Receives many unsolicited airdrop/spam tokens; mostly donations, not trading.",
+      "unsolicited_inflows": true,
+      "activity_check": {
+        "nonce": 5975,
+        "has_code": true,
+        "erc20_transfers_7d": 135
+      }
+    },
+    {
+      "id": "ethereum-foundation",
+      "entity": "Ethereum Foundation",
+      "label": "EthDev (Ethereum Foundation)",
+      "chain": "ethereum",
+      "address": "0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae",
+      "category": "project treasury",
+      "source_url": "https://etherscan.io/address/0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae",
+      "source_note": "Etherscan public name tag 'EthDev', account label 'Ethereum Foundation'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Holds ~4,775 ETH; moves rarely.",
+      "activity_check": {
+        "nonce": 0,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "uniswap-timelock",
+      "entity": "Uniswap DAO",
+      "label": "Uniswap V2: UNI Timelock",
+      "chain": "ethereum",
+      "address": "0x1a9c8182c09f50c8318d769245bea52c32be35bc",
+      "category": "project treasury",
+      "source_url": "https://etherscan.io/address/0x1a9c8182c09f50c8318d769245bea52c32be35bc",
+      "source_note": "Etherscan public name tag 'Uniswap V2: UNI Timelock' (Uniswap governance treasury)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Moves only after governance votes.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 0
+      },
+      "own_token_symbols": [
+        "UNI"
+      ]
+    },
+    {
+      "id": "lido-agent",
+      "entity": "Lido DAO",
+      "label": "Lido: Agent (treasury)",
+      "chain": "ethereum",
+      "address": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+      "category": "project treasury",
+      "source_url": "https://etherscan.io/address/0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+      "source_note": "Etherscan public name tag 'Lido: Agent' (Lido DAO treasury contract)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": 12
+      },
+      "own_token_symbols": [
+        "LDO",
+        "STETH",
+        "WSTETH"
+      ]
+    },
+    {
+      "id": "tether-treasury",
+      "entity": "Tether",
+      "label": "Tether: Treasury",
+      "chain": "ethereum",
+      "address": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+      "category": "project treasury",
+      "source_url": "https://etherscan.io/address/0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+      "source_note": "Etherscan public name tag 'Tether: Treasury'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Stablecoin issuer: USDT mints/redemptions are not purchases (stablecoins are filtered out of accumulation anyway).",
+      "activity_check": {
+        "nonce": 6978,
+        "has_code": false,
+        "erc20_transfers_7d": 24
+      },
+      "own_token_symbols": [
+        "USDT",
+        "XAUT"
+      ]
+    },
+    {
+      "id": "binance-14",
+      "entity": "Binance",
+      "label": "Binance 14",
+      "chain": "ethereum",
+      "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x28c6c06298d514db089934071355e5743bf21d60",
+      "source_note": "Etherscan public name tag 'Binance 14' (category Exchange)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Exchange wallet: flows are customers' deposits/withdrawals, not Binance's view.",
+      "activity_check": {
+        "nonce": 18915339,
+        "has_code": false,
+        "erc20_transfers_7d": 6
+      }
+    },
+    {
+      "id": "binance-cold-20",
+      "entity": "Binance",
+      "label": "Binance: Cold Wallet 20",
+      "chain": "ethereum",
+      "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xf977814e90da44bfa03b6295a0616a897441acec",
+      "source_note": "Etherscan public name tag 'Binance: Cold Wallet 20'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Exchange cold wallet.",
+      "activity_check": {
+        "nonce": 20993,
+        "has_code": false,
+        "erc20_transfers_7d": 20
+      }
+    },
+    {
+      "id": "binance-51",
+      "entity": "Binance",
+      "label": "Binance 51",
+      "chain": "ethereum",
+      "address": "0x8894e0a0c962cb723c1976a4421c95949be2d4e3",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x8894e0a0c962cb723c1976a4421c95949be2d4e3",
+      "source_note": "Etherscan public name tag 'Binance 51'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Most of its balance is on BNB Chain, which this watcher cannot read without a key.",
+      "activity_check": {
+        "nonce": 33,
+        "has_code": false,
+        "erc20_transfers_7d": 1
+      }
+    },
+    {
+      "id": "coinbase-10",
+      "entity": "Coinbase",
+      "label": "Coinbase 10",
+      "chain": "ethereum",
+      "address": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+      "source_note": "Etherscan public name tag 'Coinbase 10'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Very busy exchange wallet (the 7-day log count query was too large to answer in one call).",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "coinbase-1",
+      "entity": "Coinbase",
+      "label": "Coinbase 1",
+      "chain": "ethereum",
+      "address": "0x71660c4005ba85c37ccec55d0c4493e66fe775d3",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x71660c4005ba85c37ccec55d0c4493e66fe775d3",
+      "source_note": "Etherscan public name tag 'Coinbase 1'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 1969572,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "coinbase-prime-1",
+      "entity": "Coinbase",
+      "label": "Coinbase Prime 1",
+      "chain": "ethereum",
+      "address": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+      "source_note": "Etherscan public name tag 'Coinbase Prime 1'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Coinbase Prime is the institutional/custody arm used by most US spot ETH ETFs, but this address is NOT publicly labelled as any ETF wallet. No ETF wallet with a public label was found, so none is listed.",
+      "activity_check": {
+        "nonce": 367147,
+        "has_code": false,
+        "erc20_transfers_7d": 5496
+      }
+    },
+    {
+      "id": "kraken-4",
+      "entity": "Kraken",
+      "label": "Kraken 4",
+      "chain": "ethereum",
+      "address": "0x267be1c1d684f78cb4f6a176c4911b741e4ffdc0",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x267be1c1d684f78cb4f6a176c4911b741e4ffdc0",
+      "source_note": "Etherscan public name tag 'Kraken 4'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Quiet in the last ~7 days at check time.",
+      "activity_check": {
+        "nonce": 5231046,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "bybit-hot",
+      "entity": "Bybit",
+      "label": "Bybit: Hot Wallet",
+      "chain": "ethereum",
+      "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "source_note": "Etherscan public name tag 'Bybit: Hot Wallet'",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Very busy exchange hot wallet.",
+      "activity_check": {
+        "nonce": 7422383,
+        "has_code": false,
+        "erc20_transfers_7d": 18764
+      }
+    },
+    {
+      "id": "robinhood",
+      "entity": "Robinhood",
+      "label": "Robinhood",
+      "chain": "ethereum",
+      "address": "0x40b38765696e3d5d8d9d834d8aad4bb6e418e489",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0x40b38765696e3d5d8d9d834d8aad4bb6e418e489",
+      "source_note": "Etherscan public name tag 'Robinhood' (category Exchange)",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Large ETH custody wallet; quiet in ERC-20 terms.",
+      "activity_check": {
+        "nonce": 97,
+        "has_code": false,
+        "erc20_transfers_7d": 0
+      }
+    },
+    {
+      "id": "arbitrum-dao-treasury",
+      "entity": "Arbitrum DAO",
+      "label": "Arbitrum DAO Treasury",
+      "chain": "arbitrum",
+      "address": "0xf3fc178157fb3c87548baa86f9d24ba38e649b58",
+      "category": "project treasury",
+      "source_url": "https://docs.arbitrum.foundation/deployment-addresses",
+      "source_note": "Official Arbitrum Foundation docs list 'DAO Treasury' on Arbitrum One at this address.",
+      "date_checked": "2026-12-02",
+      "confidence": "high",
+      "uncertain": false,
+      "note": "Contract on Arbitrum One.",
+      "activity_check": {
+        "nonce": 1,
+        "has_code": true,
+        "erc20_transfers_7d": null
+      },
+      "own_token_symbols": [
+        "ARB"
+      ]
+    },
+    {
+      "id": "jump-trading-arb",
+      "entity": "Jump Trading",
+      "label": "Jump Trading (Arbitrum)",
+      "chain": "arbitrum",
+      "address": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
+      "source_note": "Etherscan (Ethereum) tag 'Jump Trading'. Same plain key-based address (EOA) on Arbitrum, so the same key holder.",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum; Arbiscan could not be read.",
+      "activity_check": {
+        "nonce": 116,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "galaxy-otc-arb",
+      "entity": "Galaxy Digital",
+      "label": "Galaxy Digital: OTC (Arbitrum)",
+      "chain": "arbitrum",
+      "address": "0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "source_note": "Etherscan (Ethereum) tag 'Galaxy Digital: OTC'. Same EOA on Arbitrum.",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum.",
+      "activity_check": {
+        "nonce": 106,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "binance-cold-20-arb",
+      "entity": "Binance",
+      "label": "Binance: Cold Wallet 20 (Arbitrum)",
+      "chain": "arbitrum",
+      "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xf977814e90da44bfa03b6295a0616a897441acec",
+      "source_note": "Etherscan (Ethereum) tag 'Binance: Cold Wallet 20'. Same EOA on Arbitrum (holds ~40,700 ETH there).",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum.",
+      "activity_check": {
+        "nonce": 747,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "bybit-hot-arb",
+      "entity": "Bybit",
+      "label": "Bybit: Hot Wallet (Arbitrum)",
+      "chain": "arbitrum",
+      "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "source_note": "Etherscan (Ethereum) tag 'Bybit: Hot Wallet'. Same EOA on Arbitrum (5.5M outgoing transactions there).",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum.",
+      "activity_check": {
+        "nonce": 5506725,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "binance-cold-20-base",
+      "entity": "Binance",
+      "label": "Binance: Cold Wallet 20 (Base)",
+      "chain": "base",
+      "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+      "category": "exchange",
+      "source_url": "https://etherscan.io/address/0xf977814e90da44bfa03b6295a0616a897441acec",
+      "source_note": "Etherscan (Ethereum) tag 'Binance: Cold Wallet 20'. Same EOA on Base (holds ~20,000 ETH there).",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum; Basescan shows no tag.",
+      "activity_check": {
+        "nonce": 480,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "galaxy-otc-base",
+      "entity": "Galaxy Digital",
+      "label": "Galaxy Digital: OTC (Base)",
+      "chain": "base",
+      "address": "0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "category": "market maker",
+      "source_url": "https://etherscan.io/address/0x33566c9d8be6cf0b23795e0d380e112be9d75836",
+      "source_note": "Etherscan (Ethereum) tag 'Galaxy Digital: OTC'. Same EOA on Base.",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Label verified only on Ethereum.",
+      "activity_check": {
+        "nonce": 51,
+        "has_code": false,
+        "erc20_transfers_7d": null
+      }
+    },
+    {
+      "id": "vitalik-base",
+      "entity": "Vitalik Buterin",
+      "label": "vitalik.eth (Base)",
+      "chain": "base",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "category": "public figure / politically connected",
+      "source_url": "https://etherscan.io/address/0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "source_note": "ENS 'vitalik.eth' on Ethereum; same key-based address used on Base.",
+      "date_checked": "2026-12-02",
+      "confidence": "medium",
+      "uncertain": true,
+      "note": "Receives many unsolicited tokens.",
+      "unsolicited_inflows": true,
+      "activity_check": {
+        "nonce": 70,
+        "has_code": true,
+        "erc20_transfers_7d": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,7015 @@
+{
+ "label": "REFERENCE ONLY, NOT EVIDENCE: the F2 rule applied to perpetuals launched 2024-01-01 .. 2026-11-30 as if it had existed then; the rule variant was not in a check plan before it was seen on history",
+ "computed_utc": "2026-12-02T08:39:26Z",
+ "universe": "exchangeInfo now (958 contracts, incl. SETTLING ones) + 1 removed perpetuals found in the R3 files (launch time from the first 1h bar or first daily bar)",
+ "removed_symbols_used": [
+  "AERGOUSDT (2024-09-10T00:00Z, first daily bar (R3 files))"
+ ],
+ "removed_symbols_without_any_date": [
+  "BDXNUSDT",
+  "SXPUSDT"
+ ],
+ "events": 422,
+ "excluded": [
+  {
+   "symbol": "BTCUSDC",
+   "onboard": "2024-01-03T12:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ETHUSDC",
+   "onboard": "2024-01-03T12:35Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "BNBUSDC",
+   "onboard": "2024-01-03T12:40Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "SOLUSDC",
+   "onboard": "2024-01-03T12:45Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "XRPUSDC",
+   "onboard": "2024-01-03T12:50Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "DOGEUSDC",
+   "onboard": "2024-01-18T10:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "SUIUSDC",
+   "onboard": "2024-02-08T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "LINKUSDC",
+   "onboard": "2024-02-16T08:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ORDIUSDC",
+   "onboard": "2024-02-22T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "1000PEPEUSDC",
+   "onboard": "2024-03-07T08:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "WLDUSDC",
+   "onboard": "2024-03-14T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "AVAXUSDC",
+   "onboard": "2024-03-20T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "1000SHIBUSDC",
+   "onboard": "2024-03-28T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "BCHUSDC",
+   "onboard": "2024-04-04T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "WIFUSDC",
+   "onboard": "2024-04-04T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "LTCUSDC",
+   "onboard": "2024-04-11T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "NEARUSDC",
+   "onboard": "2024-04-11T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ARBUSDC",
+   "onboard": "2024-04-18T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "NEOUSDC",
+   "onboard": "2024-04-18T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "FILUSDC",
+   "onboard": "2024-04-18T07:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "BOMEUSDC",
+   "onboard": "2024-04-25T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "TIAUSDC",
+   "onboard": "2024-04-25T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "1000BONKUSDC",
+   "onboard": "2024-05-02T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ENAUSDC",
+   "onboard": "2024-05-02T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ETHFIUSDC",
+   "onboard": "2024-05-02T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "CRVUSDC",
+   "onboard": "2024-07-04T07:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "RENDERUSDT",
+   "onboard": "2024-07-26T10:00Z",
+   "reason": "перейменування RNDRUSDT (RNDR -> RENDER ticker change, 2024)"
+  },
+  {
+   "symbol": "POLUSDT",
+   "onboard": "2024-09-13T12:15Z",
+   "reason": "перейменування MATICUSDT (MATIC -> POL migration, 2024)"
+  },
+  {
+   "symbol": "SUSDT",
+   "onboard": "2025-01-16T10:00Z",
+   "reason": "перейменування FTMUSDT (FTM -> S (Sonic) swap, 2025)"
+  },
+  {
+   "symbol": "KAITOUSDC",
+   "onboard": "2025-03-05T10:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "IPUSDC",
+   "onboard": "2025-03-05T10:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "TRUMPUSDC",
+   "onboard": "2025-03-06T10:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ADAUSDC",
+   "onboard": "2025-03-06T10:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "PNUTUSDC",
+   "onboard": "2025-03-07T10:00Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "HBARUSDC",
+   "onboard": "2025-03-07T10:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "FORMUSDT",
+   "onboard": "2025-03-19T08:00Z",
+   "reason": "перейменування BNXUSDT (BNX -> FORM rebrand, 2025)"
+  },
+  {
+   "symbol": "AUSDT",
+   "onboard": "2025-05-28T08:00Z",
+   "reason": "перейменування EOSUSDT (EOS -> A (Vaulta) rebrand, 2025)"
+  },
+  {
+   "symbol": "AAVEUSDC",
+   "onboard": "2025-06-16T08:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "UNIUSDC",
+   "onboard": "2025-06-16T08:45Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "PENGUUSDC",
+   "onboard": "2025-07-23T07:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ALLUSDT",
+   "onboard": "2025-08-06T09:30Z",
+   "reason": "індекс, а не новий токен"
+  },
+  {
+   "symbol": "BIOUSDC",
+   "onboard": "2025-08-25T07:15Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "WLFIUSDC",
+   "onboard": "2025-09-08T08:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "SKYUSDT",
+   "onboard": "2025-09-09T07:00Z",
+   "reason": "перейменування MKRUSDT (MKR -> SKY migration, 2025)"
+  },
+  {
+   "symbol": "ZECUSDC",
+   "onboard": "2025-11-19T10:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "BOBUSDT",
+   "onboard": "2025-11-21T10:45Z",
+   "reason": "перейменування або переоформлення наявного контракту 1000000BOBUSDT"
+  },
+  {
+   "symbol": "XAUUSDT",
+   "onboard": "2025-12-11T08:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XAGUSDT",
+   "onboard": "2026-01-07T10:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TSLAUSDT",
+   "onboard": "2026-01-28T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XPTUSDT",
+   "onboard": "2026-01-30T10:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XPDUSDT",
+   "onboard": "2026-01-30T10:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "INTCUSDT",
+   "onboard": "2026-02-02T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HOODUSDT",
+   "onboard": "2026-02-02T14:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MSTRUSDT",
+   "onboard": "2026-02-09T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMZNUSDT",
+   "onboard": "2026-02-09T14:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CRCLUSDT",
+   "onboard": "2026-02-09T14:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "COINUSDT",
+   "onboard": "2026-02-09T15:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PLTRUSDT",
+   "onboard": "2026-02-09T15:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "COPPERUSDT",
+   "onboard": "2026-03-06T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EWYUSDT",
+   "onboard": "2026-03-16T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EWJUSDT",
+   "onboard": "2026-03-19T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PAYPUSDT",
+   "onboard": "2026-03-23T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "METAUSDT",
+   "onboard": "2026-03-26T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NVDAUSDT",
+   "onboard": "2026-03-26T14:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GOOGLUSDT",
+   "onboard": "2026-03-26T14:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CLUSDT",
+   "onboard": "2026-04-01T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BZUSDT",
+   "onboard": "2026-04-01T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NATGASUSDT",
+   "onboard": "2026-04-01T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "QQQUSDT",
+   "onboard": "2026-04-06T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SPYUSDT",
+   "onboard": "2026-04-06T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AAPLUSDT",
+   "onboard": "2026-04-06T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TSMUSDT",
+   "onboard": "2026-04-06T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MUUSDT",
+   "onboard": "2026-04-07T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SNDKUSDT",
+   "onboard": "2026-04-07T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MSFTUSDT",
+   "onboard": "2026-04-20T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AVGOUSDT",
+   "onboard": "2026-04-20T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BABAUSDT",
+   "onboard": "2026-04-20T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMDUSDT",
+   "onboard": "2026-05-06T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "QCOMUSDT",
+   "onboard": "2026-05-06T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "USARUSDT",
+   "onboard": "2026-05-06T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "LITEUSDT",
+   "onboard": "2026-05-15T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ORCLUSDT",
+   "onboard": "2026-05-15T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DISUSDT",
+   "onboard": "2026-05-15T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "UBERUSDT",
+   "onboard": "2026-05-15T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CSCOUSDT",
+   "onboard": "2026-05-15T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HDUSDT",
+   "onboard": "2026-05-15T13:55Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SOXLUSDT",
+   "onboard": "2026-05-15T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MRVLUSDT",
+   "onboard": "2026-05-15T14:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BTCUSD1",
+   "onboard": "2026-05-18T09:00Z",
+   "reason": "не USDT-M (рахується в USD1)"
+  },
+  {
+   "symbol": "CRWVUSDT",
+   "onboard": "2026-05-18T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "WMTUSDT",
+   "onboard": "2026-05-18T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "JPMUSDT",
+   "onboard": "2026-05-18T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "VUSDT",
+   "onboard": "2026-05-18T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BRKBUSDT",
+   "onboard": "2026-05-18T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "FLNCUSDT",
+   "onboard": "2026-05-18T13:55Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DRAMUSDT",
+   "onboard": "2026-05-18T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RKLBUSDT",
+   "onboard": "2026-05-18T14:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CBRSUSDT",
+   "onboard": "2026-05-19T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SPCXUSDT",
+   "onboard": "2026-05-21T04:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "OPENAIUSDT",
+   "onboard": "2026-05-26T08:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NBISUSDT",
+   "onboard": "2026-05-26T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "WDCUSDT",
+   "onboard": "2026-05-26T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ARMUSDT",
+   "onboard": "2026-05-26T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BEUSDT",
+   "onboard": "2026-05-26T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "COHRUSDT",
+   "onboard": "2026-05-26T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "QNTXUSDT",
+   "onboard": "2026-05-29T08:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "LLYUSDT",
+   "onboard": "2026-06-01T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NVOUSDT",
+   "onboard": "2026-06-01T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BBXUSDT",
+   "onboard": "2026-06-01T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NOKUSDT",
+   "onboard": "2026-06-01T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EWTUSDT",
+   "onboard": "2026-06-01T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ASTSUSDT",
+   "onboard": "2026-06-01T13:55Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SKHYNIXUSDT",
+   "onboard": "2026-06-02T03:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SAMSUNGUSDT",
+   "onboard": "2026-06-02T03:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HYUNDAIUSDT",
+   "onboard": "2026-06-02T03:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ANTHROPICUSDT",
+   "onboard": "2026-06-02T04:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DELLUSDT",
+   "onboard": "2026-06-03T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IBMUSDT",
+   "onboard": "2026-06-03T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NOWUSDT",
+   "onboard": "2026-06-03T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CRMUSDT",
+   "onboard": "2026-06-03T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IRENUSDT",
+   "onboard": "2026-06-03T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ONDSUSDT",
+   "onboard": "2026-06-03T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BXUSDT",
+   "onboard": "2026-06-08T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HPEUSDT",
+   "onboard": "2026-06-08T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMATUSDT",
+   "onboard": "2026-06-08T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CRWDUSDT",
+   "onboard": "2026-06-08T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CRDOUSDT",
+   "onboard": "2026-06-08T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AAOIUSDT",
+   "onboard": "2026-06-08T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IWMUSDT",
+   "onboard": "2026-06-08T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AXTIUSDT",
+   "onboard": "2026-06-08T09:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NFLXUSDT",
+   "onboard": "2026-06-09T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "COSTUSDT",
+   "onboard": "2026-06-09T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "URNMUSDT",
+   "onboard": "2026-06-09T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HIMSUSDT",
+   "onboard": "2026-06-09T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EBAYUSDT",
+   "onboard": "2026-06-09T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ZMUSDT",
+   "onboard": "2026-06-10T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DKNGUSDT",
+   "onboard": "2026-06-10T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RIVNUSDT",
+   "onboard": "2026-06-10T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GMEUSDT",
+   "onboard": "2026-06-10T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XLEUSDT",
+   "onboard": "2026-06-10T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EWZUSDT",
+   "onboard": "2026-06-10T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BMNRUSDT",
+   "onboard": "2026-06-11T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "UVXYUSDT",
+   "onboard": "2026-06-11T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ADBEUSDT",
+   "onboard": "2026-06-11T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GLWUSDT",
+   "onboard": "2026-06-11T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "STXXUSDT",
+   "onboard": "2026-06-11T09:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ASMLUSDT",
+   "onboard": "2026-06-11T09:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "LRCXUSDT",
+   "onboard": "2026-06-22T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KLACUSDT",
+   "onboard": "2026-06-22T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ALABUSDT",
+   "onboard": "2026-06-22T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SMCIUSDT",
+   "onboard": "2026-06-22T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CIENUSDT",
+   "onboard": "2026-06-22T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KORUUSDT",
+   "onboard": "2026-06-22T13:55Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SONYUSDT",
+   "onboard": "2026-06-22T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BTCUSDT_261225",
+   "onboard": "2026-06-26T08:00Z",
+   "reason": "не безстроковий USDT-M (CURRENT_QUARTER)"
+  },
+  {
+   "symbol": "ETHUSDT_261225",
+   "onboard": "2026-06-26T08:00Z",
+   "reason": "не безстроковий USDT-M (CURRENT_QUARTER)"
+  },
+  {
+   "symbol": "MVLLUSDT",
+   "onboard": "2026-06-29T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TQQQUSDT",
+   "onboard": "2026-06-29T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SQQQUSDT",
+   "onboard": "2026-06-29T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BTCU",
+   "onboard": "2026-07-01T09:00Z",
+   "reason": "не USDT-M (рахується в U)"
+  },
+  {
+   "symbol": "ETHU",
+   "onboard": "2026-07-01T10:00Z",
+   "reason": "не USDT-M (рахується в U)"
+  },
+  {
+   "symbol": "STRCUSDT",
+   "onboard": "2026-07-02T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CATUSDT",
+   "onboard": "2026-07-02T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TXNUSDT",
+   "onboard": "2026-07-02T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "FLEXUSDT",
+   "onboard": "2026-07-02T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TERUSDT",
+   "onboard": "2026-07-02T09:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TTWOUSDT",
+   "onboard": "2026-07-02T09:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KSTRUSDT",
+   "onboard": "2026-07-02T09:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BSPUSDT",
+   "onboard": "2026-07-02T09:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DATAIPUSDC",
+   "onboard": "2026-07-03T06:50Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ETHUSD1",
+   "onboard": "2026-07-03T09:00Z",
+   "reason": "не USDT-M (рахується в USD1)"
+  },
+  {
+   "symbol": "BOTUSDT",
+   "onboard": "2026-07-09T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "WENUSDT",
+   "onboard": "2026-07-09T14:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "INTWUSDT",
+   "onboard": "2026-07-09T14:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SNXXUSDT",
+   "onboard": "2026-07-09T14:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XBIUSDT",
+   "onboard": "2026-07-09T14:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BNCUSDT",
+   "onboard": "2026-07-09T14:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "FWDIUSDT",
+   "onboard": "2026-07-09T14:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GEVUSDT",
+   "onboard": "2026-07-10T08:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "VRTUSDT",
+   "onboard": "2026-07-10T08:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SNOWUSDT",
+   "onboard": "2026-07-10T08:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "APPUSDT",
+   "onboard": "2026-07-10T08:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SKHYUSDT",
+   "onboard": "2026-07-10T15:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MUUUSDT",
+   "onboard": "2026-07-16T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SOXSUSDT",
+   "onboard": "2026-07-16T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TZAUSDT",
+   "onboard": "2026-07-16T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MINIMAXUSDT",
+   "onboard": "2026-07-17T03:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ZHIPUUSDT",
+   "onboard": "2026-07-17T03:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SPCXUSD1",
+   "onboard": "2026-07-20T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SHAZUSDT",
+   "onboard": "2026-07-21T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SOFIUSDT",
+   "onboard": "2026-07-21T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PANWUSDT",
+   "onboard": "2026-07-21T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PENGUSDT",
+   "onboard": "2026-07-21T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HK0700USDT",
+   "onboard": "2026-07-22T03:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HK1810USDT",
+   "onboard": "2026-07-22T03:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TENCENTUSDT",
+   "onboard": "2026-07-22T03:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "POPMARTUSDT",
+   "onboard": "2026-07-23T02:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TMFUSDT",
+   "onboard": "2026-07-27T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TBTUSDT",
+   "onboard": "2026-07-27T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BITOUSDT",
+   "onboard": "2026-07-27T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PYPLUSDT",
+   "onboard": "2026-07-29T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GSUSDT",
+   "onboard": "2026-07-29T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SMHUSDT",
+   "onboard": "2026-07-29T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GIGADEVUSDT",
+   "onboard": "2026-08-03T05:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KOUSDT",
+   "onboard": "2026-08-06T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RDDTUSDT",
+   "onboard": "2026-08-06T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KUAISHOUUSDT",
+   "onboard": "2026-08-11T02:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MEITUANUSDT",
+   "onboard": "2026-08-11T02:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CSOPSKHYNIX2LUSDT",
+   "onboard": "2026-08-11T02:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CSOPSAMSUNG2LUSDT",
+   "onboard": "2026-08-11T02:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ZHONGJIUSDT",
+   "onboard": "2026-08-14T02:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SAMSUNGEMUSDT",
+   "onboard": "2026-08-14T02:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HANMIUSDT",
+   "onboard": "2026-08-14T02:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "LGELECTRONICSUSDT",
+   "onboard": "2026-08-14T02:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NAVERUSDT",
+   "onboard": "2026-08-14T02:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "KODEX200USDT",
+   "onboard": "2026-08-14T02:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GDXUSDT",
+   "onboard": "2026-08-17T13:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NETUSDT",
+   "onboard": "2026-08-17T13:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "VSTUSDT",
+   "onboard": "2026-08-17T13:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SHOPUSDT",
+   "onboard": "2026-08-17T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "LYTEUSDT",
+   "onboard": "2026-08-17T13:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CXMTUSDT",
+   "onboard": "2026-08-18T05:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "UNITREEUSDT",
+   "onboard": "2026-08-19T02:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SKUUUSDT",
+   "onboard": "2026-08-25T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SKDDUSDT",
+   "onboard": "2026-08-25T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RAMUSDT",
+   "onboard": "2026-08-25T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DJTUSDT",
+   "onboard": "2026-08-25T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MRNAUSDT",
+   "onboard": "2026-08-25T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TEMUSDT",
+   "onboard": "2026-08-28T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MRKUSDT",
+   "onboard": "2026-08-28T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IONQUSDT",
+   "onboard": "2026-08-28T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MARAUSDT",
+   "onboard": "2026-08-28T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PDDUSDT",
+   "onboard": "2026-08-28T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HK0625USDT",
+   "onboard": "2026-09-01T02:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NVDLUSDT",
+   "onboard": "2026-09-02T10:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TSLLUSDT",
+   "onboard": "2026-09-02T10:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "DDOGUSDT",
+   "onboard": "2026-09-02T10:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TEAMUSDT",
+   "onboard": "2026-09-02T10:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MDBUSDT",
+   "onboard": "2026-09-02T10:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ZSUSDT",
+   "onboard": "2026-09-02T10:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GTLBUSDT",
+   "onboard": "2026-09-02T10:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "GPROUSDT",
+   "onboard": "2026-09-03T13:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BYDUSDT",
+   "onboard": "2026-09-07T02:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HK0992USDT",
+   "onboard": "2026-09-07T02:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PATHUSDT",
+   "onboard": "2026-09-18T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMCUSDT",
+   "onboard": "2026-09-18T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CYPHUSDT",
+   "onboard": "2026-09-18T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ANETUSDT",
+   "onboard": "2026-09-18T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HUTUSDT",
+   "onboard": "2026-09-18T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "APLDUSDT",
+   "onboard": "2026-09-18T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AGPUUSDT",
+   "onboard": "2026-09-18T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "USDBRLUSDT",
+   "onboard": "2026-09-21T14:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MOONSHOTUSDT",
+   "onboard": "2026-09-22T08:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "OURAUSDT",
+   "onboard": "2026-09-23T08:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BTCUSDT_270326",
+   "onboard": "2026-09-25T08:00Z",
+   "reason": "не безстроковий USDT-M (NEXT_QUARTER)"
+  },
+  {
+   "symbol": "ETHUSDT_270326",
+   "onboard": "2026-09-25T08:00Z",
+   "reason": "не безстроковий USDT-M (NEXT_QUARTER)"
+  },
+  {
+   "symbol": "OKLOUSDT",
+   "onboard": "2026-09-28T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "TWSTUSDT",
+   "onboard": "2026-09-28T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CVNAUSDT",
+   "onboard": "2026-09-28T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RUMUSDT",
+   "onboard": "2026-09-28T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XOMUSDT",
+   "onboard": "2026-09-28T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CRMLUSDT",
+   "onboard": "2026-09-29T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BWETUSDT",
+   "onboard": "2026-09-29T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ACNUSDT",
+   "onboard": "2026-09-29T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MPUSDT",
+   "onboard": "2026-09-29T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SECZUSDT",
+   "onboard": "2026-09-29T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "UNHUSDT",
+   "onboard": "2026-09-29T09:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NKEUSDT",
+   "onboard": "2026-09-29T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "USDEXUSDT",
+   "onboard": "2026-10-06T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "VKTXUSDT",
+   "onboard": "2026-10-06T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MCDUSDT",
+   "onboard": "2026-10-06T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AKAMUSDT",
+   "onboard": "2026-10-06T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ZCSHUSDT",
+   "onboard": "2026-10-12T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MSTUUSDT",
+   "onboard": "2026-10-12T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SNPSUSDT",
+   "onboard": "2026-10-12T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "RDWUSDT",
+   "onboard": "2026-10-12T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CEGUSDT",
+   "onboard": "2026-10-21T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "BACUSDT",
+   "onboard": "2026-10-21T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IBKRUSDT",
+   "onboard": "2026-10-21T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MDTUSDT",
+   "onboard": "2026-10-21T09:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EIDOUSDT",
+   "onboard": "2026-10-26T09:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EQTUSDT",
+   "onboard": "2026-10-26T09:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "STMUSDT",
+   "onboard": "2026-10-26T09:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ABBVUSDT",
+   "onboard": "2026-10-26T09:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "EWZSUSDT",
+   "onboard": "2026-10-29T10:05Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SMRUSDT",
+   "onboard": "2026-10-29T10:10Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "OXYUSDT",
+   "onboard": "2026-10-29T10:15Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMGNUSDT",
+   "onboard": "2026-10-29T10:20Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "PFEUSDT",
+   "onboard": "2026-10-29T10:25Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "MELIUSDT",
+   "onboard": "2026-10-29T10:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NUUSDT",
+   "onboard": "2026-11-12T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "FRHCUSDT",
+   "onboard": "2026-11-12T09:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HYPEUSDC",
+   "onboard": "2026-11-16T08:30Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "TRXUSDC",
+   "onboard": "2026-11-16T08:35Z",
+   "reason": "не USDT-M (рахується в USDC)"
+  },
+  {
+   "symbol": "ANTUSDT",
+   "onboard": "2026-11-17T06:00Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "SOXXUSDT",
+   "onboard": "2026-11-18T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IGVUSDT",
+   "onboard": "2026-11-18T09:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ARTYUSDT",
+   "onboard": "2026-11-18T09:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "IBITUSDT",
+   "onboard": "2026-11-18T09:45Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "CCJUSDT",
+   "onboard": "2026-11-18T09:50Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "ETNUSDT",
+   "onboard": "2026-11-18T09:55Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "JNJUSDT",
+   "onboard": "2026-11-20T09:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "AMDLUSDT",
+   "onboard": "2026-11-20T09:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "NIOUSDT",
+   "onboard": "2026-11-20T09:40Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "XIAOMIUSDT",
+   "onboard": "2026-11-27T02:30Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  },
+  {
+   "symbol": "HK1888USDT",
+   "onboard": "2026-11-27T02:35Z",
+   "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+  }
+ ],
+ "missing_data": [
+  "AERGOUSDT",
+  "GAIBUSDT"
+ ],
+ "first_bar_after_launch_day": [],
+ "summary": {
+  "equity_usd": 11224.23,
+  "result_pct": 12.24,
+  "maxdd_pct": -22.5,
+  "events_closed": 416,
+  "liquidations": 31,
+  "skipped_10_open": 4,
+  "skipped_no_price": 0,
+  "mean_event_pct": 1.59,
+  "median_event_pct": 10.14,
+  "share_positive_pct": 64.9
+ },
+ "by_entry_year": {
+  "2024": {
+   "events": 125,
+   "mean_pct": 0.79,
+   "median_pct": 8.74,
+   "liquidations": 6
+  },
+  "2025": {
+   "events": 234,
+   "mean_pct": 1.7,
+   "median_pct": 10.6,
+   "liquidations": 20
+  },
+  "2026": {
+   "events": 57,
+   "mean_pct": 2.9,
+   "median_pct": 11.9,
+   "liquidations": 5
+  }
+ },
+ "still_open_now": [],
+ "closed": [
+  {
+   "symbol": "AIUSDT",
+   "onboard": "2024-01-08T12:30Z",
+   "entry_time": "2024-01-10T00:00Z",
+   "entry_px": 1.1578,
+   "exit_time": "2024-01-17T00:00Z",
+   "exit_px": 1.33768,
+   "how": "exit",
+   "result_pct": -15.5,
+   "funding_pct": 0.36,
+   "n_funding": 42,
+   "account_pct": -0.31
+  },
+  {
+   "symbol": "XAIUSDT",
+   "onboard": "2024-01-09T14:00Z",
+   "entry_time": "2024-01-11T00:00Z",
+   "entry_px": 0.6488,
+   "exit_time": "2024-01-18T00:00Z",
+   "exit_px": 1.1126,
+   "how": "exit",
+   "result_pct": -71.47,
+   "funding_pct": 0.42,
+   "n_funding": 42,
+   "account_pct": -1.429
+  },
+  {
+   "symbol": "WIFUSDT",
+   "onboard": "2024-01-18T14:15Z",
+   "entry_time": "2024-01-20T00:00Z",
+   "entry_px": 0.4004,
+   "exit_time": "2024-01-27T00:00Z",
+   "exit_px": 0.3519,
+   "how": "exit",
+   "result_pct": 13.42,
+   "funding_pct": 1.59,
+   "n_funding": 42,
+   "account_pct": 0.268
+  },
+  {
+   "symbol": "MANTAUSDT",
+   "onboard": "2024-01-18T14:00Z",
+   "entry_time": "2024-01-20T00:00Z",
+   "entry_px": 2.3176,
+   "exit_time": "2024-01-27T00:00Z",
+   "exit_px": 3.4825,
+   "how": "exit",
+   "result_pct": -50.43,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": -1.009
+  },
+  {
+   "symbol": "ONDOUSDT",
+   "onboard": "2024-01-20T13:00Z",
+   "entry_time": "2024-01-22T00:00Z",
+   "entry_px": 0.283,
+   "exit_time": "2024-01-29T00:00Z",
+   "exit_px": 0.2566,
+   "how": "exit",
+   "result_pct": 10.16,
+   "funding_pct": 1.12,
+   "n_funding": 42,
+   "account_pct": 0.203
+  },
+  {
+   "symbol": "LSKUSDT",
+   "onboard": "2024-01-25T14:15Z",
+   "entry_time": "2024-01-27T00:00Z",
+   "entry_px": 1.246,
+   "exit_time": "2024-02-03T00:00Z",
+   "exit_px": 1.382,
+   "how": "exit",
+   "result_pct": -11.02,
+   "funding_pct": 0.22,
+   "n_funding": 42,
+   "account_pct": -0.22
+  },
+  {
+   "symbol": "ALTUSDT",
+   "onboard": "2024-01-25T14:00Z",
+   "entry_time": "2024-01-27T00:00Z",
+   "entry_px": 0.36147,
+   "exit_time": "2024-02-03T00:00Z",
+   "exit_px": 0.3488,
+   "how": "exit",
+   "result_pct": 3.39,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.068
+  },
+  {
+   "symbol": "JUPUSDT",
+   "onboard": "2024-01-31T18:30Z",
+   "entry_time": "2024-02-02T00:00Z",
+   "entry_px": 0.6031,
+   "exit_time": "2024-02-09T00:00Z",
+   "exit_px": 0.51,
+   "how": "exit",
+   "result_pct": 15.57,
+   "funding_pct": 0.41,
+   "n_funding": 42,
+   "account_pct": 0.311
+  },
+  {
+   "symbol": "ZETAUSDT",
+   "onboard": "2024-02-02T08:30Z",
+   "entry_time": "2024-02-04T00:00Z",
+   "entry_px": 1.3988,
+   "exit_time": "2024-02-11T00:00Z",
+   "exit_px": 1.4755,
+   "how": "exit",
+   "result_pct": -5.51,
+   "funding_pct": 0.28,
+   "n_funding": 42,
+   "account_pct": -0.11
+  },
+  {
+   "symbol": "RONINUSDT",
+   "onboard": "2024-02-06T04:30Z",
+   "entry_time": "2024-02-08T00:00Z",
+   "entry_px": 2.555,
+   "exit_time": "2024-02-15T00:00Z",
+   "exit_px": 2.732,
+   "how": "exit",
+   "result_pct": -6.8,
+   "funding_pct": 0.44,
+   "n_funding": 42,
+   "account_pct": -0.136
+  },
+  {
+   "symbol": "DYMUSDT",
+   "onboard": "2024-02-07T07:00Z",
+   "entry_time": "2024-02-09T00:00Z",
+   "entry_px": 7.272,
+   "exit_time": "2024-02-16T00:00Z",
+   "exit_px": 7.793,
+   "how": "exit",
+   "result_pct": -6.59,
+   "funding_pct": 0.89,
+   "n_funding": 42,
+   "account_pct": -0.132
+  },
+  {
+   "symbol": "OMUSDT",
+   "onboard": "2024-02-13T14:00Z",
+   "entry_time": "2024-02-15T00:00Z",
+   "entry_px": 0.28152,
+   "exit_time": "2024-02-22T00:00Z",
+   "exit_px": 0.21817,
+   "how": "exit",
+   "result_pct": 23.19,
+   "funding_pct": 0.95,
+   "n_funding": 42,
+   "account_pct": 0.464
+  },
+  {
+   "symbol": "PIXELUSDT",
+   "onboard": "2024-02-19T15:00Z",
+   "entry_time": "2024-02-21T00:00Z",
+   "entry_px": 0.5162,
+   "exit_time": "2024-02-28T00:00Z",
+   "exit_px": 0.5615,
+   "how": "exit",
+   "result_pct": -7.32,
+   "funding_pct": 1.77,
+   "n_funding": 42,
+   "account_pct": -0.146
+  },
+  {
+   "symbol": "STRKUSDT",
+   "onboard": "2024-02-20T17:00Z",
+   "entry_time": "2024-02-22T00:00Z",
+   "entry_px": 1.8938,
+   "exit_time": "2024-02-29T00:00Z",
+   "exit_px": 1.8404,
+   "how": "exit",
+   "result_pct": 4.1,
+   "funding_pct": 1.58,
+   "n_funding": 42,
+   "account_pct": 0.082
+  },
+  {
+   "symbol": "GLMUSDT",
+   "onboard": "2024-02-22T10:00Z",
+   "entry_time": "2024-02-24T00:00Z",
+   "entry_px": 0.3387,
+   "exit_time": "2024-03-02T00:00Z",
+   "exit_px": 0.398,
+   "how": "exit",
+   "result_pct": -16.3,
+   "funding_pct": 1.53,
+   "n_funding": 42,
+   "account_pct": -0.326
+  },
+  {
+   "symbol": "PORTALUSDT",
+   "onboard": "2024-02-29T15:00Z",
+   "entry_time": "2024-03-02T00:00Z",
+   "entry_px": 2.2883,
+   "exit_time": "2024-03-09T00:00Z",
+   "exit_px": 2.2239,
+   "how": "exit",
+   "result_pct": 4.45,
+   "funding_pct": 1.93,
+   "n_funding": 42,
+   "account_pct": 0.089
+  },
+  {
+   "symbol": "AXLUSDT",
+   "onboard": "2024-03-01T15:30Z",
+   "entry_time": "2024-03-03T00:00Z",
+   "entry_px": 1.9671,
+   "exit_time": "2024-03-10T00:00Z",
+   "exit_px": 2.2785,
+   "how": "exit",
+   "result_pct": -13.93,
+   "funding_pct": 2.23,
+   "n_funding": 42,
+   "account_pct": -0.279
+  },
+  {
+   "symbol": "TONUSDT",
+   "onboard": "2024-03-01T12:30Z",
+   "entry_time": "2024-03-03T00:00Z",
+   "entry_px": 2.7198,
+   "exit_time": "2024-03-10T00:00Z",
+   "exit_px": 2.8813,
+   "how": "exit",
+   "result_pct": -4.42,
+   "funding_pct": 1.83,
+   "n_funding": 42,
+   "account_pct": -0.088
+  },
+  {
+   "symbol": "MYROUSDT",
+   "onboard": "2024-03-05T08:30Z",
+   "entry_time": "2024-03-07T00:00Z",
+   "entry_px": 0.3495,
+   "exit_time": "2024-03-14T00:00Z",
+   "exit_px": 0.3686,
+   "how": "exit",
+   "result_pct": -2.12,
+   "funding_pct": 3.66,
+   "n_funding": 42,
+   "account_pct": -0.042
+  },
+  {
+   "symbol": "METISUSDT",
+   "onboard": "2024-03-12T08:30Z",
+   "entry_time": "2024-03-14T00:00Z",
+   "entry_px": 133.67,
+   "exit_time": "2024-03-21T00:00Z",
+   "exit_px": 104.67,
+   "how": "exit",
+   "result_pct": 22.35,
+   "funding_pct": 0.92,
+   "n_funding": 42,
+   "account_pct": 0.447
+  },
+  {
+   "symbol": "VANRYUSDT",
+   "onboard": "2024-03-13T17:30Z",
+   "entry_time": "2024-03-15T00:00Z",
+   "entry_px": 0.31572,
+   "exit_time": "2024-03-22T00:00Z",
+   "exit_px": 0.28242,
+   "how": "exit",
+   "result_pct": 10.82,
+   "funding_pct": 0.56,
+   "n_funding": 42,
+   "account_pct": 0.216
+  },
+  {
+   "symbol": "AEVOUSDT",
+   "onboard": "2024-03-13T13:30Z",
+   "entry_time": "2024-03-15T00:00Z",
+   "entry_px": 3.03,
+   "exit_time": "2024-03-22T00:00Z",
+   "exit_px": 2.497,
+   "how": "exit",
+   "result_pct": 14.6,
+   "funding_pct": -2.72,
+   "n_funding": 42,
+   "account_pct": 0.292
+  },
+  {
+   "symbol": "BOMEUSDT",
+   "onboard": "2024-03-16T12:30Z",
+   "entry_time": "2024-03-18T00:00Z",
+   "entry_px": 0.018432,
+   "exit_time": "2024-03-25T00:00Z",
+   "exit_px": 0.014209,
+   "how": "exit",
+   "result_pct": 23.34,
+   "funding_pct": 0.69,
+   "n_funding": 42,
+   "account_pct": 0.467
+  },
+  {
+   "symbol": "ETHFIUSDT",
+   "onboard": "2024-03-18T15:30Z",
+   "entry_time": "2024-03-20T00:00Z",
+   "entry_px": 3.022,
+   "exit_time": "2024-03-27T00:00Z",
+   "exit_px": 5.477,
+   "how": "exit",
+   "result_pct": -80.95,
+   "funding_pct": 0.71,
+   "n_funding": 42,
+   "account_pct": -1.619
+  },
+  {
+   "symbol": "ENAUSDT",
+   "onboard": "2024-04-02T12:30Z",
+   "entry_time": "2024-04-04T00:00Z",
+   "entry_px": 1.134,
+   "exit_time": "2024-04-11T00:00Z",
+   "exit_px": 1.457,
+   "how": "exit",
+   "result_pct": -29.74,
+   "funding_pct": -0.91,
+   "n_funding": 42,
+   "account_pct": -0.595
+  },
+  {
+   "symbol": "WUSDT",
+   "onboard": "2024-04-03T15:30Z",
+   "entry_time": "2024-04-05T00:00Z",
+   "entry_px": 1.077,
+   "exit_time": "2024-04-12T00:00Z",
+   "exit_px": 0.7793,
+   "how": "exit",
+   "result_pct": 28.33,
+   "funding_pct": 0.95,
+   "n_funding": 42,
+   "account_pct": 0.567
+  },
+  {
+   "symbol": "TNSRUSDT",
+   "onboard": "2024-04-08T17:00Z",
+   "entry_time": "2024-04-10T00:00Z",
+   "entry_px": 1.821,
+   "exit_time": "2024-04-17T00:00Z",
+   "exit_px": 0.866,
+   "how": "exit",
+   "result_pct": 52.57,
+   "funding_pct": 0.35,
+   "n_funding": 42,
+   "account_pct": 1.051
+  },
+  {
+   "symbol": "SAGAUSDT",
+   "onboard": "2024-04-09T10:30Z",
+   "entry_time": "2024-04-11T00:00Z",
+   "entry_px": 6.1244,
+   "exit_time": "2024-04-18T00:00Z",
+   "exit_px": 3.479,
+   "how": "exit",
+   "result_pct": 43.23,
+   "funding_pct": 0.27,
+   "n_funding": 42,
+   "account_pct": 0.865
+  },
+  {
+   "symbol": "TAOUSDT",
+   "onboard": "2024-04-11T14:30Z",
+   "entry_time": "2024-04-13T00:00Z",
+   "entry_px": 537.38,
+   "exit_time": "2024-04-20T00:00Z",
+   "exit_px": 441.62,
+   "how": "exit",
+   "result_pct": 17.75,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.355
+  },
+  {
+   "symbol": "OMNIUSDT",
+   "onboard": "2024-04-17T14:00Z",
+   "entry_time": "2024-04-19T00:00Z",
+   "entry_px": 25,
+   "exit_time": "2024-04-26T00:00Z",
+   "exit_px": 21.78,
+   "how": "exit",
+   "result_pct": 12.81,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.256
+  },
+  {
+   "symbol": "REZUSDT",
+   "onboard": "2024-04-30T14:00Z",
+   "entry_time": "2024-05-02T00:00Z",
+   "entry_px": 0.1528,
+   "exit_time": "2024-05-09T00:00Z",
+   "exit_px": 0.1412,
+   "how": "exit",
+   "result_pct": 7.55,
+   "funding_pct": 0.24,
+   "n_funding": 42,
+   "account_pct": 0.151
+  },
+  {
+   "symbol": "BBUSDT",
+   "onboard": "2024-05-13T12:30Z",
+   "entry_time": "2024-05-15T00:00Z",
+   "entry_px": 0.3703,
+   "exit_time": "2024-05-22T00:00Z",
+   "exit_px": 0.3408,
+   "how": "exit",
+   "result_pct": 7.87,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.157
+  },
+  {
+   "symbol": "NOTUSDT",
+   "onboard": "2024-05-16T14:00Z",
+   "entry_time": "2024-05-18T00:00Z",
+   "entry_px": 0.006961,
+   "exit_time": "2024-05-25T00:00Z",
+   "exit_px": 0.004845,
+   "how": "exit",
+   "result_pct": 30.06,
+   "funding_pct": -0.09,
+   "n_funding": 42,
+   "account_pct": 0.601
+  },
+  {
+   "symbol": "TURBOUSDT",
+   "onboard": "2024-05-30T15:30Z",
+   "entry_time": "2024-06-01T00:00Z",
+   "entry_px": 0.007752,
+   "exit_time": "2024-06-08T00:00Z",
+   "exit_px": 0.00519,
+   "how": "exit",
+   "result_pct": 33.8,
+   "funding_pct": 1,
+   "n_funding": 42,
+   "account_pct": 0.676
+  },
+  {
+   "symbol": "IOUSDT",
+   "onboard": "2024-06-11T14:00Z",
+   "entry_time": "2024-06-13T00:00Z",
+   "entry_px": 5.684,
+   "exit_time": "2024-06-20T00:00Z",
+   "exit_px": 3.839,
+   "how": "exit",
+   "result_pct": 32.21,
+   "funding_pct": 0,
+   "n_funding": 42,
+   "account_pct": 0.644
+  },
+  {
+   "symbol": "MEWUSDT",
+   "onboard": "2024-06-17T14:00Z",
+   "entry_time": "2024-06-19T00:00Z",
+   "entry_px": 0.004127,
+   "exit_time": "2024-06-26T00:00Z",
+   "exit_px": 0.003945,
+   "how": "exit",
+   "result_pct": 4.32,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.086
+  },
+  {
+   "symbol": "ZKUSDT",
+   "onboard": "2024-06-17T11:00Z",
+   "entry_time": "2024-06-19T00:00Z",
+   "entry_px": 0.2199,
+   "exit_time": "2024-06-26T00:00Z",
+   "exit_px": 0.1692,
+   "how": "exit",
+   "result_pct": 22.96,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.459
+  },
+  {
+   "symbol": "ZROUSDT",
+   "onboard": "2024-06-20T14:30Z",
+   "entry_time": "2024-06-22T00:00Z",
+   "entry_px": 3.036,
+   "exit_time": "2024-06-29T00:00Z",
+   "exit_px": 2.513,
+   "how": "exit",
+   "result_pct": 16.95,
+   "funding_pct": -0.01,
+   "n_funding": 42,
+   "account_pct": 0.339
+  },
+  {
+   "symbol": "LISTAUSDT",
+   "onboard": "2024-06-20T12:30Z",
+   "entry_time": "2024-06-22T00:00Z",
+   "entry_px": 0.6477,
+   "exit_time": "2024-06-29T00:00Z",
+   "exit_px": 0.6689,
+   "how": "exit",
+   "result_pct": -3.77,
+   "funding_pct": -0.19,
+   "n_funding": 42,
+   "account_pct": -0.075
+  },
+  {
+   "symbol": "RAREUSDT",
+   "onboard": "2024-08-15T13:00Z",
+   "entry_time": "2024-08-17T00:00Z",
+   "entry_px": 0.1494,
+   "exit_time": "2024-08-18T09:00Z (1h bar)",
+   "exit_px": 0.298053,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -18.65,
+   "n_funding": 8,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "GUSDT",
+   "onboard": "2024-08-15T12:30Z",
+   "entry_time": "2024-08-17T00:00Z",
+   "entry_px": 0.04046,
+   "exit_time": "2024-08-24T00:00Z",
+   "exit_px": 0.04322,
+   "how": "exit",
+   "result_pct": -7.55,
+   "funding_pct": -0.42,
+   "n_funding": 42,
+   "account_pct": -0.151
+  },
+  {
+   "symbol": "BANANAUSDT",
+   "onboard": "2024-08-15T02:00Z",
+   "entry_time": "2024-08-17T00:00Z",
+   "entry_px": 49.553,
+   "exit_time": "2024-08-24T00:00Z",
+   "exit_px": 51.027,
+   "how": "exit",
+   "result_pct": -3.21,
+   "funding_pct": 0.07,
+   "n_funding": 42,
+   "account_pct": -0.064
+  },
+  {
+   "symbol": "SYNUSDT",
+   "onboard": "2024-08-16T12:30Z",
+   "entry_time": "2024-08-18T00:00Z",
+   "entry_px": 0.6448,
+   "exit_time": "2024-08-25T00:00Z",
+   "exit_px": 0.5767,
+   "how": "exit",
+   "result_pct": 8.91,
+   "funding_pct": -1.37,
+   "n_funding": 42,
+   "account_pct": 0.178
+  },
+  {
+   "symbol": "SYSUSDT",
+   "onboard": "2024-08-19T12:30Z",
+   "entry_time": "2024-08-21T00:00Z",
+   "entry_px": 0.1489,
+   "exit_time": "2024-08-28T00:00Z",
+   "exit_px": 0.1243,
+   "how": "exit",
+   "result_pct": 16.39,
+   "funding_pct": 0.15,
+   "n_funding": 42,
+   "account_pct": 0.328
+  },
+  {
+   "symbol": "BRETTUSDT",
+   "onboard": "2024-08-20T10:35Z",
+   "entry_time": "2024-08-22T00:00Z",
+   "entry_px": 0.08945,
+   "exit_time": "2024-08-29T00:00Z",
+   "exit_px": 0.07996,
+   "how": "exit",
+   "result_pct": 10.54,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.211
+  },
+  {
+   "symbol": "VOXELUSDT",
+   "onboard": "2024-08-20T10:30Z",
+   "entry_time": "2024-08-22T00:00Z",
+   "entry_px": 0.2052,
+   "exit_time": "2024-08-29T00:00Z",
+   "exit_px": 0.1664,
+   "how": "exit",
+   "result_pct": 18.84,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.377
+  },
+  {
+   "symbol": "SUNUSDT",
+   "onboard": "2024-08-22T13:05Z",
+   "entry_time": "2024-08-24T00:00Z",
+   "entry_px": 0.03387,
+   "exit_time": "2024-08-31T00:00Z",
+   "exit_px": 0.036616,
+   "how": "exit",
+   "result_pct": -10.16,
+   "funding_pct": -1.74,
+   "n_funding": 42,
+   "account_pct": -0.203
+  },
+  {
+   "symbol": "POPCATUSDT",
+   "onboard": "2024-08-22T13:00Z",
+   "entry_time": "2024-08-24T00:00Z",
+   "entry_px": 0.739,
+   "exit_time": "2024-08-31T00:00Z",
+   "exit_px": 0.5933,
+   "how": "exit",
+   "result_pct": 19.88,
+   "funding_pct": 0.43,
+   "n_funding": 42,
+   "account_pct": 0.398
+  },
+  {
+   "symbol": "ALPACAUSDT",
+   "onboard": "2024-08-22T10:30Z",
+   "entry_time": "2024-08-24T00:00Z",
+   "entry_px": 0.23631,
+   "exit_time": "2024-08-31T00:00Z",
+   "exit_px": 0.17842,
+   "how": "exit",
+   "result_pct": 24.43,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.489
+  },
+  {
+   "symbol": "VIDTUSDT",
+   "onboard": "2024-08-23T09:30Z",
+   "entry_time": "2024-08-25T00:00Z",
+   "entry_px": 0.04127,
+   "exit_time": "2024-09-01T00:00Z",
+   "exit_px": 0.04356,
+   "how": "exit",
+   "result_pct": -5.98,
+   "funding_pct": -0.12,
+   "n_funding": 42,
+   "account_pct": -0.12
+  },
+  {
+   "symbol": "DOGSUSDT",
+   "onboard": "2024-08-26T12:30Z",
+   "entry_time": "2024-08-28T00:00Z",
+   "entry_px": 0.001237,
+   "exit_time": "2024-09-04T00:00Z",
+   "exit_px": 0.0010192,
+   "how": "exit",
+   "result_pct": 17.65,
+   "funding_pct": 0.32,
+   "n_funding": 42,
+   "account_pct": 0.353
+  },
+  {
+   "symbol": "NULSUSDT",
+   "onboard": "2024-08-26T08:30Z",
+   "entry_time": "2024-08-28T00:00Z",
+   "entry_px": 0.4443,
+   "exit_time": "2024-09-04T00:00Z",
+   "exit_px": 0.4082,
+   "how": "exit",
+   "result_pct": 7.64,
+   "funding_pct": -0.2,
+   "n_funding": 42,
+   "account_pct": 0.153
+  },
+  {
+   "symbol": "MBOXUSDT",
+   "onboard": "2024-08-28T09:30Z",
+   "entry_time": "2024-08-30T00:00Z",
+   "entry_px": 0.1691,
+   "exit_time": "2024-09-06T00:00Z",
+   "exit_px": 0.1385,
+   "how": "exit",
+   "result_pct": 18,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.36
+  },
+  {
+   "symbol": "CHESSUSDT",
+   "onboard": "2024-08-29T07:30Z",
+   "entry_time": "2024-08-31T00:00Z",
+   "entry_px": 0.1813,
+   "exit_time": "2024-09-07T00:00Z",
+   "exit_px": 0.1442,
+   "how": "exit",
+   "result_pct": 20.38,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.408
+  },
+  {
+   "symbol": "FLUXUSDT",
+   "onboard": "2024-09-03T07:00Z",
+   "entry_time": "2024-09-05T00:00Z",
+   "entry_px": 0.5846,
+   "exit_time": "2024-09-12T00:00Z",
+   "exit_px": 0.5896,
+   "how": "exit",
+   "result_pct": -1.82,
+   "funding_pct": -0.67,
+   "n_funding": 42,
+   "account_pct": -0.036
+  },
+  {
+   "symbol": "BSWUSDT",
+   "onboard": "2024-09-05T06:00Z",
+   "entry_time": "2024-09-07T00:00Z",
+   "entry_px": 0.07441,
+   "exit_time": "2024-09-14T00:00Z",
+   "exit_px": 0.07315,
+   "how": "exit",
+   "result_pct": 1.34,
+   "funding_pct": -0.06,
+   "n_funding": 42,
+   "account_pct": 0.027
+  },
+  {
+   "symbol": "NEIROETHUSDT",
+   "onboard": "2024-09-06T14:00Z",
+   "entry_time": "2024-09-08T00:00Z",
+   "entry_px": 0.1285,
+   "exit_time": "2024-09-15T00:00Z",
+   "exit_px": 0.1498,
+   "how": "exit",
+   "result_pct": -16.89,
+   "funding_pct": 0.01,
+   "n_funding": 42,
+   "account_pct": -0.338
+  },
+  {
+   "symbol": "QUICKUSDT",
+   "onboard": "2024-09-06T05:00Z",
+   "entry_time": "2024-09-08T00:00Z",
+   "entry_px": 0.04151,
+   "exit_time": "2024-09-15T00:00Z",
+   "exit_px": 0.04796,
+   "how": "exit",
+   "result_pct": -16.4,
+   "funding_pct": -0.53,
+   "n_funding": 42,
+   "account_pct": -0.328
+  },
+  {
+   "symbol": "RPLUSDT",
+   "onboard": "2024-09-09T12:30Z",
+   "entry_time": "2024-09-11T00:00Z",
+   "entry_px": 11.26,
+   "exit_time": "2024-09-18T00:00Z",
+   "exit_px": 9.65,
+   "how": "exit",
+   "result_pct": 14.18,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.284
+  },
+  {
+   "symbol": "UXLINKUSDT",
+   "onboard": "2024-09-15T15:00Z",
+   "entry_time": "2024-09-17T00:00Z",
+   "entry_px": 0.4302,
+   "exit_time": "2024-09-24T00:00Z",
+   "exit_px": 0.6313,
+   "how": "exit",
+   "result_pct": -52.41,
+   "funding_pct": -5.3,
+   "n_funding": 42,
+   "account_pct": -1.048
+  },
+  {
+   "symbol": "NEIROUSDT",
+   "onboard": "2024-09-16T11:30Z",
+   "entry_time": "2024-09-18T00:00Z",
+   "entry_px": 0.0006885,
+   "exit_time": "2024-09-24T00:00Z (1h bar)",
+   "exit_px": 0.00137356,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.33,
+   "n_funding": 36,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "1MBABYDOGEUSDT",
+   "onboard": "2024-09-16T11:35Z",
+   "entry_time": "2024-09-18T00:00Z",
+   "entry_px": 0.0021454,
+   "exit_time": "2024-09-25T00:00Z",
+   "exit_px": 0.0020198,
+   "how": "exit",
+   "result_pct": 4.68,
+   "funding_pct": -0.88,
+   "n_funding": 42,
+   "account_pct": 0.094
+  },
+  {
+   "symbol": "KDAUSDT",
+   "onboard": "2024-09-18T13:30Z",
+   "entry_time": "2024-09-20T00:00Z",
+   "entry_px": 0.6464,
+   "exit_time": "2024-09-27T00:00Z",
+   "exit_px": 0.6402,
+   "how": "exit",
+   "result_pct": 0.86,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.017
+  },
+  {
+   "symbol": "FIDAUSDT",
+   "onboard": "2024-09-19T12:30Z",
+   "entry_time": "2024-09-21T00:00Z",
+   "entry_px": 0.337,
+   "exit_time": "2024-09-28T00:00Z",
+   "exit_px": 0.3412,
+   "how": "exit",
+   "result_pct": -2.26,
+   "funding_pct": -0.71,
+   "n_funding": 42,
+   "account_pct": -0.045
+  },
+  {
+   "symbol": "FIOUSDT",
+   "onboard": "2024-09-20T11:30Z",
+   "entry_time": "2024-09-22T00:00Z",
+   "entry_px": 0.03931,
+   "exit_time": "2024-09-29T00:00Z",
+   "exit_px": 0.03579,
+   "how": "exit",
+   "result_pct": 8.93,
+   "funding_pct": 0.26,
+   "n_funding": 42,
+   "account_pct": 0.179
+  },
+  {
+   "symbol": "CATIUSDT",
+   "onboard": "2024-09-20T11:30Z",
+   "entry_time": "2024-09-22T00:00Z",
+   "entry_px": 0.9042,
+   "exit_time": "2024-09-29T00:00Z",
+   "exit_px": 0.6468,
+   "how": "exit",
+   "result_pct": 28.39,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.568
+  },
+  {
+   "symbol": "GHSTUSDT",
+   "onboard": "2024-09-23T13:00Z",
+   "entry_time": "2024-09-25T00:00Z",
+   "entry_px": 1.079,
+   "exit_time": "2024-10-02T00:00Z",
+   "exit_px": 0.959,
+   "how": "exit",
+   "result_pct": 11.04,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.221
+  },
+  {
+   "symbol": "LOKAUSDT",
+   "onboard": "2024-09-24T11:30Z",
+   "entry_time": "2024-09-26T00:00Z",
+   "entry_px": 0.243,
+   "exit_time": "2024-10-03T00:00Z",
+   "exit_px": 0.1916,
+   "how": "exit",
+   "result_pct": 21.11,
+   "funding_pct": 0.22,
+   "n_funding": 42,
+   "account_pct": 0.422
+  },
+  {
+   "symbol": "HMSTRUSDT",
+   "onboard": "2024-09-26T12:30Z",
+   "entry_time": "2024-09-28T00:00Z",
+   "entry_px": 0.006802,
+   "exit_time": "2024-10-05T00:00Z",
+   "exit_px": 0.004803,
+   "how": "exit",
+   "result_pct": 29.3,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.586
+  },
+  {
+   "symbol": "REIUSDT",
+   "onboard": "2024-09-27T11:00Z",
+   "entry_time": "2024-09-29T00:00Z",
+   "entry_px": 0.06401,
+   "exit_time": "2024-10-06T00:00Z",
+   "exit_px": 0.05457,
+   "how": "exit",
+   "result_pct": 14.65,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.293
+  },
+  {
+   "symbol": "COSUSDT",
+   "onboard": "2024-09-30T13:00Z",
+   "entry_time": "2024-10-02T00:00Z",
+   "entry_px": 0.007332,
+   "exit_time": "2024-10-09T00:00Z",
+   "exit_px": 0.007019,
+   "how": "exit",
+   "result_pct": 4.18,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.084
+  },
+  {
+   "symbol": "EIGENUSDT",
+   "onboard": "2024-10-01T06:00Z",
+   "entry_time": "2024-10-03T00:00Z",
+   "entry_px": 3.254,
+   "exit_time": "2024-10-10T00:00Z",
+   "exit_px": 3.666,
+   "how": "exit",
+   "result_pct": -12.75,
+   "funding_pct": 0.23,
+   "n_funding": 42,
+   "account_pct": -0.255
+  },
+  {
+   "symbol": "DIAUSDT",
+   "onboard": "2024-10-02T12:30Z",
+   "entry_time": "2024-10-04T00:00Z",
+   "entry_px": 0.5958,
+   "exit_time": "2024-10-11T00:00Z",
+   "exit_px": 0.792,
+   "how": "exit",
+   "result_pct": -39.66,
+   "funding_pct": -6.38,
+   "n_funding": 42,
+   "account_pct": -0.793
+  },
+  {
+   "symbol": "1000CATUSDT",
+   "onboard": "2024-10-21T12:30Z",
+   "entry_time": "2024-10-23T00:00Z",
+   "entry_px": 0.037,
+   "exit_time": "2024-10-30T00:00Z",
+   "exit_px": 0.03488,
+   "how": "exit",
+   "result_pct": 6.11,
+   "funding_pct": 0.67,
+   "n_funding": 42,
+   "account_pct": 0.122
+  },
+  {
+   "symbol": "SCRUSDT",
+   "onboard": "2024-10-22T10:00Z",
+   "entry_time": "2024-10-24T00:00Z",
+   "entry_px": 0.941,
+   "exit_time": "2024-10-31T00:00Z",
+   "exit_px": 0.74,
+   "how": "exit",
+   "result_pct": 21.3,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.426
+  },
+  {
+   "symbol": "GOATUSDT",
+   "onboard": "2024-10-24T13:30Z",
+   "entry_time": "2024-10-26T00:00Z",
+   "entry_px": 0.7062,
+   "exit_time": "2024-11-02T00:00Z",
+   "exit_px": 0.5395,
+   "how": "exit",
+   "result_pct": 24.22,
+   "funding_pct": 0.88,
+   "n_funding": 42,
+   "account_pct": 0.484
+  },
+  {
+   "symbol": "SAFEUSDT",
+   "onboard": "2024-10-25T12:30Z",
+   "entry_time": "2024-10-27T00:00Z",
+   "entry_px": 1.4698,
+   "exit_time": "2024-11-03T00:00Z",
+   "exit_px": 1.1231,
+   "how": "exit",
+   "result_pct": 23.47,
+   "funding_pct": 0.14,
+   "n_funding": 42,
+   "account_pct": 0.469
+  },
+  {
+   "symbol": "MOODENGUSDT",
+   "onboard": "2024-10-25T10:00Z",
+   "entry_time": "2024-10-27T00:00Z",
+   "entry_px": 0.25518,
+   "exit_time": "2024-11-03T00:00Z",
+   "exit_px": 0.16282,
+   "how": "exit",
+   "result_pct": 36.71,
+   "funding_pct": 0.76,
+   "n_funding": 42,
+   "account_pct": 0.734
+  },
+  {
+   "symbol": "SANTOSUSDT",
+   "onboard": "2024-10-28T14:00Z",
+   "entry_time": "2024-10-30T00:00Z",
+   "entry_px": 5.135,
+   "exit_time": "2024-11-06T00:00Z",
+   "exit_px": 4.345,
+   "how": "exit",
+   "result_pct": 14.03,
+   "funding_pct": -1.08,
+   "n_funding": 42,
+   "account_pct": 0.281
+  },
+  {
+   "symbol": "TROYUSDT",
+   "onboard": "2024-10-31T13:00Z",
+   "entry_time": "2024-11-02T00:00Z",
+   "entry_px": 0.002848,
+   "exit_time": "2024-11-08T18:00Z (1h bar)",
+   "exit_px": 0.00568176,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.43,
+   "n_funding": 40,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "PONKEUSDT",
+   "onboard": "2024-11-04T12:30Z",
+   "entry_time": "2024-11-06T00:00Z",
+   "entry_px": 0.43992,
+   "exit_time": "2024-11-13T00:00Z",
+   "exit_px": 0.49608,
+   "how": "exit",
+   "result_pct": -12.47,
+   "funding_pct": 0.62,
+   "n_funding": 42,
+   "account_pct": -0.249
+  },
+  {
+   "symbol": "PNUTUSDT",
+   "onboard": "2024-11-11T12:30Z",
+   "entry_time": "2024-11-13T00:00Z",
+   "entry_px": 0.4427,
+   "exit_time": "2024-11-13T03:00Z (1h bar)",
+   "exit_px": 0.883186,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0,
+   "n_funding": 0,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "CETUSUSDT",
+   "onboard": "2024-11-06T14:00Z",
+   "entry_time": "2024-11-08T00:00Z",
+   "entry_px": 0.38838,
+   "exit_time": "2024-11-15T00:00Z",
+   "exit_px": 0.37912,
+   "how": "exit",
+   "result_pct": 2.71,
+   "funding_pct": 0.62,
+   "n_funding": 42,
+   "account_pct": 0.054
+  },
+  {
+   "symbol": "COWUSDT",
+   "onboard": "2024-11-06T13:30Z",
+   "entry_time": "2024-11-08T00:00Z",
+   "entry_px": 0.5129,
+   "exit_time": "2024-11-15T00:00Z",
+   "exit_px": 0.3634,
+   "how": "exit",
+   "result_pct": 29.38,
+   "funding_pct": 0.49,
+   "n_funding": 42,
+   "account_pct": 0.588
+  },
+  {
+   "symbol": "1000000MOGUSDT",
+   "onboard": "2024-11-07T12:30Z",
+   "entry_time": "2024-11-09T00:00Z",
+   "entry_px": 2.0126,
+   "exit_time": "2024-11-16T00:00Z",
+   "exit_px": 2.7967,
+   "how": "exit",
+   "result_pct": -38.14,
+   "funding_pct": 1.18,
+   "n_funding": 42,
+   "account_pct": -0.763
+  },
+  {
+   "symbol": "SWELLUSDT",
+   "onboard": "2024-11-08T16:00Z",
+   "entry_time": "2024-11-10T00:00Z",
+   "entry_px": 0.06159,
+   "exit_time": "2024-11-17T00:00Z",
+   "exit_px": 0.04359,
+   "how": "exit",
+   "result_pct": 27.97,
+   "funding_pct": -1,
+   "n_funding": 42,
+   "account_pct": 0.559
+  },
+  {
+   "symbol": "DRIFTUSDT",
+   "onboard": "2024-11-08T15:45Z",
+   "entry_time": "2024-11-10T00:00Z",
+   "entry_px": 1.7917,
+   "exit_time": "2024-11-17T00:00Z",
+   "exit_px": 1.2226,
+   "how": "exit",
+   "result_pct": 29.39,
+   "funding_pct": -2.12,
+   "n_funding": 42,
+   "account_pct": 0.588
+  },
+  {
+   "symbol": "GRASSUSDT",
+   "onboard": "2024-11-08T15:30Z",
+   "entry_time": "2024-11-10T00:00Z",
+   "entry_px": 3.2936,
+   "exit_time": "2024-11-17T00:00Z",
+   "exit_px": 2.5291,
+   "how": "exit",
+   "result_pct": 24.17,
+   "funding_pct": 1.22,
+   "n_funding": 42,
+   "account_pct": 0.483
+  },
+  {
+   "symbol": "ACTUSDT",
+   "onboard": "2024-11-11T12:15Z",
+   "entry_time": "2024-11-13T00:00Z",
+   "entry_px": 0.55806,
+   "exit_time": "2024-11-20T00:00Z",
+   "exit_px": 0.58094,
+   "how": "exit",
+   "result_pct": -3.49,
+   "funding_pct": 0.92,
+   "n_funding": 42,
+   "account_pct": -0.07
+  },
+  {
+   "symbol": "HIPPOUSDT",
+   "onboard": "2024-11-13T12:30Z",
+   "entry_time": "2024-11-15T00:00Z",
+   "entry_px": 0.01978,
+   "exit_time": "2024-11-22T00:00Z",
+   "exit_px": 0.01739,
+   "how": "exit",
+   "result_pct": 14.15,
+   "funding_pct": 2.35,
+   "n_funding": 42,
+   "account_pct": 0.283
+  },
+  {
+   "symbol": "1000XUSDT",
+   "onboard": "2024-11-13T12:30Z",
+   "entry_time": "2024-11-15T00:00Z",
+   "entry_px": 0.25223,
+   "exit_time": "2024-11-22T00:00Z",
+   "exit_px": 0.20811,
+   "how": "exit",
+   "result_pct": 18.17,
+   "funding_pct": 0.95,
+   "n_funding": 42,
+   "account_pct": 0.363
+  },
+  {
+   "symbol": "DEGENUSDT",
+   "onboard": "2024-11-15T11:30Z",
+   "entry_time": "2024-11-17T00:00Z",
+   "entry_px": 0.022683,
+   "exit_time": "2024-11-24T00:00Z",
+   "exit_px": 0.019574,
+   "how": "exit",
+   "result_pct": 15.08,
+   "funding_pct": 1.66,
+   "n_funding": 42,
+   "account_pct": 0.302
+  },
+  {
+   "symbol": "BANUSDT",
+   "onboard": "2024-11-18T11:30Z",
+   "entry_time": "2024-11-20T00:00Z",
+   "entry_px": 0.2551,
+   "exit_time": "2024-11-27T00:00Z",
+   "exit_px": 0.1294,
+   "how": "exit",
+   "result_pct": 50.26,
+   "funding_pct": 1.21,
+   "n_funding": 42,
+   "account_pct": 1.005
+  },
+  {
+   "symbol": "AKTUSDT",
+   "onboard": "2024-11-18T11:30Z",
+   "entry_time": "2024-11-20T00:00Z",
+   "entry_px": 4.105,
+   "exit_time": "2024-11-27T00:00Z",
+   "exit_px": 3.922,
+   "how": "exit",
+   "result_pct": 4.82,
+   "funding_pct": 0.66,
+   "n_funding": 42,
+   "account_pct": 0.096
+  },
+  {
+   "symbol": "SLERFUSDT",
+   "onboard": "2024-11-21T11:30Z",
+   "entry_time": "2024-11-23T00:00Z",
+   "entry_px": 0.3178,
+   "exit_time": "2024-11-30T00:00Z",
+   "exit_px": 0.2806,
+   "how": "exit",
+   "result_pct": 12.45,
+   "funding_pct": 1.03,
+   "n_funding": 42,
+   "account_pct": 0.249
+  },
+  {
+   "symbol": "SCRTUSDT",
+   "onboard": "2024-11-21T11:30Z",
+   "entry_time": "2024-11-23T00:00Z",
+   "entry_px": 0.5644,
+   "exit_time": "2024-11-30T00:00Z",
+   "exit_px": 0.6969,
+   "how": "exit",
+   "result_pct": -25.16,
+   "funding_pct": -1.35,
+   "n_funding": 42,
+   "account_pct": -0.503
+  },
+  {
+   "symbol": "1000CHEEMSUSDT",
+   "onboard": "2024-11-25T11:45Z",
+   "entry_time": "2024-11-27T00:00Z",
+   "entry_px": 0.000635,
+   "exit_time": "2024-12-04T00:00Z",
+   "exit_px": 0.0007789,
+   "how": "exit",
+   "result_pct": -20.49,
+   "funding_pct": 2.5,
+   "n_funding": 42,
+   "account_pct": -0.41
+  },
+  {
+   "symbol": "1000WHYUSDT",
+   "onboard": "2024-11-25T11:30Z",
+   "entry_time": "2024-11-27T00:00Z",
+   "entry_px": 0.000195,
+   "exit_time": "2024-12-04T00:00Z",
+   "exit_px": 0.0001873,
+   "how": "exit",
+   "result_pct": 5.91,
+   "funding_pct": 2.25,
+   "n_funding": 42,
+   "account_pct": 0.118
+  },
+  {
+   "symbol": "MORPHOUSDT",
+   "onboard": "2024-11-27T14:30Z",
+   "entry_time": "2024-11-29T00:00Z",
+   "entry_px": 1.2489,
+   "exit_time": "2024-12-05T23:00Z (1h bar)",
+   "exit_px": 2.49156,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 1.08,
+   "n_funding": 41,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "CHILLGUYUSDT",
+   "onboard": "2024-11-27T14:45Z",
+   "entry_time": "2024-11-29T00:00Z",
+   "entry_px": 0.4832,
+   "exit_time": "2024-12-06T00:00Z",
+   "exit_px": 0.4481,
+   "how": "exit",
+   "result_pct": 8.74,
+   "funding_pct": 1.76,
+   "n_funding": 42,
+   "account_pct": 0.175
+  },
+  {
+   "symbol": "THEUSDT",
+   "onboard": "2024-11-27T12:15Z",
+   "entry_time": "2024-11-29T00:00Z",
+   "entry_px": 3.282,
+   "exit_time": "2024-12-06T00:00Z",
+   "exit_px": 2.4934,
+   "how": "exit",
+   "result_pct": 24.49,
+   "funding_pct": 0.73,
+   "n_funding": 42,
+   "account_pct": 0.49
+  },
+  {
+   "symbol": "AEROUSDT",
+   "onboard": "2024-12-04T14:15Z",
+   "entry_time": "2024-12-06T00:00Z",
+   "entry_px": 1.8029,
+   "exit_time": "2024-12-13T00:00Z",
+   "exit_px": 2.1606,
+   "how": "exit",
+   "result_pct": -18.54,
+   "funding_pct": 1.63,
+   "n_funding": 42,
+   "account_pct": -0.371
+  },
+  {
+   "symbol": "KAIAUSDT",
+   "onboard": "2024-12-04T14:00Z",
+   "entry_time": "2024-12-06T00:00Z",
+   "entry_px": 0.3185,
+   "exit_time": "2024-12-13T00:00Z",
+   "exit_px": 0.2757,
+   "how": "exit",
+   "result_pct": 13.73,
+   "funding_pct": 0.57,
+   "n_funding": 42,
+   "account_pct": 0.275
+  },
+  {
+   "symbol": "ORCAUSDT",
+   "onboard": "2024-12-06T15:00Z",
+   "entry_time": "2024-12-08T00:00Z",
+   "entry_px": 6.276,
+   "exit_time": "2024-12-15T00:00Z",
+   "exit_px": 4.974,
+   "how": "exit",
+   "result_pct": 20.81,
+   "funding_pct": 0.33,
+   "n_funding": 42,
+   "account_pct": 0.416
+  },
+  {
+   "symbol": "ACXUSDT",
+   "onboard": "2024-12-06T15:00Z",
+   "entry_time": "2024-12-08T00:00Z",
+   "entry_px": 0.9881,
+   "exit_time": "2024-12-15T00:00Z",
+   "exit_px": 0.7766,
+   "how": "exit",
+   "result_pct": 21.44,
+   "funding_pct": 0.3,
+   "n_funding": 42,
+   "account_pct": 0.429
+  },
+  {
+   "symbol": "MOVEUSDT",
+   "onboard": "2024-12-09T14:00Z",
+   "entry_time": "2024-12-11T00:00Z",
+   "entry_px": 0.7368,
+   "exit_time": "2024-12-18T00:00Z",
+   "exit_px": 0.6345,
+   "how": "exit",
+   "result_pct": 13.72,
+   "funding_pct": 0.12,
+   "n_funding": 42,
+   "account_pct": 0.274
+  },
+  {
+   "symbol": "MEUSDT",
+   "onboard": "2024-12-10T17:00Z",
+   "entry_time": "2024-12-12T00:00Z",
+   "entry_px": 5.426,
+   "exit_time": "2024-12-19T00:00Z",
+   "exit_px": 2.79,
+   "how": "exit",
+   "result_pct": 48.5,
+   "funding_pct": 0.15,
+   "n_funding": 42,
+   "account_pct": 0.97
+  },
+  {
+   "symbol": "SPXUSDT",
+   "onboard": "2024-12-10T12:45Z",
+   "entry_time": "2024-12-12T00:00Z",
+   "entry_px": 0.76,
+   "exit_time": "2024-12-19T00:00Z",
+   "exit_px": 0.6624,
+   "how": "exit",
+   "result_pct": 12.01,
+   "funding_pct": -0.56,
+   "n_funding": 42,
+   "account_pct": 0.24
+  },
+  {
+   "symbol": "VIRTUALUSDT",
+   "onboard": "2024-12-10T12:30Z",
+   "entry_time": "2024-12-12T00:00Z",
+   "entry_px": 1.9109,
+   "exit_time": "2024-12-19T00:00Z",
+   "exit_px": 2.5316,
+   "how": "exit",
+   "result_pct": -31.6,
+   "funding_pct": 1.23,
+   "n_funding": 42,
+   "account_pct": -0.632
+  },
+  {
+   "symbol": "KOMAUSDT",
+   "onboard": "2024-12-10T12:15Z",
+   "entry_time": "2024-12-12T00:00Z",
+   "entry_px": 0.151,
+   "exit_time": "2024-12-19T00:00Z",
+   "exit_px": 0.10293,
+   "how": "exit",
+   "result_pct": 32.72,
+   "funding_pct": 1.13,
+   "n_funding": 42,
+   "account_pct": 0.654
+  },
+  {
+   "symbol": "RAYSOLUSDT",
+   "onboard": "2024-12-10T12:00Z",
+   "entry_time": "2024-12-12T00:00Z",
+   "entry_px": 5.3971,
+   "exit_time": "2024-12-19T00:00Z",
+   "exit_px": 4.4522,
+   "how": "exit",
+   "result_pct": 17.44,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.349
+  },
+  {
+   "symbol": "MOCAUSDT",
+   "onboard": "2024-12-16T11:30Z",
+   "entry_time": "2024-12-18T00:00Z",
+   "entry_px": 0.1315,
+   "exit_time": "2024-12-20T23:00Z (1h bar)",
+   "exit_px": 0.262343,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -2.77,
+   "n_funding": 17,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "VELODROMEUSDT",
+   "onboard": "2024-12-13T16:15Z",
+   "entry_time": "2024-12-15T00:00Z",
+   "entry_px": 0.23855,
+   "exit_time": "2024-12-22T00:00Z",
+   "exit_px": 0.18094,
+   "how": "exit",
+   "result_pct": 24.08,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.482
+  },
+  {
+   "symbol": "DEGOUSDT",
+   "onboard": "2024-12-13T13:15Z",
+   "entry_time": "2024-12-15T00:00Z",
+   "entry_px": 3.3463,
+   "exit_time": "2024-12-22T00:00Z",
+   "exit_px": 2.992,
+   "how": "exit",
+   "result_pct": 10.5,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.21
+  },
+  {
+   "symbol": "AVAUSDT",
+   "onboard": "2024-12-13T13:00Z",
+   "entry_time": "2024-12-15T00:00Z",
+   "entry_px": 2.1636,
+   "exit_time": "2024-12-22T00:00Z",
+   "exit_px": 1.2526,
+   "how": "exit",
+   "result_pct": 42.03,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.841
+  },
+  {
+   "symbol": "VANAUSDT",
+   "onboard": "2024-12-16T13:30Z",
+   "entry_time": "2024-12-18T00:00Z",
+   "entry_px": 17.811,
+   "exit_time": "2024-12-25T00:00Z",
+   "exit_px": 17.826,
+   "how": "exit",
+   "result_pct": -0.24,
+   "funding_pct": 0.15,
+   "n_funding": 42,
+   "account_pct": -0.005
+  },
+  {
+   "symbol": "PENGUUSDT",
+   "onboard": "2024-12-17T16:15Z",
+   "entry_time": "2024-12-19T00:00Z",
+   "entry_px": 0.0356,
+   "exit_time": "2024-12-26T00:00Z",
+   "exit_px": 0.037723,
+   "how": "exit",
+   "result_pct": -6.09,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": -0.122
+  },
+  {
+   "symbol": "USUALUSDT",
+   "onboard": "2024-12-18T13:00Z",
+   "entry_time": "2024-12-20T00:00Z",
+   "entry_px": 1.4396,
+   "exit_time": "2024-12-27T00:00Z",
+   "exit_px": 1.2683,
+   "how": "exit",
+   "result_pct": 10.75,
+   "funding_pct": -0.87,
+   "n_funding": 42,
+   "account_pct": 0.215
+  },
+  {
+   "symbol": "LUMIAUSDT",
+   "onboard": "2024-12-18T11:30Z",
+   "entry_time": "2024-12-20T00:00Z",
+   "entry_px": 1.473,
+   "exit_time": "2024-12-27T00:00Z",
+   "exit_px": 1.32,
+   "how": "exit",
+   "result_pct": 10.09,
+   "funding_pct": -0.01,
+   "n_funding": 42,
+   "account_pct": 0.202
+  },
+  {
+   "symbol": "CGPTUSDT",
+   "onboard": "2024-12-20T19:15Z",
+   "entry_time": "2024-12-22T00:00Z",
+   "entry_px": 0.24321,
+   "exit_time": "2024-12-29T00:00Z",
+   "exit_px": 0.2259,
+   "how": "exit",
+   "result_pct": 7.1,
+   "funding_pct": 0.27,
+   "n_funding": 42,
+   "account_pct": 0.142
+  },
+  {
+   "symbol": "KMNOUSDT",
+   "onboard": "2024-12-20T19:00Z",
+   "entry_time": "2024-12-22T00:00Z",
+   "entry_px": 0.16789,
+   "exit_time": "2024-12-29T00:00Z",
+   "exit_px": 0.1554,
+   "how": "exit",
+   "result_pct": 7.36,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.147
+  },
+  {
+   "symbol": "FARTCOINUSDT",
+   "onboard": "2024-12-20T18:45Z",
+   "entry_time": "2024-12-22T00:00Z",
+   "entry_px": 0.8005,
+   "exit_time": "2024-12-29T00:00Z",
+   "exit_px": 0.985,
+   "how": "exit",
+   "result_pct": -22.66,
+   "funding_pct": 0.72,
+   "n_funding": 42,
+   "account_pct": -0.453
+  },
+  {
+   "symbol": "AIXBTUSDT",
+   "onboard": "2024-12-20T18:30Z",
+   "entry_time": "2024-12-22T00:00Z",
+   "entry_px": 0.30318,
+   "exit_time": "2024-12-29T00:00Z",
+   "exit_px": 0.41402,
+   "how": "exit",
+   "result_pct": -36.48,
+   "funding_pct": 0.43,
+   "n_funding": 42,
+   "account_pct": -0.73
+  },
+  {
+   "symbol": "HIVEUSDT",
+   "onboard": "2024-12-23T11:30Z",
+   "entry_time": "2024-12-25T00:00Z",
+   "entry_px": 0.35647,
+   "exit_time": "2025-01-01T00:00Z",
+   "exit_px": 0.38276,
+   "how": "exit",
+   "result_pct": -21.26,
+   "funding_pct": -13.58,
+   "n_funding": 42,
+   "account_pct": -0.425
+  },
+  {
+   "symbol": "DEXEUSDT",
+   "onboard": "2024-12-24T11:30Z",
+   "entry_time": "2024-12-26T00:00Z",
+   "entry_px": 13.443,
+   "exit_time": "2025-01-02T00:00Z",
+   "exit_px": 14.948,
+   "how": "exit",
+   "result_pct": -11.39,
+   "funding_pct": 0.13,
+   "n_funding": 42,
+   "account_pct": -0.228
+  },
+  {
+   "symbol": "DFUSDT",
+   "onboard": "2024-12-30T11:45Z",
+   "entry_time": "2025-01-01T00:00Z",
+   "entry_px": 0.0876,
+   "exit_time": "2025-01-08T00:00Z",
+   "exit_px": 0.0761,
+   "how": "exit",
+   "result_pct": 13.06,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.261
+  },
+  {
+   "symbol": "PHAUSDT",
+   "onboard": "2024-12-30T11:30Z",
+   "entry_time": "2025-01-01T00:00Z",
+   "entry_px": 0.39302,
+   "exit_time": "2025-01-08T00:00Z",
+   "exit_px": 0.31206,
+   "how": "exit",
+   "result_pct": 20.4,
+   "funding_pct": 0.07,
+   "n_funding": 42,
+   "account_pct": 0.408
+  },
+  {
+   "symbol": "ZEREBROUSDT",
+   "onboard": "2025-01-02T14:00Z",
+   "entry_time": "2025-01-04T00:00Z",
+   "entry_px": 0.6011,
+   "exit_time": "2025-01-11T00:00Z",
+   "exit_px": 0.3089,
+   "how": "exit",
+   "result_pct": 49.44,
+   "funding_pct": 1.06,
+   "n_funding": 42,
+   "account_pct": 0.989
+  },
+  {
+   "symbol": "AI16ZUSDT",
+   "onboard": "2025-01-02T13:45Z",
+   "entry_time": "2025-01-04T00:00Z",
+   "entry_px": 2.1036,
+   "exit_time": "2025-01-11T00:00Z",
+   "exit_px": 1.3966,
+   "how": "exit",
+   "result_pct": 34.27,
+   "funding_pct": 0.91,
+   "n_funding": 42,
+   "account_pct": 0.685
+  },
+  {
+   "symbol": "GRIFFAINUSDT",
+   "onboard": "2025-01-02T13:30Z",
+   "entry_time": "2025-01-04T00:00Z",
+   "entry_px": 0.46277,
+   "exit_time": "2025-01-11T00:00Z",
+   "exit_px": 0.4104,
+   "how": "exit",
+   "result_pct": 11.7,
+   "funding_pct": 0.67,
+   "n_funding": 42,
+   "account_pct": 0.234
+  },
+  {
+   "symbol": "BIOUSDT",
+   "onboard": "2025-01-03T12:15Z",
+   "entry_time": "2025-01-05T00:00Z",
+   "entry_px": 0.6988,
+   "exit_time": "2025-01-12T00:00Z",
+   "exit_px": 0.4647,
+   "how": "exit",
+   "result_pct": 33.43,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.669
+  },
+  {
+   "symbol": "SWARMSUSDT",
+   "onboard": "2025-01-07T12:15Z",
+   "entry_time": "2025-01-09T00:00Z",
+   "entry_px": 0.3124,
+   "exit_time": "2025-01-16T00:00Z",
+   "exit_px": 0.1943,
+   "how": "exit",
+   "result_pct": 38.37,
+   "funding_pct": 0.81,
+   "n_funding": 42,
+   "account_pct": 0.767
+  },
+  {
+   "symbol": "ALCHUSDT",
+   "onboard": "2025-01-07T11:45Z",
+   "entry_time": "2025-01-09T00:00Z",
+   "entry_px": 0.16172,
+   "exit_time": "2025-01-16T00:00Z",
+   "exit_px": 0.15744,
+   "how": "exit",
+   "result_pct": 2.86,
+   "funding_pct": 0.51,
+   "n_funding": 42,
+   "account_pct": 0.057
+  },
+  {
+   "symbol": "COOKIEUSDT",
+   "onboard": "2025-01-07T11:30Z",
+   "entry_time": "2025-01-09T00:00Z",
+   "entry_px": 0.5142,
+   "exit_time": "2025-01-16T00:00Z",
+   "exit_px": 0.5921,
+   "how": "exit",
+   "result_pct": -15.54,
+   "funding_pct": -0.07,
+   "n_funding": 42,
+   "account_pct": -0.311
+  },
+  {
+   "symbol": "SONICUSDT",
+   "onboard": "2025-01-08T07:00Z",
+   "entry_time": "2025-01-10T00:00Z",
+   "entry_px": 0.7573,
+   "exit_time": "2025-01-17T00:00Z",
+   "exit_px": 0.7025,
+   "how": "exit",
+   "result_pct": 6.1,
+   "funding_pct": -0.84,
+   "n_funding": 42,
+   "account_pct": 0.122
+  },
+  {
+   "symbol": "DUSDT",
+   "onboard": "2025-01-09T10:00Z",
+   "entry_time": "2025-01-11T00:00Z",
+   "entry_px": 0.17155,
+   "exit_time": "2025-01-18T00:00Z",
+   "exit_px": 0.13592,
+   "how": "exit",
+   "result_pct": 20.66,
+   "funding_pct": 0.15,
+   "n_funding": 42,
+   "account_pct": 0.413
+  },
+  {
+   "symbol": "PROMUSDT",
+   "onboard": "2025-01-15T12:30Z",
+   "entry_time": "2025-01-17T00:00Z",
+   "entry_px": 7.345,
+   "exit_time": "2025-01-24T00:00Z",
+   "exit_px": 5.35,
+   "how": "exit",
+   "result_pct": 26.87,
+   "funding_pct": -0.03,
+   "n_funding": 42,
+   "account_pct": 0.537
+  },
+  {
+   "symbol": "AVAAIUSDT",
+   "onboard": "2025-01-17T13:15Z",
+   "entry_time": "2025-01-19T00:00Z",
+   "entry_px": 0.24288,
+   "exit_time": "2025-01-26T00:00Z",
+   "exit_px": 0.12837,
+   "how": "exit",
+   "result_pct": 47.89,
+   "funding_pct": 0.97,
+   "n_funding": 42,
+   "account_pct": 0.958
+  },
+  {
+   "symbol": "ARCUSDT",
+   "onboard": "2025-01-17T13:00Z",
+   "entry_time": "2025-01-19T00:00Z",
+   "entry_px": 0.52598,
+   "exit_time": "2025-01-26T00:00Z",
+   "exit_px": 0.35486,
+   "how": "exit",
+   "result_pct": 33.3,
+   "funding_pct": 1.02,
+   "n_funding": 42,
+   "account_pct": 0.666
+  },
+  {
+   "symbol": "SOLVUSDT",
+   "onboard": "2025-01-17T12:15Z",
+   "entry_time": "2025-01-19T00:00Z",
+   "entry_px": 0.1044,
+   "exit_time": "2025-01-26T00:00Z",
+   "exit_px": 0.0614,
+   "how": "exit",
+   "result_pct": 41.1,
+   "funding_pct": 0.15,
+   "n_funding": 42,
+   "account_pct": 0.822
+  },
+  {
+   "symbol": "TRUMPUSDT",
+   "onboard": "2025-01-18T13:00Z",
+   "entry_time": "2025-01-20T00:00Z",
+   "entry_px": 46.618,
+   "exit_time": "2025-01-27T00:00Z",
+   "exit_px": 27.397,
+   "how": "exit",
+   "result_pct": 41.32,
+   "funding_pct": 0.33,
+   "n_funding": 42,
+   "account_pct": 0.826
+  },
+  {
+   "symbol": "MELANIAUSDT",
+   "onboard": "2025-01-20T09:30Z",
+   "entry_time": "2025-01-22T00:00Z",
+   "entry_px": 4.162,
+   "exit_time": "2025-01-29T00:00Z",
+   "exit_px": 2.306,
+   "how": "exit",
+   "result_pct": 44.67,
+   "funding_pct": 0.31,
+   "n_funding": 42,
+   "account_pct": 0.893
+  },
+  {
+   "symbol": "VTHOUSDT",
+   "onboard": "2025-01-22T09:30Z",
+   "entry_time": "2025-01-24T00:00Z",
+   "entry_px": 0.006681,
+   "exit_time": "2025-01-31T00:00Z",
+   "exit_px": 0.004911,
+   "how": "exit",
+   "result_pct": 22.31,
+   "funding_pct": -3.92,
+   "n_funding": 42,
+   "account_pct": 0.446
+  },
+  {
+   "symbol": "ANIMEUSDT",
+   "onboard": "2025-01-23T17:00Z",
+   "entry_time": "2025-01-25T00:00Z",
+   "entry_px": 0.0617,
+   "exit_time": "2025-02-01T00:00Z",
+   "exit_px": 0.0455,
+   "how": "exit",
+   "result_pct": 26.11,
+   "funding_pct": 0.11,
+   "n_funding": 42,
+   "account_pct": 0.522
+  },
+  {
+   "symbol": "PIPPINUSDT",
+   "onboard": "2025-01-24T10:15Z",
+   "entry_time": "2025-01-26T00:00Z",
+   "entry_px": 0.13802,
+   "exit_time": "2025-02-02T00:00Z",
+   "exit_px": 0.03767,
+   "how": "exit",
+   "result_pct": 72.53,
+   "funding_pct": 0.02,
+   "n_funding": 42,
+   "account_pct": 1.451
+  },
+  {
+   "symbol": "VINEUSDT",
+   "onboard": "2025-01-24T10:00Z",
+   "entry_time": "2025-01-26T00:00Z",
+   "entry_px": 0.38225,
+   "exit_time": "2025-02-02T00:00Z",
+   "exit_px": 0.18325,
+   "how": "exit",
+   "result_pct": 47.36,
+   "funding_pct": -4.48,
+   "n_funding": 42,
+   "account_pct": 0.947
+  },
+  {
+   "symbol": "VVVUSDT",
+   "onboard": "2025-01-29T08:15Z",
+   "entry_time": "2025-01-31T00:00Z",
+   "entry_px": 6.529,
+   "exit_time": "2025-02-07T00:00Z",
+   "exit_px": 5.163,
+   "how": "exit",
+   "result_pct": 15.98,
+   "funding_pct": -4.67,
+   "n_funding": 42,
+   "account_pct": 0.32
+  },
+  {
+   "symbol": "BERAUSDT",
+   "onboard": "2025-02-06T15:00Z",
+   "entry_time": "2025-02-08T00:00Z",
+   "entry_px": 7.678,
+   "exit_time": "2025-02-15T00:00Z",
+   "exit_px": 5.901,
+   "how": "exit",
+   "result_pct": 21.54,
+   "funding_pct": -1.34,
+   "n_funding": 42,
+   "account_pct": 0.431
+  },
+  {
+   "symbol": "TSTUSDT",
+   "onboard": "2025-02-09T13:00Z",
+   "entry_time": "2025-02-11T00:00Z",
+   "entry_px": 0.1662,
+   "exit_time": "2025-02-18T00:00Z",
+   "exit_px": 0.0921,
+   "how": "exit",
+   "result_pct": 44.52,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.89
+  },
+  {
+   "symbol": "LAYERUSDT",
+   "onboard": "2025-02-11T15:45Z",
+   "entry_time": "2025-02-13T00:00Z",
+   "entry_px": 0.982,
+   "exit_time": "2025-02-20T00:00Z",
+   "exit_px": 0.6363,
+   "how": "exit",
+   "result_pct": 29.82,
+   "funding_pct": -5.14,
+   "n_funding": 68,
+   "account_pct": 0.596
+  },
+  {
+   "symbol": "IPUSDT",
+   "onboard": "2025-02-13T17:00Z",
+   "entry_time": "2025-02-15T00:00Z",
+   "entry_px": 1.90778,
+   "exit_time": "2025-02-20T19:00Z (1h bar)",
+   "exit_px": 3.80602,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -16.9,
+   "n_funding": 34,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "B3USDT",
+   "onboard": "2025-02-13T11:30Z",
+   "entry_time": "2025-02-15T00:00Z",
+   "entry_px": 0.01014,
+   "exit_time": "2025-02-22T00:00Z",
+   "exit_px": 0.00732,
+   "how": "exit",
+   "result_pct": 21.06,
+   "funding_pct": -6.49,
+   "n_funding": 42,
+   "account_pct": 0.421
+  },
+  {
+   "symbol": "HEIUSDT",
+   "onboard": "2025-02-13T09:00Z",
+   "entry_time": "2025-02-15T00:00Z",
+   "entry_px": 0.7946,
+   "exit_time": "2025-02-22T00:00Z",
+   "exit_px": 0.5774,
+   "how": "exit",
+   "result_pct": 26.7,
+   "funding_pct": -0.38,
+   "n_funding": 42,
+   "account_pct": 0.534
+  },
+  {
+   "symbol": "SHELLUSDT",
+   "onboard": "2025-02-17T17:15Z",
+   "entry_time": "2025-02-19T00:00Z",
+   "entry_px": 0.4689,
+   "exit_time": "2025-02-26T00:00Z",
+   "exit_px": 0.4945,
+   "how": "exit",
+   "result_pct": -4.98,
+   "funding_pct": 0.78,
+   "n_funding": 42,
+   "account_pct": -0.1
+  },
+  {
+   "symbol": "GPSUSDT",
+   "onboard": "2025-02-17T17:00Z",
+   "entry_time": "2025-02-19T00:00Z",
+   "entry_px": 0.1187,
+   "exit_time": "2025-02-26T00:00Z",
+   "exit_px": 0.1279,
+   "how": "exit",
+   "result_pct": -14.33,
+   "funding_pct": -6.27,
+   "n_funding": 42,
+   "account_pct": -0.287
+  },
+  {
+   "symbol": "KAITOUSDT",
+   "onboard": "2025-02-20T13:00Z",
+   "entry_time": "2025-02-22T00:00Z",
+   "entry_px": 1.4256,
+   "exit_time": "2025-03-01T00:00Z",
+   "exit_px": 1.9867,
+   "how": "exit",
+   "result_pct": -51.13,
+   "funding_pct": -11.41,
+   "n_funding": 42,
+   "account_pct": -1.023
+  },
+  {
+   "symbol": "REDUSDT",
+   "onboard": "2025-03-06T16:00Z",
+   "entry_time": "2025-03-08T00:00Z",
+   "entry_px": 0.6433,
+   "exit_time": "2025-03-15T00:00Z",
+   "exit_px": 0.5611,
+   "how": "exit",
+   "result_pct": 7.26,
+   "funding_pct": -5.24,
+   "n_funding": 42,
+   "account_pct": 0.145
+  },
+  {
+   "symbol": "VICUSDT",
+   "onboard": "2025-03-12T17:00Z",
+   "entry_time": "2025-03-14T00:00Z",
+   "entry_px": 0.2927,
+   "exit_time": "2025-03-21T00:00Z",
+   "exit_px": 0.2616,
+   "how": "exit",
+   "result_pct": 9.3,
+   "funding_pct": -1.04,
+   "n_funding": 42,
+   "account_pct": 0.186
+  },
+  {
+   "symbol": "EPICUSDT",
+   "onboard": "2025-03-13T08:00Z",
+   "entry_time": "2025-03-15T00:00Z",
+   "entry_px": 1.8621,
+   "exit_time": "2025-03-22T00:00Z",
+   "exit_px": 1.2464,
+   "how": "exit",
+   "result_pct": 32.92,
+   "funding_pct": 0.1,
+   "n_funding": 42,
+   "account_pct": 0.658
+  },
+  {
+   "symbol": "MUBARAKUSDT",
+   "onboard": "2025-03-17T13:45Z",
+   "entry_time": "2025-03-19T00:00Z",
+   "entry_px": 0.1499,
+   "exit_time": "2025-03-26T00:00Z",
+   "exit_px": 0.1482,
+   "how": "exit",
+   "result_pct": 1.45,
+   "funding_pct": 0.61,
+   "n_funding": 42,
+   "account_pct": 0.029
+  },
+  {
+   "symbol": "BMTUSDT",
+   "onboard": "2025-03-17T13:30Z",
+   "entry_time": "2025-03-19T00:00Z",
+   "entry_px": 0.2661,
+   "exit_time": "2025-03-26T00:00Z",
+   "exit_px": 0.1522,
+   "how": "exit",
+   "result_pct": 42.27,
+   "funding_pct": -0.3,
+   "n_funding": 42,
+   "account_pct": 0.845
+  },
+  {
+   "symbol": "BIDUSDT",
+   "onboard": "2025-03-20T09:30Z",
+   "entry_time": "2025-03-22T00:00Z",
+   "entry_px": 0.06696,
+   "exit_time": "2025-03-29T00:00Z",
+   "exit_px": 0.05738,
+   "how": "exit",
+   "result_pct": 16.36,
+   "funding_pct": 2.33,
+   "n_funding": 42,
+   "account_pct": 0.327
+  },
+  {
+   "symbol": "TUTUSDT",
+   "onboard": "2025-03-20T09:00Z",
+   "entry_time": "2025-03-22T00:00Z",
+   "entry_px": 0.02923,
+   "exit_time": "2025-03-29T00:00Z",
+   "exit_px": 0.04165,
+   "how": "exit",
+   "result_pct": -51.77,
+   "funding_pct": -8.92,
+   "n_funding": 42,
+   "account_pct": -1.035
+  },
+  {
+   "symbol": "PLUMEUSDT",
+   "onboard": "2025-03-21T13:00Z",
+   "entry_time": "2025-03-23T00:00Z",
+   "entry_px": 0.1881,
+   "exit_time": "2025-03-30T00:00Z",
+   "exit_px": 0.164,
+   "how": "exit",
+   "result_pct": 12.72,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.254
+  },
+  {
+   "symbol": "BRUSDT",
+   "onboard": "2025-03-21T12:45Z",
+   "entry_time": "2025-03-23T00:00Z",
+   "entry_px": 0.1702,
+   "exit_time": "2025-03-30T00:00Z",
+   "exit_px": 0.0899,
+   "how": "exit",
+   "result_pct": 46.88,
+   "funding_pct": -0.08,
+   "n_funding": 42,
+   "account_pct": 0.938
+  },
+  {
+   "symbol": "BROCCOLIF3BUSDT",
+   "onboard": "2025-03-21T09:15Z",
+   "entry_time": "2025-03-23T00:00Z",
+   "entry_px": 0.017526,
+   "exit_time": "2025-03-30T00:00Z",
+   "exit_px": 0.009457,
+   "how": "exit",
+   "result_pct": 49.45,
+   "funding_pct": 3.64,
+   "n_funding": 21,
+   "account_pct": 0.989
+  },
+  {
+   "symbol": "BROCCOLI714USDT",
+   "onboard": "2025-03-21T09:00Z",
+   "entry_time": "2025-03-23T00:00Z",
+   "entry_px": 0.04776,
+   "exit_time": "2025-03-30T00:00Z",
+   "exit_px": 0.05014,
+   "how": "exit",
+   "result_pct": -6.91,
+   "funding_pct": -1.62,
+   "n_funding": 42,
+   "account_pct": -0.138
+  },
+  {
+   "symbol": "BANANAS31USDT",
+   "onboard": "2025-03-22T09:15Z",
+   "entry_time": "2025-03-24T00:00Z",
+   "entry_px": 0.005298,
+   "exit_time": "2025-03-31T00:00Z",
+   "exit_px": 0.005555,
+   "how": "exit",
+   "result_pct": -4.71,
+   "funding_pct": 0.45,
+   "n_funding": 42,
+   "account_pct": -0.094
+  },
+  {
+   "symbol": "SIRENUSDT",
+   "onboard": "2025-03-22T09:00Z",
+   "entry_time": "2025-03-24T00:00Z",
+   "entry_px": 0.06563,
+   "exit_time": "2025-03-31T00:00Z",
+   "exit_px": 0.03917,
+   "how": "exit",
+   "result_pct": 37.66,
+   "funding_pct": -2.42,
+   "n_funding": 42,
+   "account_pct": 0.753
+  },
+  {
+   "symbol": "NILUSDT",
+   "onboard": "2025-03-24T13:00Z",
+   "entry_time": "2025-03-26T00:00Z",
+   "entry_px": 0.6288,
+   "exit_time": "2025-04-02T00:00Z",
+   "exit_px": 0.5033,
+   "how": "exit",
+   "result_pct": 19.87,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.397
+  },
+  {
+   "symbol": "PARTIUSDT",
+   "onboard": "2025-03-25T13:00Z",
+   "entry_time": "2025-03-27T00:00Z",
+   "entry_px": 0.3429,
+   "exit_time": "2025-04-03T00:00Z",
+   "exit_px": 0.1833,
+   "how": "exit",
+   "result_pct": 46.04,
+   "funding_pct": -0.28,
+   "n_funding": 42,
+   "account_pct": 0.921
+  },
+  {
+   "symbol": "WALUSDT",
+   "onboard": "2025-03-27T15:30Z",
+   "entry_time": "2025-03-29T00:00Z",
+   "entry_px": 0.4769,
+   "exit_time": "2025-04-05T00:00Z",
+   "exit_px": 0.5459,
+   "how": "exit",
+   "result_pct": -18.37,
+   "funding_pct": -3.58,
+   "n_funding": 42,
+   "account_pct": -0.367
+  },
+  {
+   "symbol": "PAXGUSDT",
+   "onboard": "2025-03-27T10:30Z",
+   "entry_time": "2025-03-29T00:00Z",
+   "entry_px": 3088.71,
+   "exit_time": "2025-04-05T00:00Z",
+   "exit_px": 3053.9,
+   "how": "exit",
+   "result_pct": 0.91,
+   "funding_pct": 0.08,
+   "n_funding": 42,
+   "account_pct": 0.018
+  },
+  {
+   "symbol": "GUNUSDT",
+   "onboard": "2025-03-31T13:00Z",
+   "entry_time": "2025-04-02T00:00Z",
+   "entry_px": 0.0631,
+   "exit_time": "2025-04-09T00:00Z",
+   "exit_px": 0.0431,
+   "how": "exit",
+   "result_pct": 29.09,
+   "funding_pct": -2.35,
+   "n_funding": 42,
+   "account_pct": 0.582
+  },
+  {
+   "symbol": "MLNUSDT",
+   "onboard": "2025-03-31T08:45Z",
+   "entry_time": "2025-04-02T00:00Z",
+   "entry_px": 11.35,
+   "exit_time": "2025-04-09T00:00Z",
+   "exit_px": 8.94,
+   "how": "exit",
+   "result_pct": 19.25,
+   "funding_pct": -1.71,
+   "n_funding": 42,
+   "account_pct": 0.385
+  },
+  {
+   "symbol": "FUNUSDT",
+   "onboard": "2025-03-31T08:30Z",
+   "entry_time": "2025-04-02T00:00Z",
+   "entry_px": 0.004535,
+   "exit_time": "2025-04-09T00:00Z",
+   "exit_px": 0.006348,
+   "how": "exit",
+   "result_pct": -100.15,
+   "funding_pct": -80.04,
+   "n_funding": 62,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "ATHUSDT",
+   "onboard": "2025-04-02T15:45Z",
+   "entry_time": "2025-04-04T00:00Z",
+   "entry_px": 0.03056,
+   "exit_time": "2025-04-11T00:00Z",
+   "exit_px": 0.03172,
+   "how": "exit",
+   "result_pct": -4.39,
+   "funding_pct": -0.29,
+   "n_funding": 42,
+   "account_pct": -0.088
+  },
+  {
+   "symbol": "BABYUSDT",
+   "onboard": "2025-04-05T13:30Z",
+   "entry_time": "2025-04-07T00:00Z",
+   "entry_px": 0.06347,
+   "exit_time": "2025-04-12T03:00Z (1h bar)",
+   "exit_px": 0.126623,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -14.74,
+   "n_funding": 30,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "FORTHUSDT",
+   "onboard": "2025-04-08T08:30Z",
+   "entry_time": "2025-04-10T00:00Z",
+   "entry_px": 3.082,
+   "exit_time": "2025-04-17T00:00Z",
+   "exit_px": 2.594,
+   "how": "exit",
+   "result_pct": 15.7,
+   "funding_pct": 0.14,
+   "n_funding": 42,
+   "account_pct": 0.314
+  },
+  {
+   "symbol": "XCNUSDT",
+   "onboard": "2025-04-11T15:30Z",
+   "entry_time": "2025-04-13T00:00Z",
+   "entry_px": 0.02029,
+   "exit_time": "2025-04-20T00:00Z",
+   "exit_px": 0.01851,
+   "how": "exit",
+   "result_pct": 6.31,
+   "funding_pct": -2.18,
+   "n_funding": 42,
+   "account_pct": 0.126
+  },
+  {
+   "symbol": "PROMPTUSDT",
+   "onboard": "2025-04-11T06:30Z",
+   "entry_time": "2025-04-13T00:00Z",
+   "entry_px": 0.4796,
+   "exit_time": "2025-04-20T00:00Z",
+   "exit_px": 0.2292,
+   "how": "exit",
+   "result_pct": 51.35,
+   "funding_pct": -0.64,
+   "n_funding": 42,
+   "account_pct": 1.027
+  },
+  {
+   "symbol": "FHEUSDT",
+   "onboard": "2025-04-12T15:00Z",
+   "entry_time": "2025-04-14T00:00Z",
+   "entry_px": 0.05979,
+   "exit_time": "2025-04-21T00:00Z",
+   "exit_px": 0.10664,
+   "how": "exit",
+   "result_pct": -78.99,
+   "funding_pct": -0.21,
+   "n_funding": 42,
+   "account_pct": -1.58
+  },
+  {
+   "symbol": "STOUSDT",
+   "onboard": "2025-04-12T14:45Z",
+   "entry_time": "2025-04-14T00:00Z",
+   "entry_px": 0.08632,
+   "exit_time": "2025-04-21T00:00Z",
+   "exit_px": 0.10375,
+   "how": "exit",
+   "result_pct": -19.92,
+   "funding_pct": 0.61,
+   "n_funding": 42,
+   "account_pct": -0.398
+  },
+  {
+   "symbol": "KERNELUSDT",
+   "onboard": "2025-04-14T12:00Z",
+   "entry_time": "2025-04-16T00:00Z",
+   "entry_px": 0.2346,
+   "exit_time": "2025-04-23T00:00Z",
+   "exit_px": 0.1947,
+   "how": "exit",
+   "result_pct": 10.39,
+   "funding_pct": -6.34,
+   "n_funding": 42,
+   "account_pct": 0.208
+  },
+  {
+   "symbol": "WCTUSDT",
+   "onboard": "2025-04-15T11:00Z",
+   "entry_time": "2025-04-17T00:00Z",
+   "entry_px": 0.4338,
+   "exit_time": "2025-04-24T00:00Z",
+   "exit_px": 0.3851,
+   "how": "exit",
+   "result_pct": 6.46,
+   "funding_pct": -4.49,
+   "n_funding": 42,
+   "account_pct": 0.129
+  },
+  {
+   "symbol": "INITUSDT",
+   "onboard": "2025-04-16T06:30Z",
+   "entry_time": "2025-04-18T00:00Z",
+   "entry_px": 0.7772,
+   "exit_time": "2025-04-25T00:00Z",
+   "exit_px": 0.755,
+   "how": "exit",
+   "result_pct": 2.4,
+   "funding_pct": -0.16,
+   "n_funding": 42,
+   "account_pct": 0.048
+  },
+  {
+   "symbol": "BANKUSDT",
+   "onboard": "2025-04-18T18:30Z",
+   "entry_time": "2025-04-20T00:00Z",
+   "entry_px": 0.04348,
+   "exit_time": "2025-04-27T00:00Z",
+   "exit_px": 0.03495,
+   "how": "exit",
+   "result_pct": 18.93,
+   "funding_pct": -0.42,
+   "n_funding": 42,
+   "account_pct": 0.379
+  },
+  {
+   "symbol": "EPTUSDT",
+   "onboard": "2025-04-21T13:00Z",
+   "entry_time": "2025-04-23T00:00Z",
+   "entry_px": 0.012512,
+   "exit_time": "2025-04-30T00:00Z",
+   "exit_px": 0.010255,
+   "how": "exit",
+   "result_pct": 17.29,
+   "funding_pct": -0.48,
+   "n_funding": 42,
+   "account_pct": 0.346
+  },
+  {
+   "symbol": "HYPERUSDT",
+   "onboard": "2025-04-22T13:00Z",
+   "entry_time": "2025-04-24T00:00Z",
+   "entry_px": 0.2229,
+   "exit_time": "2025-05-01T00:00Z",
+   "exit_px": 0.1889,
+   "how": "exit",
+   "result_pct": 14.89,
+   "funding_pct": -0.09,
+   "n_funding": 42,
+   "account_pct": 0.298
+  },
+  {
+   "symbol": "DEEPUSDT",
+   "onboard": "2025-04-22T08:30Z",
+   "entry_time": "2025-04-24T00:00Z",
+   "entry_px": 0.18173,
+   "exit_time": "2025-05-01T00:00Z",
+   "exit_px": 0.19275,
+   "how": "exit",
+   "result_pct": -10.08,
+   "funding_pct": -3.71,
+   "n_funding": 42,
+   "account_pct": -0.202
+  },
+  {
+   "symbol": "FISUSDT",
+   "onboard": "2025-04-25T07:30Z",
+   "entry_time": "2025-04-27T00:00Z",
+   "entry_px": 0.2005,
+   "exit_time": "2025-05-04T00:00Z",
+   "exit_px": 0.21593,
+   "how": "exit",
+   "result_pct": -7.76,
+   "funding_pct": 0.25,
+   "n_funding": 42,
+   "account_pct": -0.155
+  },
+  {
+   "symbol": "MEMEFIUSDT",
+   "onboard": "2025-04-25T07:15Z",
+   "entry_time": "2025-04-27T00:00Z",
+   "entry_px": 0.002947,
+   "exit_time": "2025-05-04T00:00Z",
+   "exit_px": 0.004566,
+   "how": "exit",
+   "result_pct": -55.36,
+   "funding_pct": -0.04,
+   "n_funding": 42,
+   "account_pct": -1.107
+  },
+  {
+   "symbol": "AIOTUSDT",
+   "onboard": "2025-04-30T12:30Z",
+   "entry_time": "2025-05-02T00:00Z",
+   "entry_px": 0.2415,
+   "exit_time": "2025-05-05T00:00Z (1h bar)",
+   "exit_px": 0.481793,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 3.21,
+   "n_funding": 18,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "SIGNUSDT",
+   "onboard": "2025-04-28T11:00Z",
+   "entry_time": "2025-04-30T00:00Z",
+   "entry_px": 0.10099,
+   "exit_time": "2025-05-07T00:00Z",
+   "exit_px": 0.07724,
+   "how": "exit",
+   "result_pct": 16.95,
+   "funding_pct": -6.31,
+   "n_funding": 168,
+   "account_pct": 0.339
+  },
+  {
+   "symbol": "JSTUSDT",
+   "onboard": "2025-04-28T09:30Z",
+   "entry_time": "2025-04-30T00:00Z",
+   "entry_px": 0.037503,
+   "exit_time": "2025-05-07T00:00Z",
+   "exit_px": 0.034087,
+   "how": "exit",
+   "result_pct": 8.99,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.18
+  },
+  {
+   "symbol": "CTKUSDT",
+   "onboard": "2025-04-30T10:15Z",
+   "entry_time": "2025-05-02T00:00Z",
+   "entry_px": 0.42,
+   "exit_time": "2025-05-09T00:00Z",
+   "exit_px": 0.3705,
+   "how": "exit",
+   "result_pct": 11.68,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.234
+  },
+  {
+   "symbol": "PUNDIXUSDT",
+   "onboard": "2025-04-30T10:00Z",
+   "entry_time": "2025-05-02T00:00Z",
+   "entry_px": 0.432,
+   "exit_time": "2025-05-09T00:00Z",
+   "exit_px": 0.4648,
+   "how": "exit",
+   "result_pct": -12.67,
+   "funding_pct": -4.77,
+   "n_funding": 42,
+   "account_pct": -0.253
+  },
+  {
+   "symbol": "HAEDALUSDT",
+   "onboard": "2025-05-01T03:15Z",
+   "entry_time": "2025-05-03T00:00Z",
+   "entry_px": 0.195224,
+   "exit_time": "2025-05-10T00:00Z",
+   "exit_px": 0.131422,
+   "how": "exit",
+   "result_pct": 30.09,
+   "funding_pct": -2.34,
+   "n_funding": 42,
+   "account_pct": 0.602
+  },
+  {
+   "symbol": "DOLOUSDT",
+   "onboard": "2025-05-01T03:00Z",
+   "entry_time": "2025-05-03T00:00Z",
+   "entry_px": 0.064748,
+   "exit_time": "2025-05-10T00:00Z",
+   "exit_px": 0.050778,
+   "how": "exit",
+   "result_pct": 21.5,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.43
+  },
+  {
+   "symbol": "SXTUSDT",
+   "onboard": "2025-05-02T08:30Z",
+   "entry_time": "2025-05-04T00:00Z",
+   "entry_px": 0.31132,
+   "exit_time": "2025-05-11T00:00Z",
+   "exit_px": 0.13221,
+   "how": "exit",
+   "result_pct": 57.45,
+   "funding_pct": 0.13,
+   "n_funding": 42,
+   "account_pct": 1.149
+  },
+  {
+   "symbol": "MILKUSDT",
+   "onboard": "2025-05-06T13:45Z",
+   "entry_time": "2025-05-08T00:00Z",
+   "entry_px": 0.10133,
+   "exit_time": "2025-05-15T00:00Z",
+   "exit_px": 0.09942,
+   "how": "exit",
+   "result_pct": 2.18,
+   "funding_pct": 0.6,
+   "n_funding": 42,
+   "account_pct": 0.044
+  },
+  {
+   "symbol": "B2USDT",
+   "onboard": "2025-05-06T13:30Z",
+   "entry_time": "2025-05-08T00:00Z",
+   "entry_px": 0.5697,
+   "exit_time": "2025-05-15T00:00Z",
+   "exit_px": 0.6806,
+   "how": "exit",
+   "result_pct": -19.1,
+   "funding_pct": 0.7,
+   "n_funding": 42,
+   "account_pct": -0.382
+  },
+  {
+   "symbol": "ALPINEUSDT",
+   "onboard": "2025-05-06T09:45Z",
+   "entry_time": "2025-05-08T00:00Z",
+   "entry_px": 0.928,
+   "exit_time": "2025-05-15T00:00Z",
+   "exit_px": 1.0795,
+   "how": "exit",
+   "result_pct": -17.2,
+   "funding_pct": -0.55,
+   "n_funding": 42,
+   "account_pct": -0.344
+  },
+  {
+   "symbol": "ASRUSDT",
+   "onboard": "2025-05-06T09:30Z",
+   "entry_time": "2025-05-08T00:00Z",
+   "entry_px": 1.575,
+   "exit_time": "2025-05-15T00:00Z",
+   "exit_px": 1.766,
+   "how": "exit",
+   "result_pct": -12.25,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": -0.245
+  },
+  {
+   "symbol": "OBOLUSDT",
+   "onboard": "2025-05-07T10:30Z",
+   "entry_time": "2025-05-09T00:00Z",
+   "entry_px": 0.25758,
+   "exit_time": "2025-05-16T00:00Z",
+   "exit_px": 0.19187,
+   "how": "exit",
+   "result_pct": 25.46,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": 0.509
+  },
+  {
+   "symbol": "SYRUPUSDT",
+   "onboard": "2025-05-07T08:30Z",
+   "entry_time": "2025-05-09T00:00Z",
+   "entry_px": 0.22651,
+   "exit_time": "2025-05-16T00:00Z",
+   "exit_px": 0.32641,
+   "how": "exit",
+   "result_pct": -44.27,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": -0.885
+  },
+  {
+   "symbol": "DOODUSDT",
+   "onboard": "2025-05-09T13:30Z",
+   "entry_time": "2025-05-11T00:00Z",
+   "entry_px": 0.0081121,
+   "exit_time": "2025-05-18T00:00Z",
+   "exit_px": 0.0044833,
+   "how": "exit",
+   "result_pct": 44.66,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.893
+  },
+  {
+   "symbol": "OGUSDT",
+   "onboard": "2025-05-12T09:00Z",
+   "entry_time": "2025-05-14T00:00Z",
+   "entry_px": 5.327,
+   "exit_time": "2025-05-21T00:00Z",
+   "exit_px": 5.172,
+   "how": "exit",
+   "result_pct": 2.82,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.056
+  },
+  {
+   "symbol": "SKYAIUSDT",
+   "onboard": "2025-05-13T09:45Z",
+   "entry_time": "2025-05-15T00:00Z",
+   "entry_px": 0.07889,
+   "exit_time": "2025-05-22T00:00Z",
+   "exit_px": 0.06535,
+   "how": "exit",
+   "result_pct": 17.53,
+   "funding_pct": 0.64,
+   "n_funding": 42,
+   "account_pct": 0.351
+  },
+  {
+   "symbol": "ZKJUSDT",
+   "onboard": "2025-05-13T09:30Z",
+   "entry_time": "2025-05-15T00:00Z",
+   "entry_px": 2.055,
+   "exit_time": "2025-05-22T00:00Z",
+   "exit_px": 2.049,
+   "how": "exit",
+   "result_pct": 0.1,
+   "funding_pct": 0.11,
+   "n_funding": 42,
+   "account_pct": 0.002
+  },
+  {
+   "symbol": "NXPCUSDT",
+   "onboard": "2025-05-15T06:30Z",
+   "entry_time": "2025-05-17T00:00Z",
+   "entry_px": 2.55414,
+   "exit_time": "2025-05-24T00:00Z",
+   "exit_px": 1.96986,
+   "how": "exit",
+   "result_pct": 21.02,
+   "funding_pct": -1.59,
+   "n_funding": 42,
+   "account_pct": 0.42
+  },
+  {
+   "symbol": "CVCUSDT",
+   "onboard": "2025-05-16T08:30Z",
+   "entry_time": "2025-05-18T00:00Z",
+   "entry_px": 0.11876,
+   "exit_time": "2025-05-25T00:00Z",
+   "exit_px": 0.14612,
+   "how": "exit",
+   "result_pct": -23.2,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": -0.464
+  },
+  {
+   "symbol": "AGTUSDT",
+   "onboard": "2025-05-20T10:30Z",
+   "entry_time": "2025-05-22T00:00Z",
+   "entry_px": 0.032565,
+   "exit_time": "2025-05-29T00:00Z",
+   "exit_px": 0.033179,
+   "how": "exit",
+   "result_pct": -1.53,
+   "funding_pct": 0.66,
+   "n_funding": 42,
+   "account_pct": -0.031
+  },
+  {
+   "symbol": "AWEUSDT",
+   "onboard": "2025-05-21T08:00Z",
+   "entry_time": "2025-05-23T00:00Z",
+   "entry_px": 0.068797,
+   "exit_time": "2025-05-30T00:00Z",
+   "exit_px": 0.061633,
+   "how": "exit",
+   "result_pct": 10.07,
+   "funding_pct": -0.06,
+   "n_funding": 42,
+   "account_pct": 0.201
+  },
+  {
+   "symbol": "BUSDT",
+   "onboard": "2025-05-22T16:30Z",
+   "entry_time": "2025-05-24T00:00Z",
+   "entry_px": 0.2769,
+   "exit_time": "2025-05-31T00:00Z",
+   "exit_px": 0.3661,
+   "how": "exit",
+   "result_pct": -31,
+   "funding_pct": 1.56,
+   "n_funding": 42,
+   "account_pct": -0.62
+  },
+  {
+   "symbol": "SOONUSDT",
+   "onboard": "2025-05-23T08:30Z",
+   "entry_time": "2025-05-25T00:00Z",
+   "entry_px": 0.39977,
+   "exit_time": "2025-06-01T00:00Z",
+   "exit_px": 0.24811,
+   "how": "exit",
+   "result_pct": 36.89,
+   "funding_pct": -0.8,
+   "n_funding": 42,
+   "account_pct": 0.738
+  },
+  {
+   "symbol": "HUMAUSDT",
+   "onboard": "2025-05-26T13:00Z",
+   "entry_time": "2025-05-28T00:00Z",
+   "entry_px": 0.059229,
+   "exit_time": "2025-06-04T00:00Z",
+   "exit_px": 0.04145,
+   "how": "exit",
+   "result_pct": 29.73,
+   "funding_pct": -0.03,
+   "n_funding": 42,
+   "account_pct": 0.595
+  },
+  {
+   "symbol": "SOPHUSDT",
+   "onboard": "2025-05-28T13:00Z",
+   "entry_time": "2025-05-30T00:00Z",
+   "entry_px": 0.056673,
+   "exit_time": "2025-06-06T00:00Z",
+   "exit_px": 0.051904,
+   "how": "exit",
+   "result_pct": 1.64,
+   "funding_pct": -6.49,
+   "n_funding": 168,
+   "account_pct": 0.033
+  },
+  {
+   "symbol": "MERLUSDT",
+   "onboard": "2025-05-29T08:30Z",
+   "entry_time": "2025-05-31T00:00Z",
+   "entry_px": 0.1104,
+   "exit_time": "2025-06-07T00:00Z",
+   "exit_px": 0.10073,
+   "how": "exit",
+   "result_pct": 8.26,
+   "funding_pct": -0.22,
+   "n_funding": 42,
+   "account_pct": 0.165
+  },
+  {
+   "symbol": "HYPEUSDT",
+   "onboard": "2025-05-30T10:30Z",
+   "entry_time": "2025-06-01T00:00Z",
+   "entry_px": 32.671,
+   "exit_time": "2025-06-08T00:00Z",
+   "exit_px": 34.921,
+   "how": "exit",
+   "result_pct": -6.79,
+   "funding_pct": 0.41,
+   "n_funding": 42,
+   "account_pct": -0.136
+  },
+  {
+   "symbol": "PORT3USDT",
+   "onboard": "2025-06-04T08:45Z",
+   "entry_time": "2025-06-06T00:00Z",
+   "entry_px": 0.04542,
+   "exit_time": "2025-06-13T00:00Z",
+   "exit_px": 0.04617,
+   "how": "exit",
+   "result_pct": -2.43,
+   "funding_pct": -0.48,
+   "n_funding": 42,
+   "account_pct": -0.049
+  },
+  {
+   "symbol": "PUFFERUSDT",
+   "onboard": "2025-06-04T08:30Z",
+   "entry_time": "2025-06-06T00:00Z",
+   "entry_px": 0.18846,
+   "exit_time": "2025-06-13T00:00Z",
+   "exit_px": 0.19478,
+   "how": "exit",
+   "result_pct": -5.17,
+   "funding_pct": -1.51,
+   "n_funding": 42,
+   "account_pct": -0.103
+  },
+  {
+   "symbol": "LAUSDT",
+   "onboard": "2025-06-05T09:00Z",
+   "entry_time": "2025-06-07T00:00Z",
+   "entry_px": 1.29,
+   "exit_time": "2025-06-14T00:00Z",
+   "exit_px": 0.851,
+   "how": "exit",
+   "result_pct": 28.59,
+   "funding_pct": -5.19,
+   "n_funding": 168,
+   "account_pct": 0.572
+  },
+  {
+   "symbol": "1000000BOBUSDT",
+   "onboard": "2025-06-05T08:30Z",
+   "entry_time": "2025-06-07T00:00Z",
+   "entry_px": 0.11799,
+   "exit_time": "2025-06-14T00:00Z",
+   "exit_px": 0.05776,
+   "how": "exit",
+   "result_pct": 51.82,
+   "funding_pct": 1,
+   "n_funding": 42,
+   "account_pct": 1.036
+  },
+  {
+   "symbol": "SKATEUSDT",
+   "onboard": "2025-06-09T10:30Z",
+   "entry_time": "2025-06-11T00:00Z",
+   "entry_px": 0.05071,
+   "exit_time": "2025-06-18T00:00Z",
+   "exit_px": 0.04275,
+   "how": "exit",
+   "result_pct": 14.41,
+   "funding_pct": -1.01,
+   "n_funding": 42,
+   "account_pct": 0.288
+  },
+  {
+   "symbol": "RESOLVUSDT",
+   "onboard": "2025-06-10T13:30Z",
+   "entry_time": "2025-06-12T00:00Z",
+   "entry_px": 0.34227,
+   "exit_time": "2025-06-19T00:00Z",
+   "exit_px": 0.2182,
+   "how": "exit",
+   "result_pct": 35.08,
+   "funding_pct": -0.92,
+   "n_funding": 42,
+   "account_pct": 0.702
+  },
+  {
+   "symbol": "HOMEUSDT",
+   "onboard": "2025-06-10T11:30Z",
+   "entry_time": "2025-06-12T00:00Z",
+   "entry_px": 0.031796,
+   "exit_time": "2025-06-19T00:00Z",
+   "exit_px": 0.02415,
+   "how": "exit",
+   "result_pct": 17.36,
+   "funding_pct": -6.43,
+   "n_funding": 42,
+   "account_pct": 0.347
+  },
+  {
+   "symbol": "SQDUSDT",
+   "onboard": "2025-06-11T12:45Z",
+   "entry_time": "2025-06-13T00:00Z",
+   "entry_px": 0.2546,
+   "exit_time": "2025-06-20T00:00Z",
+   "exit_px": 0.18282,
+   "how": "exit",
+   "result_pct": 19.96,
+   "funding_pct": -7.98,
+   "n_funding": 42,
+   "account_pct": 0.399
+  },
+  {
+   "symbol": "TAIKOUSDT",
+   "onboard": "2025-06-11T12:30Z",
+   "entry_time": "2025-06-13T00:00Z",
+   "entry_px": 0.5165,
+   "exit_time": "2025-06-20T00:00Z",
+   "exit_px": 0.4037,
+   "how": "exit",
+   "result_pct": 21.38,
+   "funding_pct": -0.19,
+   "n_funding": 42,
+   "account_pct": 0.428
+  },
+  {
+   "symbol": "PUMPBTCUSDT",
+   "onboard": "2025-06-13T10:00Z",
+   "entry_time": "2025-06-15T00:00Z",
+   "entry_px": 0.04747,
+   "exit_time": "2025-06-22T00:00Z",
+   "exit_px": 0.03658,
+   "how": "exit",
+   "result_pct": 22.19,
+   "funding_pct": -0.48,
+   "n_funding": 42,
+   "account_pct": 0.444
+  },
+  {
+   "symbol": "MYXUSDT",
+   "onboard": "2025-06-18T12:30Z",
+   "entry_time": "2025-06-20T00:00Z",
+   "entry_px": 0.04799,
+   "exit_time": "2025-06-23T04:00Z (1h bar)",
+   "exit_px": 0.0957401,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -7.13,
+   "n_funding": 19,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "NEWTUSDT",
+   "onboard": "2025-06-19T14:30Z",
+   "entry_time": "2025-06-21T00:00Z",
+   "entry_px": 0.2624,
+   "exit_time": "2025-06-24T14:00Z (1h bar)",
+   "exit_px": 0.523488,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.12,
+   "n_funding": 21,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "SPKUSDT",
+   "onboard": "2025-06-17T09:00Z",
+   "entry_time": "2025-06-19T00:00Z",
+   "entry_px": 0.04989,
+   "exit_time": "2025-06-26T00:00Z",
+   "exit_px": 0.03767,
+   "how": "exit",
+   "result_pct": 23.62,
+   "funding_pct": -0.61,
+   "n_funding": 42,
+   "account_pct": 0.472
+  },
+  {
+   "symbol": "FUSDT",
+   "onboard": "2025-06-18T12:45Z",
+   "entry_time": "2025-06-20T00:00Z",
+   "entry_px": 0.009206,
+   "exit_time": "2025-06-27T00:00Z",
+   "exit_px": 0.008702,
+   "how": "exit",
+   "result_pct": 0.78,
+   "funding_pct": -4.41,
+   "n_funding": 42,
+   "account_pct": 0.016
+  },
+  {
+   "symbol": "HUSDT",
+   "onboard": "2025-06-25T09:30Z",
+   "entry_time": "2025-06-27T00:00Z",
+   "entry_px": 0.02089,
+   "exit_time": "2025-06-29T19:00Z (1h bar)",
+   "exit_px": 0.0416755,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -4.27,
+   "n_funding": 16,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "DMCUSDT",
+   "onboard": "2025-06-24T13:00Z",
+   "entry_time": "2025-06-26T00:00Z",
+   "entry_px": 0.004896,
+   "exit_time": "2025-06-30T00:00Z (1h bar)",
+   "exit_px": 0.00976752,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -2.54,
+   "n_funding": 24,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "OLUSDT",
+   "onboard": "2025-06-25T11:30Z",
+   "entry_time": "2025-06-27T00:00Z",
+   "entry_px": 0.02939,
+   "exit_time": "2025-07-04T00:00Z",
+   "exit_px": 0.03002,
+   "how": "exit",
+   "result_pct": -2.24,
+   "funding_pct": 0.21,
+   "n_funding": 42,
+   "account_pct": -0.045
+  },
+  {
+   "symbol": "SAHARAUSDT",
+   "onboard": "2025-06-26T12:00Z",
+   "entry_time": "2025-06-28T00:00Z",
+   "entry_px": 0.08416,
+   "exit_time": "2025-07-05T00:00Z",
+   "exit_px": 0.08102,
+   "how": "exit",
+   "result_pct": -4.71,
+   "funding_pct": -8.15,
+   "n_funding": 168,
+   "account_pct": -0.094
+  },
+  {
+   "symbol": "MUSDT",
+   "onboard": "2025-07-07T09:30Z",
+   "entry_time": "2025-07-09T00:00Z",
+   "entry_px": 0.2019,
+   "exit_time": "2025-07-10T10:00Z (1h bar)",
+   "exit_px": 0.40279,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -4.26,
+   "n_funding": 8,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "ICNTUSDT",
+   "onboard": "2025-07-03T13:00Z",
+   "entry_time": "2025-07-05T00:00Z",
+   "entry_px": 0.2651,
+   "exit_time": "2025-07-12T00:00Z",
+   "exit_px": 0.2854,
+   "how": "exit",
+   "result_pct": -8.66,
+   "funding_pct": -0.69,
+   "n_funding": 42,
+   "account_pct": -0.173
+  },
+  {
+   "symbol": "IDOLUSDT",
+   "onboard": "2025-07-04T09:15Z",
+   "entry_time": "2025-07-06T00:00Z",
+   "entry_px": 0.01267,
+   "exit_time": "2025-07-13T00:00Z",
+   "exit_px": 0.01489,
+   "how": "exit",
+   "result_pct": -18.94,
+   "funding_pct": -1.09,
+   "n_funding": 42,
+   "account_pct": -0.379
+  },
+  {
+   "symbol": "BULLAUSDT",
+   "onboard": "2025-07-04T09:00Z",
+   "entry_time": "2025-07-06T00:00Z",
+   "entry_px": 0.0745,
+   "exit_time": "2025-07-13T00:00Z",
+   "exit_px": 0.0775,
+   "how": "exit",
+   "result_pct": -2.82,
+   "funding_pct": 1.51,
+   "n_funding": 42,
+   "account_pct": -0.056
+  },
+  {
+   "symbol": "CROSSUSDT",
+   "onboard": "2025-07-10T10:30Z",
+   "entry_time": "2025-07-12T00:00Z",
+   "entry_px": 0.1554,
+   "exit_time": "2025-07-17T16:00Z (1h bar)",
+   "exit_px": 0.310023,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.3,
+   "n_funding": 34,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "TANSSIUSDT",
+   "onboard": "2025-07-09T11:30Z",
+   "entry_time": "2025-07-11T00:00Z",
+   "entry_px": 0.05645,
+   "exit_time": "2025-07-18T00:00Z",
+   "exit_px": 0.06081,
+   "how": "exit",
+   "result_pct": -7.17,
+   "funding_pct": 0.86,
+   "n_funding": 42,
+   "account_pct": -0.143
+  },
+  {
+   "symbol": "CUSDT",
+   "onboard": "2025-07-15T09:00Z",
+   "entry_time": "2025-07-17T00:00Z",
+   "entry_px": 0.15504,
+   "exit_time": "2025-07-18T08:00Z (1h bar)",
+   "exit_px": 0.309305,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.38,
+   "n_funding": 8,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "AINUSDT",
+   "onboard": "2025-07-10T10:45Z",
+   "entry_time": "2025-07-12T00:00Z",
+   "entry_px": 0.13138,
+   "exit_time": "2025-07-19T00:00Z",
+   "exit_px": 0.14791,
+   "how": "exit",
+   "result_pct": -14.1,
+   "funding_pct": -1.2,
+   "n_funding": 42,
+   "account_pct": -0.282
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "onboard": "2025-07-10T07:30Z",
+   "entry_time": "2025-07-12T00:00Z",
+   "entry_px": 0.005336,
+   "exit_time": "2025-07-19T00:00Z",
+   "exit_px": 0.004199,
+   "how": "exit",
+   "result_pct": 22.13,
+   "funding_pct": 1.09,
+   "n_funding": 42,
+   "account_pct": 0.443
+  },
+  {
+   "symbol": "TACUSDT",
+   "onboard": "2025-07-15T10:30Z",
+   "entry_time": "2025-07-17T00:00Z",
+   "entry_px": 0.01568,
+   "exit_time": "2025-07-24T00:00Z",
+   "exit_px": 0.01432,
+   "how": "exit",
+   "result_pct": 9.07,
+   "funding_pct": 0.68,
+   "n_funding": 42,
+   "account_pct": 0.181
+  },
+  {
+   "symbol": "VELVETUSDT",
+   "onboard": "2025-07-15T09:15Z",
+   "entry_time": "2025-07-17T00:00Z",
+   "entry_px": 0.05944,
+   "exit_time": "2025-07-24T00:00Z",
+   "exit_px": 0.08616,
+   "how": "exit",
+   "result_pct": -44.18,
+   "funding_pct": 1.14,
+   "n_funding": 42,
+   "account_pct": -0.884
+  },
+  {
+   "symbol": "ERAUSDT",
+   "onboard": "2025-07-17T15:30Z",
+   "entry_time": "2025-07-19T00:00Z",
+   "entry_px": 1.3553,
+   "exit_time": "2025-07-26T00:00Z",
+   "exit_px": 1.2673,
+   "how": "exit",
+   "result_pct": -0.18,
+   "funding_pct": -6.38,
+   "n_funding": 105,
+   "account_pct": -0.004
+  },
+  {
+   "symbol": "TAUSDT",
+   "onboard": "2025-07-21T07:30Z",
+   "entry_time": "2025-07-23T00:00Z",
+   "entry_px": 0.1039,
+   "exit_time": "2025-07-30T00:00Z",
+   "exit_px": 0.0691,
+   "how": "exit",
+   "result_pct": 33.59,
+   "funding_pct": 0.35,
+   "n_funding": 42,
+   "account_pct": 0.672
+  },
+  {
+   "symbol": "SLPUSDT",
+   "onboard": "2025-07-23T11:45Z",
+   "entry_time": "2025-07-25T00:00Z",
+   "entry_px": 0.001974,
+   "exit_time": "2025-08-01T00:00Z",
+   "exit_px": 0.001804,
+   "how": "exit",
+   "result_pct": 8.29,
+   "funding_pct": -0.03,
+   "n_funding": 42,
+   "account_pct": 0.166
+  },
+  {
+   "symbol": "CVXUSDT",
+   "onboard": "2025-07-23T11:30Z",
+   "entry_time": "2025-07-25T00:00Z",
+   "entry_px": 4.837,
+   "exit_time": "2025-08-01T00:00Z",
+   "exit_px": 4.156,
+   "how": "exit",
+   "result_pct": 13.92,
+   "funding_pct": 0.12,
+   "n_funding": 42,
+   "account_pct": 0.278
+  },
+  {
+   "symbol": "TAGUSDT",
+   "onboard": "2025-07-25T11:15Z",
+   "entry_time": "2025-07-27T00:00Z",
+   "entry_px": 0.0007458,
+   "exit_time": "2025-08-03T00:00Z",
+   "exit_px": 0.0006693,
+   "how": "exit",
+   "result_pct": 10.21,
+   "funding_pct": 0.24,
+   "n_funding": 42,
+   "account_pct": 0.204
+  },
+  {
+   "symbol": "ZORAUSDT",
+   "onboard": "2025-07-25T11:00Z",
+   "entry_time": "2025-07-27T00:00Z",
+   "entry_px": 0.07899,
+   "exit_time": "2025-08-03T00:00Z",
+   "exit_px": 0.05569,
+   "how": "exit",
+   "result_pct": 26.27,
+   "funding_pct": -2.97,
+   "n_funding": 42,
+   "account_pct": 0.525
+  },
+  {
+   "symbol": "TREEUSDT",
+   "onboard": "2025-07-29T14:00Z",
+   "entry_time": "2025-07-31T00:00Z",
+   "entry_px": 0.5313,
+   "exit_time": "2025-08-07T00:00Z",
+   "exit_px": 0.3915,
+   "how": "exit",
+   "result_pct": 24.95,
+   "funding_pct": -1.1,
+   "n_funding": 42,
+   "account_pct": 0.499
+  },
+  {
+   "symbol": "ESPORTSUSDT",
+   "onboard": "2025-07-29T10:00Z",
+   "entry_time": "2025-07-31T00:00Z",
+   "entry_px": 0.1436,
+   "exit_time": "2025-08-07T00:00Z",
+   "exit_px": 0.1264,
+   "how": "exit",
+   "result_pct": 12.01,
+   "funding_pct": 0.31,
+   "n_funding": 42,
+   "account_pct": 0.24
+  },
+  {
+   "symbol": "ZRCUSDT",
+   "onboard": "2025-07-29T09:45Z",
+   "entry_time": "2025-07-31T00:00Z",
+   "entry_px": 0.03588,
+   "exit_time": "2025-08-07T00:00Z",
+   "exit_px": 0.03284,
+   "how": "exit",
+   "result_pct": 7.35,
+   "funding_pct": -0.84,
+   "n_funding": 42,
+   "account_pct": 0.147
+  },
+  {
+   "symbol": "PLAYUSDT",
+   "onboard": "2025-07-31T09:30Z",
+   "entry_time": "2025-08-02T00:00Z",
+   "entry_px": 0.03293,
+   "exit_time": "2025-08-07T07:00Z (1h bar)",
+   "exit_px": 0.0656953,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 1.85,
+   "n_funding": 31,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "A2ZUSDT",
+   "onboard": "2025-07-30T08:00Z",
+   "entry_time": "2025-08-01T00:00Z",
+   "entry_px": 0.004999,
+   "exit_time": "2025-08-08T00:00Z",
+   "exit_px": 0.009518,
+   "how": "exit",
+   "result_pct": -90.96,
+   "funding_pct": -0.13,
+   "n_funding": 42,
+   "account_pct": -1.819
+  },
+  {
+   "symbol": "NAORISUSDT",
+   "onboard": "2025-07-31T12:30Z",
+   "entry_time": "2025-08-02T00:00Z",
+   "entry_px": 0.0413,
+   "exit_time": "2025-08-09T00:00Z",
+   "exit_px": 0.0324,
+   "how": "exit",
+   "result_pct": 22.32,
+   "funding_pct": 1.04,
+   "n_funding": 42,
+   "account_pct": 0.446
+  },
+  {
+   "symbol": "PROVEUSDT",
+   "onboard": "2025-08-05T17:00Z",
+   "entry_time": "2025-08-07T00:00Z",
+   "entry_px": 1.0918,
+   "exit_time": "2025-08-14T00:00Z",
+   "exit_px": 1.4769,
+   "how": "exit",
+   "result_pct": -36.24,
+   "funding_pct": -0.61,
+   "n_funding": 42,
+   "account_pct": -0.725
+  },
+  {
+   "symbol": "TOWNSUSDT",
+   "onboard": "2025-08-05T14:30Z",
+   "entry_time": "2025-08-07T00:00Z",
+   "entry_px": 0.03243,
+   "exit_time": "2025-08-14T00:00Z",
+   "exit_px": 0.03364,
+   "how": "exit",
+   "result_pct": -5.33,
+   "funding_pct": -1.29,
+   "n_funding": 42,
+   "account_pct": -0.107
+  },
+  {
+   "symbol": "CARVUSDT",
+   "onboard": "2025-08-07T16:45Z",
+   "entry_time": "2025-08-09T00:00Z",
+   "entry_px": 0.3046,
+   "exit_time": "2025-08-16T00:00Z",
+   "exit_px": 0.3025,
+   "how": "exit",
+   "result_pct": 1.07,
+   "funding_pct": 0.68,
+   "n_funding": 42,
+   "account_pct": 0.021
+  },
+  {
+   "symbol": "YALAUSDT",
+   "onboard": "2025-08-07T16:30Z",
+   "entry_time": "2025-08-09T00:00Z",
+   "entry_px": 0.4176,
+   "exit_time": "2025-08-16T00:00Z",
+   "exit_px": 0.2022,
+   "how": "exit",
+   "result_pct": 51.59,
+   "funding_pct": 0.23,
+   "n_funding": 42,
+   "account_pct": 1.032
+  },
+  {
+   "symbol": "INUSDT",
+   "onboard": "2025-08-07T10:30Z",
+   "entry_time": "2025-08-09T00:00Z",
+   "entry_px": 0.08277,
+   "exit_time": "2025-08-16T00:00Z",
+   "exit_px": 0.08088,
+   "how": "exit",
+   "result_pct": 2.26,
+   "funding_pct": 0.27,
+   "n_funding": 42,
+   "account_pct": 0.045
+  },
+  {
+   "symbol": "XNYUSDT",
+   "onboard": "2025-08-13T11:45Z",
+   "entry_time": "2025-08-15T00:00Z",
+   "entry_px": 0.017599,
+   "exit_time": "2025-08-22T00:00Z",
+   "exit_px": 0.009431,
+   "how": "exit",
+   "result_pct": 47.28,
+   "funding_pct": 1.1,
+   "n_funding": 42,
+   "account_pct": 0.946
+  },
+  {
+   "symbol": "AIOUSDT",
+   "onboard": "2025-08-13T11:30Z",
+   "entry_time": "2025-08-15T00:00Z",
+   "entry_px": 0.07902,
+   "exit_time": "2025-08-22T00:00Z",
+   "exit_px": 0.07841,
+   "how": "exit",
+   "result_pct": 0.61,
+   "funding_pct": 0.14,
+   "n_funding": 42,
+   "account_pct": 0.012
+  },
+  {
+   "symbol": "USELESSUSDT",
+   "onboard": "2025-08-15T12:15Z",
+   "entry_time": "2025-08-17T00:00Z",
+   "entry_px": 0.3563,
+   "exit_time": "2025-08-24T00:00Z",
+   "exit_px": 0.2793,
+   "how": "exit",
+   "result_pct": 21.54,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.431
+  },
+  {
+   "symbol": "DAMUSDT",
+   "onboard": "2025-08-18T12:30Z",
+   "entry_time": "2025-08-20T00:00Z",
+   "entry_px": 0.07433,
+   "exit_time": "2025-08-27T00:00Z",
+   "exit_px": 0.05303,
+   "how": "exit",
+   "result_pct": 28.67,
+   "funding_pct": 0.27,
+   "n_funding": 42,
+   "account_pct": 0.573
+  },
+  {
+   "symbol": "SAPIENUSDT",
+   "onboard": "2025-08-20T17:30Z",
+   "entry_time": "2025-08-22T00:00Z",
+   "entry_px": 0.19203,
+   "exit_time": "2025-08-29T00:00Z",
+   "exit_px": 0.14274,
+   "how": "exit",
+   "result_pct": 25.78,
+   "funding_pct": 0.38,
+   "n_funding": 42,
+   "account_pct": 0.516
+  },
+  {
+   "symbol": "CUDISUSDT",
+   "onboard": "2025-08-20T11:15Z",
+   "entry_time": "2025-08-22T00:00Z",
+   "entry_px": 0.09789,
+   "exit_time": "2025-08-29T00:00Z",
+   "exit_px": 0.08193,
+   "how": "exit",
+   "result_pct": 15.83,
+   "funding_pct": -0.2,
+   "n_funding": 42,
+   "account_pct": 0.317
+  },
+  {
+   "symbol": "XPLUSDT",
+   "onboard": "2025-08-22T09:30Z",
+   "entry_time": "2025-08-24T00:00Z",
+   "entry_px": 0.5422,
+   "exit_time": "2025-08-31T00:00Z",
+   "exit_px": 0.7271,
+   "how": "exit",
+   "result_pct": -34.21,
+   "funding_pct": 0.24,
+   "n_funding": 42,
+   "account_pct": -0.684
+  },
+  {
+   "symbol": "WLFIUSDT",
+   "onboard": "2025-08-23T08:30Z",
+   "entry_time": "2025-08-25T00:00Z",
+   "entry_px": 0.2225,
+   "exit_time": "2025-09-01T00:00Z",
+   "exit_px": 0.3137,
+   "how": "exit",
+   "result_pct": -41.09,
+   "funding_pct": 0.26,
+   "n_funding": 42,
+   "account_pct": -0.822
+  },
+  {
+   "symbol": "HEMIUSDT",
+   "onboard": "2025-08-29T04:30Z",
+   "entry_time": "2025-08-31T00:00Z",
+   "entry_px": 0.01835,
+   "exit_time": "2025-09-01T21:00Z (1h bar)",
+   "exit_px": 0.0366083,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.39,
+   "n_funding": 11,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "SOMIUSDT",
+   "onboard": "2025-08-25T09:30Z",
+   "entry_time": "2025-08-27T00:00Z",
+   "entry_px": 1.531,
+   "exit_time": "2025-09-03T00:00Z",
+   "exit_px": 0.4919,
+   "how": "exit",
+   "result_pct": 67.86,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 1.357
+  },
+  {
+   "symbol": "BASUSDT",
+   "onboard": "2025-08-26T13:30Z",
+   "entry_time": "2025-08-28T00:00Z",
+   "entry_px": 0.021044,
+   "exit_time": "2025-09-04T00:00Z",
+   "exit_px": 0.023023,
+   "how": "exit",
+   "result_pct": -7.4,
+   "funding_pct": 2.32,
+   "n_funding": 42,
+   "account_pct": -0.148
+  },
+  {
+   "symbol": "BTRUSDT",
+   "onboard": "2025-08-27T10:30Z",
+   "entry_time": "2025-08-29T00:00Z",
+   "entry_px": 0.08115,
+   "exit_time": "2025-09-05T00:00Z",
+   "exit_px": 0.05211,
+   "how": "exit",
+   "result_pct": 35.93,
+   "funding_pct": 0.39,
+   "n_funding": 42,
+   "account_pct": 0.719
+  },
+  {
+   "symbol": "MITOUSDT",
+   "onboard": "2025-08-28T16:30Z",
+   "entry_time": "2025-08-30T00:00Z",
+   "entry_px": 0.22017,
+   "exit_time": "2025-09-06T00:00Z",
+   "exit_px": 0.18942,
+   "how": "exit",
+   "result_pct": 10.8,
+   "funding_pct": -2.89,
+   "n_funding": 42,
+   "account_pct": 0.216
+  },
+  {
+   "symbol": "PTBUSDT",
+   "onboard": "2025-09-03T12:30Z",
+   "entry_time": "2025-09-05T00:00Z",
+   "entry_px": 0.03606,
+   "exit_time": "2025-09-08T16:00Z (1h bar)",
+   "exit_px": 0.0719397,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -6.43,
+   "n_funding": 22,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "QUSDT",
+   "onboard": "2025-09-02T07:30Z",
+   "entry_time": "2025-09-04T00:00Z",
+   "entry_px": 0.010401,
+   "exit_time": "2025-09-08T19:00Z (1h bar)",
+   "exit_px": 0.02075,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.34,
+   "n_funding": 28,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "LINEAUSDT",
+   "onboard": "2025-09-01T08:30Z",
+   "entry_time": "2025-09-03T00:00Z",
+   "entry_px": 0.03463,
+   "exit_time": "2025-09-10T00:00Z",
+   "exit_px": 0.02751,
+   "how": "exit",
+   "result_pct": 20.46,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.409
+  },
+  {
+   "symbol": "TAKEUSDT",
+   "onboard": "2025-09-03T11:15Z",
+   "entry_time": "2025-09-05T00:00Z",
+   "entry_px": 0.17316,
+   "exit_time": "2025-09-12T00:00Z",
+   "exit_px": 0.18976,
+   "how": "exit",
+   "result_pct": -9.22,
+   "funding_pct": 0.69,
+   "n_funding": 42,
+   "account_pct": -0.184
+  },
+  {
+   "symbol": "ARIAUSDT",
+   "onboard": "2025-09-03T11:00Z",
+   "entry_time": "2025-09-05T00:00Z",
+   "entry_px": 0.1202,
+   "exit_time": "2025-09-12T00:00Z",
+   "exit_px": 0.12221,
+   "how": "exit",
+   "result_pct": -2.5,
+   "funding_pct": -0.52,
+   "n_funding": 42,
+   "account_pct": -0.05
+  },
+  {
+   "symbol": "AVNTUSDT",
+   "onboard": "2025-09-09T15:00Z",
+   "entry_time": "2025-09-11T00:00Z",
+   "entry_px": 0.35204,
+   "exit_time": "2025-09-13T21:00Z (1h bar)",
+   "exit_px": 0.70232,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.12,
+   "n_funding": 17,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "OPENUSDT",
+   "onboard": "2025-09-08T13:00Z",
+   "entry_time": "2025-09-10T00:00Z",
+   "entry_px": 1.1144,
+   "exit_time": "2025-09-17T00:00Z",
+   "exit_px": 0.8677,
+   "how": "exit",
+   "result_pct": 19.84,
+   "funding_pct": -2.03,
+   "n_funding": 42,
+   "account_pct": 0.397
+  },
+  {
+   "symbol": "FLOCKUSDT",
+   "onboard": "2025-09-09T06:45Z",
+   "entry_time": "2025-09-11T00:00Z",
+   "entry_px": 0.3692,
+   "exit_time": "2025-09-18T00:00Z",
+   "exit_px": 0.355,
+   "how": "exit",
+   "result_pct": 3.6,
+   "funding_pct": 0.05,
+   "n_funding": 42,
+   "account_pct": 0.072
+  },
+  {
+   "symbol": "HOLOUSDT",
+   "onboard": "2025-09-11T12:00Z",
+   "entry_time": "2025-09-13T00:00Z",
+   "entry_px": 0.43,
+   "exit_time": "2025-09-20T00:00Z",
+   "exit_px": 0.356,
+   "how": "exit",
+   "result_pct": 16.77,
+   "funding_pct": -0.16,
+   "n_funding": 42,
+   "account_pct": 0.335
+  },
+  {
+   "symbol": "STBLUSDT",
+   "onboard": "2025-09-17T05:45Z",
+   "entry_time": "2025-09-19T00:00Z",
+   "entry_px": 0.22954,
+   "exit_time": "2025-09-20T17:00Z (1h bar)",
+   "exit_px": 0.457932,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 1.05,
+   "n_funding": 10,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "UBUSDT",
+   "onboard": "2025-09-12T10:30Z",
+   "entry_time": "2025-09-14T00:00Z",
+   "entry_px": 0.043672,
+   "exit_time": "2025-09-21T00:00Z",
+   "exit_px": 0.044855,
+   "how": "exit",
+   "result_pct": -1.77,
+   "funding_pct": 1.25,
+   "n_funding": 42,
+   "account_pct": -0.035
+  },
+  {
+   "symbol": "XPINUSDT",
+   "onboard": "2025-09-12T08:00Z",
+   "entry_time": "2025-09-14T00:00Z",
+   "entry_px": 0.0016029,
+   "exit_time": "2025-09-21T00:00Z",
+   "exit_px": 0.0014919,
+   "how": "exit",
+   "result_pct": 8.29,
+   "funding_pct": 1.66,
+   "n_funding": 42,
+   "account_pct": 0.166
+  },
+  {
+   "symbol": "0GUSDT",
+   "onboard": "2025-09-17T15:45Z",
+   "entry_time": "2025-09-19T00:00Z",
+   "entry_px": 2.8067,
+   "exit_time": "2025-09-22T11:00Z (1h bar)",
+   "exit_px": 5.59937,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.1,
+   "n_funding": 20,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "ZKCUSDT",
+   "onboard": "2025-09-15T14:00Z",
+   "entry_time": "2025-09-17T00:00Z",
+   "entry_px": 0.805,
+   "exit_time": "2025-09-24T00:00Z",
+   "exit_px": 0.7211,
+   "how": "exit",
+   "result_pct": 9.59,
+   "funding_pct": -0.55,
+   "n_funding": 42,
+   "account_pct": 0.192
+  },
+  {
+   "symbol": "TOSHIUSDT",
+   "onboard": "2025-09-17T05:30Z",
+   "entry_time": "2025-09-19T00:00Z",
+   "entry_px": 0.0008655,
+   "exit_time": "2025-09-26T00:00Z",
+   "exit_px": 0.0007162,
+   "how": "exit",
+   "result_pct": 15.83,
+   "funding_pct": -1.14,
+   "n_funding": 42,
+   "account_pct": 0.317
+  },
+  {
+   "symbol": "BARDUSDT",
+   "onboard": "2025-09-18T11:00Z",
+   "entry_time": "2025-09-20T00:00Z",
+   "entry_px": 0.9286,
+   "exit_time": "2025-09-27T00:00Z",
+   "exit_px": 1.1694,
+   "how": "exit",
+   "result_pct": -26.07,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": -0.521
+  },
+  {
+   "symbol": "TRADOORUSDT",
+   "onboard": "2025-09-19T12:30Z",
+   "entry_time": "2025-09-21T00:00Z",
+   "entry_px": 3.232,
+   "exit_time": "2025-09-28T00:00Z",
+   "exit_px": 2.581,
+   "how": "exit",
+   "result_pct": 20.67,
+   "funding_pct": 0.8,
+   "n_funding": 42,
+   "account_pct": 0.413
+  },
+  {
+   "symbol": "ASTERUSDT",
+   "onboard": "2025-09-19T12:00Z",
+   "entry_time": "2025-09-21T00:00Z",
+   "entry_px": 1.6609,
+   "exit_time": "2025-09-28T00:00Z",
+   "exit_px": 1.9237,
+   "how": "exit",
+   "result_pct": -13.57,
+   "funding_pct": 2.57,
+   "n_funding": 42,
+   "account_pct": -0.271
+  },
+  {
+   "symbol": "BLESSUSDT",
+   "onboard": "2025-09-23T09:30Z",
+   "entry_time": "2025-09-25T00:00Z",
+   "entry_px": 0.052166,
+   "exit_time": "2025-10-02T00:00Z",
+   "exit_px": 0.026647,
+   "how": "exit",
+   "result_pct": 49.06,
+   "funding_pct": 0.36,
+   "n_funding": 42,
+   "account_pct": 0.981
+  },
+  {
+   "symbol": "COAIUSDT",
+   "onboard": "2025-09-25T07:30Z",
+   "entry_time": "2025-09-27T00:00Z",
+   "entry_px": 0.17303,
+   "exit_time": "2025-10-02T05:00Z (1h bar)",
+   "exit_px": 0.345195,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 2.82,
+   "n_funding": 31,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "FLUIDUSDT",
+   "onboard": "2025-09-24T10:15Z",
+   "entry_time": "2025-09-26T00:00Z",
+   "entry_px": 5.615,
+   "exit_time": "2025-10-03T00:00Z",
+   "exit_px": 6.139,
+   "how": "exit",
+   "result_pct": -9.68,
+   "funding_pct": -0.03,
+   "n_funding": 42,
+   "account_pct": -0.194
+  },
+  {
+   "symbol": "ORDERUSDT",
+   "onboard": "2025-09-26T12:45Z",
+   "entry_time": "2025-09-28T00:00Z",
+   "entry_px": 0.2488,
+   "exit_time": "2025-10-05T00:00Z",
+   "exit_px": 0.38716,
+   "how": "exit",
+   "result_pct": -55.85,
+   "funding_pct": 0.14,
+   "n_funding": 21,
+   "account_pct": -1.117
+  },
+  {
+   "symbol": "AKEUSDT",
+   "onboard": "2025-09-26T12:30Z",
+   "entry_time": "2025-09-28T00:00Z",
+   "entry_px": 0.0016096,
+   "exit_time": "2025-10-05T00:00Z",
+   "exit_px": 0.0019458,
+   "how": "exit",
+   "result_pct": -20.97,
+   "funding_pct": 0.25,
+   "n_funding": 42,
+   "account_pct": -0.419
+  },
+  {
+   "symbol": "MIRAUSDT",
+   "onboard": "2025-09-26T12:00Z",
+   "entry_time": "2025-09-28T00:00Z",
+   "entry_px": 1.2167,
+   "exit_time": "2025-10-05T00:00Z",
+   "exit_px": 0.6136,
+   "how": "exit",
+   "result_pct": 47.75,
+   "funding_pct": -1.59,
+   "n_funding": 168,
+   "account_pct": 0.955
+  },
+  {
+   "symbol": "HANAUSDT",
+   "onboard": "2025-09-26T11:30Z",
+   "entry_time": "2025-09-28T00:00Z",
+   "entry_px": 0.0675,
+   "exit_time": "2025-10-05T00:00Z",
+   "exit_px": 0.04978,
+   "how": "exit",
+   "result_pct": 27.1,
+   "funding_pct": 1.11,
+   "n_funding": 42,
+   "account_pct": 0.542
+  },
+  {
+   "symbol": "LIGHTUSDT",
+   "onboard": "2025-09-27T11:30Z",
+   "entry_time": "2025-09-29T00:00Z",
+   "entry_px": 0.97165,
+   "exit_time": "2025-10-06T00:00Z",
+   "exit_px": 0.82876,
+   "how": "exit",
+   "result_pct": 15.39,
+   "funding_pct": 0.96,
+   "n_funding": 42,
+   "account_pct": 0.308
+  },
+  {
+   "symbol": "FFUSDT",
+   "onboard": "2025-09-29T13:30Z",
+   "entry_time": "2025-10-01T00:00Z",
+   "entry_px": 0.19087,
+   "exit_time": "2025-10-08T00:00Z",
+   "exit_px": 0.16104,
+   "how": "exit",
+   "result_pct": 15.48,
+   "funding_pct": 0.13,
+   "n_funding": 42,
+   "account_pct": 0.31
+  },
+  {
+   "symbol": "XANUSDT",
+   "onboard": "2025-09-29T10:30Z",
+   "entry_time": "2025-10-01T00:00Z",
+   "entry_px": 0.12077,
+   "exit_time": "2025-10-08T00:00Z",
+   "exit_px": 0.0966,
+   "how": "exit",
+   "result_pct": 19.72,
+   "funding_pct": -0.02,
+   "n_funding": 42,
+   "account_pct": 0.394
+  },
+  {
+   "symbol": "EDENUSDT",
+   "onboard": "2025-09-30T11:00Z",
+   "entry_time": "2025-10-02T00:00Z",
+   "entry_px": 0.3867,
+   "exit_time": "2025-10-09T00:00Z",
+   "exit_px": 0.3003,
+   "how": "exit",
+   "result_pct": 22.34,
+   "funding_pct": 0.27,
+   "n_funding": 42,
+   "account_pct": 0.447
+  },
+  {
+   "symbol": "TRUTHUSDT",
+   "onboard": "2025-10-01T12:00Z",
+   "entry_time": "2025-10-03T00:00Z",
+   "entry_px": 0.013169,
+   "exit_time": "2025-10-10T00:00Z",
+   "exit_px": 0.013219,
+   "how": "exit",
+   "result_pct": 0.11,
+   "funding_pct": 0.79,
+   "n_funding": 42,
+   "account_pct": 0.002
+  },
+  {
+   "symbol": "NOMUSDT",
+   "onboard": "2025-10-01T08:00Z",
+   "entry_time": "2025-10-03T00:00Z",
+   "entry_px": 0.03874,
+   "exit_time": "2025-10-10T00:00Z",
+   "exit_px": 0.02934,
+   "how": "exit",
+   "result_pct": 24.18,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.484
+  },
+  {
+   "symbol": "EVAAUSDT",
+   "onboard": "2025-10-03T10:30Z",
+   "entry_time": "2025-10-05T00:00Z",
+   "entry_px": 3.6627,
+   "exit_time": "2025-10-12T00:00Z",
+   "exit_px": 1.7716,
+   "how": "exit",
+   "result_pct": 53.15,
+   "funding_pct": 1.75,
+   "n_funding": 42,
+   "account_pct": 1.063
+  },
+  {
+   "symbol": "LYNUSDT",
+   "onboard": "2025-10-06T07:30Z",
+   "entry_time": "2025-10-08T00:00Z",
+   "entry_px": 0.28948,
+   "exit_time": "2025-10-15T00:00Z",
+   "exit_px": 0.17804,
+   "how": "exit",
+   "result_pct": 40.14,
+   "funding_pct": 1.88,
+   "n_funding": 168,
+   "account_pct": 0.803
+  },
+  {
+   "symbol": "KGENUSDT",
+   "onboard": "2025-10-07T14:30Z",
+   "entry_time": "2025-10-09T00:00Z",
+   "entry_px": 0.24133,
+   "exit_time": "2025-10-16T00:00Z",
+   "exit_px": 0.24692,
+   "how": "exit",
+   "result_pct": -2.16,
+   "funding_pct": 0.46,
+   "n_funding": 42,
+   "account_pct": -0.043
+  },
+  {
+   "symbol": "4USDT",
+   "onboard": "2025-10-08T11:30Z",
+   "entry_time": "2025-10-10T00:00Z",
+   "entry_px": 0.16034,
+   "exit_time": "2025-10-17T00:00Z",
+   "exit_px": 0.16031,
+   "how": "exit",
+   "result_pct": 1.55,
+   "funding_pct": 1.84,
+   "n_funding": 42,
+   "account_pct": 0.031
+  },
+  {
+   "symbol": "GIGGLEUSDT",
+   "onboard": "2025-10-09T09:45Z",
+   "entry_time": "2025-10-11T00:00Z",
+   "entry_px": 106.42,
+   "exit_time": "2025-10-18T00:00Z",
+   "exit_px": 116.56,
+   "how": "exit",
+   "result_pct": -6.65,
+   "funding_pct": 3.19,
+   "n_funding": 42,
+   "account_pct": -0.133
+  },
+  {
+   "symbol": "YBUSDT",
+   "onboard": "2025-10-10T14:45Z",
+   "entry_time": "2025-10-12T00:00Z",
+   "entry_px": 1.3282,
+   "exit_time": "2025-10-19T00:00Z",
+   "exit_px": 0.4712,
+   "how": "exit",
+   "result_pct": 64.21,
+   "funding_pct": -0.11,
+   "n_funding": 42,
+   "account_pct": 1.284
+  },
+  {
+   "symbol": "MONUSDT",
+   "onboard": "2025-10-10T07:15Z",
+   "entry_time": "2025-10-12T00:00Z",
+   "entry_px": 0.09065,
+   "exit_time": "2025-10-19T00:00Z",
+   "exit_px": 0.06324,
+   "how": "exit",
+   "result_pct": 30.15,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 0.603
+  },
+  {
+   "symbol": "METUSDT",
+   "onboard": "2025-10-11T12:30Z",
+   "entry_time": "2025-10-13T00:00Z",
+   "entry_px": 1.4266,
+   "exit_time": "2025-10-20T00:00Z",
+   "exit_px": 1.0155,
+   "how": "exit",
+   "result_pct": 28.74,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.575
+  },
+  {
+   "symbol": "RIVERUSDT",
+   "onboard": "2025-10-17T14:45Z",
+   "entry_time": "2025-10-19T00:00Z",
+   "entry_px": 4.357,
+   "exit_time": "2025-10-21T16:00Z (1h bar)",
+   "exit_px": 8.69222,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.61,
+   "n_funding": 16,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "EULUSDT",
+   "onboard": "2025-10-13T14:30Z",
+   "entry_time": "2025-10-15T00:00Z",
+   "entry_px": 8.964,
+   "exit_time": "2025-10-22T00:00Z",
+   "exit_px": 7.466,
+   "how": "exit",
+   "result_pct": 16.56,
+   "funding_pct": 0.13,
+   "n_funding": 42,
+   "account_pct": 0.331
+  },
+  {
+   "symbol": "CLOUSDT",
+   "onboard": "2025-10-14T11:30Z",
+   "entry_time": "2025-10-16T00:00Z",
+   "entry_px": 0.54953,
+   "exit_time": "2025-10-23T00:00Z",
+   "exit_px": 0.3153,
+   "how": "exit",
+   "result_pct": 43.28,
+   "funding_pct": 0.89,
+   "n_funding": 42,
+   "account_pct": 0.866
+  },
+  {
+   "symbol": "ENSOUSDT",
+   "onboard": "2025-10-14T09:00Z",
+   "entry_time": "2025-10-16T00:00Z",
+   "entry_px": 2.321,
+   "exit_time": "2025-10-23T00:00Z",
+   "exit_px": 1.488,
+   "how": "exit",
+   "result_pct": 33.87,
+   "funding_pct": -1.77,
+   "n_funding": 42,
+   "account_pct": 0.677
+  },
+  {
+   "symbol": "RECALLUSDT",
+   "onboard": "2025-10-15T12:30Z",
+   "entry_time": "2025-10-17T00:00Z",
+   "entry_px": 0.32646,
+   "exit_time": "2025-10-24T00:00Z",
+   "exit_px": 0.38176,
+   "how": "exit",
+   "result_pct": -17.53,
+   "funding_pct": -0.26,
+   "n_funding": 42,
+   "account_pct": -0.351
+  },
+  {
+   "symbol": "LABUSDT",
+   "onboard": "2025-10-17T14:30Z",
+   "entry_time": "2025-10-19T00:00Z",
+   "entry_px": 0.17855,
+   "exit_time": "2025-10-26T00:00Z",
+   "exit_px": 0.24939,
+   "how": "exit",
+   "result_pct": -38.67,
+   "funding_pct": 1.36,
+   "n_funding": 42,
+   "account_pct": -0.773
+  },
+  {
+   "symbol": "ZBTUSDT",
+   "onboard": "2025-10-17T11:30Z",
+   "entry_time": "2025-10-19T00:00Z",
+   "entry_px": 0.3383,
+   "exit_time": "2025-10-26T00:00Z",
+   "exit_px": 0.2736,
+   "how": "exit",
+   "result_pct": 10.95,
+   "funding_pct": -7.91,
+   "n_funding": 168,
+   "account_pct": 0.219
+  },
+  {
+   "symbol": "RVVUSDT",
+   "onboard": "2025-10-18T13:30Z",
+   "entry_time": "2025-10-20T00:00Z",
+   "entry_px": 0.010775,
+   "exit_time": "2025-10-27T00:00Z",
+   "exit_px": 0.012511,
+   "how": "exit",
+   "result_pct": -14.03,
+   "funding_pct": 2.41,
+   "n_funding": 42,
+   "account_pct": -0.281
+  },
+  {
+   "symbol": "币安人生USDT",
+   "onboard": "2025-10-20T11:00Z",
+   "entry_time": "2025-10-22T00:00Z",
+   "entry_px": 0.28855,
+   "exit_time": "2025-10-29T00:00Z",
+   "exit_px": 0.25147,
+   "how": "exit",
+   "result_pct": 14.64,
+   "funding_pct": 2.07,
+   "n_funding": 42,
+   "account_pct": 0.293
+  },
+  {
+   "symbol": "BLUAIUSDT",
+   "onboard": "2025-10-21T11:30Z",
+   "entry_time": "2025-10-23T00:00Z",
+   "entry_px": 0.02199,
+   "exit_time": "2025-10-30T00:00Z",
+   "exit_px": 0.02286,
+   "how": "exit",
+   "result_pct": -2.85,
+   "funding_pct": 1.41,
+   "n_funding": 42,
+   "account_pct": -0.057
+  },
+  {
+   "symbol": "TURTLEUSDT",
+   "onboard": "2025-10-22T15:00Z",
+   "entry_time": "2025-10-24T00:00Z",
+   "entry_px": 0.1752,
+   "exit_time": "2025-10-31T00:00Z",
+   "exit_px": 0.12,
+   "how": "exit",
+   "result_pct": 30.75,
+   "funding_pct": -0.5,
+   "n_funding": 82,
+   "account_pct": 0.615
+  },
+  {
+   "symbol": "APRUSDT",
+   "onboard": "2025-10-23T10:30Z",
+   "entry_time": "2025-10-25T00:00Z",
+   "entry_px": 0.4666,
+   "exit_time": "2025-11-01T00:00Z",
+   "exit_px": 0.30792,
+   "how": "exit",
+   "result_pct": 34.24,
+   "funding_pct": 0.48,
+   "n_funding": 42,
+   "account_pct": 0.685
+  },
+  {
+   "symbol": "ONUSDT",
+   "onboard": "2025-10-24T08:30Z",
+   "entry_time": "2025-10-26T00:00Z",
+   "entry_px": 0.23494,
+   "exit_time": "2025-11-02T00:00Z",
+   "exit_px": 0.15194,
+   "how": "exit",
+   "result_pct": 35.77,
+   "funding_pct": 0.68,
+   "n_funding": 42,
+   "account_pct": 0.715
+  },
+  {
+   "symbol": "COMMONUSDT",
+   "onboard": "2025-10-27T12:30Z",
+   "entry_time": "2025-10-29T00:00Z",
+   "entry_px": 0.015081,
+   "exit_time": "2025-11-05T00:00Z",
+   "exit_px": 0.009591,
+   "how": "exit",
+   "result_pct": 36.86,
+   "funding_pct": 0.71,
+   "n_funding": 42,
+   "account_pct": 0.737
+  },
+  {
+   "symbol": "42USDT",
+   "onboard": "2025-10-27T10:30Z",
+   "entry_time": "2025-10-29T00:00Z",
+   "entry_px": 0.13414,
+   "exit_time": "2025-11-05T00:00Z",
+   "exit_px": 0.09214,
+   "how": "exit",
+   "result_pct": 31.89,
+   "funding_pct": 0.83,
+   "n_funding": 42,
+   "account_pct": 0.638
+  },
+  {
+   "symbol": "ATUSDT",
+   "onboard": "2025-10-29T11:30Z",
+   "entry_time": "2025-10-31T00:00Z",
+   "entry_px": 0.3857,
+   "exit_time": "2025-11-07T00:00Z",
+   "exit_px": 0.3496,
+   "how": "exit",
+   "result_pct": 10.12,
+   "funding_pct": 1.05,
+   "n_funding": 42,
+   "account_pct": 0.202
+  },
+  {
+   "symbol": "KITEUSDT",
+   "onboard": "2025-10-29T10:30Z",
+   "entry_time": "2025-10-31T00:00Z",
+   "entry_px": 0.16246,
+   "exit_time": "2025-11-07T00:00Z",
+   "exit_px": 0.06867,
+   "how": "exit",
+   "result_pct": 54.33,
+   "funding_pct": -3.19,
+   "n_funding": 42,
+   "account_pct": 1.087
+  },
+  {
+   "symbol": "CCUSDT",
+   "onboard": "2025-10-31T12:00Z",
+   "entry_time": "2025-11-02T00:00Z",
+   "entry_px": 0.158,
+   "exit_time": "2025-11-09T00:00Z",
+   "exit_px": 0.1446,
+   "how": "exit",
+   "result_pct": 8.4,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.168
+  },
+  {
+   "symbol": "MMTUSDT",
+   "onboard": "2025-11-04T12:00Z",
+   "entry_time": "2025-11-06T00:00Z",
+   "entry_px": 0.7487,
+   "exit_time": "2025-11-13T00:00Z",
+   "exit_px": 0.4305,
+   "how": "exit",
+   "result_pct": 39.11,
+   "funding_pct": -3.15,
+   "n_funding": 42,
+   "account_pct": 0.782
+  },
+  {
+   "symbol": "TRUSTUSDT",
+   "onboard": "2025-11-05T09:30Z",
+   "entry_time": "2025-11-07T00:00Z",
+   "entry_px": 0.1861,
+   "exit_time": "2025-11-14T00:00Z",
+   "exit_px": 0.1484,
+   "how": "exit",
+   "result_pct": 19.87,
+   "funding_pct": -0.12,
+   "n_funding": 42,
+   "account_pct": 0.397
+  },
+  {
+   "symbol": "FOLKSUSDT",
+   "onboard": "2025-11-06T12:30Z",
+   "entry_time": "2025-11-08T00:00Z",
+   "entry_px": 4.708,
+   "exit_time": "2025-11-15T00:00Z",
+   "exit_px": 5.694,
+   "how": "exit",
+   "result_pct": -20.11,
+   "funding_pct": 1.16,
+   "n_funding": 42,
+   "account_pct": -0.402
+  },
+  {
+   "symbol": "STABLEUSDT",
+   "onboard": "2025-11-06T12:00Z",
+   "entry_time": "2025-11-08T00:00Z",
+   "entry_px": 0.05402,
+   "exit_time": "2025-11-15T00:00Z",
+   "exit_px": 0.0371,
+   "how": "exit",
+   "result_pct": 31.26,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.625
+  },
+  {
+   "symbol": "UAIUSDT",
+   "onboard": "2025-11-06T11:30Z",
+   "entry_time": "2025-11-08T00:00Z",
+   "entry_px": 0.2455,
+   "exit_time": "2025-11-15T00:00Z",
+   "exit_px": 0.1778,
+   "how": "exit",
+   "result_pct": 23.04,
+   "funding_pct": -4.28,
+   "n_funding": 168,
+   "account_pct": 0.461
+  },
+  {
+   "symbol": "JCTUSDT",
+   "onboard": "2025-11-10T10:30Z",
+   "entry_time": "2025-11-12T00:00Z",
+   "entry_px": 0.003804,
+   "exit_time": "2025-11-19T00:00Z",
+   "exit_px": 0.003708,
+   "how": "exit",
+   "result_pct": 3.41,
+   "funding_pct": 1.19,
+   "n_funding": 42,
+   "account_pct": 0.068
+  },
+  {
+   "symbol": "ALLOUSDT",
+   "onboard": "2025-11-11T14:00Z",
+   "entry_time": "2025-11-13T00:00Z",
+   "entry_px": 0.3506,
+   "exit_time": "2025-11-20T00:00Z",
+   "exit_px": 0.1682,
+   "how": "exit",
+   "result_pct": 51.67,
+   "funding_pct": -0.13,
+   "n_funding": 42,
+   "account_pct": 1.033
+  },
+  {
+   "symbol": "BEATUSDT",
+   "onboard": "2025-11-12T12:15Z",
+   "entry_time": "2025-11-14T00:00Z",
+   "entry_px": 0.45895,
+   "exit_time": "2025-11-20T13:00Z (1h bar)",
+   "exit_px": 0.915605,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.62,
+   "n_funding": 39,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "CLANKERUSDT",
+   "onboard": "2025-11-12T12:00Z",
+   "entry_time": "2025-11-14T00:00Z",
+   "entry_px": 66.03,
+   "exit_time": "2025-11-21T00:00Z",
+   "exit_px": 54.23,
+   "how": "exit",
+   "result_pct": 17.85,
+   "funding_pct": 0.25,
+   "n_funding": 42,
+   "account_pct": 0.357
+  },
+  {
+   "symbol": "SENTUSDT",
+   "onboard": "2025-11-14T12:45Z",
+   "entry_time": "2025-11-16T00:00Z",
+   "entry_px": 0.0708,
+   "exit_time": "2025-11-23T00:00Z",
+   "exit_px": 0.03372,
+   "how": "exit",
+   "result_pct": 52.32,
+   "funding_pct": 0.17,
+   "n_funding": 42,
+   "account_pct": 1.046
+  },
+  {
+   "symbol": "PIEVERSEUSDT",
+   "onboard": "2025-11-14T11:30Z",
+   "entry_time": "2025-11-16T00:00Z",
+   "entry_px": 0.3468,
+   "exit_time": "2025-11-23T00:00Z",
+   "exit_px": 0.3503,
+   "how": "exit",
+   "result_pct": -1.36,
+   "funding_pct": -0.05,
+   "n_funding": 42,
+   "account_pct": -0.027
+  },
+  {
+   "symbol": "IRYSUSDT",
+   "onboard": "2025-11-26T16:00Z",
+   "entry_time": "2025-11-28T00:00Z",
+   "entry_px": 0.04018,
+   "exit_time": "2025-12-05T00:00Z",
+   "exit_px": 0.035872,
+   "how": "exit",
+   "result_pct": 9.37,
+   "funding_pct": -1.07,
+   "n_funding": 42,
+   "account_pct": 0.187
+  },
+  {
+   "symbol": "RLSUSDT",
+   "onboard": "2025-12-02T10:00Z",
+   "entry_time": "2025-12-04T00:00Z",
+   "entry_px": 0.023363,
+   "exit_time": "2025-12-11T00:00Z",
+   "exit_px": 0.014062,
+   "how": "exit",
+   "result_pct": 39.14,
+   "funding_pct": -0.43,
+   "n_funding": 42,
+   "account_pct": 0.783
+  },
+  {
+   "symbol": "POWERUSDT",
+   "onboard": "2025-12-06T09:00Z",
+   "entry_time": "2025-12-08T00:00Z",
+   "entry_px": 0.1796,
+   "exit_time": "2025-12-15T00:00Z",
+   "exit_px": 0.22295,
+   "how": "exit",
+   "result_pct": -22.8,
+   "funding_pct": 1.68,
+   "n_funding": 42,
+   "account_pct": -0.456
+  },
+  {
+   "symbol": "NIGHTUSDT",
+   "onboard": "2025-12-10T11:00Z",
+   "entry_time": "2025-12-12T00:00Z",
+   "entry_px": 0.04543,
+   "exit_time": "2025-12-19T00:00Z",
+   "exit_px": 0.06389,
+   "how": "exit",
+   "result_pct": -48.56,
+   "funding_pct": -7.57,
+   "n_funding": 42,
+   "account_pct": -0.971
+  },
+  {
+   "symbol": "WETUSDT",
+   "onboard": "2025-12-10T07:00Z",
+   "entry_time": "2025-12-12T00:00Z",
+   "entry_px": 0.19169,
+   "exit_time": "2025-12-19T00:00Z",
+   "exit_px": 0.23639,
+   "how": "exit",
+   "result_pct": -39.04,
+   "funding_pct": -15.38,
+   "n_funding": 105,
+   "account_pct": -0.781
+  },
+  {
+   "symbol": "CYSUSDT",
+   "onboard": "2025-12-12T11:00Z",
+   "entry_time": "2025-12-14T00:00Z",
+   "entry_px": 0.3017,
+   "exit_time": "2025-12-21T00:00Z",
+   "exit_px": 0.3218,
+   "how": "exit",
+   "result_pct": -5.06,
+   "funding_pct": 1.91,
+   "n_funding": 42,
+   "account_pct": -0.101
+  },
+  {
+   "symbol": "USUSDT",
+   "onboard": "2025-12-12T10:45Z",
+   "entry_time": "2025-12-14T00:00Z",
+   "entry_px": 0.01468,
+   "exit_time": "2025-12-21T00:00Z",
+   "exit_px": 0.01142,
+   "how": "exit",
+   "result_pct": 22.38,
+   "funding_pct": 0.44,
+   "n_funding": 42,
+   "account_pct": 0.448
+  },
+  {
+   "symbol": "RAVEUSDT",
+   "onboard": "2025-12-14T15:30Z",
+   "entry_time": "2025-12-16T00:00Z",
+   "entry_px": 0.4317,
+   "exit_time": "2025-12-23T00:00Z",
+   "exit_px": 0.46982,
+   "how": "exit",
+   "result_pct": -8.72,
+   "funding_pct": 0.42,
+   "n_funding": 42,
+   "account_pct": -0.174
+  },
+  {
+   "symbol": "IRUSDT",
+   "onboard": "2025-12-21T10:30Z",
+   "entry_time": "2025-12-23T00:00Z",
+   "entry_px": 0.17151,
+   "exit_time": "2025-12-30T00:00Z",
+   "exit_px": 0.10254,
+   "how": "exit",
+   "result_pct": 40.49,
+   "funding_pct": 0.52,
+   "n_funding": 42,
+   "account_pct": 0.81
+  },
+  {
+   "symbol": "GUAUSDT",
+   "onboard": "2025-12-21T10:15Z",
+   "entry_time": "2025-12-23T00:00Z",
+   "entry_px": 0.14814,
+   "exit_time": "2025-12-30T00:00Z",
+   "exit_px": 0.11457,
+   "how": "exit",
+   "result_pct": 23.23,
+   "funding_pct": 0.84,
+   "n_funding": 42,
+   "account_pct": 0.465
+  },
+  {
+   "symbol": "ZKPUSDT",
+   "onboard": "2025-12-21T10:00Z",
+   "entry_time": "2025-12-23T00:00Z",
+   "entry_px": 0.16125,
+   "exit_time": "2025-12-30T00:00Z",
+   "exit_px": 0.13625,
+   "how": "exit",
+   "result_pct": 0.49,
+   "funding_pct": -14.74,
+   "n_funding": 108,
+   "account_pct": 0.01
+  },
+  {
+   "symbol": "LITUSDT",
+   "onboard": "2025-12-23T17:30Z",
+   "entry_time": "2025-12-25T00:00Z",
+   "entry_px": 3.401,
+   "exit_time": "2026-01-01T00:00Z",
+   "exit_px": 2.501,
+   "how": "exit",
+   "result_pct": 26.4,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.528
+  },
+  {
+   "symbol": "BREVUSDT",
+   "onboard": "2025-12-30T10:45Z",
+   "entry_time": "2026-01-01T00:00Z",
+   "entry_px": 0.403,
+   "exit_time": "2026-01-08T00:00Z",
+   "exit_px": 0.4326,
+   "how": "exit",
+   "result_pct": -14.89,
+   "funding_pct": -7.23,
+   "n_funding": 42,
+   "account_pct": -0.298
+  },
+  {
+   "symbol": "MAGMAUSDT",
+   "onboard": "2025-12-31T13:30Z",
+   "entry_time": "2026-01-02T00:00Z",
+   "entry_px": 0.13436,
+   "exit_time": "2026-01-09T00:00Z",
+   "exit_px": 0.14274,
+   "how": "exit",
+   "result_pct": -6.07,
+   "funding_pct": 0.48,
+   "n_funding": 42,
+   "account_pct": -0.121
+  },
+  {
+   "symbol": "COLLECTUSDT",
+   "onboard": "2025-12-31T13:15Z",
+   "entry_time": "2026-01-02T00:00Z",
+   "entry_px": 0.08147,
+   "exit_time": "2026-01-09T00:00Z",
+   "exit_px": 0.09055,
+   "how": "exit",
+   "result_pct": -9.56,
+   "funding_pct": 1.9,
+   "n_funding": 42,
+   "account_pct": -0.191
+  },
+  {
+   "symbol": "ZAMAUSDT",
+   "onboard": "2026-01-09T09:00Z",
+   "entry_time": "2026-01-11T00:00Z",
+   "entry_px": 0.1048,
+   "exit_time": "2026-01-18T00:00Z",
+   "exit_px": 0.0737,
+   "how": "exit",
+   "result_pct": 29.6,
+   "funding_pct": 0.18,
+   "n_funding": 42,
+   "account_pct": 0.592
+  },
+  {
+   "symbol": "FOGOUSDT",
+   "onboard": "2026-01-10T14:00Z",
+   "entry_time": "2026-01-12T00:00Z",
+   "entry_px": 0.05646,
+   "exit_time": "2026-01-19T00:00Z",
+   "exit_px": 0.03305,
+   "how": "exit",
+   "result_pct": 40.33,
+   "funding_pct": -0.9,
+   "n_funding": 42,
+   "account_pct": 0.807
+  },
+  {
+   "symbol": "ACUUSDT",
+   "onboard": "2026-01-21T12:45Z",
+   "entry_time": "2026-01-23T00:00Z",
+   "entry_px": 0.13435,
+   "exit_time": "2026-01-23T16:00Z (1h bar)",
+   "exit_px": 0.268028,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -0.71,
+   "n_funding": 4,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "FRAXUSDT",
+   "onboard": "2026-01-15T08:00Z",
+   "entry_time": "2026-01-17T00:00Z",
+   "entry_px": 0.7569,
+   "exit_time": "2026-01-24T00:00Z",
+   "exit_px": 0.9654,
+   "how": "exit",
+   "result_pct": -37.38,
+   "funding_pct": -9.49,
+   "n_funding": 42,
+   "account_pct": -0.748
+  },
+  {
+   "symbol": "SPORTFUNUSDT",
+   "onboard": "2026-01-16T13:45Z",
+   "entry_time": "2026-01-18T00:00Z",
+   "entry_px": 0.09556,
+   "exit_time": "2026-01-25T00:00Z",
+   "exit_px": 0.06444,
+   "how": "exit",
+   "result_pct": 32.72,
+   "funding_pct": 0.41,
+   "n_funding": 42,
+   "account_pct": 0.654
+  },
+  {
+   "symbol": "AIAUSDT",
+   "onboard": "2026-01-20T11:15Z",
+   "entry_time": "2026-01-22T00:00Z",
+   "entry_px": 0.20732,
+   "exit_time": "2026-01-29T00:00Z",
+   "exit_px": 0.17736,
+   "how": "exit",
+   "result_pct": 14.04,
+   "funding_pct": -0.13,
+   "n_funding": 42,
+   "account_pct": 0.281
+  },
+  {
+   "symbol": "我踏马来了USDT",
+   "onboard": "2026-01-21T14:30Z",
+   "entry_time": "2026-01-23T00:00Z",
+   "entry_px": 0.036409,
+   "exit_time": "2026-01-30T00:00Z",
+   "exit_px": 0.028475,
+   "how": "exit",
+   "result_pct": 21.42,
+   "funding_pct": -0.1,
+   "n_funding": 42,
+   "account_pct": 0.428
+  },
+  {
+   "symbol": "SKRUSDT",
+   "onboard": "2026-01-22T10:45Z",
+   "entry_time": "2026-01-24T00:00Z",
+   "entry_px": 0.03085,
+   "exit_time": "2026-01-31T00:00Z",
+   "exit_px": 0.0194,
+   "how": "exit",
+   "result_pct": 35.69,
+   "funding_pct": -1.18,
+   "n_funding": 42,
+   "account_pct": 0.714
+  },
+  {
+   "symbol": "ELSAUSDT",
+   "onboard": "2026-01-22T07:25Z",
+   "entry_time": "2026-01-24T00:00Z",
+   "entry_px": 0.16694,
+   "exit_time": "2026-01-31T00:00Z",
+   "exit_px": 0.12298,
+   "how": "exit",
+   "result_pct": 21.29,
+   "funding_pct": -4.78,
+   "n_funding": 74,
+   "account_pct": 0.426
+  },
+  {
+   "symbol": "FIGHTUSDT",
+   "onboard": "2026-01-23T12:15Z",
+   "entry_time": "2026-01-25T00:00Z",
+   "entry_px": 0.02477,
+   "exit_time": "2026-02-01T00:00Z",
+   "exit_px": 0.006873,
+   "how": "exit",
+   "result_pct": 71.46,
+   "funding_pct": -0.61,
+   "n_funding": 42,
+   "account_pct": 1.429
+  },
+  {
+   "symbol": "SPACEUSDT",
+   "onboard": "2026-01-23T11:45Z",
+   "entry_time": "2026-01-25T00:00Z",
+   "entry_px": 0.018433,
+   "exit_time": "2026-02-01T00:00Z",
+   "exit_px": 0.007226,
+   "how": "exit",
+   "result_pct": 60.82,
+   "funding_pct": 0.23,
+   "n_funding": 42,
+   "account_pct": 1.216
+  },
+  {
+   "symbol": "GWEIUSDT",
+   "onboard": "2026-01-29T05:30Z",
+   "entry_time": "2026-01-31T00:00Z",
+   "entry_px": 0.039865,
+   "exit_time": "2026-02-07T00:00Z",
+   "exit_px": 0.02679,
+   "how": "exit",
+   "result_pct": 33.08,
+   "funding_pct": 0.54,
+   "n_funding": 42,
+   "account_pct": 0.662
+  },
+  {
+   "symbol": "BIRBUSDT",
+   "onboard": "2026-01-29T05:15Z",
+   "entry_time": "2026-01-31T00:00Z",
+   "entry_px": 0.24072,
+   "exit_time": "2026-02-07T00:00Z",
+   "exit_px": 0.28712,
+   "how": "exit",
+   "result_pct": -46.45,
+   "funding_pct": -26.85,
+   "n_funding": 105,
+   "account_pct": -0.929
+  },
+  {
+   "symbol": "INXUSDT",
+   "onboard": "2026-01-30T19:00Z",
+   "entry_time": "2026-02-01T00:00Z",
+   "entry_px": 0.015325,
+   "exit_time": "2026-02-08T00:00Z",
+   "exit_px": 0.012019,
+   "how": "exit",
+   "result_pct": 20.03,
+   "funding_pct": -1.27,
+   "n_funding": 42,
+   "account_pct": 0.401
+  },
+  {
+   "symbol": "MEGAUSDT",
+   "onboard": "2026-01-30T12:15Z",
+   "entry_time": "2026-02-01T00:00Z",
+   "entry_px": 0.14061,
+   "exit_time": "2026-02-08T00:00Z",
+   "exit_px": 0.13431,
+   "how": "exit",
+   "result_pct": 4.38,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.088
+  },
+  {
+   "symbol": "TRIAUSDT",
+   "onboard": "2026-02-06T12:15Z",
+   "entry_time": "2026-02-08T00:00Z",
+   "entry_px": 0.01883,
+   "exit_time": "2026-02-15T00:00Z",
+   "exit_px": 0.02066,
+   "how": "exit",
+   "result_pct": -10.28,
+   "funding_pct": -0.25,
+   "n_funding": 42,
+   "account_pct": -0.206
+  },
+  {
+   "symbol": "ESPUSDT",
+   "onboard": "2026-02-10T08:10Z",
+   "entry_time": "2026-02-12T00:00Z",
+   "entry_px": 0.07744,
+   "exit_time": "2026-02-19T00:00Z",
+   "exit_px": 0.08956,
+   "how": "exit",
+   "result_pct": -23.84,
+   "funding_pct": -7.86,
+   "n_funding": 42,
+   "account_pct": -0.477
+  },
+  {
+   "symbol": "AZTECUSDT",
+   "onboard": "2026-02-11T04:30Z",
+   "entry_time": "2026-02-13T00:00Z",
+   "entry_px": 0.02046,
+   "exit_time": "2026-02-20T00:00Z",
+   "exit_px": 0.0191,
+   "how": "exit",
+   "result_pct": 4.56,
+   "funding_pct": -1.79,
+   "n_funding": 42,
+   "account_pct": 0.091
+  },
+  {
+   "symbol": "OPNUSDT",
+   "onboard": "2026-02-21T15:00Z",
+   "entry_time": "2026-02-23T00:00Z",
+   "entry_px": 0.7191,
+   "exit_time": "2026-03-02T00:00Z",
+   "exit_px": 0.4476,
+   "how": "exit",
+   "result_pct": 37.67,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.753
+  },
+  {
+   "symbol": "ROBOUSDT",
+   "onboard": "2026-02-27T08:45Z",
+   "entry_time": "2026-03-01T00:00Z",
+   "entry_px": 0.03757,
+   "exit_time": "2026-03-08T00:00Z",
+   "exit_px": 0.0399,
+   "how": "exit",
+   "result_pct": -10.87,
+   "funding_pct": -4.36,
+   "n_funding": 42,
+   "account_pct": -0.217
+  },
+  {
+   "symbol": "KATUSDT",
+   "onboard": "2026-03-02T05:00Z",
+   "entry_time": "2026-03-04T00:00Z",
+   "entry_px": 0.01818,
+   "exit_time": "2026-03-11T00:00Z",
+   "exit_px": 0.01353,
+   "how": "exit",
+   "result_pct": 25.48,
+   "funding_pct": 0.16,
+   "n_funding": 42,
+   "account_pct": 0.51
+  },
+  {
+   "symbol": "MANTRAUSDT",
+   "onboard": "2026-03-04T08:00Z",
+   "entry_time": "2026-03-06T00:00Z",
+   "entry_px": 0.02127,
+   "exit_time": "2026-03-13T00:00Z",
+   "exit_px": 0.01618,
+   "how": "exit",
+   "result_pct": 15.51,
+   "funding_pct": -8.16,
+   "n_funding": 42,
+   "account_pct": 0.31
+  },
+  {
+   "symbol": "龙虾USDT",
+   "onboard": "2026-03-11T11:30Z",
+   "entry_time": "2026-03-13T00:00Z",
+   "entry_px": 0.021306,
+   "exit_time": "2026-03-20T00:00Z",
+   "exit_px": 0.012235,
+   "how": "exit",
+   "result_pct": 42.92,
+   "funding_pct": 0.58,
+   "n_funding": 42,
+   "account_pct": 0.858
+  },
+  {
+   "symbol": "CFGUSDT",
+   "onboard": "2026-03-16T13:00Z",
+   "entry_time": "2026-03-18T00:00Z",
+   "entry_px": 0.1578,
+   "exit_time": "2026-03-25T00:00Z",
+   "exit_px": 0.1323,
+   "how": "exit",
+   "result_pct": 3.23,
+   "funding_pct": -12.65,
+   "n_funding": 42,
+   "account_pct": 0.065
+  },
+  {
+   "symbol": "EDGEUSDT",
+   "onboard": "2026-03-19T14:00Z",
+   "entry_time": "2026-03-21T00:00Z",
+   "entry_px": 0.7075,
+   "exit_time": "2026-03-28T00:00Z",
+   "exit_px": 0.5521,
+   "how": "exit",
+   "result_pct": 21.9,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": 0.438
+  },
+  {
+   "symbol": "BSBUSDT",
+   "onboard": "2026-03-25T11:45Z",
+   "entry_time": "2026-03-27T00:00Z",
+   "entry_px": 0.16567,
+   "exit_time": "2026-04-03T00:00Z",
+   "exit_px": 0.22034,
+   "how": "exit",
+   "result_pct": -34.64,
+   "funding_pct": -1.29,
+   "n_funding": 42,
+   "account_pct": -0.693
+  },
+  {
+   "symbol": "XAUTUSDT",
+   "onboard": "2026-03-26T14:00Z",
+   "entry_time": "2026-03-28T00:00Z",
+   "entry_px": 4492.33,
+   "exit_time": "2026-04-04T00:00Z",
+   "exit_px": 4630.74,
+   "how": "exit",
+   "result_pct": -3.32,
+   "funding_pct": 0.06,
+   "n_funding": 42,
+   "account_pct": -0.066
+  },
+  {
+   "symbol": "BASEDUSDT",
+   "onboard": "2026-03-30T10:00Z",
+   "entry_time": "2026-04-01T00:00Z",
+   "entry_px": 0.0896,
+   "exit_time": "2026-04-08T00:00Z",
+   "exit_px": 0.0618,
+   "how": "exit",
+   "result_pct": 29.94,
+   "funding_pct": -0.83,
+   "n_funding": 42,
+   "account_pct": 0.599
+  },
+  {
+   "symbol": "PRLUSDT",
+   "onboard": "2026-04-01T10:30Z",
+   "entry_time": "2026-04-03T00:00Z",
+   "entry_px": 0.1442,
+   "exit_time": "2026-04-10T00:00Z",
+   "exit_px": 0.1685,
+   "how": "exit",
+   "result_pct": -18.3,
+   "funding_pct": -1.13,
+   "n_funding": 42,
+   "account_pct": -0.366
+  },
+  {
+   "symbol": "CHIPUSDT",
+   "onboard": "2026-04-16T07:15Z",
+   "entry_time": "2026-04-18T00:00Z",
+   "entry_px": 0.03353,
+   "exit_time": "2026-04-21T21:00Z (1h bar)",
+   "exit_px": 0.0668924,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": -3,
+   "n_funding": 23,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "GENIUSUSDT",
+   "onboard": "2026-04-16T03:30Z",
+   "entry_time": "2026-04-18T00:00Z",
+   "entry_px": 0.6975,
+   "exit_time": "2026-04-25T00:00Z",
+   "exit_px": 0.6361,
+   "how": "exit",
+   "result_pct": 8.55,
+   "funding_pct": 0.03,
+   "n_funding": 42,
+   "account_pct": 0.171
+  },
+  {
+   "symbol": "OPGUSDT",
+   "onboard": "2026-04-22T15:30Z",
+   "entry_time": "2026-04-24T00:00Z",
+   "entry_px": 0.3397,
+   "exit_time": "2026-05-01T00:00Z",
+   "exit_px": 0.2311,
+   "how": "exit",
+   "result_pct": 31.68,
+   "funding_pct": -0.04,
+   "n_funding": 42,
+   "account_pct": 0.634
+  },
+  {
+   "symbol": "AIGENSYNUSDT",
+   "onboard": "2026-04-29T14:15Z",
+   "entry_time": "2026-05-01T00:00Z",
+   "entry_px": 0.03906,
+   "exit_time": "2026-05-08T00:00Z",
+   "exit_px": 0.0345,
+   "how": "exit",
+   "result_pct": 11.9,
+   "funding_pct": 0.51,
+   "n_funding": 42,
+   "account_pct": 0.238
+  },
+  {
+   "symbol": "BILLUSDT",
+   "onboard": "2026-05-07T08:15Z",
+   "entry_time": "2026-05-09T00:00Z",
+   "entry_px": 0.09575,
+   "exit_time": "2026-05-12T20:00Z (1h bar)",
+   "exit_px": 0.191021,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.59,
+   "n_funding": 23,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "STARUSDT",
+   "onboard": "2026-05-14T05:30Z",
+   "entry_time": "2026-05-16T00:00Z",
+   "entry_px": 0.18787,
+   "exit_time": "2026-05-23T00:00Z",
+   "exit_px": 0.1494,
+   "how": "exit",
+   "result_pct": 21.01,
+   "funding_pct": 0.81,
+   "n_funding": 42,
+   "account_pct": 0.42
+  },
+  {
+   "symbol": "PHAROSUSDT",
+   "onboard": "2026-05-14T05:15Z",
+   "entry_time": "2026-05-16T00:00Z",
+   "entry_px": 0.7095,
+   "exit_time": "2026-05-23T00:00Z",
+   "exit_px": 0.6393,
+   "how": "exit",
+   "result_pct": 9.24,
+   "funding_pct": -0.37,
+   "n_funding": 42,
+   "account_pct": 0.185
+  },
+  {
+   "symbol": "CTRUSDT",
+   "onboard": "2026-05-28T09:30Z",
+   "entry_time": "2026-05-30T00:00Z",
+   "entry_px": 0.01709,
+   "exit_time": "2026-06-06T00:00Z",
+   "exit_px": 0.01364,
+   "how": "exit",
+   "result_pct": 19.78,
+   "funding_pct": -0.14,
+   "n_funding": 42,
+   "account_pct": 0.396
+  },
+  {
+   "symbol": "SLXUSDT",
+   "onboard": "2026-06-01T07:30Z",
+   "entry_time": "2026-06-03T00:00Z",
+   "entry_px": 0.32647,
+   "exit_time": "2026-06-10T00:00Z",
+   "exit_px": 0.2119,
+   "how": "exit",
+   "result_pct": 29.52,
+   "funding_pct": -5.33,
+   "n_funding": 42,
+   "account_pct": 0.59
+  },
+  {
+   "symbol": "BTWUSDT",
+   "onboard": "2026-06-04T14:15Z",
+   "entry_time": "2026-06-06T00:00Z",
+   "entry_px": 0.054378,
+   "exit_time": "2026-06-10T01:00Z (1h bar)",
+   "exit_px": 0.108484,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 1.28,
+   "n_funding": 24,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "ZESTUSDT",
+   "onboard": "2026-06-04T14:00Z",
+   "entry_time": "2026-06-06T00:00Z",
+   "entry_px": 0.2721,
+   "exit_time": "2026-06-13T00:00Z",
+   "exit_px": 0.28307,
+   "how": "exit",
+   "result_pct": -3.16,
+   "funding_pct": 1.17,
+   "n_funding": 42,
+   "account_pct": -0.063
+  },
+  {
+   "symbol": "REUSDT",
+   "onboard": "2026-06-18T14:00Z",
+   "entry_time": "2026-06-20T00:00Z",
+   "entry_px": 0.8886,
+   "exit_time": "2026-06-27T00:00Z",
+   "exit_px": 0.5554,
+   "how": "exit",
+   "result_pct": 29.66,
+   "funding_pct": -7.59,
+   "n_funding": 41,
+   "account_pct": 0.593
+  },
+  {
+   "symbol": "ARXUSDT",
+   "onboard": "2026-06-23T04:45Z",
+   "entry_time": "2026-06-25T00:00Z",
+   "entry_px": 0.2736,
+   "exit_time": "2026-07-02T00:00Z",
+   "exit_px": 0.2227,
+   "how": "exit",
+   "result_pct": 16.61,
+   "funding_pct": -1.72,
+   "n_funding": 42,
+   "account_pct": 0.332
+  },
+  {
+   "symbol": "OUSDT",
+   "onboard": "2026-06-24T11:45Z",
+   "entry_time": "2026-06-26T00:00Z",
+   "entry_px": 0.5603,
+   "exit_time": "2026-07-03T00:00Z",
+   "exit_px": 0.5574,
+   "how": "exit",
+   "result_pct": -0.41,
+   "funding_pct": -0.63,
+   "n_funding": 42,
+   "account_pct": -0.008
+  },
+  {
+   "symbol": "CAPUSDT",
+   "onboard": "2026-06-27T11:45Z",
+   "entry_time": "2026-06-29T00:00Z",
+   "entry_px": 0.02494,
+   "exit_time": "2026-07-06T00:00Z",
+   "exit_px": 0.0233,
+   "how": "exit",
+   "result_pct": 6.6,
+   "funding_pct": 0.31,
+   "n_funding": 42,
+   "account_pct": 0.132
+  },
+  {
+   "symbol": "GRAMUSDT",
+   "onboard": "2026-07-02T08:00Z",
+   "entry_time": "2026-07-04T00:00Z",
+   "entry_px": 1.689,
+   "exit_time": "2026-07-11T00:00Z",
+   "exit_px": 1.642,
+   "how": "exit",
+   "result_pct": 2.31,
+   "funding_pct": -0.18,
+   "n_funding": 42,
+   "account_pct": 0.046
+  },
+  {
+   "symbol": "DATAIPUSDT",
+   "onboard": "2026-07-03T06:45Z",
+   "entry_time": "2026-07-05T00:00Z",
+   "entry_px": 0.3107,
+   "exit_time": "2026-07-12T00:00Z",
+   "exit_px": 0.283,
+   "how": "exit",
+   "result_pct": 4.36,
+   "funding_pct": -4.27,
+   "n_funding": 42,
+   "account_pct": 0.087
+  },
+  {
+   "symbol": "GRVTUSDT",
+   "onboard": "2026-07-31T12:45Z",
+   "entry_time": "2026-08-02T00:00Z",
+   "entry_px": 0.2778,
+   "exit_time": "2026-08-09T00:00Z",
+   "exit_px": 0.2965,
+   "how": "exit",
+   "result_pct": -6.84,
+   "funding_pct": 0.2,
+   "n_funding": 42,
+   "account_pct": -0.137
+  },
+  {
+   "symbol": "DOSUSDT",
+   "onboard": "2026-08-11T15:00Z",
+   "entry_time": "2026-08-13T00:00Z",
+   "entry_px": 0.3282,
+   "exit_time": "2026-08-20T00:00Z",
+   "exit_px": 0.2547,
+   "how": "exit",
+   "result_pct": 19.18,
+   "funding_pct": -2.95,
+   "n_funding": 42,
+   "account_pct": 0.384
+  },
+  {
+   "symbol": "MARSCOINUSDT",
+   "onboard": "2026-09-01T09:45Z",
+   "entry_time": "2026-09-03T00:00Z",
+   "entry_px": 0.0634,
+   "exit_time": "2026-09-03T23:00Z (1h bar)",
+   "exit_px": 0.126483,
+   "how": "liquidation",
+   "result_pct": -100.15,
+   "funding_pct": 0.43,
+   "n_funding": 5,
+   "account_pct": -2.003
+  },
+  {
+   "symbol": "牛来USDT",
+   "onboard": "2026-08-30T11:30Z",
+   "entry_time": "2026-09-01T00:00Z",
+   "entry_px": 0.1032,
+   "exit_time": "2026-09-08T00:00Z",
+   "exit_px": 0.08197,
+   "how": "exit",
+   "result_pct": 21.56,
+   "funding_pct": 1.26,
+   "n_funding": 42,
+   "account_pct": 0.431
+  },
+  {
+   "symbol": "哈基米USDT",
+   "onboard": "2026-09-06T07:15Z",
+   "entry_time": "2026-09-08T00:00Z",
+   "entry_px": 0.04978,
+   "exit_time": "2026-09-15T00:00Z",
+   "exit_px": 0.03382,
+   "how": "exit",
+   "result_pct": 32.4,
+   "funding_pct": 0.59,
+   "n_funding": 42,
+   "account_pct": 0.648
+  },
+  {
+   "symbol": "PONSUSDT",
+   "onboard": "2026-09-06T06:45Z",
+   "entry_time": "2026-09-08T00:00Z",
+   "entry_px": 0.7218,
+   "exit_time": "2026-09-15T00:00Z",
+   "exit_px": 0.6474,
+   "how": "exit",
+   "result_pct": 10.8,
+   "funding_pct": 0.77,
+   "n_funding": 42,
+   "account_pct": 0.216
+  },
+  {
+   "symbol": "CTUSDT",
+   "onboard": "2026-10-01T07:45Z",
+   "entry_time": "2026-10-03T00:00Z",
+   "entry_px": 0.50286,
+   "exit_time": "2026-10-10T00:00Z",
+   "exit_px": 0.31447,
+   "how": "exit",
+   "result_pct": 36.84,
+   "funding_pct": -0.38,
+   "n_funding": 42,
+   "account_pct": 0.737
+  },
+  {
+   "symbol": "PREDICTUSDT",
+   "onboard": "2026-10-25T08:15Z",
+   "entry_time": "2026-10-27T00:00Z",
+   "entry_px": 1.4774,
+   "exit_time": "2026-11-03T00:00Z",
+   "exit_px": 1.2716,
+   "how": "exit",
+   "result_pct": 13.84,
+   "funding_pct": 0.19,
+   "n_funding": 42,
+   "account_pct": 0.277
+  }
+ ],
+ "skipped": [
+  {
+   "symbol": "JELLYJELLYUSDT",
+   "entry_time": "2025-03-28T00:00Z",
+   "reason": "10 positions already open"
+  },
+  {
+   "symbol": "MAVIAUSDT",
+   "entry_time": "2025-03-28T00:00Z",
+   "reason": "10 positions already open"
+  },
+  {
+   "symbol": "VFYUSDT",
+   "entry_time": "2025-10-02T00:00Z",
+   "reason": "10 positions already open"
+  },
+  {
+   "symbol": "2ZUSDT",
+   "entry_time": "2025-10-04T00:00Z",
+   "reason": "10 positions already open"
+  }
+ ]
+}
