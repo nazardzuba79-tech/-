@@ -154,11 +154,12 @@ function testAssets(now) {
       await page.goto(origin + '/markets', { waitUntil: 'domcontentloaded' });
       const row = page.locator('.test-market-row[data-pair="VTA/USDT"]');
       await row.waitFor({ state: 'visible', timeout: 15000 });
-      // The fixture is 48h ahead and can cross a month/year boundary.
-      // Validate its actual UTC day/month/time, not a hard-coded September.
-      const date = new Date(fixtureListingAt);
-      const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-      const expectedStart = `Дата листинга: ${date.getUTCDate()} ${months[date.getUTCMonth()]} в ${String(date.getUTCHours()).padStart(2,'0')}:${String(date.getUTCMinutes()).padStart(2,'0')} UTC`;
+      // UTC and Moscow can fall on different calendar dates for the same launch.
+      const utc = new Date(fixtureListingAt).toISOString();
+      const msk = new Date(Date.parse(utc) + 3 * 3600000).toISOString();
+      const day = iso => [iso.slice(8, 10), iso.slice(5, 7), iso.slice(0, 4)].join('.');
+      const mskDate = day(utc) === day(msk) ? '' : day(msk) + ' — ';
+      const expectedStart = 'Дата листинга: ' + day(utc) + ' — ' + utc.slice(11, 16) + ' UTC / ' + mskDate + msk.slice(11, 16) + ' МСК';
       assert.ok((await row.innerText()).includes(expectedStart), `markets row start time @${width}: expected ${expectedStart}`);
       // Owner, 2026-10-22: «забороняю такі надписи» — no market notice on the row.
       assert.ok(!(await row.innerText()).includes('Учебный рынок'), `notice «Учебный рынок» on the markets row @${width}`);
