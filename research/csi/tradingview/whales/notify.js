@@ -51,6 +51,22 @@ function toast(title, body) {
   } catch (e) { return { ok: false, error: e.message }; } finally { try { fs.unlinkSync(file); } catch (e) { /* already gone */ } }
 }
 
+// Own corner window (popup.ps1): shown even when Windows hides toasts ("Do not disturb", full-screen apps).
+// Started detached so the hourly run does not wait for the owner to close it; popup.ps1 deletes the text file.
+function popup(title, body, slot) {
+  if (process.platform !== 'win32') return { ok: false, error: 'not Windows' };
+  const file = path.join(os.tmpdir(), `csi_popup_${process.pid}_${crypto.randomBytes(4).toString('hex')}.txt`);
+  try {
+    fs.writeFileSync(file, String(title).replace(/[\r\n]+/g, ' ') + '\n' + String(body), 'utf8');
+    const { spawn } = require('node:child_process');
+    const ch = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-STA', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', path.join(__dirname, 'popup.ps1')],
+      { env: { ...process.env, CSI_POPUP_FILE: file, CSI_POPUP_SLOT: String(slot || 0) }, detached: true, stdio: 'ignore', windowsHide: true });
+    ch.on('error', () => {});
+    ch.unref();
+    return { ok: true };
+  } catch (e) { try { fs.unlinkSync(file); } catch (e2) { /* gone */ } return { ok: false, error: e.message }; }
+}
+
 function telegramConfig() {
   if (!fs.existsSync(TELEGRAM_FILE)) return null;
   let j; try { j = JSON.parse(fs.readFileSync(TELEGRAM_FILE, 'utf8')); } catch (e) { return { error: 'telegram.json зіпсований (не JSON)' }; }
@@ -74,10 +90,13 @@ async function telegramCall(token, method, body) {
 async function send(messages, opts = {}) {
   const log = opts.log || (() => {});
   const res = { toast: { sent: 0, failed: 0, error: null }, telegram: { configured: false, sent: 0, failed: 0, error: null } };
-  for (const m of messages) {
+  res.popup = { sent: 0, failed: 0, error: null };
+  messages.forEach((m, i) => {
     const t = toast(m.title, m.body);
     if (t.ok) res.toast.sent++; else { res.toast.failed++; res.toast.error = t.error; log('сповіщення на ноутбук не вдалося: ' + t.error); }
-  }
+    const p = popup(m.title, m.body, i);
+    if (p.ok) res.popup.sent++; else { res.popup.failed++; res.popup.error = p.error; log('віконце на ноутбуці не вдалося: ' + p.error); }
+  });
   const cfg = telegramConfig();
   if (cfg && cfg.error) { res.telegram.error = cfg.error; log('Telegram: ' + cfg.error); }
   else if (cfg) {
@@ -87,8 +106,8 @@ async function send(messages, opts = {}) {
       if (r.ok) res.telegram.sent++; else { res.telegram.failed++; res.telegram.error = r.error; log('Telegram не вдалося: ' + r.error); }
     }
   }
-  log(`надіслано: на ноутбук ${res.toast.sent}/${messages.length}, Telegram ${res.telegram.configured ? res.telegram.sent + '/' + messages.length : 'не підключено'}`);
+  log(`надіслано: на ноутбук ${res.toast.sent}/${messages.length}, віконце ${res.popup.sent}/${messages.length}, Telegram ${res.telegram.configured ? res.telegram.sent + '/' + messages.length : 'не підключено'}`);
   return res;
 }
 
-module.exports = { send, toast, telegramConfig, telegramCall, mask, TELEGRAM_FILE, xmlEscape };
+module.exports = { send, toast, popup, telegramConfig, telegramCall, mask, TELEGRAM_FILE, xmlEscape };

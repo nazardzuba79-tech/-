@@ -3894,3 +3894,7 @@ withdrawal was placed.
 - Task "CSI Whale Alerts" registered (hourly from 18:00 local, IgnoreNew, 15 min limit, interactive logon). One test toast was sent by the builder; nobody confirmed it was visible on screen.
 - Not done: Telegram needs the owner's bot token (owner step); Base history only accumulates from now (W1 new-size/W5 on Base from ~03.2027); hours with the laptop off are not filled in.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: whale alert delivery fix (local session)
+
+- Owner did not see the test toast: it reached the notification centre but the banner was suppressed (full-screen browser). Added `whales/popup.ps1` (always-on-top, non-activating corner window, stays until "Закрити", optional "Транзакція" button; text via temp UTF-8 file, deleted after reading) started detached by `notify.js` for every alert next to the toast; toasts now use own AppUserModelID "CSI.Whales" (display name "CSI Кити") and the reminder scenario. Owner confirmed he saw the window. Commits 9e2ecd5 and the next one. Telegram still not configured (owner step).
