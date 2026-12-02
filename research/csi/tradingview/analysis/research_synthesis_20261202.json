@@ -1,0 +1,255 @@
+{
+ "ranked": [
+  {
+   "rank": 1,
+   "name": "Leverage cap and financing rule for the passed BTC trend signal (Kelly-capped, funding-charged, liquidation-checked; perp vs quarterly future)",
+   "area": "Risk and leverage on the passed signal (critique extra; funding area)",
+   "rule": "The 3-rule direction signal is unchanged. On the training period only, estimate mu and sigma of daily returns on days the signal is in the market. Leverage L = min(0.5 x mu / sigma^2, 2). Instrument A is the USDT-M perpetual, charged actual Binance 8h funding on the full notional. Instrument B is the nearest Binance quarterly delivery future, rolled 7 days before expiry at 0.15% per leg, so the basis is fixed at entry. Use isolated margin. Simulate liquidation on 1m intrabar lows using Binance maintenance-margin tiers. Compare x1 spot, L*, x2, x5 and x10.",
+   "why_ranked": "The owner trades this signal at x5-x10, so this rule affects real money more than any new edge does. Log growth g(L) = L*mu - L^2*sigma^2/2 is about zero at x5 and negative at x10, even on in-sample figures (57.9%/yr, in-market vol about 45-60%, so full Kelly is about 1.5-3x). The unlevered -40.6% drawdown would liquidate isolated margin at about x2.5 or more. Long funding is highest in exactly the bull legs the trend holds. No forecasting is needed, so the result is close to certain to matter.",
+   "evidence_strength": "Strong for the arithmetic (log-growth/Kelly). The size of the funding drag and the liquidation count are unknown until computed. No published crypto test exists.",
+   "free_data": "Binance USDT-M funding since 2019-09 (/fapi/v1/fundingRate or data.binance.vision fundingRate archives); 1m perp klines; quarterly delivery klines (um BTCUSDT_YYMMDD, cm BTCUSD_YYMMDD) from about 2020; Bitstamp 4h/1d already held.",
+   "fits_owner": "Directly. It is the owner's own instrument and it is long-only. It may reduce headline returns in strong bull years but removes the risk of losing the whole account.",
+   "test_plan_hint": "Train 2019-09 to 2022-12 (mu, sigma only), hold out 2023-01 to 2026-11, then paper-trade forward. Report terminal wealth, CAGR, max drawdown, number of liquidations, funding paid as %/yr of margin, and the worst intrabar adverse move per trade, for each leverage level and both instruments. In the same work package, run a deflated-Sharpe / probability-of-backtest-overfitting check on the 3-rule signal (about 300 rules tried in the project) and report its drawdown cut separately for 2021-2026 and post-ETF 2024-2026. If the drawdown cut does not hold after 2021, no leverage is justified.",
+   "sources": [
+    "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "https://arxiv.org/html/2212.06888",
+    "https://data.binance.vision/"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Yield on idle cash while the trend signal is flat",
+   "area": "Cash management (critique extra)",
+   "rule": "Whenever the BTC 3-rule signal or an altcoin basket slot is flat, the capital sits in one stablecoin yield source chosen before testing. Primary: Aave v3 USDC (DefiLlama pool history). Proxy before about 2022: the US 3-month T-bill rate (FRED DTB3) minus 1%/yr. Credit the daily APY minus a fixed 1%/yr haircut for withdrawal timing and risk. Charge 0.15% per switch in or out only where the move is not free. There are no other parameters.",
+   "why_ranked": "The signal is flat about 40-50% of days, so this should add roughly +1.5-3%/yr with no prediction involved. It is the most certain improvement after the leverage fix. Its risks (smart-contract failure, depeg, venue failure) are real but can be bounded with stress scenarios.",
+   "evidence_strength": "Moderate as income: the rate history is factual. It is not an alpha claim, and its tail risks cannot be backtested.",
+   "free_data": "yields.llama.fi /chart/{pool} (no key, limits unpublished, daily history from about 2022-2023 per pool); FRED DTB3 (full history).",
+   "fits_owner": "Yes. It applies to both the BTC signal and the spot altcoin slots. On the futures account, check whether earn products can serve as margin; otherwise apply it only to unused capital.",
+   "test_plan_hint": "Take the flat days from the existing backtest and add the yield series. Report added CAGR after haircut and switching costs. Stress tests: USDC at 0.87 for 2 days in Mar 2023; a full loss of one venue's balance (FTX-type) with capital split across 1, 2 or 3 venues.",
+   "sources": [
+    "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501",
+    "https://api-docs.defillama.com/",
+    "https://fred.stlouisfed.org/series/DTB3"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Post-listing fade short on new Binance listings (airdrop/TGE flag and Upbit-KRW listings as incremental flags only)",
+   "area": "Listings and events",
+   "rule": "Universe: every new Binance spot USDT listing, delisted tokens included. Event day = the earlier of the first spot kline and the first USDT-M perp kline. This must be pre-registered because since 2024 perps or pre-market trading often start before spot. Entry: short the USDT-M perp at the first daily close (00:00 UTC) on or after the event day at which the perp exists; skip the event if no perp exists within 3 days. Exit: fixed 7 days. Size: equal notional per event, at most 1x and no added leverage, with at most K concurrent shorts (K fixed beforehand). Book mean P&L net of 0.15% per side and the actual funding paid or received. Added flags, tested only as increments: Binance HODLer/Launchpool/airdrop token; Upbit new KRW pair.",
+   "why_ranked": "This is the largest raw effect found in the whole review: median -11.5% over 7 days on 470 Binance listings from 2021-2026, death-inclusive. A pre-registered Bybit holdout and a Coinbase check reproduced it, and the Korean cohorts point the same way. It is new to the project, the data is free, and turnover is low. It is not ranked higher because only medians are published (no means), the author is anonymous, the Bybit holdout covers survivors only, funding on crowded shorts is unknown, 29% of events go up, the loss on a short has no upper bound, and the definition of 'listing day' changed after 2024.",
+   "evidence_strength": "Weak to moderate (replicated across venues, but not peer-reviewed and not measured as mean P&L net of funding)",
+   "free_data": "Binance spot daily klines incl. delisted (held); USDT-M perp klines and funding archives (data.binance.vision); Upbit Open API candles for the KRW flag. Usable events: a few hundred from about 2021.",
+   "fits_owner": "Needs shorting of altcoin perps on Binance USDT-M. The owner already uses futures, but this is not long-only. Its long-only form ('never buy fresh listings') is part of rank 6.",
+   "test_plan_hint": "Design on events 2021-2023, hold out 2024-2026 events. Report the mean (the deciding figure), the median, the 5% and 1% worst events, the share of events with a squeeze of more than +50%, funding paid, and P&L by year and by event-day definition. Use a month-block bootstrap because events cluster. Report a BTC-hedged version. The rule fails if the hold-out mean net of funding is not positive.",
+   "sources": [
+    "https://github.com/Asalio123/binance-listing-study",
+    "https://empirica.io/blog/the-binance-effect-a-7-year-analysis-for-token-founders/",
+    "https://research.4pillars.io/en/research/2025-korean-cex-listings-post-mortem"
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Maker-at-open execution for slow signals (cost measurement and reduction)",
+   "area": "Execution (critique extra)",
+   "rule": "For every daily or 4h signal change of the passed rules (and of any weekly candidate), place a post-only limit order at the best bid (buy) or best ask (sell) at the next bar's open. If it is not filled within 15 minutes, cross the spread with a market order. Count a fill only if the price trades through the limit in aggTrades.",
+   "why_ranked": "The project charges 0.15% per change, but Binance's default fees are 0.1% spot (0.075% with BNB), 0.05% futures taker and 0.02% futures maker. The measured real cost decides whether the cost-marginal candidates (ranks 5, 8, 10 and 12) pass. Breakout days are where limit orders miss, so the saving has to be measured rather than assumed.",
+   "evidence_strength": "Weak to moderate (the fee schedule is a fact; no study of daily-signal maker execution was found)",
+   "free_data": "Binance aggTrades and 1m klines, spot and USDT-M (data.binance.vision).",
+   "fits_owner": "Yes, it applies to everything the owner trades.",
+   "test_plan_hint": "Replay all historical signal timestamps of the passed BTC and altcoin rules. Report the fill rate, the average price against the open, the cost of missed fills (price at 15 minutes minus the open), and the effective cost per change, split by breakout versus exit trades. Rerun the passed rules at the measured cost. Never use a cost below the measured one.",
+   "sources": [
+    "https://www.binance.com/en/fee/schedule",
+    "https://data.binance.vision/"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Fixed-grid trend ensembles as head-to-head alternatives to the 3-rule signal (Donchian 9-lookback Combo primary; SMA vote and 1-4 week return sign secondary)",
+   "area": "Time-series trend",
+   "rule": "Primary (Zarattini-Pagani-Barbon Combo, variant A): BTC daily, lookbacks n in {5,10,20,30,60,90,150,250,360}. Model n enters when the close equals the highest close of n days. Its stop starts at the n-day (max+min)/2 midpoint and only moves up; exit on the first close below the stop. Exposure = models long / 9. Long-only, no volatility scaling, execution at the next open. Secondary 1: exposure = share of n in {5,10,20,50,100} with close > SMA(n). Secondary 2: weekly at Monday 00:00 UTC, exposure = share of L in {1,2,3,4} weeks with a positive past return. Each is tested standalone, never as a gate on the 3-rule signal and never mixed with it.",
+   "why_ranked": "These grids involve no fitting, so they test whether the 3-rule result depends on chosen parameters. Fractional exposure may give a smoother curve that supports leverage around the Kelly level better. The data is already held and the test is cheap. Ranked mid-list because the Combo's reported 30% CAGR is about half the existing signal's, the figures are secondary and include same-bar execution, there is no out-of-sample test, Hudson-Urquhart's out-of-sample 2018 MA result was negative, and the 1-4 week return sign largely duplicates Donchian 20.",
+   "evidence_strength": "Weak to moderate (SSRN working paper; Detzel et al. is peer-reviewed regressions without post-2019 data; Liu-Tsyvinski is pre-2018 and gross)",
+   "free_data": "Bitstamp BTCUSD daily since 2013 (held); Binance ETH/SOL daily for cross-checks.",
+   "fits_owner": "Yes, long-only BTC, spot or perp.",
+   "test_plan_hint": "Nothing needs fitting. Report 2014-2020 and 2021-2026 separately, plus post-ETF 2024-2026. Report CAGR, max drawdown, Calmar, changes per year, and cost at 0.15% and at the rank-4 measured cost. Compare against the 3-rule signal and buy-and-hold. Apply a Holm correction across the 3 variants. ETH and SOL serve as an out-of-asset check.",
+   "sources": [
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5209907",
+    "https://www.cxoadvisory.com/technical-trading/crypto-asset-trend-following-strategies/",
+    "https://ideas.repec.org/a/bla/finmgt/v50y2021i1p107-137.html",
+    "https://www.nber.org/papers/w24877"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Altcoin trend basket v2: monthly liquidity rotation plus listing-age and delisting-announcement exits",
+   "area": "Altcoin trend and universe hygiene (merges Zarattini top-N rotation, listing-age filter, delisting exit)",
+   "rule": "Each month, the universe is the top 20 Binance USDT spot pairs by 30-day median quote volume, listed at least 365 days (this is the listing-age filter), excluding stablecoins and wrapped or leveraged tokens. Delisted coins stay in the ranking until their last trade. Equal capital per slot. The per-coin signal is Donchian 20/10 (primary, the passed rule); the 9-lookback Combo from rank 5 is a variant. Exit at the next daily close after Binance publishes a delisting announcement or adds the coin to its Monitoring Tag list, and block re-entry.",
+   "why_ranked": "It fixes the selection risk of a fixed 30-coin basket and adds two cheap exits backed by large effects: a -51.5% median from the delisting-announcement close to the last trade, and fresh listings falling at every horizon. It is long-only spot, which fits the owner. Not higher because altcoin trend was weaker than BTC in every source and in the project's own test, and the listing-age exclusion may hardly ever bind in a liquid basket.",
+   "evidence_strength": "Weak to moderate",
+   "free_data": "Binance spot daily klines incl. about 260 delisted coins (held). Announcement dates from Binance's public CMS article endpoint (verify the delisting catalog ID). Fallback: the last-kline date.",
+   "fits_owner": "Yes, spot, long-only: the owner's own altcoin setup.",
+   "test_plan_hint": "Design 2018-2022, hold out 2023-2026. Compare against the fixed 30-coin basket and BTC-only. Count how many entries each exit or filter actually removed. Report the cost as 0.15% plus a high-low spread estimate per coin.",
+   "sources": [
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5209907",
+    "https://github.com/Asalio123/binance-listing-study",
+    "https://empirica.io/blog/the-binance-effect-a-7-year-analysis-for-token-founders/"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Overheating leverage overlay (funding/basis primary; Kimchi premium and 25-delta skew as separately pre-registered secondaries)",
+   "area": "Funding/basis, cross-exchange premia, options (merges three reports plus critique extras)",
+   "rule": "Applies only if rank 1 leaves leverage above 1. While the trend is long: if the trailing 7-day annualized BTCUSDT funding (or the 3-month basis from quarterly futures) is above its trailing 365-day 90th percentile, cut leverage to x1. Restore when it falls below the 75th percentile. Secondary rules, each with the same percentiles and tested on its own: the Kimchi premium = Upbit KRW-BTC / (Bitstamp BTCUSD x FRED DEXKOUS) - 1; the Deribit 25-delta put-call skew. The direction signal itself is never changed.",
+   "why_ranked": "Peer-reviewed work (Schmeling-Schrimpf-Todorov, Management Science) finds that high carry predicts crashes and short liquidations, which protects exactly the leveraged long. Turnover is low. Ranked below the leverage cap because the evidence is in-sample (2019-2022), funding largely restates trailing returns (so the overlay cuts leverage in the strongest legs), the confirmation filters already failed, and a proper leverage cap may make it unnecessary.",
+   "evidence_strength": "Moderate for the mechanism, weak for any tested rule",
+   "free_data": "Binance funding since 2019-09; BitMEX funding from 2016 (verify depth); Binance delivery klines from about 2020; Upbit candles from 2017; FRED DEXKOUS; Deribit history API option trades (from about 2020) and DVOL (from 2021).",
+   "fits_owner": "Yes. It is a leverage control for the owner's x-leveraged BTC perp position.",
+   "test_plan_hint": "Design 2019-09 to 2022, hold out 2023-2026. Judge on max drawdown, worst month and liquidation count, not CAGR. It must beat a placebo overlay that cuts leverage on the same number of days chosen by the top decile of realized volatility. Only the funding primary counts toward pass or fail; the secondaries are reported separately.",
+   "sources": [
+    "https://www.bis.org/publ/work1087.htm",
+    "https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2024.05069",
+    "https://www.nber.org/papers/w25026",
+    "https://arxiv.org/abs/2410.15195"
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "CTREND-lite cross-sectional trend score, long-only top quintile of liquid Binance coins (3-week momentum as baseline)",
+   "area": "Altcoin cross-section",
+   "rule": "Universe: top 100 Binance USDT spot pairs by 4-week median quote volume, delisted coins included, no stablecoins or wrapped tokens. Every Sunday at 00:00 UTC, compute the 28 CTREND indicators from daily data (RSI14, stoch %K/%D, stochRSI, CCI, price SMAs 3-200 scaled by the close, MACD and its signal difference, volume SMAs 3-200 normalized by current volume, volume MACD, Chaikin money flow, Bollinger low/mid/high/bandwidth). Turn each into a cross-sectional rank in [-0.5, 0.5] and take the equal-weight average (no regression). Hold the top quintile, equal weight. To limit turnover, a holding is kept until it drops out of the top 40%. Baseline pre-registered alongside: rank on 3-week return, same holding rule. Variants, run only if the primary passes: (a) hold only while the BTC 3-rule signal is long; (b) loser-exclusion screen on the Donchian basket.",
+   "why_ranked": "This is the only peer-reviewed cross-sectional crypto signal reported net of costs: in the 100 largest coins the top quintile earned 3.38%/week net at 30 bp (JFQA 2025). It is new to the project and fits long-only spot. The whole period after May 2022 is untouched true out-of-sample data. Ranked mid-list because the paper's universe is micro-cap heavy and returns are truncated, turnover is about 66%/week (about 10%/yr drag at 0.15%), the long-only excess after 2020 is only about 0.85%/week gross, other studies disagree, and the project's own 8-indicator composite failed.",
+   "evidence_strength": "Moderate in-sample (2015-2022), weak for post-2022 Binance-listed coins",
+   "free_data": "Binance spot daily klines for all USDT pairs incl. delisted (held), from 2017. The indicators need about 200 days of warm-up.",
+   "fits_owner": "Yes, spot and long-only.",
+   "test_plan_hint": "Warm-up 2018. Design 2019 to 2022-05; hold out 2022-06 to 2026-11, which lies entirely after the paper's sample. Benchmarks: the equal-weight universe and BTC. Report geometric weekly return, turnover, cost at 0.15% plus spread, max drawdown and yearly results. Apply a Holm correction to the primary and the baseline.",
+   "sources": [
+    "https://doi.org/10.1017/S0022109024000747",
+    "https://www.nber.org/papers/w25882.pdf",
+    "https://arxiv.org/pdf/2510.14435",
+    "https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html"
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Extreme negative funding: contrarian long on BTC",
+   "area": "Funding / positioning",
+   "rule": "Primary: at each Binance BTCUSDT funding settlement, compute the mid-rank percentile of the current rate within the prior 180 days. If it is 0.10 or lower, go long BTC spot (or perp at x1) for 24h. A new signal during a holding extends the same position; it never adds to it. Secondary, kept as a paper record only because there are about 6-10 events: if the 30-day average funding turns negative, go long for 90 days.",
+   "why_ranked": "This is the only directional funding effect that points the same way in three independent sources (AIJMR 2019-2026, n=867, +0.5%/24h; FollowSM 2025-2026; K33 regimes). It is long-only, the data is free and it is new to the project. It may also fill days when the trend signal is flat. Ranked low because the gross edge is about 0.5% against a 0.30% round trip, a practitioner test shows it decaying to about zero by 2025, and since 2024 negative funding may reflect basis-trade inventory rather than crowded shorts.",
+   "evidence_strength": "Weak",
+   "free_data": "Binance funding since 2019-09; BTCUSDT 1h klines; BitMEX XBTUSD funding via public API for an independent 2016-2019 check (verify depth and rate limits).",
+   "fits_owner": "Yes, long-only BTC, few trades.",
+   "test_plan_hint": "Design 2019-09 to 2022, hold out 2023-2026. Report mean net per merged position, count per year, yearly results, and overlap with trend-flat days. Use BitMEX 2016-2019 as a check on another venue. The rule fails if the hold-out mean net of 0.30% is not positive.",
+   "sources": [
+    "https://www.aijmr.com/papers/2026/4/1493.pdf",
+    "https://dev.to/followsm/shorting-perps-with-followsm-what-23-months-of-binance-data-say-about-funding-squeezes-and-flow-284k",
+    "https://askrubyai.github.io/blog/posts/2026-02-26-funding-regime-filter/index.html"
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Turn-of-month window on BTC (Lakonishok-Smidt -1,+3)",
+   "area": "Calendar",
+   "rule": "Long BTC from the daily close of the second-to-last calendar day of the month to the close of the 3rd calendar day of the next month; flat otherwise. Secondary (an add-on with no overlap): take the window only on days when the 3-rule trend signal is flat.",
+   "why_ranked": "The main paper's sample ends Aug 2021, so Sep 2021 to Nov 2026 is more than 5 years of genuinely untouched out-of-sample data. It needs only data already held, has no parameters to fit, and takes minutes to test. Ranked low because Kaiser (2019) found no robust calendar effects, the project's day-of-week rules failed, and it carries about 24 changes/yr (about 3.6%/yr of cost) while being in the market only about 16% of days.",
+   "evidence_strength": "Weak (in-sample peer-reviewed, Kumar 2022)",
+   "free_data": "Bitstamp BTCUSD daily (held).",
+   "fits_owner": "Yes, long-only BTC, spot or perp.",
+   "test_plan_hint": "Test only on Sep 2021 to Nov 2026; nothing is designed. Report the mean window return net of 0.30%, a t-test against randomly placed 5-day windows, and yearly results.",
+   "sources": [
+    "https://emerald.com/insight/content/doi/10.1108/MF-02-2022-0084/full/html",
+    "https://ideas.repec.org/a/eee/finlet/v31y2019ics1544612318304513.html"
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Variance-risk-premium harvest: cash-secured BTC puts only while the trend is flat",
+   "area": "Options (critique extra)",
+   "rule": "When the BTC trend signal is flat, sell one 30-day put of about 15 delta on Deribit, fully collateralized in USDC (no leverage), and hold it to expiry. When the trend is long, do nothing, so upside is never capped.",
+   "why_ranked": "This is a new return source on idle capital, and the crypto variance risk premium is reported as positive and larger than in equities. Ranked low because no cost-adjusted crypto put-writing backtest was verified, crash months (Mar 2020, May 2021, Nov 2022) are exactly the months the trend is flat, and it competes with the near-riskless idle-cash yield (rank 2).",
+   "evidence_strength": "Weak",
+   "free_data": "Deribit history API: every option trade with IV, mark and index price, free with no login, from about 2020; DVOL from 2021.",
+   "fits_owner": "Partial. It needs an options account. In effect it is long exposure on flat days, so it adds tail risk.",
+   "test_plan_hint": "2020-2026. Price at historical mark/IV plus the Deribit fee plus half the bid-ask spread. Report the worst month, CVaR 5% and return versus rank 2. It passes only if it beats the idle-cash yield after the tail.",
+   "sources": [
+    "https://arxiv.org/abs/2410.15195",
+    "https://history.deribit.com/api/v2/public/get_last_trades_by_currency_and_time?currency=BTC&kind=option&start_timestamp=1577836800000&end_timestamp=1577840400000&count=5"
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "ETH/BTC relative-trend rotation inside the BTC trend signal",
+   "area": "Sentiment / dominance proxy",
+   "rule": "While the BTC 3-rule signal is long: hold ETH instead of BTC if the ETHBTC daily ratio is in a Donchian 20/10 uptrend, otherwise hold BTC. While the signal is flat: cash. No new parameters.",
+   "why_ranked": "It reuses the passed Donchian machinery on a ratio no one has tested, and it addresses the owner's choice between BTC and alts. Ranked low because the support is only anecdotal, CXO found no reliable ETH-BTC lead-lag, and each switch costs about 0.30% at an estimated 10-20 switches a year.",
+   "evidence_strength": "Anecdotal",
+   "free_data": "Binance ETHBTC spot daily since 2017; BTC and ETH daily (held).",
+   "fits_owner": "Yes, long-only, spot or perp.",
+   "test_plan_hint": "Design 2018-2022 (nothing to fit), hold out 2023-2026. Compare with the BTC-only signal net of costs. Report the number of switches and the relative return per switch.",
+   "sources": [
+    "https://www.cxoadvisory.com/currency-trading/eth-btc-lead-lag-relationship",
+    "https://www.nber.org/papers/w24877"
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Exclude the highest realized-variance coins from the altcoin trend basket",
+   "area": "Altcoin cross-section / volatility regime",
+   "rule": "Weekly, compute each candidate coin's realized variance from 15-minute log returns over the prior 4 weeks. Coins in the top tercile cannot be bought and are exited; a coin becomes eligible again only when it falls below the median (buffer). Everything else follows the rank-6 basket rules.",
+   "why_ranked": "It is peer-reviewed (Lee-Wang, JFQA), and a long-only basket can simply avoid the losing high-variance leg. Turnover is low. Ranked near the bottom because the universe was survivor-selected (one delisted coin), the returns are gross and implausibly large, the data is Coinbase rather than Binance, it is close to the failed volatility-sizing test, and filters on trend signals have failed before.",
+   "evidence_strength": "Weak to moderate",
+   "free_data": "Binance spot 15m klines for all USDT pairs incl. delisted (data.binance.vision); daily Parkinson variance as a fallback from held data.",
+   "fits_owner": "Yes, spot, long-only.",
+   "test_plan_hint": "Apply it on top of rank 6 only. Design 2018-2022, hold out 2023-2026. Report entries removed, net result against the unfiltered basket, and the result with a variance-matched random exclusion as a placebo.",
+   "sources": [
+    "https://www.scheller.gatech.edu/directory/research/finance/lee/pdf/crypto_variance_leewang_5feb2024.pdf"
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "CME COT leveraged-funds short-covering rule (weekly)",
+   "area": "Positioning",
+   "rule": "Using the CFTC Traders in Financial Futures report for CME Bitcoin (as of Tuesday, released Friday): from the first daily close after release, hold long BTC (spot or perp x1) for one week if leveraged-funds short contracts fell week over week, otherwise flat.",
+   "why_ranked": "It is peer-reviewed (Baur-Smales, JFM 2022), uses free data, has low turnover and is new to the project. It ranks last because only the abstract was read, there are about 460 weekly observations, and since 2023-24 leveraged-fund shorts are mostly hedged basis and ETF trades, so the paper's mechanism probably no longer holds.",
+   "evidence_strength": "Weak",
+   "free_data": "CFTC historical TFF annual files (cftc.gov), CME Bitcoin from Dec 2017; Bitstamp daily.",
+   "fits_owner": "Yes, long-only BTC, weekly.",
+   "test_plan_hint": "Design 2018-2022, hold out 2023-2026 and expect it to fail there. Report weekly hit rate and net return against buy-and-hold and against the trend signal.",
+   "sources": [
+    "https://ideas.repec.org/a/wly/jfutmk/v42y2022i7p1304-1323.html",
+    "https://ideas.repec.org/a/eee/finlet/v55y2023ipbs1544612323003811.html"
+   ]
+  }
+ ],
+ "drop_list": [
+  "Threshold perp-premium convergence (He-Manela-Ross-von Wachter): its results need maker fees, a spot short and hourly monitoring; at about 0.6% per four-leg round trip the evidence does not apply, and the deviations shrank after 2022.",
+  "Funding-gated cash-and-carry on many coins: BTC carry Sharpe turned negative in 2025 and the gated practitioner version declined every year to negative in 2026; at most a later refinement of the passed BTC/ETH hedge.",
+  "Cross-sectional funding-spread factor on alt perps: out-of-sample net Sharpe was 0.39 even at 6 bp/side, the overfitting probability was 0.81, and it needs altcoin shorts.",
+  "Quarter-hour taker imbalance to 4-12h (Kim-Hansen) and Bitcoin intraday first/last half-hour momentum: the authors put the effect at 0.5-17 bp, far below 15 bp per change; it repeats the failed intraday family.",
+  "Intraday noise-area breakout and Quantpedia overnight/21-23 UTC rules: only gross results, rules not disclosed or wiped out by daily round-trip costs; overlaps the failed hour/day rules.",
+  "Low-volume conditional short-term reversal: the premium goes to liquidity providers and includes bid-ask bounce; a taker paying 0.15% plus wide spreads cannot collect it.",
+  "Short-horizon cross-sectional momentum as a standalone rule: kept only as the baseline inside rank 8; the long-only excess after 2020 is about 0.85%/week gross and four studies disagree.",
+  "Gated momentum/CTREND sleeve and loser-exclusion screen as separate items: merged into rank 8 as variants run only if the primary passes, to avoid filter mining.",
+  "MVRV Z-score cycle rule: thresholds chosen in hindsight over about 3 cycles, the published exit never fired in 2024-25, and fewer than 10 signals leave no statistical power.",
+  "Hash Ribbons and Puell Multiple: about 9 hindsight-selected events from the indicator's author; academic causality runs from price to hash rate.",
+  "Price-to-new-address / active-address value factor: the exact variable is not free (AdrNewCnt is forbidden on Coin Metrics Community) and the proxy brings in survivorship bias.",
+  "ETH and USDT exchange-flow gates: free Coin Metrics flow labels are revised after the fact (look-ahead), and the hourly data needed is paid.",
+  "Stablecoin supply/issuance gate and SSR thresholds: the evidence conflicts (issuance follows price in VAR studies) and the event effect lasts minutes.",
+  "Google Trends attention (BTC and altcoin ASVI): values are not reproducible point-in-time, the large out-of-sample study finds no predictability, and attention largely restates momentum.",
+  "Crypto Fear and Greed contrarian rule: the expanding-window out-of-sample R2 was strongly negative, and half the index is BTC's own volatility and momentum.",
+  "Influencer-promotion filter: X history and the influencer list are not free.",
+  "Whale/smart-money wallet following, Hyperliquid top wallets, rich-list accumulation, WLFI/Trump wallets, copy-trading: no after-cost evidence, effects last seconds to minutes, labels contain look-ahead, and samples are tiny.",
+  "Pre-listing insider-wallet follow: not mechanical from public data, needs DEX execution, and is legally fraught.",
+  "Token-unlock short window: complete historical unlock data is not free, and the evidence is one vendor blog plus a 52-event preprint.",
+  "Airdrop/TGE and Upbit-KRW fades as standalone rules: merged into rank 3 as incremental flags.",
+  "Pre-FOMC drift and CPI/FOMC direction: the 2020-2025 event studies are null; only volatility rises.",
+  "Spot-ETF flow gate: flows follow price (next-5-day correlation 0.03), and the history is only about 2 years.",
+  "Liquidation-flush / deleveraging washout reversal and taker-flow variance compression: anecdotal or 7-event evidence with no false-positive rate, and it overlaps the 5m/15m OI-quadrant test now running.",
+  "Top-trader / global long-short ratio extremes: the only direct Binance test found no effect.",
+  "Volatility-regime split of trend leverage, BTC-S&P500 correlation-change gate, and stand-alone volatility targeting: they overlap the failed volatility sizing and confirmation filters, and the evidence is weak.",
+  "Halving cycle, Pi Cycle, month-of-year, weekend, session, options-expiry pinning, CME gap fill: too few events or unstable signs; myths or untestable.",
+  "Stablecoin depeg buy as a rule: only 2-5 events; keep it only as a stress scenario in rank 2.",
+  "Volatility-rebalance no-trade band: not a return source; use it only if a volatility-scaled variant is ever re-tested."
+ ],
+ "honest_overall": "No perfect strategy exists, and none of these 14 candidates is a proven edge; all are hypotheses to test under the project's pre-registration rules. The most valuable items are not new signals but fixes to what the owner already trades. x5-x10 leverage on a signal with a -40% unlevered drawdown has about zero or negative expected growth and a high chance of liquidation, so a Kelly-capped, funding-charged leverage of roughly 1.5-2x, plus yield on the cash while the signal is flat, is likely to matter more than any new indicator. The passed 3-rule signal returns about the same as buy-and-hold; its value is the drawdown cut, and that should first be confirmed on 2021-2026 and post-ETF data with an overfitting correction. Among new return sources, the largest raw effect is the fade of new Binance listings, but it is a short with an unlimited tail and has never been measured as mean P&L after funding. The best-documented altcoin signal (CTREND) ends in 2022, so its true test is the untouched period from mid-2022 onward. Most academic edges shrank after 2022 and after realistic costs, so a realistic outcome is that 2-4 of these candidates pass, with improvements measured in a few percent a year or a lower drawdown, not in multiples. Measuring the real execution cost (maker orders, actual Binance fees) will decide several borderline candidates and should be done early."
+}
