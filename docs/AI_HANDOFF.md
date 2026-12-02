@@ -3857,3 +3857,13 @@ withdrawal was placed.
 - Results: R1 weak pass (half-Kelly L*=0.94; x10 liquidated in both parts, x5 −89%/−90%; x2 the only leverage above x1 in both parts); R6 weak pass (+0.40%/position, t=1.17, negative median, negative 2025–2026); R2, R3, R4, R5, R7, R8 fail. R3 has 63% winners and median +11% but catastrophic squeezes; an isolated-margin variant (+1.25% mean) was not registered and can only be recorded forward.
 - Not done: forward paper records for R6 and an R3 isolated-margin variant; batch 2 (idle-cash yield, maker execution cost, funding overheating overlay, options, variance exclusion, COT); whale-wallet watcher as information only; manual/README updates for these results.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: forward records F1/F2 and the whale-wallet watcher (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked for both: forward records of the weak finds and whale tracking for the bot. Plan `PREREGISTRATION_FORWARD_2.md` (commit 82ffa9a) before the start. A workflow built both in parallel and a reviewer checked each and fixed medium issues.
+- `paper_forward2/`: F1 = R6 unchanged (selfcheck reproduces results_R6.json exactly, all 139 holdout positions); F2 = short each new USDT-M perpetual at the first daily close ≥24h after onboardDate, 7 days, isolated 1x margin 2% of equity, max 10 concurrent, liquidation at entry×1.995 on 1h highs. Start 2026-12-03 00:00 UTC. `seen_contracts.json` (committed) keeps first-seen contracts and each event's data so the record cannot be rewritten if Binance removes a symbol. Fixed readings in frozen_rule.json: index contracts excluded, pre-market contracts included. `renames.json` 'live' must be filled by hand for ticker changes. Reference 2024–2026 (not evidence): 416 events, mean +1.59%, 31 liquidations, +12.2%.
+- `whales/`: 35 wallets with Etherscan/official sources (World Liberty Multisig, Wintermute, Jump, DWF, a16z, Galaxy, exchanges, treasuries, public figures; wlfi.eth removed as unverifiable), ERC-20 transfer logs via keyless public RPCs (Ethereum, Arbitrum, Base; BSC not supported), USD values from Binance/CoinGecko, 50k filter, stablecoin/wrapped/own-token and unsolicited-inflow exclusions. Output WATCH_UA.md and watch_state.json (is_trade_signal false).
+- Windows tasks: "CSI Paper Forward2 Update" 10:50 and "CSI Whale Watch" 10:55 (cloned from the leverage task). The whale runner was tested once (exit 0, saved to git).
+- Bot (`bot/csi_bot.js`) STATUS_UA.md and `today/today.js` show a whale summary (information only; no trading change) and the F1/F2 rows. Manual v2.1 section 7в, README rows.
+- Preserved from other agents: everything.

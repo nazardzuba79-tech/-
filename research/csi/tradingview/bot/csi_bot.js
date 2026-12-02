@@ -104,6 +104,18 @@ async function exFills(linkId, rules) {
 }
 async function exFindOrder(linkId) { const r = await bybit('GET', '/v5/order/history', { category: X.category, symbol: X.symbol, orderLinkId: linkId }, true); return r.list && r.list.length ? r.list[0] : null; }
 
+// ---------- information only: the whale watcher (../whales/watch_state.json); it never changes a trade ----------
+function whaleInfo() {
+  let s; try { s = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'whales', 'watch_state.json'), 'utf8')); } catch (e) { return ['## Великі гаманці (лише інформація)', '', '- Звіту ще немає.', '']; }
+  const usd = (x) => (Math.abs(x) >= 1e6 ? (x / 1e6).toFixed(2) + ' млн $' : Math.round(x / 1e3) + ' тис. $');
+  const L = ['## Великі гаманці (лише інформація, не сигнал)', '', `- Звіт від ${String(s.generated_at || '').replace('T', ' ').slice(0, 16)} UTC за останні ${s.window_hours} год. Бот на нього не торгує.`];
+  const acc = s.accumulation || [], bl = s.binance_listed_bought || [];
+  L.push(acc.length ? `- Набирають кілька організацій: ${acc.slice(0, 5).map((t) => `${t.symbol} (${usd(t.total_net_usd || 0)})`).join(', ')}.` : '- Токенів, які набирають кілька організацій одночасно, немає.');
+  L.push(bl.length ? `- Отримали і торгуються на Binance: ${bl.slice(0, 5).map((t) => t.symbol).join(', ')}.` : '- Нових покупок фондами монет з Binance за добу немає.');
+  L.push('- Докладно: ../whales/WATCH_UA.md.', '');
+  return L;
+}
+
 // ---------- state and status ----------
 function loadState() { return readJson(stateFile(MODE), { mode: MODE, created_utc: stamp(), usdt: CFG.capital_usdt, btc: 0, start_capital: CFG.capital_usdt, target_done: 0, decision: null, pending: null, trades: 0, fees_usdt: 0, missed_bars: 0, last_action: null, last_price: null, peak_equity: CFG.capital_usdt, max_drawdown_pct: 0 }); }
 function mark(st, price) { const eq = st.usdt + st.btc * price; st.last_price = price; if (eq > st.peak_equity) st.peak_equity = eq; const dd = (eq / st.peak_equity - 1) * 100; if (dd < st.max_drawdown_pct) st.max_drawdown_pct = +dd.toFixed(2); return eq; }
@@ -116,6 +128,7 @@ function writeStatus(st, note) {
     '## Що каже правило «CSI Сигнал»', '', d ? `- Позиція за правилом: **${Math.round(d.thirds * 100 / 3)}%**.` : '- —', d ? `- Donchian 20/10 на 1 дні: ${io(d.c1)}. Supertrend 10/3 на 4 годинах: ${io(d.c2)}. Donchian 55/20 на 4 годинах: ${io(d.c3)}.` : null, '',
     '## Що має бот', '', `- USDT: ${st.usdt.toFixed(2)}. BTC: ${st.btc.toFixed(6)}${price ? ` (за ціною ${price})` : ''}.`, `- Разом: ${eq.toFixed(2)} USDT; старт ${st.start_capital.toFixed(2)}; зміна ${((eq / st.start_capital - 1) * 100).toFixed(2)}%; найбільше падіння від вершини ${st.max_drawdown_pct.toFixed(2)}%.`, `- Частка в BTC зараз: ${expo.toFixed(0)}%. Виконана позиція за правилом: ${Math.round(st.target_done * 100 / 3)}%.`, `- Угод: ${st.trades}. Комісій: ${st.fees_usdt.toFixed(2)} USDT. Пропущено барів (комп'ютер був вимкнений): ${st.missed_bars}.`,
     st.last_action ? `- Остання дія: ${st.last_action}.` : '- Остання дія: ще не було.', st.pending ? `- УВАГА: є незавершена заявка ${st.pending.linkId}; бот розбереться з нею на наступному проході.` : null, note ? `- ${note}` : null, '',
+    ...whaleInfo(),
     '## Нагадування', '', '- Бот виконує правило механічно. Він не знає новин і не прогнозує ціну. Прибутку ніхто не обіцяє.', '- Зупинити: створіть у цій теці порожній файл з назвою STOP. Продовжити: видаліть його.', '- Журнал: bot.log. Усі дії: ledger.' + MODE + '.jsonl.', ''].filter((l) => l !== null);
   fs.writeFileSync(path.join(DIR, 'STATUS_UA.md'), md.join('\n'));
 }
