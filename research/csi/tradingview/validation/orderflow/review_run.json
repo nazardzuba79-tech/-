@@ -1,0 +1,6066 @@
+{
+ "plans": [
+  "PREREGISTRATION_ORDERFLOW_PATTERNS.md",
+  "PREREGISTRATION_ORDERFLOW_PATTERNS_2.md"
+ ],
+ "data": "Binance BTCUSDT perpetual 5m klines with taker buy volume and 5m open interest, data.binance.vision",
+ "bars_5m": 727488,
+ "first_5m": "2020-01-01T00:00:00.000Z",
+ "last_5m": "2026-11-30T23:55:00.000Z",
+ "oi_rows": 656389,
+ "oi_from": "2020-09-01T00:00:00.000Z",
+ "tf": {
+  "5m": {
+   "A лонг: ціна оновила низ, дельта ні": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 11595,
+      "win_pct": 20.9,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.268,
+      "avg_loss_pct": -0.452,
+      "sum_pct": -3493.9
+     },
+     "holdout": {
+      "trades": 6125,
+      "win_pct": 11.8,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.16,
+      "avg_loss_pct": -0.363,
+      "sum_pct": -1843.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 11595,
+      "win_pct": 37.4,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.309,
+      "avg_loss_pct": -0.346,
+      "sum_pct": -1174.9
+     },
+     "holdout": {
+      "trades": 6125,
+      "win_pct": 36.7,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.18,
+      "avg_loss_pct": -0.264,
+      "sum_pct": -618.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 11595,
+      "win_pct": 39.8,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.388,
+      "avg_loss_pct": -0.259,
+      "sum_pct": -15.4
+     },
+     "holdout": {
+      "trades": 6125,
+      "win_pct": 40.3,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.262,
+      "avg_loss_pct": -0.178,
+      "sum_pct": -5.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "A шорт: ціна оновила верх, дельта ні": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 13006,
+      "win_pct": 21,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.23,
+      "avg_loss_pct": -0.436,
+      "sum_pct": -3850.1
+     },
+     "holdout": {
+      "trades": 6215,
+      "win_pct": 11.7,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.148,
+      "avg_loss_pct": -0.354,
+      "sum_pct": -1837
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 13006,
+      "win_pct": 38.4,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.284,
+      "avg_loss_pct": -0.333,
+      "sum_pct": -1248.9
+     },
+     "holdout": {
+      "trades": 6215,
+      "win_pct": 37.4,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.173,
+      "avg_loss_pct": -0.256,
+      "sum_pct": -594
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 13006,
+      "win_pct": 40.9,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.365,
+      "avg_loss_pct": -0.246,
+      "sum_pct": 51.7
+     },
+     "holdout": {
+      "trades": 6215,
+      "win_pct": 41.1,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.255,
+      "avg_loss_pct": -0.17,
+      "sum_pct": 27.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "B лонг: поглинання продажів": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1225,
+      "win_pct": 10,
+      "avg_pct": -0.314,
+      "avg_win_pct": 0.115,
+      "avg_loss_pct": -0.361,
+      "sum_pct": -384.5
+     },
+     "holdout": {
+      "trades": 846,
+      "win_pct": 5.1,
+      "avg_pct": -0.297,
+      "avg_win_pct": 0.131,
+      "avg_loss_pct": -0.32,
+      "sum_pct": -251.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1225,
+      "win_pct": 33.8,
+      "avg_pct": -0.114,
+      "avg_win_pct": 0.159,
+      "avg_loss_pct": -0.253,
+      "sum_pct": -139.5
+     },
+     "holdout": {
+      "trades": 846,
+      "win_pct": 34.3,
+      "avg_pct": -0.097,
+      "avg_win_pct": 0.127,
+      "avg_loss_pct": -0.214,
+      "sum_pct": -82.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1225,
+      "win_pct": 37.9,
+      "avg_pct": -0.014,
+      "avg_win_pct": 0.239,
+      "avg_loss_pct": -0.168,
+      "sum_pct": -17
+     },
+     "holdout": {
+      "trades": 846,
+      "win_pct": 40.5,
+      "avg_pct": 0.003,
+      "avg_win_pct": 0.203,
+      "avg_loss_pct": -0.133,
+      "sum_pct": 2.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "B шорт: поглинання покупок": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1018,
+      "win_pct": 10.1,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.142,
+      "avg_loss_pct": -0.355,
+      "sum_pct": -309.9
+     },
+     "holdout": {
+      "trades": 843,
+      "win_pct": 6.8,
+      "avg_pct": -0.287,
+      "avg_win_pct": 0.094,
+      "avg_loss_pct": -0.314,
+      "sum_pct": -241.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1018,
+      "win_pct": 33.9,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.168,
+      "avg_loss_pct": -0.244,
+      "sum_pct": -106.3
+     },
+     "holdout": {
+      "trades": 843,
+      "win_pct": 36.5,
+      "avg_pct": -0.087,
+      "avg_win_pct": 0.122,
+      "avg_loss_pct": -0.207,
+      "sum_pct": -73.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1018,
+      "win_pct": 38.6,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.244,
+      "avg_loss_pct": -0.16,
+      "sum_pct": -4.5
+     },
+     "holdout": {
+      "trades": 843,
+      "win_pct": 44.1,
+      "avg_pct": 0.013,
+      "avg_win_pct": 0.196,
+      "avg_loss_pct": -0.131,
+      "sum_pct": 11.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "C лонг: дельта падає, ціна ні": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 177,
+      "win_pct": 26.6,
+      "avg_pct": -0.347,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.569,
+      "sum_pct": -61.4
+     },
+     "holdout": {
+      "trades": 152,
+      "win_pct": 23.7,
+      "avg_pct": -0.261,
+      "avg_win_pct": 0.177,
+      "avg_loss_pct": -0.397,
+      "sum_pct": -39.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 177,
+      "win_pct": 37.9,
+      "avg_pct": -0.147,
+      "avg_win_pct": 0.363,
+      "avg_loss_pct": -0.457,
+      "sum_pct": -26
+     },
+     "holdout": {
+      "trades": 152,
+      "win_pct": 42.1,
+      "avg_pct": -0.061,
+      "avg_win_pct": 0.26,
+      "avg_loss_pct": -0.295,
+      "sum_pct": -9.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 177,
+      "win_pct": 38.4,
+      "avg_pct": -0.047,
+      "avg_win_pct": 0.457,
+      "avg_loss_pct": -0.361,
+      "sum_pct": -8.3
+     },
+     "holdout": {
+      "trades": 152,
+      "win_pct": 44.7,
+      "avg_pct": 0.039,
+      "avg_win_pct": 0.344,
+      "avg_loss_pct": -0.208,
+      "sum_pct": 5.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "C шорт: дельта росте, ціна ні": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 112,
+      "win_pct": 33.9,
+      "avg_pct": -0.225,
+      "avg_win_pct": 0.416,
+      "avg_loss_pct": -0.554,
+      "sum_pct": -25.2
+     },
+     "holdout": {
+      "trades": 160,
+      "win_pct": 28.1,
+      "avg_pct": -0.266,
+      "avg_win_pct": 0.173,
+      "avg_loss_pct": -0.437,
+      "sum_pct": -42.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 112,
+      "win_pct": 42.9,
+      "avg_pct": -0.025,
+      "avg_win_pct": 0.515,
+      "avg_loss_pct": -0.43,
+      "sum_pct": -2.8
+     },
+     "holdout": {
+      "trades": 160,
+      "win_pct": 45,
+      "avg_pct": -0.066,
+      "avg_win_pct": 0.278,
+      "avg_loss_pct": -0.347,
+      "sum_pct": -10.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 112,
+      "win_pct": 44.6,
+      "avg_pct": 0.075,
+      "avg_win_pct": 0.593,
+      "avg_loss_pct": -0.343,
+      "sum_pct": 8.4
+     },
+     "holdout": {
+      "trades": 160,
+      "win_pct": 45.6,
+      "avg_pct": 0.034,
+      "avg_win_pct": 0.373,
+      "avg_loss_pct": -0.25,
+      "sum_pct": 5.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "D лонг: великий агресивний покупець": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1351,
+      "win_pct": 13,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.141,
+      "avg_loss_pct": -0.371,
+      "sum_pct": -410.9
+     },
+     "holdout": {
+      "trades": 975,
+      "win_pct": 6.6,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.091,
+      "avg_loss_pct": -0.34,
+      "sum_pct": -304.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1351,
+      "win_pct": 35.7,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.189,
+      "avg_loss_pct": -0.267,
+      "sum_pct": -140.7
+     },
+     "holdout": {
+      "trades": 975,
+      "win_pct": 31.3,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.13,
+      "avg_loss_pct": -0.222,
+      "sum_pct": -109.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1351,
+      "win_pct": 38.6,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.272,
+      "avg_loss_pct": -0.178,
+      "sum_pct": -5.6
+     },
+     "holdout": {
+      "trades": 975,
+      "win_pct": 36.4,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.207,
+      "avg_loss_pct": -0.138,
+      "sum_pct": -11.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "D шорт: великий агресивний продавець": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1222,
+      "win_pct": 15.2,
+      "avg_pct": -0.308,
+      "avg_win_pct": 0.16,
+      "avg_loss_pct": -0.392,
+      "sum_pct": -376.3
+     },
+     "holdout": {
+      "trades": 939,
+      "win_pct": 7.6,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.103,
+      "avg_loss_pct": -0.346,
+      "sum_pct": -292.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1222,
+      "win_pct": 36.1,
+      "avg_pct": -0.108,
+      "avg_win_pct": 0.21,
+      "avg_loss_pct": -0.287,
+      "sum_pct": -131.9
+     },
+     "holdout": {
+      "trades": 939,
+      "win_pct": 33.7,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.136,
+      "avg_loss_pct": -0.238,
+      "sum_pct": -104.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1222,
+      "win_pct": 38.5,
+      "avg_pct": -0.008,
+      "avg_win_pct": 0.295,
+      "avg_loss_pct": -0.198,
+      "sum_pct": -9.7
+     },
+     "holdout": {
+      "trades": 939,
+      "win_pct": 37.6,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.22,
+      "avg_loss_pct": -0.151,
+      "sum_pct": -11
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E1 лонг: ціна вгору, OI вгору": {
+    "part": 1,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4479,
+      "win_pct": 26.5,
+      "avg_pct": -0.293,
+      "avg_win_pct": 0.221,
+      "avg_loss_pct": -0.479,
+      "sum_pct": -1312.1
+     },
+     "holdout": {
+      "trades": 2320,
+      "win_pct": 16.6,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.156,
+      "avg_loss_pct": -0.394,
+      "sum_pct": -701.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4479,
+      "win_pct": 40.2,
+      "avg_pct": -0.093,
+      "avg_win_pct": 0.317,
+      "avg_loss_pct": -0.369,
+      "sum_pct": -416.3
+     },
+     "holdout": {
+      "trades": 2320,
+      "win_pct": 36.9,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.215,
+      "avg_loss_pct": -0.288,
+      "sum_pct": -237.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4479,
+      "win_pct": 41.3,
+      "avg_pct": 0.007,
+      "avg_win_pct": 0.408,
+      "avg_loss_pct": -0.275,
+      "sum_pct": 31.6
+     },
+     "holdout": {
+      "trades": 2320,
+      "win_pct": 40.1,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.295,
+      "avg_loss_pct": -0.202,
+      "sum_pct": -5.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E2 шорт: ціна вниз, OI вгору": {
+    "part": 1,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3932,
+      "win_pct": 27.6,
+      "avg_pct": -0.297,
+      "avg_win_pct": 0.259,
+      "avg_loss_pct": -0.509,
+      "sum_pct": -1166.8
+     },
+     "holdout": {
+      "trades": 1988,
+      "win_pct": 19,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.154,
+      "avg_loss_pct": -0.404,
+      "sum_pct": -592
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3932,
+      "win_pct": 39.2,
+      "avg_pct": -0.097,
+      "avg_win_pct": 0.357,
+      "avg_loss_pct": -0.389,
+      "sum_pct": -380.4
+     },
+     "holdout": {
+      "trades": 1988,
+      "win_pct": 38.1,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.228,
+      "avg_loss_pct": -0.298,
+      "sum_pct": -194.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3932,
+      "win_pct": 40.4,
+      "avg_pct": 0.003,
+      "avg_win_pct": 0.445,
+      "avg_loss_pct": -0.296,
+      "sum_pct": 12.8
+     },
+     "holdout": {
+      "trades": 1988,
+      "win_pct": 40.5,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.312,
+      "avg_loss_pct": -0.209,
+      "sum_pct": 4.4
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "E3 лонг: ціна вниз, OI вниз (ліквідації)": {
+    "part": 1,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 5953,
+      "win_pct": 27.6,
+      "avg_pct": -0.3,
+      "avg_win_pct": 0.281,
+      "avg_loss_pct": -0.521,
+      "sum_pct": -1783.3
+     },
+     "holdout": {
+      "trades": 2657,
+      "win_pct": 16.9,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.199,
+      "avg_loss_pct": -0.416,
+      "sum_pct": -828.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 5953,
+      "win_pct": 39.1,
+      "avg_pct": -0.1,
+      "avg_win_pct": 0.374,
+      "avg_loss_pct": -0.403,
+      "sum_pct": -592.7
+     },
+     "holdout": {
+      "trades": 2657,
+      "win_pct": 35.3,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.247,
+      "avg_loss_pct": -0.307,
+      "sum_pct": -296.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 5953,
+      "win_pct": 40.6,
+      "avg_pct": 0,
+      "avg_win_pct": 0.459,
+      "avg_loss_pct": -0.312,
+      "sum_pct": 2.6
+     },
+     "holdout": {
+      "trades": 2657,
+      "win_pct": 37.3,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.333,
+      "avg_loss_pct": -0.216,
+      "sum_pct": -31.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E4 шорт: ціна вгору, OI вниз (закриття шортів)": {
+    "part": 1,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 5279,
+      "win_pct": 26,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.264,
+      "avg_loss_pct": -0.503,
+      "sum_pct": -1602.5
+     },
+     "holdout": {
+      "trades": 1976,
+      "win_pct": 17.8,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.191,
+      "avg_loss_pct": -0.409,
+      "sum_pct": -597.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 5279,
+      "win_pct": 39.1,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.347,
+      "avg_loss_pct": -0.392,
+      "sum_pct": -546.7
+     },
+     "holdout": {
+      "trades": 1976,
+      "win_pct": 37.8,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.24,
+      "avg_loss_pct": -0.31,
+      "sum_pct": -201.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 5279,
+      "win_pct": 40.6,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.433,
+      "avg_loss_pct": -0.301,
+      "sum_pct": -18.8
+     },
+     "holdout": {
+      "trades": 1976,
+      "win_pct": 40.4,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.323,
+      "avg_loss_pct": -0.222,
+      "sum_pct": -4.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "F лонг: аномальний обсяг на новому низі": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4778,
+      "win_pct": 21.5,
+      "avg_pct": -0.307,
+      "avg_win_pct": 0.252,
+      "avg_loss_pct": -0.46,
+      "sum_pct": -1465.5
+     },
+     "holdout": {
+      "trades": 2207,
+      "win_pct": 13.5,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.156,
+      "avg_loss_pct": -0.369,
+      "sum_pct": -656.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4778,
+      "win_pct": 37.1,
+      "avg_pct": -0.107,
+      "avg_win_pct": 0.309,
+      "avg_loss_pct": -0.351,
+      "sum_pct": -509.9
+     },
+     "holdout": {
+      "trades": 2207,
+      "win_pct": 36.4,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.197,
+      "avg_loss_pct": -0.266,
+      "sum_pct": -215.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4778,
+      "win_pct": 39,
+      "avg_pct": -0.007,
+      "avg_win_pct": 0.392,
+      "avg_loss_pct": -0.262,
+      "sum_pct": -32.1
+     },
+     "holdout": {
+      "trades": 2207,
+      "win_pct": 39.6,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.279,
+      "avg_loss_pct": -0.179,
+      "sum_pct": 5.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "F шорт: аномальний обсяг на новому верху": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4576,
+      "win_pct": 19,
+      "avg_pct": -0.314,
+      "avg_win_pct": 0.198,
+      "avg_loss_pct": -0.434,
+      "sum_pct": -1438.9
+     },
+     "holdout": {
+      "trades": 1975,
+      "win_pct": 12.1,
+      "avg_pct": -0.287,
+      "avg_win_pct": 0.125,
+      "avg_loss_pct": -0.343,
+      "sum_pct": -566.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4576,
+      "win_pct": 35.7,
+      "avg_pct": -0.114,
+      "avg_win_pct": 0.261,
+      "avg_loss_pct": -0.323,
+      "sum_pct": -523.7
+     },
+     "holdout": {
+      "trades": 1975,
+      "win_pct": 39.4,
+      "avg_pct": -0.087,
+      "avg_win_pct": 0.164,
+      "avg_loss_pct": -0.251,
+      "sum_pct": -171.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4576,
+      "win_pct": 37.3,
+      "avg_pct": -0.014,
+      "avg_win_pct": 0.348,
+      "avg_loss_pct": -0.231,
+      "sum_pct": -66.1
+     },
+     "holdout": {
+      "trades": 1975,
+      "win_pct": 43.2,
+      "avg_pct": 0.013,
+      "avg_win_pct": 0.247,
+      "avg_loss_pct": -0.165,
+      "sum_pct": 25.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G1 лонг: вищий мінімум ціни, нижчий мінімум CVD": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4158,
+      "win_pct": 18.6,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.199,
+      "avg_loss_pct": -0.417,
+      "sum_pct": -1259.5
+     },
+     "holdout": {
+      "trades": 1753,
+      "win_pct": 10.2,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.122,
+      "avg_loss_pct": -0.353,
+      "sum_pct": -533.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4158,
+      "win_pct": 37.1,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.254,
+      "avg_loss_pct": -0.313,
+      "sum_pct": -427.9
+     },
+     "holdout": {
+      "trades": 1753,
+      "win_pct": 35,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.16,
+      "avg_loss_pct": -0.247,
+      "sum_pct": -183
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4158,
+      "win_pct": 39.6,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.336,
+      "avg_loss_pct": -0.225,
+      "sum_pct": -12.1
+     },
+     "holdout": {
+      "trades": 1753,
+      "win_pct": 39.8,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.237,
+      "avg_loss_pct": -0.164,
+      "sum_pct": -7.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G2 лонг: нижчий мінімум ціни, вищий CVD": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2471,
+      "win_pct": 20.6,
+      "avg_pct": -0.286,
+      "avg_win_pct": 0.265,
+      "avg_loss_pct": -0.429,
+      "sum_pct": -707.5
+     },
+     "holdout": {
+      "trades": 1237,
+      "win_pct": 11.1,
+      "avg_pct": -0.291,
+      "avg_win_pct": 0.153,
+      "avg_loss_pct": -0.346,
+      "sum_pct": -359.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2471,
+      "win_pct": 38.8,
+      "avg_pct": -0.086,
+      "avg_win_pct": 0.298,
+      "avg_loss_pct": -0.33,
+      "sum_pct": -213.3
+     },
+     "holdout": {
+      "trades": 1237,
+      "win_pct": 37.5,
+      "avg_pct": -0.091,
+      "avg_win_pct": 0.17,
+      "avg_loss_pct": -0.247,
+      "sum_pct": -112.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2471,
+      "win_pct": 41.4,
+      "avg_pct": 0.014,
+      "avg_win_pct": 0.377,
+      "avg_loss_pct": -0.243,
+      "sum_pct": 33.8
+     },
+     "holdout": {
+      "trades": 1237,
+      "win_pct": 42.4,
+      "avg_pct": 0.009,
+      "avg_win_pct": 0.247,
+      "avg_loss_pct": -0.166,
+      "sum_pct": 11.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "G1 шорт: нижчий максимум ціни, вищий CVD": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2961,
+      "win_pct": 19.8,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.235,
+      "avg_loss_pct": -0.434,
+      "sum_pct": -891.9
+     },
+     "holdout": {
+      "trades": 1326,
+      "win_pct": 9,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.13,
+      "avg_loss_pct": -0.344,
+      "sum_pct": -399.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2961,
+      "win_pct": 37.9,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.277,
+      "avg_loss_pct": -0.332,
+      "sum_pct": -299.7
+     },
+     "holdout": {
+      "trades": 1326,
+      "win_pct": 36.4,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.152,
+      "avg_loss_pct": -0.246,
+      "sum_pct": -134.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2961,
+      "win_pct": 40,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.362,
+      "avg_loss_pct": -0.243,
+      "sum_pct": -3.6
+     },
+     "holdout": {
+      "trades": 1326,
+      "win_pct": 41.2,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.232,
+      "avg_loss_pct": -0.164,
+      "sum_pct": -1.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G2 шорт: вищий максимум ціни, нижчий CVD": {
+    "part": 1,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3521,
+      "win_pct": 20.2,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.216,
+      "avg_loss_pct": -0.432,
+      "sum_pct": -1060.4
+     },
+     "holdout": {
+      "trades": 1729,
+      "win_pct": 11.7,
+      "avg_pct": -0.29,
+      "avg_win_pct": 0.137,
+      "avg_loss_pct": -0.347,
+      "sum_pct": -501.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3521,
+      "win_pct": 38.2,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.271,
+      "avg_loss_pct": -0.331,
+      "sum_pct": -356.2
+     },
+     "holdout": {
+      "trades": 1729,
+      "win_pct": 38.2,
+      "avg_pct": -0.09,
+      "avg_win_pct": 0.168,
+      "avg_loss_pct": -0.25,
+      "sum_pct": -155.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3521,
+      "win_pct": 40.1,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.357,
+      "avg_loss_pct": -0.241,
+      "sum_pct": -4.1
+     },
+     "holdout": {
+      "trades": 1729,
+      "win_pct": 42.4,
+      "avg_pct": 0.01,
+      "avg_win_pct": 0.249,
+      "avg_loss_pct": -0.166,
+      "sum_pct": 17.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "H1 шорт: слабкий пробій верху (дельта% < 5)": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4228,
+      "win_pct": 24.2,
+      "avg_pct": -0.286,
+      "avg_win_pct": 0.245,
+      "avg_loss_pct": -0.456,
+      "sum_pct": -1209.1
+     },
+     "holdout": {
+      "trades": 1838,
+      "win_pct": 14.6,
+      "avg_pct": -0.288,
+      "avg_win_pct": 0.162,
+      "avg_loss_pct": -0.365,
+      "sum_pct": -529.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4228,
+      "win_pct": 40.6,
+      "avg_pct": -0.086,
+      "avg_win_pct": 0.311,
+      "avg_loss_pct": -0.357,
+      "sum_pct": -363.5
+     },
+     "holdout": {
+      "trades": 1838,
+      "win_pct": 39.7,
+      "avg_pct": -0.088,
+      "avg_win_pct": 0.195,
+      "avg_loss_pct": -0.275,
+      "sum_pct": -162.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4228,
+      "win_pct": 42.5,
+      "avg_pct": 0.014,
+      "avg_win_pct": 0.395,
+      "avg_loss_pct": -0.267,
+      "sum_pct": 59.3
+     },
+     "holdout": {
+      "trades": 1838,
+      "win_pct": 42.6,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.28,
+      "avg_loss_pct": -0.187,
+      "sum_pct": 21.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "H1 лонг: слабкий пробій низу (дельта% < 5)": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3919,
+      "win_pct": 24.3,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.308,
+      "avg_loss_pct": -0.489,
+      "sum_pct": -1158.5
+     },
+     "holdout": {
+      "trades": 1889,
+      "win_pct": 14.4,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.159,
+      "avg_loss_pct": -0.379,
+      "sum_pct": -568.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3919,
+      "win_pct": 39.1,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.356,
+      "avg_loss_pct": -0.385,
+      "sum_pct": -374.7
+     },
+     "holdout": {
+      "trades": 1889,
+      "win_pct": 38.3,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.198,
+      "avg_loss_pct": -0.287,
+      "sum_pct": -191
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3919,
+      "win_pct": 40.7,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.441,
+      "avg_loss_pct": -0.295,
+      "sum_pct": 17.2
+     },
+     "holdout": {
+      "trades": 1889,
+      "win_pct": 40.7,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.285,
+      "avg_loss_pct": -0.197,
+      "sum_pct": -2.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "H2 лонг: сильний пробій верху (дельта% >= 10)": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 17338,
+      "win_pct": 19.3,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.214,
+      "avg_loss_pct": -0.438,
+      "sum_pct": -5407.7
+     },
+     "holdout": {
+      "trades": 7822,
+      "win_pct": 10.5,
+      "avg_pct": -0.308,
+      "avg_win_pct": 0.135,
+      "avg_loss_pct": -0.359,
+      "sum_pct": -2406.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 17338,
+      "win_pct": 35.9,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.272,
+      "avg_loss_pct": -0.327,
+      "sum_pct": -1940.1
+     },
+     "holdout": {
+      "trades": 7822,
+      "win_pct": 34.2,
+      "avg_pct": -0.108,
+      "avg_win_pct": 0.167,
+      "avg_loss_pct": -0.25,
+      "sum_pct": -842.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 17338,
+      "win_pct": 38,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.355,
+      "avg_loss_pct": -0.237,
+      "sum_pct": -206.3
+     },
+     "holdout": {
+      "trades": 7822,
+      "win_pct": 38.5,
+      "avg_pct": -0.008,
+      "avg_win_pct": 0.245,
+      "avg_loss_pct": -0.165,
+      "sum_pct": -60
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "H2 шорт: сильний пробій низу (дельта% <= -10)": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 17082,
+      "win_pct": 20.1,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.241,
+      "avg_loss_pct": -0.451,
+      "sum_pct": -5333.1
+     },
+     "holdout": {
+      "trades": 8113,
+      "win_pct": 11.1,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.147,
+      "avg_loss_pct": -0.36,
+      "sum_pct": -2460.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 17082,
+      "win_pct": 36,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.293,
+      "avg_loss_pct": -0.34,
+      "sum_pct": -1916.7
+     },
+     "holdout": {
+      "trades": 8113,
+      "win_pct": 35.7,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.174,
+      "avg_loss_pct": -0.257,
+      "sum_pct": -838.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 17082,
+      "win_pct": 37.9,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.376,
+      "avg_loss_pct": -0.249,
+      "sum_pct": -208.5
+     },
+     "holdout": {
+      "trades": 8113,
+      "win_pct": 39.1,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.256,
+      "avg_loss_pct": -0.17,
+      "sum_pct": -26.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "I лонг: зелена свічка з дельтою% <= -20": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 6003,
+      "win_pct": 13.3,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.151,
+      "avg_loss_pct": -0.368,
+      "sum_pct": -1791.4
+     },
+     "holdout": {
+      "trades": 4857,
+      "win_pct": 6.6,
+      "avg_pct": -0.305,
+      "avg_win_pct": 0.119,
+      "avg_loss_pct": -0.334,
+      "sum_pct": -1479
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 6003,
+      "win_pct": 36.6,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.193,
+      "avg_loss_pct": -0.266,
+      "sum_pct": -590.8
+     },
+     "holdout": {
+      "trades": 4857,
+      "win_pct": 34.1,
+      "avg_pct": -0.105,
+      "avg_win_pct": 0.13,
+      "avg_loss_pct": -0.226,
+      "sum_pct": -507.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 6003,
+      "win_pct": 40.2,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.273,
+      "avg_loss_pct": -0.181,
+      "sum_pct": 9.5
+     },
+     "holdout": {
+      "trades": 4857,
+      "win_pct": 39.7,
+      "avg_pct": -0.005,
+      "avg_win_pct": 0.207,
+      "avg_loss_pct": -0.144,
+      "sum_pct": -21.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "I шорт: червона свічка з дельтою% >= 20": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 5121,
+      "win_pct": 13.1,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.169,
+      "avg_loss_pct": -0.374,
+      "sum_pct": -1550.8
+     },
+     "holdout": {
+      "trades": 4278,
+      "win_pct": 7.6,
+      "avg_pct": -0.292,
+      "avg_win_pct": 0.112,
+      "avg_loss_pct": -0.325,
+      "sum_pct": -1250.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 5121,
+      "win_pct": 36.1,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.195,
+      "avg_loss_pct": -0.271,
+      "sum_pct": -526.6
+     },
+     "holdout": {
+      "trades": 4278,
+      "win_pct": 36.6,
+      "avg_pct": -0.092,
+      "avg_win_pct": 0.134,
+      "avg_loss_pct": -0.223,
+      "sum_pct": -395
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 5121,
+      "win_pct": 40.5,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.271,
+      "avg_loss_pct": -0.189,
+      "sum_pct": -14.5
+     },
+     "holdout": {
+      "trades": 4278,
+      "win_pct": 42.1,
+      "avg_pct": 0.008,
+      "avg_win_pct": 0.213,
+      "avg_loss_pct": -0.142,
+      "sum_pct": 32.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "J1 лонг: бар з великою дельтою і обсягом, за ним": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4453,
+      "win_pct": 31.2,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.311,
+      "avg_loss_pct": -0.575,
+      "sum_pct": -1326.2
+     },
+     "holdout": {
+      "trades": 1805,
+      "win_pct": 22.9,
+      "avg_pct": -0.309,
+      "avg_win_pct": 0.202,
+      "avg_loss_pct": -0.462,
+      "sum_pct": -558.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4453,
+      "win_pct": 40.4,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.425,
+      "avg_loss_pct": -0.451,
+      "sum_pct": -435.6
+     },
+     "holdout": {
+      "trades": 1805,
+      "win_pct": 38.6,
+      "avg_pct": -0.109,
+      "avg_win_pct": 0.285,
+      "avg_loss_pct": -0.357,
+      "sum_pct": -197.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4453,
+      "win_pct": 40.9,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.519,
+      "avg_loss_pct": -0.355,
+      "sum_pct": 9.7
+     },
+     "holdout": {
+      "trades": 1805,
+      "win_pct": 39.2,
+      "avg_pct": -0.009,
+      "avg_win_pct": 0.381,
+      "avg_loss_pct": -0.261,
+      "sum_pct": -17
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "J1 шорт: бар з великою дельтою і обсягом, за ним": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4902,
+      "win_pct": 32.5,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.347,
+      "avg_loss_pct": -0.618,
+      "sum_pct": -1490.3
+     },
+     "holdout": {
+      "trades": 1918,
+      "win_pct": 24.7,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.193,
+      "avg_loss_pct": -0.478,
+      "sum_pct": -598.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4902,
+      "win_pct": 39.2,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.475,
+      "avg_loss_pct": -0.478,
+      "sum_pct": -509.9
+     },
+     "holdout": {
+      "trades": 1918,
+      "win_pct": 38.5,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.296,
+      "avg_loss_pct": -0.368,
+      "sum_pct": -214.8
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4902,
+      "win_pct": 39.6,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.571,
+      "avg_loss_pct": -0.38,
+      "sum_pct": -19.7
+     },
+     "holdout": {
+      "trades": 1918,
+      "win_pct": 38.7,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.394,
+      "avg_loss_pct": -0.269,
+      "sum_pct": -23
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "J2 лонг: той самий бар, ліміт на 50%": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3494,
+      "win_pct": 33.8,
+      "avg_pct": -0.257,
+      "avg_win_pct": 0.383,
+      "avg_loss_pct": -0.584,
+      "sum_pct": -899.6
+     },
+     "holdout": {
+      "trades": 1400,
+      "win_pct": 25.7,
+      "avg_pct": -0.287,
+      "avg_win_pct": 0.214,
+      "avg_loss_pct": -0.461,
+      "sum_pct": -402.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3494,
+      "win_pct": 42.7,
+      "avg_pct": -0.057,
+      "avg_win_pct": 0.486,
+      "avg_loss_pct": -0.463,
+      "sum_pct": -200.8
+     },
+     "holdout": {
+      "trades": 1400,
+      "win_pct": 41.5,
+      "avg_pct": -0.087,
+      "avg_win_pct": 0.302,
+      "avg_loss_pct": -0.364,
+      "sum_pct": -122.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3494,
+      "win_pct": 44.4,
+      "avg_pct": 0.043,
+      "avg_win_pct": 0.565,
+      "avg_loss_pct": -0.375,
+      "sum_pct": 148.6
+     },
+     "holdout": {
+      "trades": 1400,
+      "win_pct": 43,
+      "avg_pct": 0.013,
+      "avg_win_pct": 0.39,
+      "avg_loss_pct": -0.272,
+      "sum_pct": 17.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "J2 шорт: той самий бар, ліміт на 50%": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3979,
+      "win_pct": 35.6,
+      "avg_pct": -0.25,
+      "avg_win_pct": 0.42,
+      "avg_loss_pct": -0.62,
+      "sum_pct": -993.3
+     },
+     "holdout": {
+      "trades": 1554,
+      "win_pct": 29.3,
+      "avg_pct": -0.269,
+      "avg_win_pct": 0.201,
+      "avg_loss_pct": -0.464,
+      "sum_pct": -418.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3979,
+      "win_pct": 42.5,
+      "avg_pct": -0.05,
+      "avg_win_pct": 0.538,
+      "avg_loss_pct": -0.484,
+      "sum_pct": -197.5
+     },
+     "holdout": {
+      "trades": 1554,
+      "win_pct": 44.5,
+      "avg_pct": -0.069,
+      "avg_win_pct": 0.305,
+      "avg_loss_pct": -0.369,
+      "sum_pct": -107.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3979,
+      "win_pct": 44.1,
+      "avg_pct": 0.05,
+      "avg_win_pct": 0.617,
+      "avg_loss_pct": -0.397,
+      "sum_pct": 200.4
+     },
+     "holdout": {
+      "trades": 1554,
+      "win_pct": 45.6,
+      "avg_pct": 0.031,
+      "avg_win_pct": 0.397,
+      "avg_loss_pct": -0.275,
+      "sum_pct": 48.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "K шорт: немає попиту + підтвердження": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 6604,
+      "win_pct": 22,
+      "avg_pct": -0.31,
+      "avg_win_pct": 0.239,
+      "avg_loss_pct": -0.465,
+      "sum_pct": -2050.2
+     },
+     "holdout": {
+      "trades": 2425,
+      "win_pct": 12.5,
+      "avg_pct": -0.297,
+      "avg_win_pct": 0.153,
+      "avg_loss_pct": -0.361,
+      "sum_pct": -720.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 6604,
+      "win_pct": 37.9,
+      "avg_pct": -0.11,
+      "avg_win_pct": 0.302,
+      "avg_loss_pct": -0.362,
+      "sum_pct": -729.4
+     },
+     "holdout": {
+      "trades": 2425,
+      "win_pct": 38.4,
+      "avg_pct": -0.097,
+      "avg_win_pct": 0.181,
+      "avg_loss_pct": -0.27,
+      "sum_pct": -235.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 6604,
+      "win_pct": 39.2,
+      "avg_pct": -0.01,
+      "avg_win_pct": 0.391,
+      "avg_loss_pct": -0.269,
+      "sum_pct": -69
+     },
+     "holdout": {
+      "trades": 2425,
+      "win_pct": 40.8,
+      "avg_pct": 0.003,
+      "avg_win_pct": 0.269,
+      "avg_loss_pct": -0.18,
+      "sum_pct": 7.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "K лонг: немає пропозиції + підтвердження": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1909,
+      "win_pct": 20.1,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.243,
+      "avg_loss_pct": -0.451,
+      "sum_pct": -595
+     },
+     "holdout": {
+      "trades": 751,
+      "win_pct": 9.7,
+      "avg_pct": -0.307,
+      "avg_win_pct": 0.16,
+      "avg_loss_pct": -0.358,
+      "sum_pct": -230.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1909,
+      "win_pct": 35.7,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.296,
+      "avg_loss_pct": -0.338,
+      "sum_pct": -213.2
+     },
+     "holdout": {
+      "trades": 751,
+      "win_pct": 33.3,
+      "avg_pct": -0.107,
+      "avg_win_pct": 0.17,
+      "avg_loss_pct": -0.246,
+      "sum_pct": -80.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1909,
+      "win_pct": 38.3,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.374,
+      "avg_loss_pct": -0.251,
+      "sum_pct": -22.3
+     },
+     "holdout": {
+      "trades": 751,
+      "win_pct": 39.1,
+      "avg_pct": -0.007,
+      "avg_win_pct": 0.24,
+      "avg_loss_pct": -0.167,
+      "sum_pct": -5.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "L шорт: кульмінація покупок + спадний бар": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2636,
+      "win_pct": 21.7,
+      "avg_pct": -0.306,
+      "avg_win_pct": 0.218,
+      "avg_loss_pct": -0.452,
+      "sum_pct": -807.8
+     },
+     "holdout": {
+      "trades": 888,
+      "win_pct": 11.8,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.158,
+      "avg_loss_pct": -0.359,
+      "sum_pct": -264.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2636,
+      "win_pct": 37.1,
+      "avg_pct": -0.106,
+      "avg_win_pct": 0.29,
+      "avg_loss_pct": -0.341,
+      "sum_pct": -280.6
+     },
+     "holdout": {
+      "trades": 888,
+      "win_pct": 37.2,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.179,
+      "avg_loss_pct": -0.262,
+      "sum_pct": -87.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2636,
+      "win_pct": 39,
+      "avg_pct": -0.006,
+      "avg_win_pct": 0.375,
+      "avg_loss_pct": -0.25,
+      "sum_pct": -17
+     },
+     "holdout": {
+      "trades": 888,
+      "win_pct": 41.7,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.256,
+      "avg_loss_pct": -0.18,
+      "sum_pct": 1.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "M лонг: ціна, CVD і OI вгору": {
+    "part": 2,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3304,
+      "win_pct": 28,
+      "avg_pct": -0.287,
+      "avg_win_pct": 0.224,
+      "avg_loss_pct": -0.485,
+      "sum_pct": -946.8
+     },
+     "holdout": {
+      "trades": 1514,
+      "win_pct": 17.4,
+      "avg_pct": -0.299,
+      "avg_win_pct": 0.15,
+      "avg_loss_pct": -0.394,
+      "sum_pct": -453.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3304,
+      "win_pct": 40.7,
+      "avg_pct": -0.087,
+      "avg_win_pct": 0.328,
+      "avg_loss_pct": -0.371,
+      "sum_pct": -286
+     },
+     "holdout": {
+      "trades": 1514,
+      "win_pct": 38.8,
+      "avg_pct": -0.099,
+      "avg_win_pct": 0.209,
+      "avg_loss_pct": -0.295,
+      "sum_pct": -150.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3304,
+      "win_pct": 41.8,
+      "avg_pct": 0.013,
+      "avg_win_pct": 0.419,
+      "avg_loss_pct": -0.278,
+      "sum_pct": 44.4
+     },
+     "holdout": {
+      "trades": 1514,
+      "win_pct": 41.5,
+      "avg_pct": 0.001,
+      "avg_win_pct": 0.294,
+      "avg_loss_pct": -0.207,
+      "sum_pct": 1.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "M шорт: ціна і CVD вниз, OI вгору": {
+    "part": 2,
+    "from": "2020-09-01",
+    "cut": "2025-01-15",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2757,
+      "win_pct": 28.1,
+      "avg_pct": -0.301,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.523,
+      "sum_pct": -830
+     },
+     "holdout": {
+      "trades": 1339,
+      "win_pct": 20.7,
+      "avg_pct": -0.29,
+      "avg_win_pct": 0.158,
+      "avg_loss_pct": -0.407,
+      "sum_pct": -388.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2757,
+      "win_pct": 38.5,
+      "avg_pct": -0.101,
+      "avg_win_pct": 0.372,
+      "avg_loss_pct": -0.397,
+      "sum_pct": -278.6
+     },
+     "holdout": {
+      "trades": 1339,
+      "win_pct": 39.2,
+      "avg_pct": -0.09,
+      "avg_win_pct": 0.239,
+      "avg_loss_pct": -0.303,
+      "sum_pct": -120.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2757,
+      "win_pct": 39.8,
+      "avg_pct": -0.001,
+      "avg_win_pct": 0.459,
+      "avg_loss_pct": -0.305,
+      "sum_pct": -2.9
+     },
+     "holdout": {
+      "trades": 1339,
+      "win_pct": 41.3,
+      "avg_pct": 0.01,
+      "avg_win_pct": 0.325,
+      "avg_loss_pct": -0.212,
+      "sum_pct": 13
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "N шорт: вичерпання покупок": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1512,
+      "win_pct": 21.2,
+      "avg_pct": -0.294,
+      "avg_win_pct": 0.243,
+      "avg_loss_pct": -0.438,
+      "sum_pct": -444.1
+     },
+     "holdout": {
+      "trades": 883,
+      "win_pct": 10.9,
+      "avg_pct": -0.311,
+      "avg_win_pct": 0.158,
+      "avg_loss_pct": -0.368,
+      "sum_pct": -274.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1512,
+      "win_pct": 38.1,
+      "avg_pct": -0.094,
+      "avg_win_pct": 0.294,
+      "avg_loss_pct": -0.332,
+      "sum_pct": -141.7
+     },
+     "holdout": {
+      "trades": 883,
+      "win_pct": 35.6,
+      "avg_pct": -0.111,
+      "avg_win_pct": 0.174,
+      "avg_loss_pct": -0.267,
+      "sum_pct": -97.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1512,
+      "win_pct": 40.1,
+      "avg_pct": 0.006,
+      "avg_win_pct": 0.378,
+      "avg_loss_pct": -0.243,
+      "sum_pct": 9.5
+     },
+     "holdout": {
+      "trades": 883,
+      "win_pct": 39.5,
+      "avg_pct": -0.011,
+      "avg_win_pct": 0.253,
+      "avg_loss_pct": -0.183,
+      "sum_pct": -9.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "N лонг: вичерпання продажів": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1908,
+      "win_pct": 19.4,
+      "avg_pct": -0.306,
+      "avg_win_pct": 0.215,
+      "avg_loss_pct": -0.432,
+      "sum_pct": -584.2
+     },
+     "holdout": {
+      "trades": 985,
+      "win_pct": 9.9,
+      "avg_pct": -0.308,
+      "avg_win_pct": 0.135,
+      "avg_loss_pct": -0.357,
+      "sum_pct": -303.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1908,
+      "win_pct": 37.3,
+      "avg_pct": -0.106,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.328,
+      "sum_pct": -202.6
+     },
+     "holdout": {
+      "trades": 985,
+      "win_pct": 35.9,
+      "avg_pct": -0.108,
+      "avg_win_pct": 0.162,
+      "avg_loss_pct": -0.26,
+      "sum_pct": -106.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1908,
+      "win_pct": 39.4,
+      "avg_pct": -0.006,
+      "avg_win_pct": 0.351,
+      "avg_loss_pct": -0.238,
+      "sum_pct": -11.8
+     },
+     "holdout": {
+      "trades": 985,
+      "win_pct": 39.7,
+      "avg_pct": -0.008,
+      "avg_win_pct": 0.244,
+      "avg_loss_pct": -0.174,
+      "sum_pct": -8.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "L лонг: кульмінація продажів + ретест": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 5794,
+      "win_pct": 22.5,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.269,
+      "avg_loss_pct": -0.48,
+      "sum_pct": -1806.8
+     },
+     "holdout": {
+      "trades": 2264,
+      "win_pct": 13.1,
+      "avg_pct": -0.313,
+      "avg_win_pct": 0.156,
+      "avg_loss_pct": -0.383,
+      "sum_pct": -708.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 5794,
+      "win_pct": 37.1,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.328,
+      "avg_loss_pct": -0.371,
+      "sum_pct": -648
+     },
+     "holdout": {
+      "trades": 2264,
+      "win_pct": 35.5,
+      "avg_pct": -0.113,
+      "avg_win_pct": 0.194,
+      "avg_loss_pct": -0.282,
+      "sum_pct": -255.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 5794,
+      "win_pct": 38.8,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.412,
+      "avg_loss_pct": -0.28,
+      "sum_pct": -68.6
+     },
+     "holdout": {
+      "trades": 2264,
+      "win_pct": 39.2,
+      "avg_pct": -0.013,
+      "avg_win_pct": 0.273,
+      "avg_loss_pct": -0.198,
+      "sum_pct": -29.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "O лонг: ретест свічки з макс. дельтою": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 1,
+      "win_pct": 0,
+      "avg_pct": -0.465,
+      "avg_win_pct": 0,
+      "avg_loss_pct": -0.465,
+      "sum_pct": -0.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 1,
+      "win_pct": 0,
+      "avg_pct": -0.265,
+      "avg_win_pct": 0,
+      "avg_loss_pct": -0.265,
+      "sum_pct": -0.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 1,
+      "win_pct": 0,
+      "avg_pct": -0.165,
+      "avg_win_pct": 0,
+      "avg_loss_pct": -0.165,
+      "sum_pct": -0.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "O шорт: ретест свічки з мін. дельтою": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q A лонг: ціна оновила низ, дельта ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 10216,
+      "win_pct": 21.1,
+      "avg_pct": -0.3,
+      "avg_win_pct": 0.262,
+      "avg_loss_pct": -0.449,
+      "sum_pct": -3061.1
+     },
+     "holdout": {
+      "trades": 5379,
+      "win_pct": 12.3,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.161,
+      "avg_loss_pct": -0.367,
+      "sum_pct": -1624.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 10216,
+      "win_pct": 37.7,
+      "avg_pct": -0.1,
+      "avg_win_pct": 0.305,
+      "avg_loss_pct": -0.344,
+      "sum_pct": -1017.9
+     },
+     "holdout": {
+      "trades": 5379,
+      "win_pct": 36.8,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.184,
+      "avg_loss_pct": -0.269,
+      "sum_pct": -549
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 10216,
+      "win_pct": 40.1,
+      "avg_pct": 0,
+      "avg_win_pct": 0.385,
+      "avg_loss_pct": -0.257,
+      "sum_pct": 3.7
+     },
+     "holdout": {
+      "trades": 5379,
+      "win_pct": 40.2,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.266,
+      "avg_loss_pct": -0.182,
+      "sum_pct": -11.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q A шорт: ціна оновила верх, дельта ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 10146,
+      "win_pct": 21.2,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.231,
+      "avg_loss_pct": -0.437,
+      "sum_pct": -3003.1
+     },
+     "holdout": {
+      "trades": 4749,
+      "win_pct": 12,
+      "avg_pct": -0.292,
+      "avg_win_pct": 0.147,
+      "avg_loss_pct": -0.353,
+      "sum_pct": -1388.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 10146,
+      "win_pct": 38.7,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.285,
+      "avg_loss_pct": -0.336,
+      "sum_pct": -973.9
+     },
+     "holdout": {
+      "trades": 4749,
+      "win_pct": 38.3,
+      "avg_pct": -0.092,
+      "avg_win_pct": 0.173,
+      "avg_loss_pct": -0.257,
+      "sum_pct": -439
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 10146,
+      "win_pct": 41.1,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.366,
+      "avg_loss_pct": -0.248,
+      "sum_pct": 40.7
+     },
+     "holdout": {
+      "trades": 4749,
+      "win_pct": 41.9,
+      "avg_pct": 0.008,
+      "avg_win_pct": 0.256,
+      "avg_loss_pct": -0.172,
+      "sum_pct": 35.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "Q C лонг: дельта падає, ціна ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 174,
+      "win_pct": 27,
+      "avg_pct": -0.346,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.572,
+      "sum_pct": -60.2
+     },
+     "holdout": {
+      "trades": 146,
+      "win_pct": 24,
+      "avg_pct": -0.263,
+      "avg_win_pct": 0.176,
+      "avg_loss_pct": -0.401,
+      "sum_pct": -38.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 174,
+      "win_pct": 37.9,
+      "avg_pct": -0.146,
+      "avg_win_pct": 0.367,
+      "avg_loss_pct": -0.46,
+      "sum_pct": -25.4
+     },
+     "holdout": {
+      "trades": 146,
+      "win_pct": 41.8,
+      "avg_pct": -0.063,
+      "avg_win_pct": 0.263,
+      "avg_loss_pct": -0.297,
+      "sum_pct": -9.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 174,
+      "win_pct": 38.5,
+      "avg_pct": -0.046,
+      "avg_win_pct": 0.461,
+      "avg_loss_pct": -0.363,
+      "sum_pct": -8
+     },
+     "holdout": {
+      "trades": 146,
+      "win_pct": 43.8,
+      "avg_pct": 0.037,
+      "avg_win_pct": 0.35,
+      "avg_loss_pct": -0.207,
+      "sum_pct": 5.4
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q C шорт: дельта росте, ціна ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 104,
+      "win_pct": 33.7,
+      "avg_pct": -0.229,
+      "avg_win_pct": 0.429,
+      "avg_loss_pct": -0.562,
+      "sum_pct": -23.8
+     },
+     "holdout": {
+      "trades": 154,
+      "win_pct": 27.9,
+      "avg_pct": -0.278,
+      "avg_win_pct": 0.149,
+      "avg_loss_pct": -0.444,
+      "sum_pct": -42.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 104,
+      "win_pct": 42.3,
+      "avg_pct": -0.029,
+      "avg_win_pct": 0.527,
+      "avg_loss_pct": -0.436,
+      "sum_pct": -3
+     },
+     "holdout": {
+      "trades": 154,
+      "win_pct": 44.2,
+      "avg_pct": -0.078,
+      "avg_win_pct": 0.265,
+      "avg_loss_pct": -0.349,
+      "sum_pct": -12
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 104,
+      "win_pct": 44.2,
+      "avg_pct": 0.071,
+      "avg_win_pct": 0.603,
+      "avg_loss_pct": -0.35,
+      "sum_pct": 7.4
+     },
+     "holdout": {
+      "trades": 154,
+      "win_pct": 44.8,
+      "avg_pct": 0.022,
+      "avg_win_pct": 0.36,
+      "avg_loss_pct": -0.252,
+      "sum_pct": 3.4
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "Q G1 лонг: вищий мінімум ціни, нижчий мінімум CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4030,
+      "win_pct": 18.5,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.197,
+      "avg_loss_pct": -0.417,
+      "sum_pct": -1223.4
+     },
+     "holdout": {
+      "trades": 1666,
+      "win_pct": 10.4,
+      "avg_pct": -0.304,
+      "avg_win_pct": 0.124,
+      "avg_loss_pct": -0.353,
+      "sum_pct": -506.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4030,
+      "win_pct": 37,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.253,
+      "avg_loss_pct": -0.313,
+      "sum_pct": -417.4
+     },
+     "holdout": {
+      "trades": 1666,
+      "win_pct": 35.1,
+      "avg_pct": -0.104,
+      "avg_win_pct": 0.161,
+      "avg_loss_pct": -0.247,
+      "sum_pct": -173.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4030,
+      "win_pct": 39.5,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.335,
+      "avg_loss_pct": -0.225,
+      "sum_pct": -14.4
+     },
+     "holdout": {
+      "trades": 1666,
+      "win_pct": 40,
+      "avg_pct": -0.004,
+      "avg_win_pct": 0.237,
+      "avg_loss_pct": -0.165,
+      "sum_pct": -6.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G2 лонг: нижчий мінімум ціни, вищий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2006,
+      "win_pct": 20.6,
+      "avg_pct": -0.288,
+      "avg_win_pct": 0.245,
+      "avg_loss_pct": -0.426,
+      "sum_pct": -577.7
+     },
+     "holdout": {
+      "trades": 1022,
+      "win_pct": 11.6,
+      "avg_pct": -0.29,
+      "avg_win_pct": 0.157,
+      "avg_loss_pct": -0.349,
+      "sum_pct": -296
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2006,
+      "win_pct": 39.1,
+      "avg_pct": -0.088,
+      "avg_win_pct": 0.286,
+      "avg_loss_pct": -0.328,
+      "sum_pct": -176.5
+     },
+     "holdout": {
+      "trades": 1022,
+      "win_pct": 37.9,
+      "avg_pct": -0.09,
+      "avg_win_pct": 0.175,
+      "avg_loss_pct": -0.251,
+      "sum_pct": -91.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2006,
+      "win_pct": 41.8,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.366,
+      "avg_loss_pct": -0.242,
+      "sum_pct": 24.1
+     },
+     "holdout": {
+      "trades": 1022,
+      "win_pct": 42.5,
+      "avg_pct": 0.01,
+      "avg_win_pct": 0.253,
+      "avg_loss_pct": -0.168,
+      "sum_pct": 10.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "Q G1 шорт: нижчий максимум ціни, вищий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2755,
+      "win_pct": 20,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.236,
+      "avg_loss_pct": -0.436,
+      "sum_pct": -832
+     },
+     "holdout": {
+      "trades": 1206,
+      "win_pct": 9.2,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.127,
+      "avg_loss_pct": -0.341,
+      "sum_pct": -359.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2755,
+      "win_pct": 38.1,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.278,
+      "avg_loss_pct": -0.336,
+      "sum_pct": -281
+     },
+     "holdout": {
+      "trades": 1206,
+      "win_pct": 37.1,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.153,
+      "avg_loss_pct": -0.246,
+      "sum_pct": -118
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2755,
+      "win_pct": 39.9,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.364,
+      "avg_loss_pct": -0.245,
+      "sum_pct": -5.5
+     },
+     "holdout": {
+      "trades": 1206,
+      "win_pct": 41.9,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.233,
+      "avg_loss_pct": -0.164,
+      "sum_pct": 2.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G2 шорт: вищий максимум ціни, нижчий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2523,
+      "win_pct": 20.1,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.215,
+      "avg_loss_pct": -0.434,
+      "sum_pct": -765.5
+     },
+     "holdout": {
+      "trades": 1195,
+      "win_pct": 11.4,
+      "avg_pct": -0.288,
+      "avg_win_pct": 0.13,
+      "avg_loss_pct": -0.342,
+      "sum_pct": -344.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2523,
+      "win_pct": 37.7,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.271,
+      "avg_loss_pct": -0.33,
+      "sum_pct": -260.9
+     },
+     "holdout": {
+      "trades": 1195,
+      "win_pct": 39.2,
+      "avg_pct": -0.088,
+      "avg_win_pct": 0.165,
+      "avg_loss_pct": -0.252,
+      "sum_pct": -105.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2523,
+      "win_pct": 39.9,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.354,
+      "avg_loss_pct": -0.241,
+      "sum_pct": -8.6
+     },
+     "holdout": {
+      "trades": 1195,
+      "win_pct": 43.3,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.247,
+      "avg_loss_pct": -0.168,
+      "sum_pct": 13.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "R шорт: хибний вихід вище VAH": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1081,
+      "win_pct": 23.3,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.209,
+      "avg_loss_pct": -0.459,
+      "sum_pct": -327.6
+     },
+     "holdout": {
+      "trades": 447,
+      "win_pct": 12.1,
+      "avg_pct": -0.309,
+      "avg_win_pct": 0.131,
+      "avg_loss_pct": -0.369,
+      "sum_pct": -137.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1081,
+      "win_pct": 39,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.289,
+      "avg_loss_pct": -0.354,
+      "sum_pct": -111.4
+     },
+     "holdout": {
+      "trades": 447,
+      "win_pct": 34.7,
+      "avg_pct": -0.109,
+      "avg_win_pct": 0.183,
+      "avg_loss_pct": -0.263,
+      "sum_pct": -48.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1081,
+      "win_pct": 40.8,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.375,
+      "avg_loss_pct": -0.263,
+      "sum_pct": -3.3
+     },
+     "holdout": {
+      "trades": 447,
+      "win_pct": 36.9,
+      "avg_pct": -0.009,
+      "avg_win_pct": 0.27,
+      "avg_loss_pct": -0.172,
+      "sum_pct": -3.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "R лонг: хибний вихід нижче VAL": {
+    "part": 2,
+    "from": "2020-01-01",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1059,
+      "win_pct": 23.8,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.48,
+      "sum_pct": -320.2
+     },
+     "holdout": {
+      "trades": 427,
+      "win_pct": 14.8,
+      "avg_pct": -0.286,
+      "avg_win_pct": 0.191,
+      "avg_loss_pct": -0.369,
+      "sum_pct": -122.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1059,
+      "win_pct": 37.7,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.337,
+      "avg_loss_pct": -0.368,
+      "sum_pct": -108.4
+     },
+     "holdout": {
+      "trades": 427,
+      "win_pct": 40,
+      "avg_pct": -0.086,
+      "avg_win_pct": 0.214,
+      "avg_loss_pct": -0.287,
+      "sum_pct": -36.8
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1059,
+      "win_pct": 39.4,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.421,
+      "avg_loss_pct": -0.277,
+      "sum_pct": -2.5
+     },
+     "holdout": {
+      "trades": 427,
+      "win_pct": 42.9,
+      "avg_pct": 0.014,
+      "avg_win_pct": 0.299,
+      "avg_loss_pct": -0.2,
+      "sum_pct": 5.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   }
+  },
+  "15m": {
+   "A лонг: ціна оновила низ, дельта ні": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3670,
+      "win_pct": 33.6,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.526,
+      "avg_loss_pct": -0.72,
+      "sum_pct": -1107.1
+     },
+     "holdout": {
+      "trades": 1987,
+      "win_pct": 29.8,
+      "avg_pct": -0.306,
+      "avg_win_pct": 0.269,
+      "avg_loss_pct": -0.55,
+      "sum_pct": -608
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3670,
+      "win_pct": 38.3,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.651,
+      "avg_loss_pct": -0.57,
+      "sum_pct": -373.1
+     },
+     "holdout": {
+      "trades": 1987,
+      "win_pct": 38.8,
+      "avg_pct": -0.106,
+      "avg_win_pct": 0.389,
+      "avg_loss_pct": -0.42,
+      "sum_pct": -210.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3670,
+      "win_pct": 38.7,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.745,
+      "avg_loss_pct": -0.473,
+      "sum_pct": -6.1
+     },
+     "holdout": {
+      "trades": 1987,
+      "win_pct": 39.1,
+      "avg_pct": -0.006,
+      "avg_win_pct": 0.486,
+      "avg_loss_pct": -0.322,
+      "sum_pct": -11.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "A шорт: ціна оновила верх, дельта ні": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4531,
+      "win_pct": 34.7,
+      "avg_pct": -0.299,
+      "avg_win_pct": 0.428,
+      "avg_loss_pct": -0.686,
+      "sum_pct": -1354.6
+     },
+     "holdout": {
+      "trades": 2199,
+      "win_pct": 29.3,
+      "avg_pct": -0.306,
+      "avg_win_pct": 0.241,
+      "avg_loss_pct": -0.534,
+      "sum_pct": -673.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4531,
+      "win_pct": 39.7,
+      "avg_pct": -0.099,
+      "avg_win_pct": 0.566,
+      "avg_loss_pct": -0.536,
+      "sum_pct": -448.4
+     },
+     "holdout": {
+      "trades": 2199,
+      "win_pct": 39,
+      "avg_pct": -0.106,
+      "avg_win_pct": 0.365,
+      "avg_loss_pct": -0.407,
+      "sum_pct": -233.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4531,
+      "win_pct": 40.4,
+      "avg_pct": 0.001,
+      "avg_win_pct": 0.655,
+      "avg_loss_pct": -0.442,
+      "sum_pct": 4.7
+     },
+     "holdout": {
+      "trades": 2199,
+      "win_pct": 39.6,
+      "avg_pct": -0.006,
+      "avg_win_pct": 0.458,
+      "avg_loss_pct": -0.311,
+      "sum_pct": -13.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "B лонг: поглинання продажів": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 90,
+      "win_pct": 18.9,
+      "avg_pct": -0.347,
+      "avg_win_pct": 0.214,
+      "avg_loss_pct": -0.477,
+      "sum_pct": -31.2
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 19.6,
+      "avg_pct": -0.295,
+      "avg_win_pct": 0.226,
+      "avg_loss_pct": -0.422,
+      "sum_pct": -30.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 90,
+      "win_pct": 34.4,
+      "avg_pct": -0.147,
+      "avg_win_pct": 0.277,
+      "avg_loss_pct": -0.37,
+      "sum_pct": -13.2
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 37.3,
+      "avg_pct": -0.095,
+      "avg_win_pct": 0.266,
+      "avg_loss_pct": -0.309,
+      "sum_pct": -9.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 90,
+      "win_pct": 34.4,
+      "avg_pct": -0.047,
+      "avg_win_pct": 0.377,
+      "avg_loss_pct": -0.27,
+      "sum_pct": -4.2
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 38.2,
+      "avg_pct": 0.005,
+      "avg_win_pct": 0.357,
+      "avg_loss_pct": -0.212,
+      "sum_pct": 0.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "B шорт: поглинання покупок": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 61,
+      "win_pct": 21.3,
+      "avg_pct": -0.275,
+      "avg_win_pct": 0.155,
+      "avg_loss_pct": -0.391,
+      "sum_pct": -16.8
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 17.6,
+      "avg_pct": -0.281,
+      "avg_win_pct": 0.195,
+      "avg_loss_pct": -0.383,
+      "sum_pct": -28.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 61,
+      "win_pct": 44.3,
+      "avg_pct": -0.075,
+      "avg_win_pct": 0.244,
+      "avg_loss_pct": -0.328,
+      "sum_pct": -4.6
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 40.2,
+      "avg_pct": -0.081,
+      "avg_win_pct": 0.239,
+      "avg_loss_pct": -0.296,
+      "sum_pct": -8.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 61,
+      "win_pct": 44.3,
+      "avg_pct": 0.025,
+      "avg_win_pct": 0.344,
+      "avg_loss_pct": -0.228,
+      "sum_pct": 1.5
+     },
+     "holdout": {
+      "trades": 102,
+      "win_pct": 40.2,
+      "avg_pct": 0.019,
+      "avg_win_pct": 0.339,
+      "avg_loss_pct": -0.196,
+      "sum_pct": 1.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "C лонг: дельта падає, ціна ні": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 47,
+      "win_pct": 31.9,
+      "avg_pct": -0.53,
+      "avg_win_pct": 0.724,
+      "avg_loss_pct": -1.117,
+      "sum_pct": -24.9
+     },
+     "holdout": {
+      "trades": 50,
+      "win_pct": 36,
+      "avg_pct": -0.3,
+      "avg_win_pct": 0.297,
+      "avg_loss_pct": -0.636,
+      "sum_pct": -15
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 47,
+      "win_pct": 31.9,
+      "avg_pct": -0.33,
+      "avg_win_pct": 0.924,
+      "avg_loss_pct": -0.917,
+      "sum_pct": -15.5
+     },
+     "holdout": {
+      "trades": 50,
+      "win_pct": 38,
+      "avg_pct": -0.1,
+      "avg_win_pct": 0.478,
+      "avg_loss_pct": -0.454,
+      "sum_pct": -5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 47,
+      "win_pct": 34,
+      "avg_pct": -0.23,
+      "avg_win_pct": 0.964,
+      "avg_loss_pct": -0.846,
+      "sum_pct": -10.8
+     },
+     "holdout": {
+      "trades": 50,
+      "win_pct": 38,
+      "avg_pct": 0,
+      "avg_win_pct": 0.578,
+      "avg_loss_pct": -0.354,
+      "sum_pct": 0
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "C шорт: дельта росте, ціна ні": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.069,
+      "avg_win_pct": 1.158,
+      "avg_loss_pct": -0.852,
+      "sum_pct": 1.7
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": -0.188,
+      "avg_win_pct": 0.416,
+      "avg_loss_pct": -0.655,
+      "sum_pct": -10.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.269,
+      "avg_win_pct": 1.358,
+      "avg_loss_pct": -0.652,
+      "sum_pct": 6.5
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.616,
+      "avg_loss_pct": -0.455,
+      "sum_pct": 0.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.369,
+      "avg_win_pct": 1.458,
+      "avg_loss_pct": -0.552,
+      "sum_pct": 8.9
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": 0.112,
+      "avg_win_pct": 0.716,
+      "avg_loss_pct": -0.355,
+      "sum_pct": 6.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "D лонг: великий агресивний покупець": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 71,
+      "win_pct": 28.2,
+      "avg_pct": -0.223,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.415,
+      "sum_pct": -15.8
+     },
+     "holdout": {
+      "trades": 109,
+      "win_pct": 17.4,
+      "avg_pct": -0.286,
+      "avg_win_pct": 0.116,
+      "avg_loss_pct": -0.371,
+      "sum_pct": -31.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 71,
+      "win_pct": 46.5,
+      "avg_pct": -0.023,
+      "avg_win_pct": 0.328,
+      "avg_loss_pct": -0.327,
+      "sum_pct": -1.6
+     },
+     "holdout": {
+      "trades": 109,
+      "win_pct": 43.1,
+      "avg_pct": -0.086,
+      "avg_win_pct": 0.19,
+      "avg_loss_pct": -0.295,
+      "sum_pct": -9.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 71,
+      "win_pct": 47.9,
+      "avg_pct": 0.077,
+      "avg_win_pct": 0.418,
+      "avg_loss_pct": -0.235,
+      "sum_pct": 5.5
+     },
+     "holdout": {
+      "trades": 109,
+      "win_pct": 45,
+      "avg_pct": 0.014,
+      "avg_win_pct": 0.281,
+      "avg_loss_pct": -0.204,
+      "sum_pct": 1.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "D шорт: великий агресивний продавець": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 61,
+      "win_pct": 23,
+      "avg_pct": -0.367,
+      "avg_win_pct": 0.211,
+      "avg_loss_pct": -0.54,
+      "sum_pct": -22.4
+     },
+     "holdout": {
+      "trades": 89,
+      "win_pct": 22.5,
+      "avg_pct": -0.245,
+      "avg_win_pct": 0.165,
+      "avg_loss_pct": -0.364,
+      "sum_pct": -21.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 61,
+      "win_pct": 32.8,
+      "avg_pct": -0.167,
+      "avg_win_pct": 0.323,
+      "avg_loss_pct": -0.407,
+      "sum_pct": -10.2
+     },
+     "holdout": {
+      "trades": 89,
+      "win_pct": 47.2,
+      "avg_pct": -0.045,
+      "avg_win_pct": 0.243,
+      "avg_loss_pct": -0.302,
+      "sum_pct": -4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 61,
+      "win_pct": 34.4,
+      "avg_pct": -0.067,
+      "avg_win_pct": 0.407,
+      "avg_loss_pct": -0.316,
+      "sum_pct": -4.1
+     },
+     "holdout": {
+      "trades": 89,
+      "win_pct": 47.2,
+      "avg_pct": 0.055,
+      "avg_win_pct": 0.343,
+      "avg_loss_pct": -0.202,
+      "sum_pct": 4.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E1 лонг: ціна вгору, OI вгору": {
+    "part": 1,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1596,
+      "win_pct": 39.5,
+      "avg_pct": -0.277,
+      "avg_win_pct": 0.418,
+      "avg_loss_pct": -0.731,
+      "sum_pct": -441.9
+     },
+     "holdout": {
+      "trades": 787,
+      "win_pct": 34.3,
+      "avg_pct": -0.29,
+      "avg_win_pct": 0.264,
+      "avg_loss_pct": -0.579,
+      "sum_pct": -228.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1596,
+      "win_pct": 42.6,
+      "avg_pct": -0.077,
+      "avg_win_pct": 0.583,
+      "avg_loss_pct": -0.567,
+      "sum_pct": -122.7
+     },
+     "holdout": {
+      "trades": 787,
+      "win_pct": 42.6,
+      "avg_pct": -0.09,
+      "avg_win_pct": 0.4,
+      "avg_loss_pct": -0.453,
+      "sum_pct": -70.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1596,
+      "win_pct": 43,
+      "avg_pct": 0.023,
+      "avg_win_pct": 0.677,
+      "avg_loss_pct": -0.47,
+      "sum_pct": 36.9
+     },
+     "holdout": {
+      "trades": 787,
+      "win_pct": 42.8,
+      "avg_pct": 0.01,
+      "avg_win_pct": 0.497,
+      "avg_loss_pct": -0.355,
+      "sum_pct": 8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "E2 шорт: ціна вниз, OI вгору": {
+    "part": 1,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1265,
+      "win_pct": 39.7,
+      "avg_pct": -0.277,
+      "avg_win_pct": 0.514,
+      "avg_loss_pct": -0.797,
+      "sum_pct": -350.2
+     },
+     "holdout": {
+      "trades": 618,
+      "win_pct": 35.8,
+      "avg_pct": -0.31,
+      "avg_win_pct": 0.29,
+      "avg_loss_pct": -0.644,
+      "sum_pct": -191.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1265,
+      "win_pct": 43.3,
+      "avg_pct": -0.077,
+      "avg_win_pct": 0.664,
+      "avg_loss_pct": -0.643,
+      "sum_pct": -97.2
+     },
+     "holdout": {
+      "trades": 618,
+      "win_pct": 40.5,
+      "avg_pct": -0.11,
+      "avg_win_pct": 0.449,
+      "avg_loss_pct": -0.49,
+      "sum_pct": -67.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1265,
+      "win_pct": 43.5,
+      "avg_pct": 0.023,
+      "avg_win_pct": 0.762,
+      "avg_loss_pct": -0.545,
+      "sum_pct": 29.3
+     },
+     "holdout": {
+      "trades": 618,
+      "win_pct": 40.9,
+      "avg_pct": -0.01,
+      "avg_win_pct": 0.543,
+      "avg_loss_pct": -0.393,
+      "sum_pct": -6.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E3 лонг: ціна вниз, OI вниз (ліквідації)": {
+    "part": 1,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1745,
+      "win_pct": 35.9,
+      "avg_pct": -0.312,
+      "avg_win_pct": 0.604,
+      "avg_loss_pct": -0.824,
+      "sum_pct": -544.2
+     },
+     "holdout": {
+      "trades": 869,
+      "win_pct": 32.8,
+      "avg_pct": -0.322,
+      "avg_win_pct": 0.315,
+      "avg_loss_pct": -0.632,
+      "sum_pct": -279.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1745,
+      "win_pct": 38.5,
+      "avg_pct": -0.112,
+      "avg_win_pct": 0.758,
+      "avg_loss_pct": -0.655,
+      "sum_pct": -195.2
+     },
+     "holdout": {
+      "trades": 869,
+      "win_pct": 37.5,
+      "avg_pct": -0.122,
+      "avg_win_pct": 0.469,
+      "avg_loss_pct": -0.476,
+      "sum_pct": -105.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1745,
+      "win_pct": 39,
+      "avg_pct": -0.012,
+      "avg_win_pct": 0.847,
+      "avg_loss_pct": -0.56,
+      "sum_pct": -20.7
+     },
+     "holdout": {
+      "trades": 869,
+      "win_pct": 37.6,
+      "avg_pct": -0.022,
+      "avg_win_pct": 0.567,
+      "avg_loss_pct": -0.377,
+      "sum_pct": -18.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "E4 шорт: ціна вгору, OI вниз (закриття шортів)": {
+    "part": 1,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1458,
+      "win_pct": 34.6,
+      "avg_pct": -0.319,
+      "avg_win_pct": 0.581,
+      "avg_loss_pct": -0.796,
+      "sum_pct": -464.9
+     },
+     "holdout": {
+      "trades": 571,
+      "win_pct": 36.1,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.316,
+      "avg_loss_pct": -0.645,
+      "sum_pct": -170.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1458,
+      "win_pct": 37.4,
+      "avg_pct": -0.119,
+      "avg_win_pct": 0.733,
+      "avg_loss_pct": -0.629,
+      "sum_pct": -173.3
+     },
+     "holdout": {
+      "trades": 571,
+      "win_pct": 41,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.47,
+      "avg_loss_pct": -0.493,
+      "sum_pct": -56.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1458,
+      "win_pct": 38.1,
+      "avg_pct": -0.019,
+      "avg_win_pct": 0.818,
+      "avg_loss_pct": -0.535,
+      "sum_pct": -27.5
+     },
+     "holdout": {
+      "trades": 571,
+      "win_pct": 42.4,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.553,
+      "avg_loss_pct": -0.404,
+      "sum_pct": 1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "F лонг: аномальний обсяг на новому низі": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1638,
+      "win_pct": 32.2,
+      "avg_pct": -0.329,
+      "avg_win_pct": 0.458,
+      "avg_loss_pct": -0.703,
+      "sum_pct": -538.5
+     },
+     "holdout": {
+      "trades": 764,
+      "win_pct": 27.2,
+      "avg_pct": -0.349,
+      "avg_win_pct": 0.271,
+      "avg_loss_pct": -0.58,
+      "sum_pct": -266.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1638,
+      "win_pct": 36.4,
+      "avg_pct": -0.129,
+      "avg_win_pct": 0.596,
+      "avg_loss_pct": -0.545,
+      "sum_pct": -210.9
+     },
+     "holdout": {
+      "trades": 764,
+      "win_pct": 33.6,
+      "avg_pct": -0.149,
+      "avg_win_pct": 0.405,
+      "avg_loss_pct": -0.429,
+      "sum_pct": -113.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1638,
+      "win_pct": 36.8,
+      "avg_pct": -0.029,
+      "avg_win_pct": 0.69,
+      "avg_loss_pct": -0.448,
+      "sum_pct": -47.1
+     },
+     "holdout": {
+      "trades": 764,
+      "win_pct": 34.2,
+      "avg_pct": -0.049,
+      "avg_win_pct": 0.498,
+      "avg_loss_pct": -0.332,
+      "sum_pct": -37.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "F шорт: аномальний обсяг на новому верху": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1594,
+      "win_pct": 29,
+      "avg_pct": -0.349,
+      "avg_win_pct": 0.358,
+      "avg_loss_pct": -0.637,
+      "sum_pct": -555.9
+     },
+     "holdout": {
+      "trades": 708,
+      "win_pct": 27.3,
+      "avg_pct": -0.325,
+      "avg_win_pct": 0.23,
+      "avg_loss_pct": -0.533,
+      "sum_pct": -230
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1594,
+      "win_pct": 35.1,
+      "avg_pct": -0.149,
+      "avg_win_pct": 0.484,
+      "avg_loss_pct": -0.491,
+      "sum_pct": -237.1
+     },
+     "holdout": {
+      "trades": 708,
+      "win_pct": 36.3,
+      "avg_pct": -0.125,
+      "avg_win_pct": 0.354,
+      "avg_loss_pct": -0.398,
+      "sum_pct": -88.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1594,
+      "win_pct": 35.3,
+      "avg_pct": -0.049,
+      "avg_win_pct": 0.582,
+      "avg_loss_pct": -0.392,
+      "sum_pct": -77.7
+     },
+     "holdout": {
+      "trades": 708,
+      "win_pct": 36.4,
+      "avg_pct": -0.025,
+      "avg_win_pct": 0.452,
+      "avg_loss_pct": -0.299,
+      "sum_pct": -17.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G1 лонг: вищий мінімум ціни, нижчий мінімум CVD": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1702,
+      "win_pct": 32.7,
+      "avg_pct": -0.32,
+      "avg_win_pct": 0.37,
+      "avg_loss_pct": -0.655,
+      "sum_pct": -544.1
+     },
+     "holdout": {
+      "trades": 655,
+      "win_pct": 27.3,
+      "avg_pct": -0.307,
+      "avg_win_pct": 0.229,
+      "avg_loss_pct": -0.508,
+      "sum_pct": -201.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1702,
+      "win_pct": 38.3,
+      "avg_pct": -0.12,
+      "avg_win_pct": 0.504,
+      "avg_loss_pct": -0.507,
+      "sum_pct": -203.7
+     },
+     "holdout": {
+      "trades": 655,
+      "win_pct": 38.9,
+      "avg_pct": -0.107,
+      "avg_win_pct": 0.336,
+      "avg_loss_pct": -0.389,
+      "sum_pct": -70.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1702,
+      "win_pct": 38.8,
+      "avg_pct": -0.02,
+      "avg_win_pct": 0.597,
+      "avg_loss_pct": -0.411,
+      "sum_pct": -33.5
+     },
+     "holdout": {
+      "trades": 655,
+      "win_pct": 39.8,
+      "avg_pct": -0.007,
+      "avg_win_pct": 0.427,
+      "avg_loss_pct": -0.295,
+      "sum_pct": -4.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G2 лонг: нижчий мінімум ціни, вищий CVD": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 835,
+      "win_pct": 35.6,
+      "avg_pct": -0.258,
+      "avg_win_pct": 0.539,
+      "avg_loss_pct": -0.699,
+      "sum_pct": -215.7
+     },
+     "holdout": {
+      "trades": 418,
+      "win_pct": 25.8,
+      "avg_pct": -0.352,
+      "avg_win_pct": 0.214,
+      "avg_loss_pct": -0.549,
+      "sum_pct": -147.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 835,
+      "win_pct": 43.4,
+      "avg_pct": -0.058,
+      "avg_win_pct": 0.629,
+      "avg_loss_pct": -0.584,
+      "sum_pct": -48.7
+     },
+     "holdout": {
+      "trades": 418,
+      "win_pct": 34.9,
+      "avg_pct": -0.152,
+      "avg_win_pct": 0.336,
+      "avg_loss_pct": -0.414,
+      "sum_pct": -63.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 835,
+      "win_pct": 44.1,
+      "avg_pct": 0.042,
+      "avg_win_pct": 0.718,
+      "avg_loss_pct": -0.491,
+      "sum_pct": 34.8
+     },
+     "holdout": {
+      "trades": 418,
+      "win_pct": 35.6,
+      "avg_pct": -0.052,
+      "avg_win_pct": 0.428,
+      "avg_loss_pct": -0.318,
+      "sum_pct": -21.8
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G1 шорт: нижчий максимум ціни, вищий CVD": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1036,
+      "win_pct": 33.2,
+      "avg_pct": -0.315,
+      "avg_win_pct": 0.454,
+      "avg_loss_pct": -0.698,
+      "sum_pct": -326.7
+     },
+     "holdout": {
+      "trades": 463,
+      "win_pct": 32.2,
+      "avg_pct": -0.273,
+      "avg_win_pct": 0.224,
+      "avg_loss_pct": -0.509,
+      "sum_pct": -126.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1036,
+      "win_pct": 38.5,
+      "avg_pct": -0.115,
+      "avg_win_pct": 0.581,
+      "avg_loss_pct": -0.551,
+      "sum_pct": -119.5
+     },
+     "holdout": {
+      "trades": 463,
+      "win_pct": 42.8,
+      "avg_pct": -0.073,
+      "avg_win_pct": 0.35,
+      "avg_loss_pct": -0.389,
+      "sum_pct": -33.8
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1036,
+      "win_pct": 39.3,
+      "avg_pct": -0.015,
+      "avg_win_pct": 0.668,
+      "avg_loss_pct": -0.458,
+      "sum_pct": -15.9
+     },
+     "holdout": {
+      "trades": 463,
+      "win_pct": 44.3,
+      "avg_pct": 0.027,
+      "avg_win_pct": 0.437,
+      "avg_loss_pct": -0.299,
+      "sum_pct": 12.5
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "G2 шорт: вищий максимум ціни, нижчий CVD": {
+    "part": 1,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1333,
+      "win_pct": 38,
+      "avg_pct": -0.273,
+      "avg_win_pct": 0.392,
+      "avg_loss_pct": -0.681,
+      "sum_pct": -363.4
+     },
+     "holdout": {
+      "trades": 679,
+      "win_pct": 31.2,
+      "avg_pct": -0.287,
+      "avg_win_pct": 0.253,
+      "avg_loss_pct": -0.532,
+      "sum_pct": -195.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1333,
+      "win_pct": 42.8,
+      "avg_pct": -0.073,
+      "avg_win_pct": 0.54,
+      "avg_loss_pct": -0.532,
+      "sum_pct": -96.8
+     },
+     "holdout": {
+      "trades": 679,
+      "win_pct": 40.6,
+      "avg_pct": -0.087,
+      "avg_win_pct": 0.375,
+      "avg_loss_pct": -0.404,
+      "sum_pct": -59.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1333,
+      "win_pct": 43.4,
+      "avg_pct": 0.027,
+      "avg_win_pct": 0.632,
+      "avg_loss_pct": -0.437,
+      "sum_pct": 36.5
+     },
+     "holdout": {
+      "trades": 679,
+      "win_pct": 41.4,
+      "avg_pct": 0.013,
+      "avg_win_pct": 0.468,
+      "avg_loss_pct": -0.309,
+      "sum_pct": 8.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "H1 шорт: слабкий пробій верху (дельта% < 5)": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2114,
+      "win_pct": 36.2,
+      "avg_pct": -0.292,
+      "avg_win_pct": 0.481,
+      "avg_loss_pct": -0.731,
+      "sum_pct": -617
+     },
+     "holdout": {
+      "trades": 870,
+      "win_pct": 32.3,
+      "avg_pct": -0.299,
+      "avg_win_pct": 0.259,
+      "avg_loss_pct": -0.564,
+      "sum_pct": -259.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2114,
+      "win_pct": 39.6,
+      "avg_pct": -0.092,
+      "avg_win_pct": 0.634,
+      "avg_loss_pct": -0.567,
+      "sum_pct": -194.2
+     },
+     "holdout": {
+      "trades": 870,
+      "win_pct": 40.6,
+      "avg_pct": -0.099,
+      "avg_win_pct": 0.392,
+      "avg_loss_pct": -0.434,
+      "sum_pct": -85.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2114,
+      "win_pct": 40.4,
+      "avg_pct": 0.008,
+      "avg_win_pct": 0.721,
+      "avg_loss_pct": -0.474,
+      "sum_pct": 17.2
+     },
+     "holdout": {
+      "trades": 870,
+      "win_pct": 40.9,
+      "avg_pct": 0.001,
+      "avg_win_pct": 0.489,
+      "avg_loss_pct": -0.336,
+      "sum_pct": 1.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "H1 лонг: слабкий пробій низу (дельта% < 5)": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1777,
+      "win_pct": 34.7,
+      "avg_pct": -0.291,
+      "avg_win_pct": 0.619,
+      "avg_loss_pct": -0.774,
+      "sum_pct": -517
+     },
+     "holdout": {
+      "trades": 859,
+      "win_pct": 31.3,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.306,
+      "avg_loss_pct": -0.581,
+      "sum_pct": -260.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1777,
+      "win_pct": 38.8,
+      "avg_pct": -0.091,
+      "avg_win_pct": 0.745,
+      "avg_loss_pct": -0.621,
+      "sum_pct": -161.6
+     },
+     "holdout": {
+      "trades": 859,
+      "win_pct": 39.2,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.431,
+      "avg_loss_pct": -0.448,
+      "sum_pct": -88.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1777,
+      "win_pct": 39,
+      "avg_pct": 0.009,
+      "avg_win_pct": 0.841,
+      "avg_loss_pct": -0.523,
+      "sum_pct": 16.1
+     },
+     "holdout": {
+      "trades": 859,
+      "win_pct": 39.5,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.528,
+      "avg_loss_pct": -0.349,
+      "sum_pct": -2.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "H2 лонг: сильний пробій верху (дельта% >= 10)": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4758,
+      "win_pct": 33.7,
+      "avg_pct": -0.311,
+      "avg_win_pct": 0.382,
+      "avg_loss_pct": -0.664,
+      "sum_pct": -1480.6
+     },
+     "holdout": {
+      "trades": 2252,
+      "win_pct": 26.9,
+      "avg_pct": -0.319,
+      "avg_win_pct": 0.227,
+      "avg_loss_pct": -0.52,
+      "sum_pct": -718.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4758,
+      "win_pct": 39.1,
+      "avg_pct": -0.111,
+      "avg_win_pct": 0.519,
+      "avg_loss_pct": -0.516,
+      "sum_pct": -529
+     },
+     "holdout": {
+      "trades": 2252,
+      "win_pct": 37.4,
+      "avg_pct": -0.119,
+      "avg_win_pct": 0.34,
+      "avg_loss_pct": -0.394,
+      "sum_pct": -268.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4758,
+      "win_pct": 39.5,
+      "avg_pct": -0.011,
+      "avg_win_pct": 0.613,
+      "avg_loss_pct": -0.419,
+      "sum_pct": -53.2
+     },
+     "holdout": {
+      "trades": 2252,
+      "win_pct": 38,
+      "avg_pct": -0.019,
+      "avg_win_pct": 0.434,
+      "avg_loss_pct": -0.297,
+      "sum_pct": -43.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "H2 шорт: сильний пробій низу (дельта% <= -10)": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 4559,
+      "win_pct": 33.9,
+      "avg_pct": -0.307,
+      "avg_win_pct": 0.438,
+      "avg_loss_pct": -0.69,
+      "sum_pct": -1401.8
+     },
+     "holdout": {
+      "trades": 2305,
+      "win_pct": 29.7,
+      "avg_pct": -0.311,
+      "avg_win_pct": 0.233,
+      "avg_loss_pct": -0.541,
+      "sum_pct": -717.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 4559,
+      "win_pct": 39.4,
+      "avg_pct": -0.107,
+      "avg_win_pct": 0.566,
+      "avg_loss_pct": -0.546,
+      "sum_pct": -490
+     },
+     "holdout": {
+      "trades": 2305,
+      "win_pct": 39.1,
+      "avg_pct": -0.111,
+      "avg_win_pct": 0.359,
+      "avg_loss_pct": -0.414,
+      "sum_pct": -256.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 4559,
+      "win_pct": 39.7,
+      "avg_pct": -0.007,
+      "avg_win_pct": 0.662,
+      "avg_loss_pct": -0.448,
+      "sum_pct": -34.1
+     },
+     "holdout": {
+      "trades": 2305,
+      "win_pct": 39.3,
+      "avg_pct": -0.011,
+      "avg_win_pct": 0.457,
+      "avg_loss_pct": -0.315,
+      "sum_pct": -26.4
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "I лонг: зелена свічка з дельтою% <= -20": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 592,
+      "win_pct": 24.5,
+      "avg_pct": -0.315,
+      "avg_win_pct": 0.265,
+      "avg_loss_pct": -0.503,
+      "sum_pct": -186.2
+     },
+     "holdout": {
+      "trades": 709,
+      "win_pct": 21.7,
+      "avg_pct": -0.328,
+      "avg_win_pct": 0.165,
+      "avg_loss_pct": -0.464,
+      "sum_pct": -232.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 592,
+      "win_pct": 37.8,
+      "avg_pct": -0.115,
+      "avg_win_pct": 0.343,
+      "avg_loss_pct": -0.393,
+      "sum_pct": -67.8
+     },
+     "holdout": {
+      "trades": 709,
+      "win_pct": 35.1,
+      "avg_pct": -0.128,
+      "avg_win_pct": 0.267,
+      "avg_loss_pct": -0.342,
+      "sum_pct": -90.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 592,
+      "win_pct": 39.4,
+      "avg_pct": -0.015,
+      "avg_win_pct": 0.428,
+      "avg_loss_pct": -0.302,
+      "sum_pct": -8.6
+     },
+     "holdout": {
+      "trades": 709,
+      "win_pct": 36,
+      "avg_pct": -0.028,
+      "avg_win_pct": 0.361,
+      "avg_loss_pct": -0.246,
+      "sum_pct": -19.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "I шорт: червона свічка з дельтою% >= 20": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 465,
+      "win_pct": 24.1,
+      "avg_pct": -0.294,
+      "avg_win_pct": 0.343,
+      "avg_loss_pct": -0.496,
+      "sum_pct": -136.7
+     },
+     "holdout": {
+      "trades": 580,
+      "win_pct": 25.5,
+      "avg_pct": -0.288,
+      "avg_win_pct": 0.198,
+      "avg_loss_pct": -0.454,
+      "sum_pct": -166.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 465,
+      "win_pct": 36.8,
+      "avg_pct": -0.094,
+      "avg_win_pct": 0.399,
+      "avg_loss_pct": -0.381,
+      "sum_pct": -43.7
+     },
+     "holdout": {
+      "trades": 580,
+      "win_pct": 39.5,
+      "avg_pct": -0.088,
+      "avg_win_pct": 0.301,
+      "avg_loss_pct": -0.341,
+      "sum_pct": -50.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 465,
+      "win_pct": 38.1,
+      "avg_pct": 0.006,
+      "avg_win_pct": 0.484,
+      "avg_loss_pct": -0.288,
+      "sum_pct": 2.8
+     },
+     "holdout": {
+      "trades": 580,
+      "win_pct": 40.3,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.394,
+      "avg_loss_pct": -0.246,
+      "sum_pct": 7.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "J1 лонг: бар з великою дельтою і обсягом, за ним": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1433,
+      "win_pct": 43.8,
+      "avg_pct": -0.24,
+      "avg_win_pct": 0.582,
+      "avg_loss_pct": -0.879,
+      "sum_pct": -343.5
+     },
+     "holdout": {
+      "trades": 595,
+      "win_pct": 36.1,
+      "avg_pct": -0.323,
+      "avg_win_pct": 0.366,
+      "avg_loss_pct": -0.712,
+      "sum_pct": -192.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1433,
+      "win_pct": 45.3,
+      "avg_pct": -0.04,
+      "avg_win_pct": 0.76,
+      "avg_loss_pct": -0.702,
+      "sum_pct": -56.9
+     },
+     "holdout": {
+      "trades": 595,
+      "win_pct": 38.7,
+      "avg_pct": -0.123,
+      "avg_win_pct": 0.538,
+      "avg_loss_pct": -0.539,
+      "sum_pct": -73.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1433,
+      "win_pct": 45.4,
+      "avg_pct": 0.06,
+      "avg_win_pct": 0.857,
+      "avg_loss_pct": -0.603,
+      "sum_pct": 86.4
+     },
+     "holdout": {
+      "trades": 595,
+      "win_pct": 38.8,
+      "avg_pct": -0.023,
+      "avg_win_pct": 0.636,
+      "avg_loss_pct": -0.441,
+      "sum_pct": -13.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "J1 шорт: бар з великою дельтою і обсягом, за ним": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1708,
+      "win_pct": 42.3,
+      "avg_pct": -0.274,
+      "avg_win_pct": 0.657,
+      "avg_loss_pct": -0.957,
+      "sum_pct": -467.9
+     },
+     "holdout": {
+      "trades": 653,
+      "win_pct": 40.3,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.371,
+      "avg_loss_pct": -0.758,
+      "sum_pct": -198
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1708,
+      "win_pct": 43.2,
+      "avg_pct": -0.074,
+      "avg_win_pct": 0.842,
+      "avg_loss_pct": -0.771,
+      "sum_pct": -126.3
+     },
+     "holdout": {
+      "trades": 653,
+      "win_pct": 41.8,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.556,
+      "avg_loss_pct": -0.577,
+      "sum_pct": -67.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1708,
+      "win_pct": 43.4,
+      "avg_pct": 0.026,
+      "avg_win_pct": 0.939,
+      "avg_loss_pct": -0.673,
+      "sum_pct": 44.5
+     },
+     "holdout": {
+      "trades": 653,
+      "win_pct": 41.8,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.656,
+      "avg_loss_pct": -0.477,
+      "sum_pct": -2.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "J2 лонг: той самий бар, ліміт на 50%": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1042,
+      "win_pct": 42.3,
+      "avg_pct": -0.191,
+      "avg_win_pct": 0.795,
+      "avg_loss_pct": -0.915,
+      "sum_pct": -199.2
+     },
+     "holdout": {
+      "trades": 429,
+      "win_pct": 41.5,
+      "avg_pct": -0.23,
+      "avg_win_pct": 0.469,
+      "avg_loss_pct": -0.726,
+      "sum_pct": -98.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1042,
+      "win_pct": 45,
+      "avg_pct": 0.009,
+      "avg_win_pct": 0.943,
+      "avg_loss_pct": -0.756,
+      "sum_pct": 9.2
+     },
+     "holdout": {
+      "trades": 429,
+      "win_pct": 45.9,
+      "avg_pct": -0.03,
+      "avg_win_pct": 0.614,
+      "avg_loss_pct": -0.577,
+      "sum_pct": -12.8
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1042,
+      "win_pct": 45.8,
+      "avg_pct": 0.109,
+      "avg_win_pct": 1.027,
+      "avg_loss_pct": -0.666,
+      "sum_pct": 113.4
+     },
+     "holdout": {
+      "trades": 429,
+      "win_pct": 47.1,
+      "avg_pct": 0.07,
+      "avg_win_pct": 0.698,
+      "avg_loss_pct": -0.489,
+      "sum_pct": 30.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "J2 шорт: той самий бар, ліміт на 50%": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1340,
+      "win_pct": 40.6,
+      "avg_pct": -0.215,
+      "avg_win_pct": 0.893,
+      "avg_loss_pct": -0.972,
+      "sum_pct": -287.7
+     },
+     "holdout": {
+      "trades": 492,
+      "win_pct": 44.1,
+      "avg_pct": -0.218,
+      "avg_win_pct": 0.505,
+      "avg_loss_pct": -0.79,
+      "sum_pct": -107.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1340,
+      "win_pct": 43.5,
+      "avg_pct": -0.015,
+      "avg_win_pct": 1.027,
+      "avg_loss_pct": -0.817,
+      "sum_pct": -19.7
+     },
+     "holdout": {
+      "trades": 492,
+      "win_pct": 46.3,
+      "avg_pct": -0.018,
+      "avg_win_pct": 0.677,
+      "avg_loss_pct": -0.619,
+      "sum_pct": -9.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1340,
+      "win_pct": 44.6,
+      "avg_pct": 0.085,
+      "avg_win_pct": 1.102,
+      "avg_loss_pct": -0.731,
+      "sum_pct": 114.3
+     },
+     "holdout": {
+      "trades": 492,
+      "win_pct": 46.7,
+      "avg_pct": 0.082,
+      "avg_win_pct": 0.771,
+      "avg_loss_pct": -0.524,
+      "sum_pct": 40.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "K шорт: немає попиту + підтвердження": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 2288,
+      "win_pct": 36.2,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.455,
+      "avg_loss_pct": -0.722,
+      "sum_pct": -678.2
+     },
+     "holdout": {
+      "trades": 893,
+      "win_pct": 29.8,
+      "avg_pct": -0.314,
+      "avg_win_pct": 0.238,
+      "avg_loss_pct": -0.549,
+      "sum_pct": -280.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 2288,
+      "win_pct": 40.6,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.597,
+      "avg_loss_pct": -0.571,
+      "sum_pct": -220.6
+     },
+     "holdout": {
+      "trades": 893,
+      "win_pct": 38.5,
+      "avg_pct": -0.114,
+      "avg_win_pct": 0.367,
+      "avg_loss_pct": -0.416,
+      "sum_pct": -102.2
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 2288,
+      "win_pct": 41.1,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.69,
+      "avg_loss_pct": -0.475,
+      "sum_pct": 8.2
+     },
+     "holdout": {
+      "trades": 893,
+      "win_pct": 39.2,
+      "avg_pct": -0.014,
+      "avg_win_pct": 0.459,
+      "avg_loss_pct": -0.32,
+      "sum_pct": -12.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "K лонг: немає пропозиції + підтвердження": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 495,
+      "win_pct": 33.3,
+      "avg_pct": -0.296,
+      "avg_win_pct": 0.441,
+      "avg_loss_pct": -0.664,
+      "sum_pct": -146.3
+     },
+     "holdout": {
+      "trades": 224,
+      "win_pct": 29.5,
+      "avg_pct": -0.291,
+      "avg_win_pct": 0.215,
+      "avg_loss_pct": -0.502,
+      "sum_pct": -65.1
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 495,
+      "win_pct": 38.8,
+      "avg_pct": -0.096,
+      "avg_win_pct": 0.566,
+      "avg_loss_pct": -0.515,
+      "sum_pct": -47.3
+     },
+     "holdout": {
+      "trades": 224,
+      "win_pct": 41.5,
+      "avg_pct": -0.091,
+      "avg_win_pct": 0.328,
+      "avg_loss_pct": -0.388,
+      "sum_pct": -20.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 495,
+      "win_pct": 39.8,
+      "avg_pct": 0.004,
+      "avg_win_pct": 0.65,
+      "avg_loss_pct": -0.422,
+      "sum_pct": 2.2
+     },
+     "holdout": {
+      "trades": 224,
+      "win_pct": 42.4,
+      "avg_pct": 0.009,
+      "avg_win_pct": 0.421,
+      "avg_loss_pct": -0.294,
+      "sum_pct": 2.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "L шорт: кульмінація покупок + спадний бар": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 887,
+      "win_pct": 34.5,
+      "avg_pct": -0.292,
+      "avg_win_pct": 0.358,
+      "avg_loss_pct": -0.634,
+      "sum_pct": -258.8
+     },
+     "holdout": {
+      "trades": 312,
+      "win_pct": 33,
+      "avg_pct": -0.26,
+      "avg_win_pct": 0.246,
+      "avg_loss_pct": -0.51,
+      "sum_pct": -81.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 887,
+      "win_pct": 41.3,
+      "avg_pct": -0.092,
+      "avg_win_pct": 0.486,
+      "avg_loss_pct": -0.498,
+      "sum_pct": -81.4
+     },
+     "holdout": {
+      "trades": 312,
+      "win_pct": 43.6,
+      "avg_pct": -0.06,
+      "avg_win_pct": 0.367,
+      "avg_loss_pct": -0.391,
+      "sum_pct": -18.9
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 887,
+      "win_pct": 41.8,
+      "avg_pct": 0.008,
+      "avg_win_pct": 0.579,
+      "avg_loss_pct": -0.402,
+      "sum_pct": 7.3
+     },
+     "holdout": {
+      "trades": 312,
+      "win_pct": 44.2,
+      "avg_pct": 0.04,
+      "avg_win_pct": 0.461,
+      "avg_loss_pct": -0.295,
+      "sum_pct": 12.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "M лонг: ціна, CVD і OI вгору": {
+    "part": 2,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1216,
+      "win_pct": 40.9,
+      "avg_pct": -0.263,
+      "avg_win_pct": 0.421,
+      "avg_loss_pct": -0.735,
+      "sum_pct": -319.5
+     },
+     "holdout": {
+      "trades": 549,
+      "win_pct": 34.2,
+      "avg_pct": -0.274,
+      "avg_win_pct": 0.278,
+      "avg_loss_pct": -0.562,
+      "sum_pct": -150.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1216,
+      "win_pct": 43.4,
+      "avg_pct": -0.063,
+      "avg_win_pct": 0.592,
+      "avg_loss_pct": -0.565,
+      "sum_pct": -76.3
+     },
+     "holdout": {
+      "trades": 549,
+      "win_pct": 43.9,
+      "avg_pct": -0.074,
+      "avg_win_pct": 0.402,
+      "avg_loss_pct": -0.447,
+      "sum_pct": -40.8
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1216,
+      "win_pct": 43.8,
+      "avg_pct": 0.037,
+      "avg_win_pct": 0.687,
+      "avg_loss_pct": -0.468,
+      "sum_pct": 45.3
+     },
+     "holdout": {
+      "trades": 549,
+      "win_pct": 44.3,
+      "avg_pct": 0.026,
+      "avg_win_pct": 0.498,
+      "avg_loss_pct": -0.35,
+      "sum_pct": 14.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "M шорт: ціна і CVD вниз, OI вгору": {
+    "part": 2,
+    "from": "2020-09-03",
+    "cut": "2025-01-16",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 903,
+      "win_pct": 37.9,
+      "avg_pct": -0.324,
+      "avg_win_pct": 0.491,
+      "avg_loss_pct": -0.821,
+      "sum_pct": -292.3
+     },
+     "holdout": {
+      "trades": 423,
+      "win_pct": 36.4,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.311,
+      "avg_loss_pct": -0.655,
+      "sum_pct": -128.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 903,
+      "win_pct": 40.4,
+      "avg_pct": -0.124,
+      "avg_win_pct": 0.656,
+      "avg_loss_pct": -0.653,
+      "sum_pct": -111.7
+     },
+     "holdout": {
+      "trades": 423,
+      "win_pct": 40.9,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.47,
+      "avg_loss_pct": -0.5,
+      "sum_pct": -43.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 903,
+      "win_pct": 40.6,
+      "avg_pct": -0.024,
+      "avg_win_pct": 0.752,
+      "avg_loss_pct": -0.555,
+      "sum_pct": -21.4
+     },
+     "holdout": {
+      "trades": 423,
+      "win_pct": 41.1,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.567,
+      "avg_loss_pct": -0.401,
+      "sum_pct": -1.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "N шорт: вичерпання покупок": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 555,
+      "win_pct": 34.2,
+      "avg_pct": -0.311,
+      "avg_win_pct": 0.439,
+      "avg_loss_pct": -0.702,
+      "sum_pct": -172.9
+     },
+     "holdout": {
+      "trades": 274,
+      "win_pct": 27.7,
+      "avg_pct": -0.323,
+      "avg_win_pct": 0.247,
+      "avg_loss_pct": -0.542,
+      "sum_pct": -88.5
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 555,
+      "win_pct": 39.8,
+      "avg_pct": -0.111,
+      "avg_win_pct": 0.567,
+      "avg_loss_pct": -0.56,
+      "sum_pct": -61.9
+     },
+     "holdout": {
+      "trades": 274,
+      "win_pct": 39.4,
+      "avg_pct": -0.123,
+      "avg_win_pct": 0.354,
+      "avg_loss_pct": -0.434,
+      "sum_pct": -33.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 555,
+      "win_pct": 40.2,
+      "avg_pct": -0.011,
+      "avg_win_pct": 0.662,
+      "avg_loss_pct": -0.464,
+      "sum_pct": -6.4
+     },
+     "holdout": {
+      "trades": 274,
+      "win_pct": 39.8,
+      "avg_pct": -0.023,
+      "avg_win_pct": 0.451,
+      "avg_loss_pct": -0.336,
+      "sum_pct": -6.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "N лонг: вичерпання продажів": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 694,
+      "win_pct": 31.6,
+      "avg_pct": -0.316,
+      "avg_win_pct": 0.47,
+      "avg_loss_pct": -0.678,
+      "sum_pct": -219.4
+     },
+     "holdout": {
+      "trades": 331,
+      "win_pct": 26.9,
+      "avg_pct": -0.322,
+      "avg_win_pct": 0.208,
+      "avg_loss_pct": -0.517,
+      "sum_pct": -106.6
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 694,
+      "win_pct": 36.9,
+      "avg_pct": -0.116,
+      "avg_win_pct": 0.591,
+      "avg_loss_pct": -0.529,
+      "sum_pct": -80.6
+     },
+     "holdout": {
+      "trades": 331,
+      "win_pct": 39,
+      "avg_pct": -0.122,
+      "avg_win_pct": 0.317,
+      "avg_loss_pct": -0.402,
+      "sum_pct": -40.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 694,
+      "win_pct": 37.8,
+      "avg_pct": -0.016,
+      "avg_win_pct": 0.677,
+      "avg_loss_pct": -0.436,
+      "sum_pct": -11.2
+     },
+     "holdout": {
+      "trades": 331,
+      "win_pct": 39.3,
+      "avg_pct": -0.022,
+      "avg_win_pct": 0.414,
+      "avg_loss_pct": -0.304,
+      "sum_pct": -7.3
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "L лонг: кульмінація продажів + ретест": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1953,
+      "win_pct": 35,
+      "avg_pct": -0.32,
+      "avg_win_pct": 0.502,
+      "avg_loss_pct": -0.762,
+      "sum_pct": -624.2
+     },
+     "holdout": {
+      "trades": 884,
+      "win_pct": 31.7,
+      "avg_pct": -0.317,
+      "avg_win_pct": 0.271,
+      "avg_loss_pct": -0.59,
+      "sum_pct": -280.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1953,
+      "win_pct": 38.8,
+      "avg_pct": -0.12,
+      "avg_win_pct": 0.645,
+      "avg_loss_pct": -0.604,
+      "sum_pct": -233.6
+     },
+     "holdout": {
+      "trades": 884,
+      "win_pct": 39.1,
+      "avg_pct": -0.117,
+      "avg_win_pct": 0.405,
+      "avg_loss_pct": -0.453,
+      "sum_pct": -103.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1953,
+      "win_pct": 39.5,
+      "avg_pct": -0.02,
+      "avg_win_pct": 0.733,
+      "avg_loss_pct": -0.51,
+      "sum_pct": -38.3
+     },
+     "holdout": {
+      "trades": 884,
+      "win_pct": 39.4,
+      "avg_pct": -0.017,
+      "avg_win_pct": 0.502,
+      "avg_loss_pct": -0.354,
+      "sum_pct": -15.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "O лонг: ретест свічки з макс. дельтою": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "O шорт: ретест свічки з мін. дельтою": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     },
+     "holdout": {
+      "trades": 0,
+      "win_pct": 0,
+      "avg_pct": 0,
+      "avg_win_pct": 0,
+      "avg_loss_pct": 0,
+      "sum_pct": 0
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q A лонг: ціна оновила низ, дельта ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3183,
+      "win_pct": 33.3,
+      "avg_pct": -0.305,
+      "avg_win_pct": 0.516,
+      "avg_loss_pct": -0.715,
+      "sum_pct": -971.4
+     },
+     "holdout": {
+      "trades": 1754,
+      "win_pct": 30.4,
+      "avg_pct": -0.303,
+      "avg_win_pct": 0.273,
+      "avg_loss_pct": -0.556,
+      "sum_pct": -531.9
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3183,
+      "win_pct": 38.3,
+      "avg_pct": -0.105,
+      "avg_win_pct": 0.639,
+      "avg_loss_pct": -0.567,
+      "sum_pct": -334.8
+     },
+     "holdout": {
+      "trades": 1754,
+      "win_pct": 39.2,
+      "avg_pct": -0.103,
+      "avg_win_pct": 0.395,
+      "avg_loss_pct": -0.424,
+      "sum_pct": -181.1
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3183,
+      "win_pct": 38.6,
+      "avg_pct": -0.005,
+      "avg_win_pct": 0.733,
+      "avg_loss_pct": -0.47,
+      "sum_pct": -16.5
+     },
+     "holdout": {
+      "trades": 1754,
+      "win_pct": 39.5,
+      "avg_pct": -0.003,
+      "avg_win_pct": 0.492,
+      "avg_loss_pct": -0.326,
+      "sum_pct": -5.7
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q A шорт: ціна оновила верх, дельта ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 3483,
+      "win_pct": 34.5,
+      "avg_pct": -0.297,
+      "avg_win_pct": 0.437,
+      "avg_loss_pct": -0.682,
+      "sum_pct": -1033.9
+     },
+     "holdout": {
+      "trades": 1619,
+      "win_pct": 30.2,
+      "avg_pct": -0.298,
+      "avg_win_pct": 0.234,
+      "avg_loss_pct": -0.528,
+      "sum_pct": -481.8
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 3483,
+      "win_pct": 39.6,
+      "avg_pct": -0.097,
+      "avg_win_pct": 0.57,
+      "avg_loss_pct": -0.534,
+      "sum_pct": -337.3
+     },
+     "holdout": {
+      "trades": 1619,
+      "win_pct": 39.8,
+      "avg_pct": -0.098,
+      "avg_win_pct": 0.361,
+      "avg_loss_pct": -0.401,
+      "sum_pct": -158
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 3483,
+      "win_pct": 40.4,
+      "avg_pct": 0.003,
+      "avg_win_pct": 0.659,
+      "avg_loss_pct": -0.441,
+      "sum_pct": 11
+     },
+     "holdout": {
+      "trades": 1619,
+      "win_pct": 40.5,
+      "avg_pct": 0.002,
+      "avg_win_pct": 0.454,
+      "avg_loss_pct": -0.305,
+      "sum_pct": 3.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "Q C лонг: дельта падає, ціна ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 47,
+      "win_pct": 31.9,
+      "avg_pct": -0.53,
+      "avg_win_pct": 0.724,
+      "avg_loss_pct": -1.117,
+      "sum_pct": -24.9
+     },
+     "holdout": {
+      "trades": 49,
+      "win_pct": 34.7,
+      "avg_pct": -0.313,
+      "avg_win_pct": 0.295,
+      "avg_loss_pct": -0.636,
+      "sum_pct": -15.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 47,
+      "win_pct": 31.9,
+      "avg_pct": -0.33,
+      "avg_win_pct": 0.924,
+      "avg_loss_pct": -0.917,
+      "sum_pct": -15.5
+     },
+     "holdout": {
+      "trades": 49,
+      "win_pct": 36.7,
+      "avg_pct": -0.113,
+      "avg_win_pct": 0.474,
+      "avg_loss_pct": -0.454,
+      "sum_pct": -5.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 47,
+      "win_pct": 34,
+      "avg_pct": -0.23,
+      "avg_win_pct": 0.964,
+      "avg_loss_pct": -0.846,
+      "sum_pct": -10.8
+     },
+     "holdout": {
+      "trades": 49,
+      "win_pct": 36.7,
+      "avg_pct": -0.013,
+      "avg_win_pct": 0.574,
+      "avg_loss_pct": -0.354,
+      "sum_pct": -0.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q C шорт: дельта росте, ціна ні + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.069,
+      "avg_win_pct": 1.158,
+      "avg_loss_pct": -0.852,
+      "sum_pct": 1.7
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": -0.188,
+      "avg_win_pct": 0.416,
+      "avg_loss_pct": -0.655,
+      "sum_pct": -10.3
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.269,
+      "avg_win_pct": 1.358,
+      "avg_loss_pct": -0.652,
+      "sum_pct": 6.5
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": 0.012,
+      "avg_win_pct": 0.616,
+      "avg_loss_pct": -0.455,
+      "sum_pct": 0.7
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 24,
+      "win_pct": 45.8,
+      "avg_pct": 0.369,
+      "avg_win_pct": 1.458,
+      "avg_loss_pct": -0.552,
+      "sum_pct": 8.9
+     },
+     "holdout": {
+      "trades": 55,
+      "win_pct": 43.6,
+      "avg_pct": 0.112,
+      "avg_win_pct": 0.716,
+      "avg_loss_pct": -0.355,
+      "sum_pct": 6.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G1 лонг: вищий мінімум ціни, нижчий мінімум CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1658,
+      "win_pct": 33,
+      "avg_pct": -0.316,
+      "avg_win_pct": 0.371,
+      "avg_loss_pct": -0.654,
+      "sum_pct": -523.8
+     },
+     "holdout": {
+      "trades": 634,
+      "win_pct": 27.8,
+      "avg_pct": -0.302,
+      "avg_win_pct": 0.231,
+      "avg_loss_pct": -0.507,
+      "sum_pct": -191.4
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1658,
+      "win_pct": 38.5,
+      "avg_pct": -0.116,
+      "avg_win_pct": 0.506,
+      "avg_loss_pct": -0.506,
+      "sum_pct": -192.2
+     },
+     "holdout": {
+      "trades": 634,
+      "win_pct": 39.4,
+      "avg_pct": -0.102,
+      "avg_win_pct": 0.337,
+      "avg_loss_pct": -0.388,
+      "sum_pct": -64.6
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1658,
+      "win_pct": 39,
+      "avg_pct": -0.016,
+      "avg_win_pct": 0.599,
+      "avg_loss_pct": -0.409,
+      "sum_pct": -26.4
+     },
+     "holdout": {
+      "trades": 634,
+      "win_pct": 40.4,
+      "avg_pct": -0.002,
+      "avg_win_pct": 0.429,
+      "avg_loss_pct": -0.294,
+      "sum_pct": -1.2
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G2 лонг: нижчий мінімум ціни, вищий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 618,
+      "win_pct": 36.1,
+      "avg_pct": -0.259,
+      "avg_win_pct": 0.503,
+      "avg_loss_pct": -0.689,
+      "sum_pct": -160
+     },
+     "holdout": {
+      "trades": 294,
+      "win_pct": 26.9,
+      "avg_pct": -0.348,
+      "avg_win_pct": 0.215,
+      "avg_loss_pct": -0.554,
+      "sum_pct": -102.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 618,
+      "win_pct": 42.4,
+      "avg_pct": -0.059,
+      "avg_win_pct": 0.615,
+      "avg_loss_pct": -0.555,
+      "sum_pct": -36.4
+     },
+     "holdout": {
+      "trades": 294,
+      "win_pct": 36.7,
+      "avg_pct": -0.148,
+      "avg_win_pct": 0.335,
+      "avg_loss_pct": -0.428,
+      "sum_pct": -43.4
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 618,
+      "win_pct": 43.4,
+      "avg_pct": 0.041,
+      "avg_win_pct": 0.701,
+      "avg_loss_pct": -0.464,
+      "sum_pct": 25.4
+     },
+     "holdout": {
+      "trades": 294,
+      "win_pct": 37.1,
+      "avg_pct": -0.048,
+      "avg_win_pct": 0.431,
+      "avg_loss_pct": -0.33,
+      "sum_pct": -14
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G1 шорт: нижчий максимум ціни, вищий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 970,
+      "win_pct": 33.3,
+      "avg_pct": -0.321,
+      "avg_win_pct": 0.449,
+      "avg_loss_pct": -0.705,
+      "sum_pct": -311.3
+     },
+     "holdout": {
+      "trades": 436,
+      "win_pct": 31.7,
+      "avg_pct": -0.275,
+      "avg_win_pct": 0.231,
+      "avg_loss_pct": -0.509,
+      "sum_pct": -119.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 970,
+      "win_pct": 38.5,
+      "avg_pct": -0.121,
+      "avg_win_pct": 0.579,
+      "avg_loss_pct": -0.558,
+      "sum_pct": -117.3
+     },
+     "holdout": {
+      "trades": 436,
+      "win_pct": 42.4,
+      "avg_pct": -0.075,
+      "avg_win_pct": 0.354,
+      "avg_loss_pct": -0.39,
+      "sum_pct": -32.5
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 970,
+      "win_pct": 39.3,
+      "avg_pct": -0.021,
+      "avg_win_pct": 0.666,
+      "avg_loss_pct": -0.465,
+      "sum_pct": -20.3
+     },
+     "holdout": {
+      "trades": 436,
+      "win_pct": 43.8,
+      "avg_pct": 0.025,
+      "avg_win_pct": 0.442,
+      "avg_loss_pct": -0.299,
+      "sum_pct": 11.1
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": false
+   },
+   "Q G2 шорт: вищий максимум ціни, нижчий CVD + денний фільтр": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 860,
+      "win_pct": 37.3,
+      "avg_pct": -0.276,
+      "avg_win_pct": 0.393,
+      "avg_loss_pct": -0.674,
+      "sum_pct": -237.1
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 33.7,
+      "avg_pct": -0.266,
+      "avg_win_pct": 0.26,
+      "avg_loss_pct": -0.534,
+      "sum_pct": -109.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 860,
+      "win_pct": 42.1,
+      "avg_pct": -0.076,
+      "avg_win_pct": 0.54,
+      "avg_loss_pct": -0.523,
+      "sum_pct": -65.1
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 41.7,
+      "avg_pct": -0.066,
+      "avg_win_pct": 0.397,
+      "avg_loss_pct": -0.399,
+      "sum_pct": -27.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 860,
+      "win_pct": 42.7,
+      "avg_pct": 0.024,
+      "avg_win_pct": 0.632,
+      "avg_loss_pct": -0.428,
+      "sum_pct": 20.9
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 42.2,
+      "avg_pct": 0.034,
+      "avg_win_pct": 0.492,
+      "avg_loss_pct": -0.302,
+      "sum_pct": 13.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "R шорт: хибний вихід вище VAH": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1046,
+      "win_pct": 35.7,
+      "avg_pct": -0.277,
+      "avg_win_pct": 0.418,
+      "avg_loss_pct": -0.663,
+      "sum_pct": -290
+     },
+     "holdout": {
+      "trades": 426,
+      "win_pct": 32.6,
+      "avg_pct": -0.294,
+      "avg_win_pct": 0.212,
+      "avg_loss_pct": -0.539,
+      "sum_pct": -125.2
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1046,
+      "win_pct": 41.6,
+      "avg_pct": -0.077,
+      "avg_win_pct": 0.548,
+      "avg_loss_pct": -0.522,
+      "sum_pct": -80.8
+     },
+     "holdout": {
+      "trades": 426,
+      "win_pct": 41.8,
+      "avg_pct": -0.094,
+      "avg_win_pct": 0.345,
+      "avg_loss_pct": -0.409,
+      "sum_pct": -40
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1046,
+      "win_pct": 43.1,
+      "avg_pct": 0.023,
+      "avg_win_pct": 0.627,
+      "avg_loss_pct": -0.435,
+      "sum_pct": 23.8
+     },
+     "holdout": {
+      "trades": 426,
+      "win_pct": 42.3,
+      "avg_pct": 0.006,
+      "avg_win_pct": 0.441,
+      "avg_loss_pct": -0.312,
+      "sum_pct": 2.6
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   },
+   "R лонг: хибний вихід нижче VAL": {
+    "part": 2,
+    "from": "2020-01-03",
+    "cut": "2024-11-03",
+    "to": "2026-11-30",
+    "c015": {
+     "research": {
+      "trades": 1025,
+      "win_pct": 37.2,
+      "avg_pct": -0.269,
+      "avg_win_pct": 0.452,
+      "avg_loss_pct": -0.696,
+      "sum_pct": -276
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 32,
+      "avg_pct": -0.274,
+      "avg_win_pct": 0.307,
+      "avg_loss_pct": -0.547,
+      "sum_pct": -112.7
+     }
+    },
+    "c005": {
+     "research": {
+      "trades": 1025,
+      "win_pct": 42,
+      "avg_pct": -0.069,
+      "avg_win_pct": 0.593,
+      "avg_loss_pct": -0.548,
+      "sum_pct": -71
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 41.3,
+      "avg_pct": -0.074,
+      "avg_win_pct": 0.418,
+      "avg_loss_pct": -0.419,
+      "sum_pct": -30.3
+     }
+    },
+    "c0": {
+     "research": {
+      "trades": 1025,
+      "win_pct": 42.7,
+      "avg_pct": 0.031,
+      "avg_win_pct": 0.681,
+      "avg_loss_pct": -0.455,
+      "sum_pct": 31.5
+     },
+     "holdout": {
+      "trades": 412,
+      "win_pct": 42.2,
+      "avg_pct": 0.026,
+      "avg_win_pct": 0.508,
+      "avg_loss_pct": -0.326,
+      "sum_pct": 10.9
+     }
+    },
+    "pass_015": false,
+    "pass_005_info": false,
+    "pass_0_info": true
+   }
+  }
+ }
+}

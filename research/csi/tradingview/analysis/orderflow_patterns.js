@@ -128,9 +128,12 @@ function analyse(B, step) {
   }
   { // O: retest of the extreme-delta candle of the last 50 bars
     const aL = mk('O лонг: ретест свічки з макс. дельтою'), aS = mk('O шорт: ретест свічки з мін. дельтою'); const usedL = new Set(), usedS = new Set();
-    for (let i = from; i < N; i++) { let mx = i - 50, mn = i - 50; for (let k = i - 50; k < i - 1; k++) { if (delta[k] > delta[mx]) mx = k; if (delta[k] < delta[mn]) mn = k; }
-      if (delta[mx] > 0 && !usedL.has(mx) && l[i] <= h[mx] && c[i] > h[mx]) { let first = true; for (let k = mx + 1; k < i; k++) if (l[k] <= h[mx]) { first = false; break; } if (first) { aL[i] = 1; usedL.add(mx); } }
-      if (delta[mn] < 0 && !usedS.has(mn) && h[i] >= l[mn] && c[i] < l[mn]) { let first = true; for (let k = mn + 1; k < i; k++) if (h[k] >= l[mn]) { first = false; break; } if (first) { aS[i] = -1; usedS.add(mn); } } }
+    // v1.1 (correction after the independent review): the signal is the first bar after the candle that BOTH entered its range and
+    // closed beyond it; the candle may be any of the 50 bars before i (v1.0 required that no earlier bar entered the range at all,
+    // which almost never happens, so O never traded)
+    for (let i = from; i < N; i++) { let mx = i - 50, mn = i - 50; for (let k = i - 50; k < i; k++) { if (delta[k] > delta[mx]) mx = k; if (delta[k] < delta[mn]) mn = k; }
+      if (delta[mx] > 0 && !usedL.has(mx) && l[i] <= h[mx] && c[i] > h[mx]) { aL[i] = 1; usedL.add(mx); }
+      if (delta[mn] < 0 && !usedS.has(mn) && h[i] >= l[mn] && c[i] < l[mn]) { aS[i] = -1; usedS.add(mn); } }
   }
   { // Q: daily CVD filter on A, C, G
     const dayStart = new Array(N); for (let i = 0; i < N; i++) dayStart[i] = i > 0 && Math.floor(B[i].t / DAY) === Math.floor(B[i - 1].t / DAY) ? dayStart[i - 1] : i;
@@ -139,8 +142,9 @@ function analyse(B, step) {
   { // R: false break of the previous day's value area
     const aS = mk('R шорт: хибний вихід вище VAH'), aL = mk('R лонг: хибний вихід нижче VAL'); let day = -1, wasAbove = false, wasBelow = false, doneS = false, doneL = false;
     for (let i = from; i < N; i++) { const d = Math.floor(B[i].t / DAY) * DAY; if (d !== day) { day = d; wasAbove = wasBelow = doneS = doneL = false; } const p = profile.get(d); if (!p) continue;
-      if (!doneS && wasAbove && c[i] < p.vah) { aS[i] = -1; doneS = true; } if (!doneL && wasBelow && c[i] > p.val) { aL[i] = 1; doneL = true; }
-      if (h[i] > p.vah) wasAbove = true; if (l[i] < p.val) wasBelow = true; }
+      // v1.1: the current bar's own wick counts (a bar that pokes above VAH and closes back below is the false break itself)
+      if (h[i] > p.vah) wasAbove = true; if (l[i] < p.val) wasBelow = true;
+      if (!doneS && wasAbove && c[i] < p.vah) { aS[i] = -1; doneS = true; } if (!doneL && wasBelow && c[i] > p.val) { aL[i] = 1; doneL = true; } }
   }
 
   // ---------- trades ----------
@@ -148,14 +152,19 @@ function analyse(B, step) {
   for (const [name, sig] of Object.entries(S)) {
     const usesOI = /^(E|M)/.test(name); let firstI = from; if (usesOI) { while (firstI < N && zo[firstI] === null) firstI++; }
     const cut = firstI + Math.floor((N - 1 - firstI) * 0.7); const trades = []; let busyUntil = -1; const isJ2 = /^J2/.test(name);
-    for (let i = firstI; i + 25 < N; i++) {
+    // v1.1 corrections after the independent review: J2 target on the fill bar counts only for a fill at the open (the high may come
+    // before an intrabar fill); a stop or target crossed by a gap fills at the open; a signal on the exit bar is allowed; last bar fixed.
+    for (let i = firstI; i + 24 < N; i++) {
       const d = sig[i]; if (!d || i < busyUntil || !atr[i]) continue;
-      let e, stop, tgt, j0;
-      if (isJ2) { const lim = (h[i] + l[i]) / 2; j0 = -1; for (let j = i + 1; j <= i + 6; j++) if (d > 0 ? l[j] <= lim : h[j] >= lim) { j0 = j; e = d > 0 ? Math.min(o[j], lim) : Math.max(o[j], lim); break; } if (j0 < 0) continue; stop = d > 0 ? l[i] : h[i]; const risk = d * (e - stop); if (risk <= 0) continue; tgt = e + d * 1.5 * risk; }
+      let e, stop, tgt, j0, fillAtOpen = true;
+      if (isJ2) { const lim = (h[i] + l[i]) / 2; j0 = -1; for (let j = i + 1; j <= i + 6; j++) if (d > 0 ? l[j] <= lim : h[j] >= lim) { j0 = j; fillAtOpen = d > 0 ? o[j] <= lim : o[j] >= lim; e = fillAtOpen ? o[j] : lim; break; } if (j0 < 0) { busyUntil = i + 7; continue; } stop = d > 0 ? l[i] : h[i]; const risk = d * (e - stop); if (risk <= 0) continue; tgt = e + d * 1.5 * risk; }
       else { j0 = i + 1; e = o[j0]; stop = e - d * atr[i]; tgt = e + d * 1.5 * atr[i]; }
-      let exit = null, j = j0; for (; j <= i + 24; j++) { const hs = d > 0 ? l[j] <= stop : h[j] >= stop; const ht = d > 0 ? h[j] >= tgt : l[j] <= tgt; if (hs) { exit = stop; break; } if (ht) { exit = tgt; break; } }
+      let exit = null, j = j0; for (; j <= i + 24; j++) {
+        const hs = d > 0 ? l[j] <= stop : h[j] >= stop; const ht = (j > j0 || fillAtOpen) && (d > 0 ? h[j] >= tgt : l[j] <= tgt);
+        if (hs) { exit = j > j0 && (d > 0 ? o[j] < stop : o[j] > stop) ? o[j] : stop; break; }
+        if (ht) { exit = j > j0 && (d > 0 ? o[j] > tgt : o[j] < tgt) ? o[j] : tgt; break; } }
       if (exit === null) { j = i + 24; exit = c[j]; }
-      trades.push({ part: i < cut ? 'research' : 'holdout', g: d * (exit - e) / e }); busyUntil = j + 1;
+      trades.push({ part: i < cut ? 'research' : 'holdout', g: d * (exit - e) / e }); busyUntil = j;
     }
     const part = (p, cost) => { const t = trades.filter((x) => x.part === p); const n = t.map((x) => x.g - 2 * cost); const w = n.filter((x) => x > 0), ls = n.filter((x) => x <= 0); const avg = (a) => (a.length ? a.reduce((s2, x) => s2 + x, 0) / a.length * 100 : 0); return { trades: t.length, win_pct: t.length ? +(100 * w.length / t.length).toFixed(1) : 0, avg_pct: +avg(n).toFixed(3), avg_win_pct: +avg(w).toFixed(3), avg_loss_pct: +avg(ls).toFixed(3), sum_pct: +(n.reduce((s2, x) => s2 + x, 0) * 100).toFixed(1) }; };
     const r = { part: /^[A-G] /.test(name) || /^[A-G]\d /.test(name) ? 1 : 2, from: new Date(B[firstI].t).toISOString().slice(0, 10), cut: new Date(B[cut].t).toISOString().slice(0, 10), to: new Date(B[N - 1].t).toISOString().slice(0, 10) };

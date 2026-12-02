@@ -3839,3 +3839,12 @@ withdrawal was placed.
 - Owner asked whether a confirming indicator would make the signal better. Plan `PREREGISTRATION_CONFIRM.md` (commit b6ea8c2), script `analysis/confirm_backtest.js`, result `analysis/results_confirm.json`, section in `RESULTS_LEVERAGE_UA.md`. Engine: `paper_leverage/paper_leverage.js` got an optional `gate` (entry only when rule on and filter true); `--selfcheck` still identical; frozen rule untouched.
 - x5, margin 2% per step, Binance perp 2019-12..2026-11: base 9.0%/yr, −22.0%, 36.5% winning steps. F1 daily close above 200-day SMA 8.7%/−18.3%/37.4% FAIL (win share fell in half 1); F2 ADX>20 FAIL; F3 RSI>50 identical to base FAIL; F4 volume FAIL; F5 positive delta formal PASS with +0.2 and +0.7 pp win share and equal ratio — treated as noise in the report. Five filters at once; no change to the product.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: 96 order-flow patterns on 5m/15m tested; all fail after costs; independently verified (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner described the patterns he traded (delta falling while price holds, big trades, OI with price, anomalous cluster volume at an extreme, CVD divergence from an ATAS knowledge-base screenshot). Plans `PREREGISTRATION_ORDERFLOW_PATTERNS.md` (A–G, amended twice before the first run) and `_2.md` (H–R from ~30 atas.net pages read by a subagent). Data: `analysis/fetch_binance_vision.js` from data.binance.vision (5m klines with taker buy volume 2020-01..2026-11, 5m OI from 2020-09), local only in `exports/big/`.
+- Result `RESULTS_ORDERFLOW_PATTERNS_UA.md`, `analysis/results_orderflow_patterns.json`, attempts 79–80: 0 of 96 rules positive after 0.15% or 0.05% per side; gross results between about −0.05% and +0.08% per trade; gross win rates 34–49%.
+- Verification workflow: a code reviewer found no look-ahead and three real bugs (O never traded; J2 fill-bar target optimistic; R one bar late) — fixed in v1.1 and rerun, conclusion unchanged; an independent re-implementation from the plan text (`validation/orderflow/`) reproduced A, G1, J2.
+- In progress: a background research workflow over all crypto market areas (trend, alt factors, funding/basis, OI/liquidations, on-chain, whale wallets, events, sentiment, seasonality, microstructure) with a critic and a ranked synthesis; next step is preregistered tests of its top candidates.
+- Preserved from other agents: everything.
