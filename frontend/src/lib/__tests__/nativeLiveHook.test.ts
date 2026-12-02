@@ -6,6 +6,7 @@ import ts from 'typescript';
 import { NativeCommandLane,acceptsRevision } from '../nativeCommandLane';
 import { compactNativeUiState,shouldPollNativeLive,NATIVE_LIVE_POLL_MS } from '../nativeLivePolicy';
 import { chartExits } from '../nativeChartExits';
+import { readNativePositionCard } from '../nativePositionCard';
 import { withNativeTransportRetry } from '../nativeTransportRetry';
 import { createVisibleRead } from '../visibleRead';
 import { readNativeEngineHint,writeNativeEngineHint } from '../nativeEngineHint';
@@ -35,6 +36,7 @@ describe('actual React native hook live lifecycle',()=>{
       '../../lib/nativeDemoApi':{nativeDemoApi:api},'../../lib/privateTradingApi':{PrivateTradingError:TestError,privateErrorText:(e:Error)=>e.message,privateTradingApi:{}},
       '../../lib/visibleRead':{createVisibleRead},'../../lib/nativeEngineHint':{readNativeEngineHint,writeNativeEngineHint},'../../lib/nativeAccessVerdict':{bindingAfterAccessFailure},
       '../../lib/nativeCommandLane':{NativeCommandLane,acceptsRevision},'../../lib/nativeTransportRetry':{withNativeTransportRetry},'../../lib/nativeChartExits':{chartExits},
+      '../../lib/nativePositionCard':{readNativePositionCard},
       '../../lib/nativeLivePolicy':{compactNativeUiState,shouldPollNativeLive,NATIVE_LIVE_POLL_MS},'./useNativeHistory':history,
     });
     Harness=function Harness(){current=module.useNativeDemo('BTC/USDT');return null;};
@@ -129,6 +131,25 @@ describe('actual React native hook live lifecycle',()=>{
     await React.act(async()=>current.interaction.onCancelSelection());
     expect(current.interaction.selecting).toBe(null);
     expect(api.history).not.toHaveBeenCalled();expect(api.command).not.toHaveBeenCalled();
+  });
+  test('a late response cannot replace the card selected afterwards', async () => {
+    let finishFirst!: (value: unknown) => void;
+    const second = {id:'native:7:second'};
+    api.card = jest.fn().mockImplementationOnce(() => new Promise(resolve => { finishFirst = resolve; }))
+      .mockResolvedValueOnce(second);
+    let firstRequest!: Promise<void>;
+    await React.act(async () => { firstRequest = current.showCard('first'); });
+    expect(current.cardLoading).toBe(true);
+    await React.act(async () => { await current.showCard('second'); });
+    expect(current.card).toEqual(second);
+    await React.act(async () => {
+      finishFirst({id:'native:7:first'});
+      await firstRequest;
+    });
+    expect(current.card).toEqual(second);
+    expect(current.cardLoading).toBe(false);
+    expect(api.card.mock.calls.map(([id,signal]:[string,AbortSignal])=>[id,signal.aborted])).toEqual([['first',true],['second',false]]);
+    expect(api.command).not.toHaveBeenCalled();
   });
   test('chart history is selected-symbol only, exhausts pages, and keeps entry metadata',async()=>{
     api.history.mockImplementation(async(kind:string,_revision:number,options:any)=>({items:kind==='entries'?[{positionId:'p',candle:{openTime:123,interval:'15',pricePoint:'OPEN'}}]:[],nextCursor:kind==='events'&&!options.cursor?'page2':null}));

@@ -205,7 +205,7 @@ export interface FuturesExecution {
   clearProtection(positionId: string): Promise<void>;
   /** Open this position's P&L card. Absent where no card service exists,
    *  so the button is not rendered rather than rendered dead. */
-  showPnlCard?: (positionId: string) => void;
+  showPnlCard?: (positionId: string, opening?: import('./cardGesture').CardOpeningGesture) => void;
   /** Tell whichever source backs this terminal that the account changed. */
   refresh(resources?: ResourceKey[]): void;
 }

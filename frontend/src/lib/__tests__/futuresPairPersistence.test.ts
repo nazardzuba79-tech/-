@@ -298,7 +298,8 @@ describe('4. the admin entry lives in the profile menu (owner, 2026-09-24)', () 
     expect(logout).toBeGreaterThan(admin);
     // Choosing it closes the menu, like «Профиль».
     expect(menu).toContain('<Link to="/admin" className="top-nav-profile-admin" onClick={()=>setProfileMenuOpen(false)}>');
-    expect(NAV_CODE).toContain('api.getMe().then(me=>{setIsAdmin(me.isAdmin)');
+    expect(NAV_CODE).toContain('loadProfile=api.getMe');
+    expect(NAV_CODE).toContain('if(!getToken()||!readProfile)return;loadProfile().then(me=>{setIsAdmin(me.isAdmin)');
     // Menu + mobile drawer, nowhere else.
     expect(NAV_CODE.match(/to="\/admin"/g)).toHaveLength(2);
   });

@@ -5,6 +5,7 @@ import { PrivateTradingError, type PrivateResultCard } from './privateTradingApi
 export interface NativeCandle {source:'BYBIT_LINEAR';interval:string;openTime:number;pricePoint:'OPEN'|'CLOSE'}
 export interface NativeProtection {takeProfit:string|null;stopLoss:string|null;quantity:string|null;triggerBy:'MARK'|'LAST'}
 export interface NativePosition {
+  cardSnapshot?:PrivateResultCard;cardValidUntil?:number;
   executionMode?:'LIVE_EXECUTION'|'HISTORICAL_DEMO';entryTimestamp?:number;
   id:string;symbol:string;side:'LONG'|'SHORT';quantity:string;entryPrice:string;markPrice:string;lastPrice:string;leverage:string;
   status:'OPEN'|'CLOSED'|'LIQUIDATED';openedAt:number;closedAt:number|null;historical:boolean;
@@ -183,7 +184,16 @@ export function createNativeDemoClient(base:string,token:()=>string|null,fetcher
     if(token()!==bearer)throw new PrivateTradingError('Сессия завершена',401);
     return nativeRequestDeadline(async requestSignal=>{
     const transport=optionalProbe&&fetcher===fetch?browserFallbackFetch:fetcher;
-    const response=await transport(`${base.replace(/\/$/,'')}/private-trading${path}`,{method:body===undefined?'GET':'POST',signal:requestSignal,cache:'no-store',headers:{'Content-Type':'application/json',Authorization:`Bearer ${bearer}`},...(body===undefined?{}:{body:JSON.stringify(body)})});
+    // A fresh POST still reaches the server every time. Its no-store response
+    // is independent of the browser's permission cache for CORS preflights.
+    const capture = path === '/native/cards' && body !== undefined;
+    const response = await transport(`${base.replace(/\/$/,'')}/private-trading${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      signal: requestSignal,
+      cache: capture ? 'default' : 'no-store',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${bearer}` },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
     const data=await response.json().catch(()=>null);if(token()!==bearer)throw new PrivateTradingError('Сессия завершена',401);
     if(!response.ok)throw new PrivateTradingError(
       typeof data?.error==='string'?data.error:'Счёт временно недоступен',
@@ -255,8 +265,8 @@ export function createNativeDemoClient(base:string,token:()=>string|null,fetcher
      * which is why it takes no idempotency key.
      */
     quote:async(input:NativeQuoteInput,signal?:AbortSignal)=>{await waitUntilActive(signal);return trackBrowserRead(request<NativeQuoteResult>('/native/quote',input,signal),true,label('/native/quote',input));},
-    card:(positionId:string)=>request<PrivateResultCard>('/native/cards',{positionId}),
-    getCard:(id:string)=>{const m=/^native:(\d+):(native-[a-zA-Z0-9-]+)$/.exec(id);if(!m)throw new PrivateTradingError('Карточка не найдена',404);return request<PrivateResultCard>(`/native/cards/${m[1]}/${m[2]}`);},
+    card:(positionId:string,signal?:AbortSignal)=>request<PrivateResultCard>('/native/cards',{positionId},signal),
+    getCard:(id:string,signal?:AbortSignal)=>{const m=/^native:(\d+):(native-[a-zA-Z0-9-]+)$/.exec(id);if(!m)throw new PrivateTradingError('Карточка не найдена',404);return request<PrivateResultCard>(`/native/cards/${m[1]}/${m[2]}`,undefined,signal);},
   };
 }
 export const nativeDemoApi=createNativeDemoClient(import.meta.env.VITE_API_URL||'/api/v1',getToken);

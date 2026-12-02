@@ -17,7 +17,6 @@ import { adminDepositsRouter } from './api/routes/adminDeposits';
 import { depositWatchInternalRouter } from './api/routes/depositWatchInternal';
 import { DepositWatchService } from './services/deposits/DepositWatchService';
 import { DepositWatchScheduler } from './services/deposits/DepositWatchScheduler';
-import { TreasuryWalletService } from './services/TreasuryWalletService';
 import { adminWalletsRouter } from './api/routes/adminWallets';
 import { depositCatalogueRouter } from './api/routes/depositCatalogue';
 import { DepositCatalogue } from './services/depositCatalogue/service';
@@ -87,6 +86,7 @@ import { isTestAssetPairOrSymbol } from './services/testMarkets/testAssetConfig'
 import { stocksTestCashRouter } from './api/routes/stocksTestCash';
 import { VtaDemoSales } from './services/testMarkets/VtaDemoSales';
 import { privateTradingRouter } from './api/routes/privateTrading';
+import { mountCardTransport } from './private-trading/native/cardTransport';
 import { createNativeLimitPass } from './private-trading/native/limitPass';
 import { PrivateTradingService } from './private-trading/service';
 import { PrivateTradingStore } from './private-trading/store';
@@ -241,7 +241,9 @@ const analyticsDataService = new AnalyticsDataService(
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: process.env.ALLOWED_ORIGINS?.split(',') ?? [] }));
+const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') ?? [];
+mountCardTransport(app, allowedOrigins);
+app.use(cors({ origin: allowedOrigins }));
 app.use('/api/v1/me/avatar', express.json({ limit: '1mb' }));
 app.use(express.json({ limit: '100kb' }));
 
@@ -299,8 +301,7 @@ app.use('/api/v1', depositsRouter(prisma, marketDataService));
 // credits, never notifies). Daytime schedule (Europe/Kyiv): first admin open
 // after 07:00, then 12:00/16:00/20:00; nothing at night. Off until an admin
 // enables it in Admin → Пополнения.
-const depositWatchTreasury = new TreasuryWalletService(prisma);
-const depositWatch = new DepositWatchService(prisma, (chain) => depositWatchTreasury.resolve(chain));
+const depositWatch = new DepositWatchService(prisma);
 const depositWatchScheduler = new DepositWatchScheduler(depositWatch);
 app.use('/api/v1', depositWatchInternalRouter(depositWatch));
 app.use('/api/v1', adminDepositsRouter(prisma, marketDataService, { watch: depositWatch }));

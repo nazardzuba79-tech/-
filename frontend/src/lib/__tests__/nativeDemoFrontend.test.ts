@@ -1,3 +1,5 @@
+import { createProfileReferral } from '../profileReferral';
+import { buildReferralLink } from '../referralLinks';
 import * as browserActivity from '../browserActivity';
 import { nativeRequestDeadline } from '../nativeRequestDeadline';
 import { readFileSync } from 'fs';
@@ -84,6 +86,24 @@ describe('native demo frontend',()=>{
     expect(seen).toHaveLength(1);
     token='owner-token';
     expect(()=>client.getCard('native:1:../../admin')).toThrow();
+  });
+  test('captures always read the selected position and only reuse browser preflight permission', async () => {
+    const calls: Array<{ url: string; init: RequestInit }> = [];
+    const client = nativeApi.createNativeDemoClient('/api/v1', () => 'qa-owner', async (url: string, init: RequestInit) => {
+      calls.push({ url, init });
+      return reply({ revision: calls.length });
+    });
+    expect((await client.card('native-position')).revision).toBe(1);
+    expect((await client.card('native-position')).revision).toBe(2);
+    await client.getCard('native:1:native-position');
+    expect(calls.map(c => [c.init.method, c.init.cache])).toEqual([
+      ['POST', 'default'], ['POST', 'default'], ['GET', 'no-store'],
+    ]);
+    for (const c of calls.slice(0, 2)) {
+      expect(c.url).toBe('/api/v1/private-trading/native/cards');
+      expect(c.init.headers).toMatchObject({ Authorization: 'Bearer qa-owner' });
+      expect(JSON.parse(String(c.init.body))).toEqual({ positionId: 'native-position' });
+    }
   });
   test('there is no Real/Demo switch, and no demo wording, anywhere in the terminal',()=>{
     // The owner's account trades the native engine because the SERVER says
@@ -176,5 +196,97 @@ describe('native demo frontend',()=>{
     expect(all).toContain('Short');
     expect(all).toContain('TP/SL');
     expect(all).toContain('Доступно');
+  });
+});
+
+describe('referral data for the Futures result card', () => {
+  const unused = () => { throw Error('unexpected referral read'); };
+  function deferred<T>() {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>(ok => { resolve = ok; });
+    return { promise, resolve };
+  }
+
+  test('joins an in-flight profile, then reuses only its code for both regions', async () => {
+    const state = createProfileReferral(() => 'a');
+    const load = deferred<{ referralCode: string }>();
+    const profile = state.observe(() => load.promise);
+    const a = state.read(unused, unused);
+    expect(state.read(unused, unused)).toBe(a);
+    load.resolve({ referralCode: 'OwnerA' });
+    await profile;
+    const code = await a;
+    expect(await state.read(unused, unused)).toBe(code);
+    expect(buildReferralLink(code, 'world')).not.toBe(buildReferralLink(code, 'ru'));
+  });
+
+  test('expires on demand, coalesces and accepts the freshly loaded canonical code', async () => {
+    let now = 0;
+    const state = createProfileReferral(() => 'a', () => now);
+    await state.observe(async () => ({ referralCode: 'First' }));
+    now = 300_001;
+    const profile = jest.fn(() => state.observe(async () => ({ referralCode: 'Updated' })));
+    expect(await Promise.all([state.read(profile, unused), state.read(profile, unused)])).toEqual(['Updated', 'Updated']);
+    expect(profile).toHaveBeenCalledTimes(1);
+    expect(await state.read(unused, unused)).toBe('Updated');
+  });
+
+  test('late responses from a revoked session cannot seed another account', async () => {
+    let owner = 'a';
+    const state = createProfileReferral(() => owner);
+    const old = deferred<{ referralCode: string }>();
+    const oldRead = state.read(() => state.observe(() => old.promise), unused);
+    state.clear();
+    owner = 'b';
+    await state.observe(async () => ({ referralCode: 'SecondOwner' }));
+    old.resolve({ referralCode: 'OldOwner' });
+    await expect(oldRead).rejects.toMatchObject({ name: 'AbortError' });
+    expect(await state.read(unused, unused)).toBe('SecondOwner');
+    owner = '';
+    await expect(state.read(unused, unused)).rejects.toMatchObject({ name: 'AbortError' });
+  });
+
+  test('older profile API uses the authorized referral endpoint once, and failed reads can retry', async () => {
+    const state = createProfileReferral(() => 'a');
+    const oldProfile = () => state.observe(async () => ({}));
+    const legacy = jest.fn(() => state.observe(async () => ({ referralCode: 'Legacy' })));
+    await expect(state.read(() => state.observe(async () => { throw Error('offline'); }), legacy)).rejects.toThrow('offline');
+    expect(legacy).not.toHaveBeenCalled();
+    expect(await state.read(oldProfile, legacy)).toBe('Legacy');
+    expect(await state.read(unused, unused)).toBe('Legacy');
+    expect(legacy).toHaveBeenCalledTimes(1);
+  });
+
+  test('an earlier profile response cannot replace a newly observed code', async () => {
+    const state = createProfileReferral(() => 'a');
+    const late = deferred<{ referralCode: string }>();
+    const older = state.observe(() => late.promise);
+    const reading = state.read(unused, unused);
+    await state.observe(async () => ({ referralCode: 'Newest' }));
+    late.resolve({ referralCode: 'Superseded' });
+    await older;
+    expect(await reading).toBe('Newest');
+    expect(await state.read(unused, unused)).toBe('Newest');
+  });
+
+  test('an old response finishing before a newer in-flight read cannot publish its code', async () => {
+    const state = createProfileReferral(() => 'a');
+    const old = deferred<{ referralCode: string }>();
+    const next = deferred<{ referralCode: string }>();
+    const older = state.observe(() => old.promise);
+    const reading = state.read(unused, unused);
+    const newer = state.observe(() => next.promise);
+    old.resolve({ referralCode: 'Old' });
+    await older;
+    next.resolve({ referralCode: 'New' });
+    await newer;
+    expect(await reading).toBe('New');
+  });
+
+  test('a legacy profile without the additive field preserves a freshly observed canonical code', async () => {
+    const state = createProfileReferral(() => 'a');
+    await state.observe(async () => ({ referralCode: 'Legacy' }));
+    await state.observe(async () => ({}));
+    expect(await state.read(unused, unused)).toBe('Legacy');
   });
 });

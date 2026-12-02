@@ -1,3 +1,4 @@
+import type { CardReadTiming } from './cardTransport';
 import { commandCheck, commandScope } from './commandScope';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { createHash } from 'crypto';
@@ -8,6 +9,7 @@ import { emptyDemoState, DemoInstrument, DemoState, migrateDemoState } from './e
 import { NativeCheckpoint, NativeInstruction } from './replay';
 import { CollateralHolding } from './collateral';
 import { deriveNativeLiveProjection, projectionDigest, verifiedProjection, type NativeLiveProjection } from './liveProjection';
+import { nativeCardKinds, type CardPositionSource } from './positionCard';
 import { nativeHistoryPage, type HistoryQuery } from './historyPage';
 import { FundingModelError, NATIVE_CURRENT_FUNDING, nextFundingBoundaryAfter, scheduleWith, validCashflow, type FundingTerms, type NativeFundingSchedule } from './fundingModel';
 
@@ -82,6 +84,8 @@ const forward=(stored:NativeAccount):NativeAccount=>{
 };
 export const commandHash=(v:unknown):string=>createHash('sha256').update(JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x)).digest('hex');
 export interface NativeRepository {
+  cardPosition?(actor:OwnerSession,positionId:string,revision?:number,timing?:CardReadTiming):Promise<CardPositionSource|null>;
+  cardRevisionIsCurrent?(actor:OwnerSession,revision:number,timing?:CardReadTiming):Promise<boolean>;
   /** Repositories using the same DB client share scheduling, never financial state. */
   readonly commandLaneScope?: object;
   live?(actor:OwnerSession):Promise<NativeLiveProjection|null>;
@@ -239,6 +243,32 @@ export class PrismaNativeRepository implements NativeRepository {
     // Both columns travel: locked quantity still backs this account and
     // leaving it out would understate the collateral.
     return rows.map(r=>({asset:r.asset,available:r.available.toString(),locked:r.locked.toString()}));
+  }
+  async cardRevisionIsCurrent(actor:OwnerSession,revision:number,timing?:CardReadTiming){
+    const start=performance.now();
+    const [head]=await Promise.all([this.db.nativeDemoAccount.findUnique({where:{userId:actor.userId},select:{revision:true}}),this.owner(this.db,actor)]);
+    timing?.addSql(start);
+    return head?.revision===revision;
+  }
+  async cardPosition(actor:OwnerSession,id:string,revision?:number,timing?:CardReadTiming):Promise<CardPositionSource|null>{
+    const start=performance.now();
+    await this.owner(this.db,actor);
+    const version = revision === undefined
+      ? Prisma.sql`(SELECT "revision" FROM "NativeDemoAccount" WHERE "userId"=${actor.userId})` : Prisma.sql`${revision}`;
+    const [record] = await this.db.$queryRaw<CardPositionSource[]>(Prisma.sql`
+      SELECT r."revision", COALESCE(r.payload->>'executionMode','LIVE_EXECUTION') AS "executionMode",
+        (r.payload#>>'{snapshot,time}')::float8 AS time, position,
+        COALESCE((SELECT jsonb_agg(jsonb_build_object('kind',e->'kind','time',e->'time',
+          'cashflow',e->'cashflow','price',e->'price','quantity',e->'quantity') ORDER BY ordinal)
+          FROM jsonb_array_elements(r.payload#>'{snapshot,events}') WITH ORDINALITY AS events(e,ordinal)
+          WHERE e->>'positionId'=${id} AND e->>'kind' IN (${Prisma.join(nativeCardKinds)})), '[]'::jsonb) AS events
+      FROM "NativeDemoRevision" r CROSS JOIN LATERAL jsonb_array_elements(r.payload#>'{snapshot,positions}') AS positions(position)
+      WHERE r."userId"=${actor.userId} AND r."revision"=${version} AND position->>'id'=${id} LIMIT 1`);
+    await this.owner(this.db,actor);
+    timing?.addSql(start);
+    if(!record)return null;
+    const state=migrateDemoState({...emptyDemoState('0',record.time),version:1,positions:[record.position]});
+    return {...record,position:state.positions[0]};
   }
   async revision(actor:OwnerSession,revision:number){await this.owner(this.db,actor);const row=await this.db.nativeDemoRevision.findUnique({where:{userId_revision:{userId:actor.userId,revision}}});await this.owner(this.db,actor);return row?forward(row.payload as unknown as NativeAccount):null;}
   async prior(actor:OwnerSession,key:string,hash:string){

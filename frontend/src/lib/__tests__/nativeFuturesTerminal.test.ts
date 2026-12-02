@@ -282,7 +282,7 @@ describe('the adapter projects native state into the terminal shapes', () => {
     expect(hook).toContain('trades:ChartTradeOverlay[]');
     expect(hook).toMatch(/\.map\(p=>\{[\s\S]{0,400}id:p\.id,/);
     const exec = readFileSync(resolve(frontend, 'src/lib/useNativeFuturesExecution.ts'), 'utf8');
-    expect(exec).toContain('showPnlCard: (positionId: string) => { void native.showCard(positionId); }');
+    expect(exec).toContain('showPnlCard: native.showCard');
   });
 
   test('symbols round-trip between the two namings', () => {

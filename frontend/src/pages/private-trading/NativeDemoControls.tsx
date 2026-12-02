@@ -103,7 +103,7 @@ export function NativeDemoPanel({controller:c}:{controller:NativeDemoController}
       <td className="native-pnl-cell"><span className={sign(pnl)}>{privateNumber(pnl)} USDT<br/>{privateNumber(p.roiPercent)}%</span>
         {/* Small, but a real control: an icon button with a hover state and a
             name, rather than an arrow glyph nobody reads as clickable. */}
-        <button type="button" className="native-card-btn" title="P&L Card · Поделиться результатом" aria-label={`P&L Card · ${p.symbol}`} onClick={()=>void c.showCard(p.id)}>
+        <button type="button" className="native-card-btn" title="P&L Card · Поделиться результатом" aria-label={`P&L Card · ${p.symbol}`} onClick={({clientX,clientY,detail,timeStamp})=>void c.showCard(p.id,{clientX,clientY,detail,timeStamp})}>
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 15l3-3.5 2.4 2.4L16.5 10"/></svg>
         </button></td>
       <td className={sign(p.fundingNet)}>{privateNumber(p.fundingNet)}</td>
@@ -138,7 +138,11 @@ export function NativeDemoPanel({controller:c}:{controller:NativeDemoController}
   </div>;
 }
 export function NativeDemoDialogs({controller:c}:{controller:NativeDemoController}){
-  return <>{c.dialog&&<NativeAction key={c.dialog.kind+c.dialog.position.id} controller={c}/>} {c.card&&<PrivateResultCardDialog snapshot={c.card} loadSnapshot={nativeDemoApi.getCard} openHref={`/futures?nativeCard=${encodeURIComponent(c.card.id)}`} onClose={()=>c.setCard(null)} onError={c.fail}/>}</>;
+  return <>{c.dialog&&<NativeAction key={c.dialog.kind+c.dialog.position.id} controller={c}/>}
+    {(c.cardLoading || c.card) && <PrivateResultCardDialog key={c.cardSelection?.key} opening={c.cardSelection?.opening} pendingSymbol={c.cardSelection?.symbol} snapshot={c.card} loadSnapshot={nativeDemoApi.getCard}
+      openHref={c.card ? `/futures?nativeCard=${encodeURIComponent(c.card.id)}` : undefined}
+      onClose={c.closeCard} onError={c.fail}/>}
+  </>;
 }
 function NativeAction({controller:c}:{controller:NativeDemoController}){
   const d=c.dialog!,p=d.position,ref=useRef<HTMLDialogElement>(null),[qty,setQty]=useState(''),[tp,setTp]=useState(p.protection.takeProfit??''),[sl,setSl]=useState(p.protection.stopLoss??''),[leverage,setLeverage]=useState(p.leverage),[trigger,setTrigger]=useState<'MARK'|'LAST'>(p.protection.triggerBy);

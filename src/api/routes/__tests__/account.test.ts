@@ -49,6 +49,13 @@ describe('account routes', () => {
       expect(res.body.passwordHash).toBeUndefined();
     });
 
+    it.each([['NewCode','NewCode'],[null,'LegacyCode']])('returns the canonical referral code with no reward query (%s)', async (short, expected) => {
+      const prisma = { user: { findUnique: jest.fn().mockResolvedValue({ id:'user-1', referralShortCode:short, referralCode:'LegacyCode' }) } } as any;
+      const response = await request(buildApp(prisma)).get('/api/v1/me').set('Authorization', authHeader('user-1')).expect(200);
+      expect(response.body.referralCode).toBe(expected);
+      expect(response.body.referralShortCode).toBeUndefined();
+    });
+
     it('includes displayName when set on the account', async () => {
       const prisma = {
         user: {

@@ -7899,3 +7899,23 @@ Implementation 013d9ec98df061bd99805540dc6ed60481a5ac33 adds the session-only bo
 ## 2026-11-29 — Codex — existing #729 calendar inside VOLTEX
 
 Implementation c58faa05673e1974606ca78995eef1f122b1e5b8 connects the listing routes to the private queue, independently of the normal listing store. The existing Markets strip and admin panel open the session chart under the same origin. Only authenticated admins can browse the closed markets. The bot retains its existing reader key. Material paths are trainingQueueStore.ts, adminListings.ts, the admin and Markets listing components and scripts/qa-admin-listings.cjs. Source definitions, generator, public catalogue, financial execution and the already armed calendar are preserved. Integration PR only. Runtime configuration and deployment require separate approval.
+
+## 2026-11-30 — Codex, Futures result card
+
+Implementation 71a29dec064639a6c20758e814c1c97c935b14d4 integrates the approved Obsidian and Gold artwork in the Futures result dialogs. The original bag3d SVG sits beside PnL. The VOLTEX mark is in the header. The snapshot projections in both private services read position settlements. Trade execution, balances and referral issuance use their existing paths. Isolated terminal screenshots and the exported PNG are in `docs/qa/futures-obsidian/`. Review in the PR before release.
+
+## 2026-12-01 — Codex, Futures result card opening
+
+Implementation dc34d55454f9c87cf3d635b4112e3dbd32c2ccca updates the native card reader, useNativeDemo, NativeDemoControls, PrivateResultCardDialog, and their frontend tests. The approved artwork, financial calculations, ownership checks, and authoritative snapshot creation from PR #735 are preserved. A matching saved revision can be read directly. The dialog reports progress immediately and ignores duplicate or canceled selections. Six targeted suites (163 tests total) passed, including a late-response selection test in the React lifecycle harness. TypeScript, the 12 dialog checks, and both 1440/390 px terminal checks passed. The live measurement of an 11.45 s card request predates this follow-up. The change awaits review.
+
+### 2026-12-01 · Codex · Futures position result card
+
+Implementation `052f6c790b255099adc7c2b8eede7991c4f2d710` follows #736. Native service/store/live projection now read one owner-scoped position or reuse its authorized live receipt. The Futures dialog retains the opening pointer through loading and suppresses its repeated hit on the backdrop or close control. Artwork, financial formulas, QR regions and PNG output use the existing implementations. Local checks include 380 unit/component tests, 11 PostgreSQL integration tests, 12 PNG/QR checks and 36 timed opens across 1440/390 px. Measurements and network conditions are in [the acceptance record](qa/futures-card-position-capture.json). Production remains on its previously approved release pending owner review.
+
+### 2026-12-01 · Codex · Futures card referral and request latency
+
+Implementation `817e1bf54b1822a0876b6f250cb11b5cb29db668` follows the released #737. The existing Futures navigation profile read supplies the canonical referral code to the dialog. The existing region preference still selects the QR destination. The native capture POST reuses its CORS permission and reports SQL, quote, calculation and admission timings. The position, revision, authorization, financial formulas, artwork and export paths are preserved. The transport comparison, original production timing bounds and local acceptance results are in [the measurement record](qa/futures-card-transport.json). The old 5066 ms sample has no per-phase server trace. Candidate production timing awaits a separately approved release.
+
+### 2026-12-01 · Codex · Futures result card metric colors and sizing
+
+Commit `aaeb6b67e0841b8dc569c2dc1caa488c01338f6e` updates `frontend/src/lib/privateResultCard.ts` with regression coverage in `largeNumberPresentation.test.ts` and the portrait geometry assertion in `privateTradingFrontend.test.ts`. The shared preview and PNG renderer fits ROI at 24–50 px and colors each financial number by its displayed sign. It retains the #738 snapshot and the approved artwork. The local Futures fixture passed all four open/closed gain/loss combinations and two long ROI cases at 1440 and 390 px. All eight exported position PNGs had the expected digit colors and a readable referral QR. Awaiting owner review.

@@ -206,17 +206,58 @@ describe('native demo service (fixture market, in-memory persistence)',()=>{
     const f=setup();await f.service.initialize(actor,'init-key-8');
     const v=await f.service.command(actor,long());const id=v.positions[0].id;
     f.clock.t+=20_000;f.market.quote={...f.market.quote,mark:'50500',last:'50500'};
+    const commits=f.repo.commits;
     const card=await f.service.card(actor,id);
-    expect(card.revision).toBe(3);expect(card.id).toBe(`native:3:${id}`);
+    expect(card.revision).toBe(v.revision);expect(f.repo.commits).toBe(commits);
+    const segment=card.id.split(':')[2];expect(segment.startsWith(id+'--v1-')).toBe(true);
     expect(card).toMatchObject({valuationPrice:'50500',entryPrice:'50000.1',status:'OPEN',mode:'DEMO_LIVE'});
     f.market.quote={...f.market.quote,mark:'1',last:'1'};
-    expect(await f.service.card(actor,id,3)).toEqual(card);
+    expect(await f.service.card(actor,segment,card.revision)).toEqual(card);
+    expect((await f.service.card(actor,id,v.revision)).valuationPrice).toBe(v.positions[0].markPrice);
+    await expect(f.service.card(actor,segment.replace('-50500-','-99999-'),card.revision)).rejects.toMatchObject({code:'POSITION_MISSING'});
+    await expect(f.service.card({...actor,userId:'another-owner'},segment,card.revision)).rejects.toMatchObject({code:'POSITION_MISSING'});
   });
+  test('card history and closed size come only from the booked fills of its frozen position', async () => {
+    const f = setup();
+    await f.service.initialize(actor, key());
+    const opened = await f.service.command(actor, long({ margin: undefined, quantity: '2' }));
+    const id = opened.positions[0].id;
+    f.clock.t += M;
+    await f.service.command(actor, long({ symbol: 'ETHUSDT', margin: undefined, quantity: '0.5' }));
+    f.clock.t += M;
+    f.market.quote = { ...f.market.quote, mark: '50200', last: '50200', bid: '50199.9', ask: '50200.1' };
+    const partial = await f.service.command(actor, { kind: 'CLOSE', positionId: id, quantity: '0.5', idempotencyKey: key() });
+    const partialCard = await f.service.card(actor, id, partial.revision);
+    expect(partialCard.quantity).toBe('1.5');
+    expect(partialCard.pnlHistory).toHaveLength(2);
+    f.clock.t += M;
+    const closed = await f.service.command(actor, { kind: 'CLOSE', positionId: id, idempotencyKey: key() });
+    const writes = f.repo.commits;
+    const card = await f.service.card(actor, id, closed.revision);
+    const fills = closed.events.filter(e => e.positionId === id && ['OPEN', 'CLOSE'].includes(e.kind)).sort((a,b) => a.time-b.time);
+    let total = new BigNumber(0);
+    const expected = fills.map(e => ({time: e.time, pnl: (total = total.plus(e.cashflow)).toFixed()}));
+    expect(card).toMatchObject({ status: 'CLOSED', quantity: '2', valuationPrice: fills.at(-1)!.price, pnlHistory: expected });
+    expect(total.eq(card.netPnl)).toBe(true);
+    expect(await f.service.card(actor, id, partial.revision)).toEqual(partialCard);
+    expect(f.repo.commits).toBe(writes);
+  });
+
   test('stale quotes are refused instead of valuing or filling at old prices',async()=>{
     const f=setup();await f.service.initialize(actor,'init-key-9');
     f.market.quote={...f.market.quote,age:10_000};
     await expect(f.service.command(actor,long())).rejects.toMatchObject({code:'quote_stale'});
     expect(f.repo.row!.commands).toHaveLength(0);
+  });
+  test('an expired position capture cannot fall back to the old revision mark',async()=>{
+    const f=setup();
+    await f.service.initialize(actor,'init-stale-card');
+    const state=await f.service.command(actor,long());
+    f.clock.t+=20_000;
+    f.market.quote={...f.market.quote,age:10_000};
+    const before=structuredClone(f.repo.row);
+    await expect(f.service.card(actor,state.positions[0].id)).rejects.toMatchObject({code:'quote_stale'});
+    expect(f.repo.row).toEqual(before);
   });
   test('a checkpoint that no longer matches falls back to the full scenario instead of failing the account',async()=>{
     const f=setup();await f.service.initialize(actor,'init-key-10');

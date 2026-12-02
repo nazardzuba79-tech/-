@@ -53,25 +53,40 @@ function localImports(dist, rel) {
 }
 
 function manifest(headDist, baseDist, outFile) {
+  // The original #699 install and its active-address follow-up have distinct,
+  // exact allowlists. Compare the complete compiled trees for either kit.
+  const existingPolicy = fs.existsSync(path.join(baseDist, ADDED[0]));
+  const expectedChanged = existingPolicy ? ['api/routes/adminDeposits.js', 'index.js', 'services/deposits/DepositWatchService.js'] : CHANGED;
+  const expectedAdded = existingPolicy ? [] : ADDED;
+  const modules = [...expectedChanged, ...expectedAdded];
   const head = walk(headDist).filter((f) => f.endsWith('.js')), base = walk(baseDist).filter((f) => f.endsWith('.js'));
   const added = head.filter((f) => !base.includes(f)).sort(), removed = base.filter((f) => !head.includes(f)).sort();
   const changed = head.filter((f) => base.includes(f) && sha(path.join(headDist, f)) !== sha(path.join(baseDist, f))).sort();
   // The whole point: nothing but the release modules may differ.
-  assert.deepEqual(changed, [...CHANGED].sort(), 'compiled modules changed outside the release scope');
-  assert.deepEqual(added, [...ADDED].sort(), 'compiled modules added outside the release scope');
+  assert.deepEqual(changed, [...expectedChanged].sort(), 'compiled modules changed outside the release scope');
+  assert.deepEqual(added, [...expectedAdded].sort(), 'compiled modules added outside the release scope');
   assert.deepEqual(removed, [], 'a compiled module disappeared');
-  const dependencies = [...new Set(RELEASE.flatMap((f) => localImports(headDist, f)))].filter((f) => !RELEASE.includes(f)).sort();
+  const dependencies = [...new Set(modules.flatMap((f) => localImports(headDist, f)))].filter((f) => !modules.includes(f)).sort();
   for (const dep of dependencies) assert.equal(sha(path.join(headDist, dep)), sha(path.join(baseDist, dep)), `dependency ${dep} differs between base and head`);
   const result = {
     issue: 699, compiledModulesInBuild: head.length, compiledModulesCompared: base.length,
-    changed: CHANGED.map((f) => ({ file: f, before: sha(path.join(baseDist, f)), after: sha(path.join(headDist, f)) })),
-    added: ADDED.map((f) => ({ file: f, after: sha(path.join(headDist, f)) })),
+    changed: expectedChanged.map((f) => ({ file: f, before: sha(path.join(baseDist, f)), after: sha(path.join(headDist, f)) })),
+    added: expectedAdded.map((f) => ({ file: f, after: sha(path.join(headDist, f)) })),
     removed: [],
     mustAlreadyBeInstalledUnchanged: dependencies.map((f) => ({ file: f, sha256: sha(path.join(headDist, f)) })),
-    note: 'SHA-256 over LF-normalised file text. Source maps (.js.map) of the three modules change with them and are not listed.',
+    note: 'SHA-256 over LF-normalised compiled modules. Source maps are not listed.',
   };
   const text = JSON.stringify(result, null, 2);
-  if (outFile) fs.writeFileSync(outFile, text + '\n');
+  if (outFile) {
+    fs.writeFileSync(outFile, text + '\n');
+    if (existingPolicy) {
+      for (const file of modules) {
+        const destination = path.join(path.dirname(outFile), 'dist', file);
+        fs.mkdirSync(path.dirname(destination), { recursive: true });
+        for (const suffix of ['', '.map']) fs.copyFileSync(path.join(headDist, file + suffix), destination + suffix);
+      }
+    }
+  }
   console.log(text);
 }
 

@@ -50,7 +50,7 @@ const encode=x=>JSON.stringify(x,(_k,v)=>typeof v==='bigint'?v.toString():v);
   const client=new Proxy(prisma,{get(target,key){if(key==='auditLog')return auditProxy;const v=Reflect.get(target,key);return typeof v==='function'?v.bind(target):v;}});
   const fetchLocal=(url,init)=>{assert.equal(new URL(String(url)).origin,origin,'external network forbidden');return fetch(url,init);};
   const limits={pageSize:2,initialBackfillMs:60*60_000,maxPagesPerRun:10,anonymousRequestIntervalMs:0}; // local fixture, no shared public-provider limit
-  const makeWatch=()=>new DepositWatchService(client,async()=>config,fetchLocal,()=>clock,limits,notify);
+  const makeWatch=()=>new DepositWatchService(client,async()=>config,fetchLocal,()=>clock,limits,notify,undefined,undefined,async()=>['USDT','TRX'].map(asset=>({asset,networkId:'tron',address:T})));
   let watch=makeWatch();
   await test('native page commit: injected cursor failure rolls back both proved rows and progress',async()=>{
    await db.query(`CREATE FUNCTION qa_native_cursor_failure() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'isolated cursor failure'; END $$;

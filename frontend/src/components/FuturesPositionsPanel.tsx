@@ -1,3 +1,4 @@
+import type { CardOpeningGesture } from '../lib/cardGesture';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useFuturesExecution } from '../lib/futuresExecution';
 import { futuresOrderErrorMessage } from '../lib/futuresOrderErrors';
@@ -12,7 +13,7 @@ import { ArchivePositionCard } from './ArchiveTerminalDialogs';
 import { FuturesLimitCloseDialog } from './FuturesLimitCloseDialog';
 import { FuturesUnrealizedPnl } from './FuturesUnrealizedPnl';
 import { FuturesPositionClosedCard, type ClosedPositionNotice } from './FuturesPositionClosedCard';
-import type { FuturesPosition } from '../lib/futuresAccountStore';
+import type { FuturesPosition, FuturesPositionHistoryRow } from '../lib/futuresAccountStore';
 import './FuturesPositionParity.css';
 import './FuturesMobilePositions.css';
 
@@ -166,7 +167,13 @@ export function FuturesPositionsPanel({
     | { phase: 'running'; total: number; done: number }
     | { phase: 'done'; total: number; closed: number; failed: number; reason: string | null }
   >({ phase: 'idle' });
-  const [cardPosition, setCardPosition] = useState<FuturesPosition | null>(null);
+  const [cardSelection, setCardSelection] = useState<{position:FuturesPosition | FuturesPositionHistoryRow; opening?:CardOpeningGesture} | null>(null);
+  function openPositionCard(position:FuturesPosition | FuturesPositionHistoryRow,event:React.MouseEvent<HTMLButtonElement>) {
+    const {clientX,clientY,detail,timeStamp} = event;
+    const opening = {clientX,clientY,detail,timeStamp};
+    if (execution.showPnlCard) execution.showPnlCard(position.id,opening);
+    else setCardSelection({position,opening});
+  }
   /** The position «Лимитный» was pressed on: the limit-close dialog is open
    *  for it. It closes itself once the account no longer lists that row. */
   const [limitClose, setLimitClose] = useState<FuturesPosition | null>(null);
@@ -427,7 +434,7 @@ export function FuturesPositionsPanel({
 
   return (
     <div className="futures-positions-panel" style={styles.wrap}>
-      {archive && cardPosition && <ArchivePositionCard position={cardPosition} onClose={()=>setCardPosition(null)} />}
+      {execution.engine === 'REAL' && cardSelection && <ArchivePositionCard opening={cardSelection.opening} position={cardSelection.position} onClose={()=>setCardSelection(null)} />}
       {limitClose && <FuturesLimitCloseDialog
         position={limitClose}
         marketPrice={lastPrice ? lastPrice(limitClose.symbol) : null}
@@ -681,7 +688,7 @@ export function FuturesPositionsPanel({
                       <Td label={mobile ? t('futures.unrealizedPnl') : t('futures.colUnrealized')} col="unrealized" unit={quoteAsset} className="mono futures-unrealized-cell">
                         <FuturesUnrealizedPnl amount={p.unrealizedPnl} roi={p.roe} asset={quoteAsset} approx={p.unrealizedPnl === null ? null : approxUsd(Number(p.unrealizedPnl), quoteAsset)}>
                           {archive && <button type="button" className="archive-pnl-open" title={t('futures.pnlCard')} aria-label={`${t('futures.pnlCard')} · ${p.symbol}`}
-                            onClick={()=>execution.showPnlCard ? execution.showPnlCard(p.id) : setCardPosition(p)}><ExternalLink size={17} aria-hidden="true"/></button>}
+                            onClick={e=>openPositionCard(p,e)}><ExternalLink size={17} aria-hidden="true"/></button>}
                         </FuturesUnrealizedPnl>
                       </Td>
                       {openSplit && p.pnlBreakdown ? (<>
@@ -774,7 +781,7 @@ export function FuturesPositionsPanel({
                                     className="futures-position-card"
                                     title={t('futures.pnlCard')}
                                     aria-label={`${t('futures.pnlCard')} · ${p.symbol}`}
-                                    onClick={() => execution.showPnlCard!(p.id)}
+                                    onClick={e => openPositionCard(p,e)}
                                   >
                                     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none"
                                       stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -838,7 +845,13 @@ export function FuturesPositionsPanel({
                       <Td label={t('futures.colNetPnl')} className={`mono ${positive ? 'text-buy' : 'text-sell'}`}>{group(pnl, 2)}</Td>
                     </>) : (
                     <Td className={`mono ${positive ? 'text-buy' : 'text-sell'}`}>{group(pnl, 2)}</Td>)}
-                    <Td>{p.status === 'LIQUIDATED' ? <span style={{ color: 'var(--sell)' }}>{positionStatus(p.status, t)}</span> : positionStatus(p.status, t)}</Td>
+                    <Td>{(execution.showPnlCard || execution.engine === 'REAL') && (
+                      <button type="button" className="archive-pnl-open" title={t('futures.pnlCard')}
+                        aria-label={`${t('futures.pnlCard')} · ${p.symbol}`}
+                        onClick={e=>openPositionCard(p,e)}>
+                        <ExternalLink size={15} aria-hidden="true"/>
+                      </button>
+                    )} {p.status === 'LIQUIDATED' ? <span style={{ color: 'var(--sell)' }}>{positionStatus(p.status, t)}</span> : positionStatus(p.status, t)}</Td>
                   </tr>
                 );
               })}

@@ -1,0 +1,523 @@
+{
+  "implementation": "817e1bf54b1822a0876b6f250cb11b5cb29db668",
+  "baseline": "483e840ee17c416c3ba734768a2f93c735d68dc9",
+  "productionObservations": {
+    "release": 737,
+    "productionDateUTC": "2026-12-01",
+    "eth": {
+      "clientCompletedMs": 5187,
+      "cardFetchMs": 5066,
+      "nginx": {
+        "options": "01/Dec/2026:11:08:41",
+        "post": "01/Dec/2026:11:08:41",
+        "preStatus": 204,
+        "postStatus": 200,
+        "sameClient": true,
+        "postBytes": 4636
+      },
+      "inference": "The paired OPTIONS 204 and POST 200 ended in the same whole UTC second. Hence origin processing of the POST was under 1000 ms and more than 4066 ms lay outside this handler. The archived observation cannot distinguish browser queue, DNS/TLS, edge, preflight transit or final delivery within that remainder. No per-card SQL/quote spans existed in #737."
+    },
+    "referral": {
+      "loadedCardMs": 870,
+      "referralReadMs": 748
+    },
+    "independentHttpsPreflight": {
+      "sample": 1,
+      "request": "OPTIONS /api/v1/private-trading/native/cards",
+      "status": 204,
+      "maxAgeAdvertised": false,
+      "cumulativeMs": {
+        "dns": 55,
+        "connect": 96,
+        "tls": 157,
+        "firstByte": 613,
+        "complete": 613
+      }
+    },
+    "independentFreshEthTicker": {
+      "utc": "2026-12-01T12:26:42.963Z",
+      "type": "standalone production-host public ticker fallback",
+      "rows": [
+        {
+          "durationMs": 859,
+          "providerAgeMs": 155,
+          "valid": true
+        },
+        {
+          "durationMs": 283,
+          "providerAgeMs": 136,
+          "valid": true
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "scope": "isolated loopback browser + PostgreSQL; same fixture and simulated transit",
+    "baselineSha": "483e840ee17c416c3ba734768a2f93c735d68dc9",
+    "rttMs": 160,
+    "quoteDelayMs": 40,
+    "revisionBytes": 6644140,
+    "before": [
+      {
+        "width": 1440,
+        "profileLoads": 1,
+        "referralReads": 1,
+        "referralReadyMs": 333.8,
+        "timings": [
+          {
+            "ms": 506.5,
+            "preflight": 1,
+            "sqlReadMs": 104.91,
+            "sqlEngineMs": 65,
+            "queries": 5,
+            "quoteMs": 42.67,
+            "computeMs": 7.39,
+            "networkAndBrowserMs": 351.53,
+            "serverTiming": null,
+            "beforeRequestMs": 171.2,
+            "ttfbMs": 333.6,
+            "bodyMs": 0.3,
+            "financialDigest": "1f0de80c22bb348b9e5e65c3ef0970014ec9737550506742a267b5bdd0dca7d1"
+          },
+          {
+            "ms": 473.3,
+            "preflight": 1,
+            "sqlReadMs": 67,
+            "sqlEngineMs": 61,
+            "queries": 5,
+            "quoteMs": 51.54,
+            "computeMs": 2.3,
+            "networkAndBrowserMs": 352.46,
+            "serverTiming": null,
+            "beforeRequestMs": 169.3,
+            "ttfbMs": 302.5,
+            "bodyMs": 0.3,
+            "financialDigest": "48681db495a4e0dc10d6136c7fc2b361a122d53b65ca3eb914d9df23d1b9f801"
+          },
+          {
+            "ms": 444.2,
+            "preflight": 1,
+            "sqlReadMs": 55.79,
+            "sqlEngineMs": 51,
+            "queries": 5,
+            "quoteMs": 40.97,
+            "computeMs": 1.47,
+            "networkAndBrowserMs": 345.96,
+            "serverTiming": null,
+            "beforeRequestMs": 174,
+            "ttfbMs": 268.9,
+            "bodyMs": 0.4,
+            "financialDigest": "30478e247a0ec7e13f61dcac73e137e4fc47cfc497dedbbd90650ec33924ae1b"
+          },
+          {
+            "ms": 436.2,
+            "preflight": 1,
+            "sqlReadMs": 46.21,
+            "sqlEngineMs": 42,
+            "queries": 5,
+            "quoteMs": 43.82,
+            "computeMs": 1.18,
+            "networkAndBrowserMs": 345,
+            "serverTiming": null,
+            "beforeRequestMs": 167.3,
+            "ttfbMs": 267.8,
+            "bodyMs": 0.2,
+            "financialDigest": "35cbaf12c22b057f1f53df4958bb4cede17e58a7a10bd1436d783690ec827636"
+          },
+          {
+            "ms": 448.3,
+            "preflight": 1,
+            "sqlReadMs": 56.35,
+            "sqlEngineMs": 52,
+            "queries": 5,
+            "quoteMs": 44.18,
+            "computeMs": 1.79,
+            "networkAndBrowserMs": 345.98,
+            "serverTiming": null,
+            "beforeRequestMs": 174.6,
+            "ttfbMs": 272.4,
+            "bodyMs": 0.4,
+            "financialDigest": "f99f6ed93e2206baa02ae0731b673f125bb72a505ce4166a8cdb05cdf1f564a7"
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "profileLoads": 1,
+        "referralReads": 1,
+        "referralReadyMs": 356.5,
+        "timings": [
+          {
+            "ms": 438.4,
+            "preflight": 1,
+            "sqlReadMs": 57.71,
+            "sqlEngineMs": 54,
+            "queries": 5,
+            "quoteMs": 43.68,
+            "computeMs": 1.13,
+            "networkAndBrowserMs": 335.88,
+            "serverTiming": null,
+            "beforeRequestMs": 166.4,
+            "ttfbMs": 269.9,
+            "bodyMs": 0.5,
+            "financialDigest": "784eea34b9b55562489aac0ae11715baefd48886fb40cc23b5638ca5c3138d4b"
+          },
+          {
+            "ms": 447.9,
+            "preflight": 1,
+            "sqlReadMs": 60.05,
+            "sqlEngineMs": 56,
+            "queries": 5,
+            "quoteMs": 51.21,
+            "computeMs": 1.42,
+            "networkAndBrowserMs": 335.22,
+            "serverTiming": null,
+            "beforeRequestMs": 169.8,
+            "ttfbMs": 276.5,
+            "bodyMs": 0.3,
+            "financialDigest": "77ca3027b363c89b2c3f92a932cb06f7f269120a7469b85bd0c999e89ed06f8a"
+          },
+          {
+            "ms": 459.3,
+            "preflight": 1,
+            "sqlReadMs": 64.48,
+            "sqlEngineMs": 60,
+            "queries": 5,
+            "quoteMs": 44.34,
+            "computeMs": 1.09,
+            "networkAndBrowserMs": 349.39,
+            "serverTiming": null,
+            "beforeRequestMs": 175.1,
+            "ttfbMs": 282.8,
+            "bodyMs": 0.3,
+            "financialDigest": "932af85b20334bf2710218d666d8e605736e108ec4bbbd57573486eac4621068"
+          },
+          {
+            "ms": 448.3,
+            "preflight": 1,
+            "sqlReadMs": 56.53,
+            "sqlEngineMs": 52,
+            "queries": 5,
+            "quoteMs": 54.38,
+            "computeMs": 1.12,
+            "networkAndBrowserMs": 336.27,
+            "serverTiming": null,
+            "beforeRequestMs": 165.4,
+            "ttfbMs": 281.6,
+            "bodyMs": 0.4,
+            "financialDigest": "c8562cb2ef56ce2f9c9fd3ac43a167b9cafc8c267c548cb1eddecfe4771c1bdf"
+          },
+          {
+            "ms": 436.8,
+            "preflight": 1,
+            "sqlReadMs": 61.01,
+            "sqlEngineMs": 56,
+            "queries": 5,
+            "quoteMs": 44.2,
+            "computeMs": 1.54,
+            "networkAndBrowserMs": 330.05,
+            "serverTiming": null,
+            "beforeRequestMs": 167.2,
+            "ttfbMs": 267.5,
+            "bodyMs": 0.5,
+            "financialDigest": "2d9a3e2d2b681f27b8e4745db479943a876cc5616eecb2b0417212f6123d87f1"
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "width": 1440,
+        "profileLoads": 1,
+        "referralReads": 0,
+        "referralReadyMs": 9.8,
+        "timings": [
+          {
+            "ms": 455,
+            "preflight": 1,
+            "sqlReadMs": 65.43,
+            "sqlEngineMs": 59,
+            "queries": 5,
+            "quoteMs": 45.03,
+            "computeMs": 3.54,
+            "networkAndBrowserMs": 341,
+            "serverTiming": "sql;dur=64.82, quote;dur=46.29, compute;dur=2.23, admission;dur=0.79, app;dur=114.13",
+            "beforeRequestMs": 170.1,
+            "ttfbMs": 282.9,
+            "bodyMs": 0.3,
+            "financialDigest": "1f0de80c22bb348b9e5e65c3ef0970014ec9737550506742a267b5bdd0dca7d1"
+          },
+          {
+            "ms": 278.9,
+            "preflight": 0,
+            "sqlReadMs": 62.15,
+            "sqlEngineMs": 57,
+            "queries": 5,
+            "quoteMs": 48.5,
+            "computeMs": 1.18,
+            "networkAndBrowserMs": 167.08,
+            "serverTiming": "sql;dur=62.04, quote;dur=48.69, compute;dur=0.58, admission;dur=0.50, app;dur=111.80",
+            "beforeRequestMs": 0.4,
+            "ttfbMs": 277,
+            "bodyMs": 0.3,
+            "financialDigest": "48681db495a4e0dc10d6136c7fc2b361a122d53b65ca3eb914d9df23d1b9f801"
+          },
+          {
+            "ms": 281.6,
+            "preflight": 0,
+            "sqlReadMs": 55.19,
+            "sqlEngineMs": 50,
+            "queries": 5,
+            "quoteMs": 55.58,
+            "computeMs": 1.67,
+            "networkAndBrowserMs": 169.17,
+            "serverTiming": "sql;dur=55.08, quote;dur=55.83, compute;dur=0.72, admission;dur=0.65, app;dur=112.27",
+            "beforeRequestMs": 0.4,
+            "ttfbMs": 279.8,
+            "bodyMs": 0.3,
+            "financialDigest": "30478e247a0ec7e13f61dcac73e137e4fc47cfc497dedbbd90650ec33924ae1b"
+          },
+          {
+            "ms": 275.4,
+            "preflight": 0,
+            "sqlReadMs": 55.65,
+            "sqlEngineMs": 51,
+            "queries": 5,
+            "quoteMs": 53.23,
+            "computeMs": 1.15,
+            "networkAndBrowserMs": 165.37,
+            "serverTiming": "sql;dur=55.58, quote;dur=53.45, compute;dur=0.56, admission;dur=0.38, app;dur=109.97",
+            "beforeRequestMs": 0.5,
+            "ttfbMs": 273.4,
+            "bodyMs": 0.4,
+            "financialDigest": "35cbaf12c22b057f1f53df4958bb4cede17e58a7a10bd1436d783690ec827636"
+          },
+          {
+            "ms": 283.3,
+            "preflight": 0,
+            "sqlReadMs": 61.56,
+            "sqlEngineMs": 57,
+            "queries": 5,
+            "quoteMs": 52.79,
+            "computeMs": 1.3,
+            "networkAndBrowserMs": 167.65,
+            "serverTiming": "sql;dur=61.45, quote;dur=53.04, compute;dur=0.66, admission;dur=0.42, app;dur=115.57",
+            "beforeRequestMs": 0.4,
+            "ttfbMs": 281.5,
+            "bodyMs": 0.3,
+            "financialDigest": "f99f6ed93e2206baa02ae0731b673f125bb72a505ce4166a8cdb05cdf1f564a7"
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "profileLoads": 1,
+        "referralReads": 0,
+        "referralReadyMs": 11.4,
+        "timings": [
+          {
+            "ms": 466,
+            "preflight": 1,
+            "sqlReadMs": 68.57,
+            "sqlEngineMs": 64,
+            "queries": 5,
+            "quoteMs": 54.75,
+            "computeMs": 1.3,
+            "networkAndBrowserMs": 341.38,
+            "serverTiming": "sql;dur=68.49, quote;dur=54.94, compute;dur=0.60, admission;dur=0.77, app;dur=124.80",
+            "beforeRequestMs": 169.1,
+            "ttfbMs": 294.5,
+            "bodyMs": 0.7,
+            "financialDigest": "784eea34b9b55562489aac0ae11715baefd48886fb40cc23b5638ca5c3138d4b"
+          },
+          {
+            "ms": 280.9,
+            "preflight": 0,
+            "sqlReadMs": 55.29,
+            "sqlEngineMs": 51,
+            "queries": 5,
+            "quoteMs": 53.22,
+            "computeMs": 1.1,
+            "networkAndBrowserMs": 171.29,
+            "serverTiming": "sql;dur=55.23, quote;dur=53.45, compute;dur=0.50, admission;dur=0.39, app;dur=109.57",
+            "beforeRequestMs": 0.6,
+            "ttfbMs": 278.8,
+            "bodyMs": 0.5,
+            "financialDigest": "77ca3027b363c89b2c3f92a932cb06f7f269120a7469b85bd0c999e89ed06f8a"
+          },
+          {
+            "ms": 278.9,
+            "preflight": 0,
+            "sqlReadMs": 67.8,
+            "sqlEngineMs": 63,
+            "queries": 5,
+            "quoteMs": 45.28,
+            "computeMs": 1.33,
+            "networkAndBrowserMs": 164.49,
+            "serverTiming": "sql;dur=67.73, quote;dur=45.49, compute;dur=0.65, admission;dur=0.38, app;dur=114.25",
+            "beforeRequestMs": 0.5,
+            "ttfbMs": 276.8,
+            "bodyMs": 0.4,
+            "financialDigest": "932af85b20334bf2710218d666d8e605736e108ec4bbbd57573486eac4621068"
+          },
+          {
+            "ms": 276.2,
+            "preflight": 0,
+            "sqlReadMs": 55.61,
+            "sqlEngineMs": 51,
+            "queries": 5,
+            "quoteMs": 53.16,
+            "computeMs": 1.09,
+            "networkAndBrowserMs": 166.34,
+            "serverTiming": "sql;dur=55.48, quote;dur=53.31, compute;dur=0.58, admission;dur=0.42, app;dur=109.79",
+            "beforeRequestMs": 0.5,
+            "ttfbMs": 274.4,
+            "bodyMs": 0.3,
+            "financialDigest": "c8562cb2ef56ce2f9c9fd3ac43a167b9cafc8c267c548cb1eddecfe4771c1bdf"
+          },
+          {
+            "ms": 276.6,
+            "preflight": 0,
+            "sqlReadMs": 64.16,
+            "sqlEngineMs": 59,
+            "queries": 5,
+            "quoteMs": 44.4,
+            "computeMs": 1.7,
+            "networkAndBrowserMs": 166.34,
+            "serverTiming": "sql;dur=64.05, quote;dur=44.60, compute;dur=0.85, admission;dur=0.54, app;dur=110.04",
+            "beforeRequestMs": 0.4,
+            "ttfbMs": 274.6,
+            "bodyMs": 0.4,
+            "financialDigest": "2d9a3e2d2b681f27b8e4745db479943a876cc5616eecb2b0417212f6123d87f1"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "before": [
+        {
+          "width": 1440,
+          "profileRequests": 1,
+          "referralRequests": 1,
+          "referralReadyMs": 333.8,
+          "preflights": 5,
+          "positionReads": 5,
+          "coldMs": 506.5,
+          "repeatedMedianMs": {
+            "ms": 446.25,
+            "quoteMs": 44,
+            "sqlReadMs": 56.07,
+            "sqlEngineMs": 51.5,
+            "computeMs": 1.63,
+            "networkAndBrowserMs": 345.97,
+            "beforeRequestMs": 171.65,
+            "ttfbMs": 270.65,
+            "bodyMs": 0.35
+          }
+        },
+        {
+          "width": 390,
+          "profileRequests": 1,
+          "referralRequests": 1,
+          "referralReadyMs": 356.5,
+          "preflights": 5,
+          "positionReads": 5,
+          "coldMs": 438.4,
+          "repeatedMedianMs": {
+            "ms": 448.1,
+            "quoteMs": 47.78,
+            "sqlReadMs": 60.53,
+            "sqlEngineMs": 56,
+            "computeMs": 1.27,
+            "networkAndBrowserMs": 335.75,
+            "beforeRequestMs": 168.5,
+            "ttfbMs": 279.05,
+            "bodyMs": 0.35
+          }
+        }
+      ],
+      "after": [
+        {
+          "width": 1440,
+          "profileRequests": 1,
+          "referralRequests": 0,
+          "referralReadyMs": 9.8,
+          "preflights": 1,
+          "positionReads": 5,
+          "coldMs": 455,
+          "repeatedMedianMs": {
+            "ms": 280.25,
+            "quoteMs": 53.01,
+            "sqlReadMs": 58.61,
+            "sqlEngineMs": 54,
+            "computeMs": 1.24,
+            "networkAndBrowserMs": 167.37,
+            "beforeRequestMs": 0.4,
+            "ttfbMs": 278.4,
+            "bodyMs": 0.3
+          }
+        },
+        {
+          "width": 390,
+          "profileRequests": 1,
+          "referralRequests": 0,
+          "referralReadyMs": 11.4,
+          "preflights": 1,
+          "positionReads": 5,
+          "coldMs": 466,
+          "repeatedMedianMs": {
+            "ms": 277.75,
+            "quoteMs": 49.22,
+            "sqlReadMs": 59.88,
+            "sqlEngineMs": 55,
+            "computeMs": 1.22,
+            "networkAndBrowserMs": 166.34,
+            "beforeRequestMs": 0.5,
+            "ttfbMs": 275.7,
+            "bodyMs": 0.4
+          }
+        }
+      ]
+    }
+  },
+  "method": {
+    "fixture": "Same local 6.6 MB PostgreSQL revision and 20 fresh historical ETH captures across two source builds, two real HTTP origins and desktop/touch-emulated Chromium. Same 160 ms transport leg for every HTTP request and 40 ms mark-source delay. No full-profile data is retained between sessions. Current QR destinations checked for world and Russia.",
+    "phases": "sqlReadMs is repository wall time including owner checks, driver and data extraction. sqlEngineMs is the sum of actual Prisma query engine durations. computeMs is the remainder of the timed native handler. networkAndBrowserMs is end-to-end fetch time less the origin handler. Browser beforeRequest, TTFB and body timings are cumulative-stage observations and must not be added to the same origin breakdown.",
+    "beforeInstrumentation": "A measurement wrapper observes both isolated handlers. For the baseline only, the loopback harness sends Timing-Allow-Origin to the test UI so the browser can expose resource timing. Production spans are additive on the candidate.",
+    "reproduction": "Compile #737 and the candidate with their pinned dependencies. On a disposable loopback PostgreSQL database named voltex_private_qa, run the existing nativeDemo.integration.test.ts with PRIVATE_TRADING_DB_TESTS=1, then run node scripts/qa-futures-card-transport.cjs with the same DATABASE_URL, CARD_BASELINE_ROOT and PNL_QA_PLAYWRIGHT. CARD_BENCH_OUTPUT writes the raw JSON."
+  },
+  "checks": {
+    "targetedUnitComponent": 252,
+    "postgres": 11,
+    "terminalReady": {
+      "loaded": {
+        "count": 18,
+        "minReadyMs": 73,
+        "maxReadyMs": 166,
+        "positionReads": 0
+      },
+      "server": {
+        "count": 18,
+        "minReadyMs": 169,
+        "maxReadyMs": 261,
+        "positionReads": 18
+      }
+    },
+    "terminalViewports": [
+      1440,
+      390
+    ],
+    "pngQrChecks": 12,
+    "temporalIntegrity": "10/10 paired baseline/candidate captures with matching financial digest; every observation changes across the 10 successive captures. Each POST reached the repository and performed a fresh quote read.",
+    "sharedClientRegression": {
+      "suiteCount": 6,
+      "tests": 125,
+      "description": "Targeted follow-up on the final profile entry point, including the unchanged shared API fingerprint, Copy Trading dependency coverage, public navigation opt-out, account and Futures authorization. Overlaps the targeted test total."
+    },
+    "futuresWiringRegression": {
+      "suites": 10,
+      "tests": 209,
+      "description": "Original full-page fingerprint restored by reversing exactly one profile-reader import and one navigation prop. Guest and admin navigation, chart, ticket and account controls remain covered."
+    }
+  }
+}

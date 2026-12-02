@@ -14,7 +14,7 @@ const BigNumber = require('bignumber.js');
 const root = path.resolve(__dirname, '..'), front = path.join(root, 'frontend');
 const pnlOnly = process.env.NATIVE_QA_PNL_ONLY === '1';
 const largeOnly = pnlOnly || process.env.NATIVE_QA_LARGE_ONLY === '1';
-const out = path.join(root, 'docs/qa/native-demo', pnlOnly ? 'pnl-roi' : largeOnly ? 'large-numbers' : '');
+const out = process.env.NATIVE_CARD_QA_OUTPUT || path.join(root, 'docs/qa/native-demo', pnlOnly ? 'pnl-roi' : largeOnly ? 'large-numbers' : '');
 fs.mkdirSync(out, { recursive: true });
 const port = process.env.NATIVE_QA_PORT || '4178';
 const origin = `http://127.0.0.1:${port}`;
@@ -227,15 +227,15 @@ async function card(page, filename, width) {
   const dialog = page.locator('.private-card-dialog'); await dialog.locator('img').waitFor();
   const g = await dialog.evaluate(d => { const i = d.querySelector('img'), r = i.getBoundingClientRect(), b = d.getBoundingClientRect(); return { width: r.width, height: r.height, top: b.top, bottom: b.bottom, dialogHeight: b.height, vh: innerHeight, clipped: d.scrollHeight > d.clientHeight + 1, text: d.innerText, alt: i.alt, href: d.querySelector('a')?.getAttribute('href') || '' }; });
   assert(!g.clipped && g.top >= 0 && g.bottom <= g.vh && g.dialogHeight <= g.vh * .9, 'P&L modal is clipped/outside viewport');
-  if (width >= 1024) assert(g.width >= 318 && g.width <= 342, `P&L width ${g.width}`);
-  assert(Math.abs(g.height / g.width - 1215 / 1080) < .02, 'P&L portrait aspect ratio changed');
+  if (width >= 1024) assert(Math.abs(g.width - Math.min(420, (g.vh * .88 - 110) * 420 / 650)) < 2, `P&L width ${g.width}`);
+  assert(Math.abs(g.height / g.width - 650 / 420) < .02, 'P&L portrait aspect ratio changed');
   assert(!/Симуляция|Simulation|Demo|Historical Test|Preview|fixture/i.test(g.text + g.alt), 'P&L leaks fixture/mode wording');
   assert(!g.href.includes('privateTrading=1'), 'P&L uses legacy URL');
   const download = page.waitForEvent('download'); await dialog.getByRole('button', { name: 'Сохранить PNG', exact: true }).click();
   const saved = await download; const file = path.join(out, filename); await saved.saveAs(file);
-  const png = fs.readFileSync(file); assert.equal(png.subarray(1, 4).toString(), 'PNG'); assert.equal(png.readUInt32BE(16), 1080); assert.equal(png.readUInt32BE(20), 1215);
+  const png = fs.readFileSync(file); assert.equal(png.subarray(1, 4).toString(), 'PNG'); assert.equal(png.readUInt32BE(16), 1260); assert.equal(png.readUInt32BE(20), 1950);
   assert(!/simulation|preview|demo/i.test(saved.suggestedFilename()), 'PNG filename leaks mode wording');
-  await dialog.getByRole('button', { name: 'Закрыть', exact: true }).click(); return { ...g, exported: '1080x1215' };
+  await dialog.getByRole('button', { name: 'Закрыть', exact: true }).click(); return { ...g, exported: '1260x1950' };
 }
 /**
  * Every amount is rendered with group separators and a non-breaking space
@@ -577,17 +577,18 @@ const signed = value => Number(value) === 0 ? grouped(value, 2) : (Number(value)
 function intersects(a, b) { return a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1; }
 async function cardGlyphs(page, model) {
   const g = await page.evaluate(model => {
-    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px'; document.body.append(host);
+    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-20000px;top:0;width:420px'; document.body.append(host);
     try {
       host.innerHTML = window.__nativeQaCardRenderer.privateResultCardSvg(model);
       const svg = host.querySelector('svg');
       const rect = e => { const b = e.getBBox(), m = e.getCTM(); const points = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m)); return { left: Math.min(...points.map(x => x.x)), right: Math.max(...points.map(x => x.x)), top: Math.min(...points.map(x => x.y)), bottom: Math.max(...points.map(x => x.y)) }; };
-      return { fields: [...svg.querySelectorAll('[data-field]')].map(e => ({ name: e.dataset.field, text: e.textContent, ...rect(e) })), bags: [...svg.querySelectorAll('[data-artwork="money-bags"] > g')].map(rect), text: svg.textContent };
+      return { fields: [...svg.querySelectorAll('[data-field]')].map(e => ({ name: e.dataset.field, text: e.textContent, ...rect(e) })), artwork: [...svg.querySelectorAll('[data-artwork="money-bag"]')].map(rect), text: svg.textContent };
     } finally { host.remove(); }
   }, model);
   assert(g.fields.length, 'Card renderer did not expose measurable fields'); assert(!/NaN|Infinity|\d[eE][+-]?\d/.test(g.text));
-  for (const b of [...g.fields, ...g.bags]) assert(b.left >= 0 && b.right <= 1080 && b.top >= 0 && b.bottom <= 1215, `Card field/artwork outside canvas: ${JSON.stringify(b)}`);
-  for (const f of g.fields) for (const b of g.bags) assert(!intersects(f, b), `Card field ${f.name} overlaps artwork`);
+  assert.equal(g.artwork.length, 1);
+  for (const b of [...g.fields, ...g.artwork]) assert(b.left >= 0 && b.right <= 420 && b.top >= 0 && b.bottom <= 650, `Card field/artwork outside canvas: ${JSON.stringify(b)}`);
+  for (const f of g.fields) for (const b of g.artwork) assert(!intersects(f, b), `Card field ${f.name} overlaps artwork`);
   for (let i = 0; i < g.fields.length; i++) for (let j = i + 1; j < g.fields.length; j++) {
     const a = g.fields[i], b = g.fields[j];
     if ([a.name, b.name].some(x => ['roi-line', 'profit-line', 'side', 'leverage'].includes(x))) continue;
@@ -794,7 +795,7 @@ async function main() {
   // Observation only: no components, layout, prices or routing are replaced by the build shim.
   const chartModule = path.join(front, 'node_modules/lightweight-charts/dist/lightweight-charts.production.mjs');
   shim = path.join(os.tmpdir(), `voltex-native-observer-${process.pid}.mjs`);
-  fs.writeFileSync(shim, `export * from ${JSON.stringify(chartModule)};import{createChart as original,CandlestickSeries}from ${JSON.stringify(chartModule)};import * as renderer from ${JSON.stringify(path.join(front, 'src/lib/privateResultCard.ts'))};window.__nativeQaCardRenderer=renderer;export function createChart(...args){const c=original(...args);window.__nativeQaChart=c;const add=c.addSeries.bind(c);c.addSeries=(type,...rest)=>{const s=add(type,...rest);/* first candlestick series = the data series; the chart workspace (2026-10-14) adds hidden display-only candlestick series for Hollow and Heikin-Ashi after it */if(type===CandlestickSeries&&!window.__nativeQaSeries)window.__nativeQaSeries=s;return s;};return c;}`);
+  fs.writeFileSync(shim, `export * from ${JSON.stringify(chartModule.split(path.sep).join('/'))};import{createChart as original,CandlestickSeries}from ${JSON.stringify(chartModule.split(path.sep).join('/'))};import * as renderer from ${JSON.stringify(path.join(front, 'src/lib/privateResultCard.ts').split(path.sep).join('/'))};window.__nativeQaCardRenderer=renderer;export function createChart(...args){const c=original(...args);window.__nativeQaChart=c;const add=c.addSeries.bind(c);c.addSeries=(type,...rest)=>{const s=add(type,...rest);/* first candlestick series = the data series; the chart workspace (2026-10-14) adds hidden display-only candlestick series for Hollow and Heikin-Ashi after it */if(type===CandlestickSeries&&!window.__nativeQaSeries)window.__nativeQaSeries=s;return s;};return c;}`);
   const { build } = await import(pathToFileURL(path.join(front, 'node_modules/vite/dist/node/index.js')).href);
   await build({ root: front, resolve: { alias: { 'lightweight-charts': shim } }, define: { 'import.meta.env.VITE_API_URL': JSON.stringify('/api/v1') } });
   await startServer(); const { chromium } = require(process.env.PRIVATE_CARD_QA_PLAYWRIGHT || 'playwright'); browser = await chromium.launch({ headless: true });

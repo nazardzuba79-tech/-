@@ -26,12 +26,12 @@ function load(file: string, imports: Record<string, unknown> = {}) {
   const output: any = {};
   const source = readFileSync(resolve(frontend, 'src', file), 'utf8').replace(/import\.meta\.env\.VITE_API_URL/g, 'undefined');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  new Function('require', 'exports', code)((name: string) => name in imports ? imports[name] : name.endsWith('.css') ? {} : name==='./nativeRequestDeadline'?{nativeRequestDeadline}:(name.endsWith('/browserActivity') ? browserActivity : req(name)), output);
+  new Function('require', 'exports', code)((name: string) => name in imports ? imports[name] : name.endsWith('.svg?raw') ? {default:readFileSync(resolve(frontend,'src/lib',name.slice(0,-4)),'utf8')} : name.endsWith('.css') ? {} : name==='./nativeRequestDeadline'?{nativeRequestDeadline}:(name.endsWith('/browserActivity') ? browserActivity : req(name)), output);
   return output;
 }
 const privateApi = load('lib/privateTradingApi.ts', { './api': { getToken: () => 'owner-token' }, './privateTradingError': load('lib/privateTradingError.ts') });
 const nativeApi = load('lib/nativeDemoApi.ts', { './api': { getToken: () => 'owner-token' }, './privateTradingApi': privateApi });
-const cardRenderer = load('lib/privateResultCard.ts', { './privateTradingApi': privateApi, './privateCardArtwork': load('lib/privateCardArtwork.ts'), './cardNumberFormat': load('lib/cardNumberFormat.ts') });
+const cardRenderer = load('lib/privateResultCard.ts', { './privateTradingApi': privateApi, './referralLinks':load('lib/referralLinks.ts'),'./privateCardArtwork': load('lib/privateCardArtwork.ts'), './cardNumberFormat': load('lib/cardNumberFormat.ts') });
 
 function nodes(node: any): any[] { return !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)]; }
 function text(node: any): string { return node === null || node === undefined || typeof node === 'boolean' ? '' : typeof node !== 'object' ? String(node) : Array.isArray(node) ? node.map(text).join('') : text(node.props?.children); }
@@ -187,7 +187,7 @@ describe('large financial values on the P&L card', () => {
     for (const name of ['roi-line', 'profit-number']) {
       const length = Number(wide.field(name)!.getAttribute('textLength'));
       expect(Number.isFinite(length)).toBe(true);
-      expect(length).toBeLessThanOrEqual(1080 - 80);   // inside the card, left margin included
+      expect(length).toBeLessThanOrEqual(420 - 28);   // inside the card, left margin included
     }
     const ordinary = rendered({ ...snapshot, unrealizedPnl: '123.45', roiPercent: '12.34' });
     expect(ordinary.field('profit-number')!.getAttribute('textLength')).toBeNull();
@@ -197,19 +197,46 @@ describe('large financial values on the P&L card', () => {
   test('a big ROI steps its type down so the digits and the percent stay one line', () => {
     const small = rendered({ ...snapshot, roiPercent: '12.34' });
     const huge = rendered({ ...snapshot, roiPercent: '128450.75' });
+    const longest = rendered({ ...snapshot, roiPercent: '-9007199254740991' });
     const size = (r: any, f: string) => Number(r.field(f)!.getAttribute('font-size'));
-    expect(size(huge, 'roi-number')).toBeLessThanOrEqual(size(small, 'roi-number'));
+    expect(size(small, 'roi-number')).toBe(50);
+    expect(size(huge, 'roi-number')).toBeLessThan(50);
+    expect(size(longest, 'roi-number')).toBe(24);
+    expect(longest.field('roi-line')!.getAttribute('textLength')).toBe('314');
     // Digits and percent are always the same size and share one text element.
     expect(size(huge, 'roi-number')).toBe(size(huge, 'roi-unit'));
     expect(huge.field('roi-unit')!.parentElement).toBe(huge.field('roi-number')!.parentElement);
   });
 
-  test('the card still says nothing about the mode at any magnitude', () => {
+  test.each([
+    ['OPEN', 'SHORT', '42.50', '#2ebd85'],
+    ['OPEN', 'LONG', '-42.50', '#f6465d'],
+    ['CLOSED', 'LONG', '42.50', '#2ebd85'],
+    ['CLOSED', 'SHORT', '-42.50', '#f6465d'],
+  ])('%s %s with result %s colours ROI and profit by sign', (status, side, result, color) => {
+    const { field } = rendered({ ...snapshot, status, side, roiPercent: result,
+      unrealizedPnl: status === 'OPEN' ? result : '0', netPnl: status === 'CLOSED' ? result : '0' });
+    expect(field('roi-line').getAttribute('fill')).toBe(color);
+    expect(field('profit-number').getAttribute('fill')).toBe(color);
+  });
+
+  test.each([
+    ['5', '-7', '#2ebd85', '#f6465d'],
+    [null, '3', 'inherit', '#2ebd85'],
+    ['-0.001', null, 'inherit', 'inherit'],
+  ])('colours the displayed ROI %s and PnL %s independently', (roiPercent, unrealizedPnl, roiColor, pnlColor) => {
+    const { field } = rendered({ ...snapshot, roiPercent, unrealizedPnl });
+    expect(field('roi-line').getAttribute('fill')).toBe(roiColor);
+    expect(field('profit-number').getAttribute('fill')).toBe(pnlColor);
+  });
+
+  test('the card keeps its training source and portrait geometry at any magnitude', () => {
     for (const { pnl, roi } of CASES) {
       for (const mode of ['DEMO_LIVE', 'HISTORICAL_REPLAY']) {
         const { svg, visible } = rendered({ ...snapshot, mode, unrealizedPnl: pnl, roiPercent: roi, label: 'x' });
         expect(visible).not.toMatch(/simulation|demo|\btest\b|preview|fixture|симул|демо|тест/i);
-        expect(svg).toContain('height="1215"');
+        expect(visible).toContain(mode === 'HISTORICAL_REPLAY' ? 'Исторический расчёт' : 'Расчёт по котировкам');
+        expect(svg).toContain('height="650"');
       }
     }
   });

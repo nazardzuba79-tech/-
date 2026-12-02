@@ -104,6 +104,7 @@ export function accountRouter(prisma: PrismaClient): Router {
       displayName: user.displayName,
       phone: user.phone,
       country: user.country,
+      referralCode: user.referralShortCode ?? user.referralCode,
       avatarUrl: user.avatarUrl,
       role: user.role,
       isAdmin: user.role === 'ADMIN',

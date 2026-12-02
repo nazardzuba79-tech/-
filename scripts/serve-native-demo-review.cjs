@@ -8,6 +8,7 @@ const{NativeDemoService}=require('../dist/private-trading/native/service');
 // The rates the real /futures/config serves (config/voltexFunding.ts), so the stand shows what production would.
 const{VOLTEX_FUNDING}=require('../dist/config/voltexFunding');
 const{nativeDemoRoutes}=require('../dist/private-trading/native/routes');
+process.env.JWT_SECRET ||= require('node:crypto').randomBytes(32).toString('hex'); // disposable loopback review only
 const{ReviewRepository,reviewExecutionActor}=require('./native-demo-review-repository.cjs');
 const{NativeLimitPass}=require('../dist/private-trading/native/limitPass');
 const{PrivateTradingMarketData,CollectorPrivateTradingSource}=require('../dist/private-trading/marketData');
@@ -36,7 +37,7 @@ const now=()=>Date.now()+clockOffset,started=now();
    — one REST call every 5s, cached, exactly as before. No socket is opened
    per symbol, so widening the list costs nothing at runtime.
    Fixture mode keeps a tiny deterministic set because it invents candles. */
-const FIXTURE_SYMBOLS=['BTCUSDT','ETHUSDT','SOLUSDT','AKEUSDT',...(thinContractQa?['QNTUSDT']:[])];
+const FIXTURE_SYMBOLS=['BTCUSDT','ETHUSDT','SOLUSDT','AKEUSDT',...(process.env.PNL_CARD_QA_MARKETS==='1'?['XRPUSDT']:[]),...(thinContractQa?['QNTUSDT']:[])];
 /* Synthetic preview capital, same category as the 10,000,000 settle deposit
    below: a non-settle holding that makes the multi-asset collateral path real
    in review and in CI. It is NOT an account value — it is priced every read
@@ -214,7 +215,7 @@ if(fixture){
   app.get('/api/v1/market/derivatives/:baseAsset',(_req,res)=>res.json({available:false,reason:'ISOLATED_FIXTURE'}));
   app.get('/api/v1/market/external/rankings',(_req,res)=>res.json({source:'isolated-fixture',rankings:[]}));
 }
-app.get('/api/v1/me',(_req,res)=>res.json({id:'preview-only',email:'preview.invalid',displayName:'Demo Preview',phone:null,country:null,avatarUrl:null,isAdmin:true,kycStatus:'NOT_STARTED',twoFactorEnabled:false,createdAt:new Date(started).toISOString()}));
+app.get('/api/v1/me',(_req,res)=>res.json({id:'preview-only',email:'preview.invalid',referralCode:'Qa8pL4',displayName:'Demo Preview',phone:null,country:null,avatarUrl:null,isAdmin:true,kycStatus:'NOT_STARTED',twoFactorEnabled:false,createdAt:new Date(started).toISOString()}));
 app.get('/api/v1/copy-trading/marketplace',asyncRoute(async(req,res)=>{
   if(!requestSession(req))return res.status(401).json({error:'Preview session required'});
   const[nazar,ksenia]=await Promise.all([copyPerformance.get('nazar'),copyPerformance.get('ksenia')]);

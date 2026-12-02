@@ -182,7 +182,9 @@ describe('2. the positions row carries the reference columns', () => {
     expect(PANEL).toContain('<FuturesLimitCloseDialog');
     expect(PANEL).not.toContain('onLimitClose');
     expect(PANEL).toContain('{!archive && execution.showPnlCard && (');
-    expect(PANEL).toContain('execution.showPnlCard ? execution.showPnlCard(p.id) : setCardPosition(p)');
+    expect(PANEL).toContain('execution.showPnlCard(position.id,opening)');
+    expect(PANEL).toContain('else setCardSelection({position,opening})');
+    expect(PANEL).toContain('openPositionCard(p,e)');
   });
 
   test('the horizontal scroll is the TABLE\'s, and no number is truncated', () => {

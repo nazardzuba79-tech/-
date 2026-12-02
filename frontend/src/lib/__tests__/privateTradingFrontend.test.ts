@@ -11,11 +11,11 @@ function load(file:string,imports:Record<string,unknown>={}){
   const output:any={};
   const source=readFileSync(resolve(frontend,'src',file),'utf8').replace('import.meta.env.VITE_API_URL','undefined');
   const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-  new Function('require','exports',code)((name:string)=>name.endsWith('/browserActivity')?browserActivity:name in imports?imports[name]:name.endsWith('.css')?{}:req(name),output);
+  new Function('require','exports',code)((name:string)=>name.endsWith('/browserActivity')?browserActivity:name in imports?imports[name]:name.endsWith('.svg?raw') ? {default:readFileSync(resolve(frontend,'src/lib',name.slice(0,-4)),'utf8')} : name.endsWith('.css')?{}:req(name),output);
   return output;
 }
 const api=load('lib/privateTradingApi.ts',{'./api':{getToken:()=>null},'./privateTradingError':load('lib/privateTradingError.ts')});
-const cardRenderer=load('lib/privateResultCard.ts',{'./privateTradingApi':api,'./privateCardArtwork':load('lib/privateCardArtwork.ts'),'./cardNumberFormat':load('lib/cardNumberFormat.ts')});
+const cardRenderer=load('lib/privateResultCard.ts',{'./privateTradingApi':api,'./referralLinks':load('lib/referralLinks.ts'),'./privateCardArtwork':load('lib/privateCardArtwork.ts'),'./cardNumberFormat':load('lib/cardNumberFormat.ts')});
 const reply=(body:unknown,status=200)=>({ok:status>=200&&status<300,status,json:async()=>body}) as Response;
 
 function mount(file:string,name:string,initialProps:any,imports:Record<string,unknown>={}){
@@ -23,7 +23,9 @@ function mount(file:string,name:string,initialProps:any,imports:Record<string,un
   const hooks:any[]=[],effects:(()=>void)[]=[];
   const react={...React,useState(initial:any){const i=cursor++;if(!(i in hooks))hooks[i]=typeof initial==='function'?initial():initial;return[hooks[i],(next:any)=>{hooks[i]=typeof next==='function'?next(hooks[i]):next;}];},useRef(initial:any){const i=cursor++;return hooks[i]??(hooks[i]={current:initial});},useEffect(fn:()=>any,deps:any[]){const i=cursor++,previous=hooks[i];if(!previous||deps.some((v,j)=>!Object.is(v,previous.deps[j]))){hooks[i]={deps};effects.push(()=>{previous?.cleanup?.();hooks[i].cleanup=fn();});}},useCallback:(fn:any)=>fn};
   const icons=new Proxy({}, {get:(_target,key)=>()=>React.createElement('i',{'data-icon':String(key)})});
-  const module=load(file,{react,'lucide-react':icons,'../../lib/privateTradingApi':api,'../copy-trading-bolt/LiveMetric':{LiveMetric:({value}:any)=>React.createElement('span',null,value)},...imports});
+  const extras = {};
+  const module=load(file,{react,'../../lib/api':{getToken:()=>'owner'},'../../lib/useReferralRegion':{useReferralRegion:()=>['world']},
+    '../../lib/cardGesture':load('lib/cardGesture.ts'), '../../lib/useResultCardExtras':{useResultCardExtras:()=>({owner:'owner',revoked:false,extras})},'lucide-react':icons,'../../lib/privateTradingApi':api,'../copy-trading-bolt/LiveMetric':{LiveMetric:({value}:any)=>React.createElement('span',null,value)},...imports});
   const render=(updates:any={})=>{props={...props,...updates};cursor=0;const tree=module[name](props);effects.splice(0).forEach(fn=>fn());return tree;};
   return{render};
 }
@@ -128,11 +130,11 @@ describe('private snapshot display and dates',()=>{
     expect(visible).not.toMatch(/Simulation|Симуляция|snapshot|scenario net|Нереализованная|USD(?!T)/i);
     expect(svg).not.toContain('secret-resource-id');expect(svg).not.toContain(snapshot.asOf);expect(svg).not.toContain('-5.75');
   });
-  test('closed historical card visibly keeps the net result and says nothing about the mode',()=>{
+  test('closed historical card keeps the net result and its training source',()=>{
     const {field,doc,visible}=rendered({...snapshot,status:'CLOSED',mode:'HISTORICAL_REPLAY',label:'Исторический тест',roiPercent:'-0.575'});
     expect(field('profit-number').textContent).toBe('-5.75');expect(field('roi-number').textContent).toBe('-0.58');
     expect(field('valuation-label').textContent).toBe('Цена выхода');
-    // The badge is gone entirely — a replay card is drawn as an ordinary P&L card.
+    expect(field('source').textContent).toBe('Исторический расчёт');
     expect(doc.querySelectorAll('[data-field="historical-label"]')).toHaveLength(0);
     expect(visible).not.toMatch(/123\.45|scenario net|snapshot|Исторический тест|Симуляция/i);
   });
@@ -144,20 +146,20 @@ describe('private snapshot display and dates',()=>{
   });
   test('portrait geometry uses equal-size baseline-aligned ROI percent and smaller USDT',()=>{
     const {doc,field}=rendered({...snapshot,pnl:'24580.00',roiPercent:'211.38'});const root=doc.documentElement;
-    expect(root.getAttribute('width')).toBe('1080');expect(root.getAttribute('height')).toBe('1215');expect(root.getAttribute('viewBox')).toBe('0 0 1080 1215');
-    expect(cardRenderer.PRIVATE_RESULT_CARD_WIDTH).toBe(1080);expect(cardRenderer.PRIVATE_RESULT_CARD_HEIGHT).toBe(1215);
+    expect(root.getAttribute('width')).toBe('420');expect(root.getAttribute('height')).toBe('650');expect(root.getAttribute('viewBox')).toBe('0 0 420 650');
+    expect(cardRenderer.PRIVATE_RESULT_CARD_WIDTH).toBe(1260);expect(cardRenderer.PRIVATE_RESULT_CARD_HEIGHT).toBe(1950);
     const digits=field('roi-number'),unit=field('roi-unit');
     expect(digits.textContent).toBe('+211.38');expect(unit.textContent).toBe('%');expect(digits).not.toBe(unit);
     const size=Number(digits.getAttribute('font-size')),ratio=Number(unit.getAttribute('font-size'))/size;
-    expect(size).toBeGreaterThanOrEqual(88);expect(size).toBeLessThanOrEqual(96);expect(ratio).toBe(1);
+    expect(size).toBe(50);expect(ratio).toBe(1);
     expect(unit.getAttribute('dy')).toBe('0');expect(unit.parentElement).toBe(digits.parentElement);
-    expect(field('profit-number').textContent).toBe('+24,580.00');expect(Number(field('profit-unit').getAttribute('dx'))).toBeGreaterThanOrEqual(20);
+    expect(field('profit-number').textContent).toBe('+24,580.00');expect(Number(field('profit-unit').getAttribute('dx'))).toBeGreaterThanOrEqual(6);
     expect(Number(field('profit-unit').getAttribute('font-size'))).toBeLessThan(Number(field('profit-number').getAttribute('font-size')));
   });
   test('requested two-decimal price examples use Russian labels and preserve the frozen fields',()=>{
     const card=Object.freeze({...snapshot,entryPrice:'77736.200000',valuationPrice:'78526.700000'});
     const {field}=rendered(card);
-    expect(field('entry-label').textContent).toBe('Цена Входа');expect(field('valuation-label').textContent).toBe('Рыночная цена');
+    expect(field('entry-label').textContent).toBe('Цена входа');expect(field('valuation-label').textContent).toBe('Рыночная цена');
     expect(field('entry-price').textContent).toBe('77,736.20');expect(field('valuation-price').textContent).toBe('78,526.70');
     expect(field('entry-price').getAttribute('font-weight')).toBe('700');expect(field('valuation-price').getAttribute('font-weight')).toBe('700');
     expect(card.entryPrice).toBe('77736.200000');expect(card.valuationPrice).toBe('78526.700000');
@@ -179,8 +181,8 @@ describe('private snapshot display and dates',()=>{
   test('ROI and profit form a compact block while the artwork remains decorative',()=>{
     const {doc,field}=rendered(snapshot);
     const gap=Number(field('profit-label').getAttribute('y'))-Number(field('roi-line').getAttribute('y'));
-    expect(gap).toBeGreaterThanOrEqual(32);expect(gap).toBeLessThanOrEqual(88);
-    expect(doc.querySelector('[data-artwork="warm-rise"]').getAttribute('aria-hidden')).toBe('true');
+    expect(gap).toBeGreaterThanOrEqual(32);expect(gap).toBeLessThanOrEqual(100);
+    expect(doc.querySelector('[data-artwork="money-bag"]').getAttribute('aria-hidden')).toBe('true');
   });
   test.each([null,undefined,'',' ','NaN','Infinity','0x10'])('card unknown %s remains unavailable rather than a fabricated zero',value=>{
     const {field}=rendered({...snapshot,pnl:value,netPnl:value,unrealizedPnl:value,roiPercent:value,entryPrice:value,valuationPrice:value});
@@ -203,7 +205,7 @@ describe('private snapshot display and dates',()=>{
   });
   test('Short, fractional leverage and long negative results retain equal-size percent and the portrait hierarchy',()=>{
     const {field,doc}=rendered({...snapshot,side:'SHORT',leverage:'12.5',pnl:'-123456789123456789.99',roiPercent:'-123456789.12'});
-    expect(field('side').textContent).toBe('Short');expect(field('leverage').textContent).toBe('12.5x');
+    expect(field('side').textContent).toBe('Short');expect(field('leverage').textContent).toBe('12.5×');
     const size=Number(field('roi-number').getAttribute('font-size')),percent=Number(field('roi-unit').getAttribute('font-size'));
     expect(percent).toBe(size);expect(field('roi-unit').getAttribute('dy')).toBe('0');
     expect(field('profit-number').getAttribute('lengthAdjust')).toBe('spacingAndGlyphs');expect(doc.querySelector('metadata,[display="none"]')).toBeNull();
@@ -213,31 +215,41 @@ describe('private snapshot display and dates',()=>{
     expect(api.privateRefreshDraft({result:{request}})).toEqual({mode:'DEMO_LIVE',symbol:'ETHUSDT',side:'SHORT',type:'MARKET',quantity:'0.1',leverage:'3'});
     expect(api.privateRefreshDraft({result:{request:{...request,margin:'100'}}})).toEqual({mode:'DEMO_LIVE',symbol:'ETHUSDT',side:'SHORT',type:'MARKET',margin:'100',leverage:'3'});
   });
-  test('nothing a viewer can read says Test, Demo, Simulation, Preview or fixture',()=>{
+  test('both training sources are explicit without leaking internal enum or fixture names',()=>{
     // Every mode and status, because the badge used to appear only for one of them.
     for (const card of [snapshot,
       {...snapshot,mode:'HISTORICAL_REPLAY',label:'Исторический тест'},
       {...snapshot,status:'CLOSED',mode:'HISTORICAL_REPLAY',label:'Исторический тест'},
       {...snapshot,status:'CLOSED'}]) {
-      const {svg,visible}=rendered(card);
+      const {svg,visible,field}=rendered(card);
+      expect(field('source').textContent).toBe(card.mode==='DEMO_LIVE'?'Расчёт по котировкам':'Исторический расчёт');
       expect(visible).not.toMatch(/simulation|demo|\btest\b|preview|fixture|симул|демо|тест/i);
       // Not merely invisible: the words are not in the document at all.
       expect(svg).not.toMatch(/Historical Test|Simulation|Симуляция|PREVIEW_FIXTURE/i);
     }
   });
-  test('the artwork is lifted, never squashed, and the bags keep their pixel size',()=>{
-    const {doc}=rendered(snapshot);
-    const image=doc.querySelector('image');
-    // Same 1080x1440 raster at its own aspect: the 225px come off the empty
-    // top, so nothing the artwork draws is cropped and nothing is distorted.
-    expect(image.getAttribute('width')).toBe('1080');expect(image.getAttribute('height')).toBe('1440');
-    expect(image.getAttribute('y')).toBe('-225');
-    const bags=[...doc.querySelectorAll('[data-artwork="money-bags"] > g')].map((g:any)=>g.getAttribute('transform'));
-    expect(bags).toHaveLength(2);
-    // Enlarged scales preserved; anchors moved by exactly the lift, so each
-    // bag stays glued to the ribbon at an unchanged pixel size.
-    expect(bags[0]).toBe('translate(872 651) scale(1.055)');
-    expect(bags[1]).toBe('translate(627 908) scale(0.866)');
+  test.each(['BTC','ETH','SOL','XRP','BNB','ADA','TRX','DOGE'])('draws the local %s glyph and a separate VOLTEX relief', symbol => {
+    const {doc,field}=rendered({...snapshot,symbol:symbol+'USDT',quantity:'0.0000735'});
+    expect(doc.querySelector(`g[aria-label="${symbol}"] svg path`)).toBeTruthy();
+    expect(doc.querySelector('#planet circle')).toBeTruthy();
+    expect(doc.querySelector('[data-artwork="money-bag"] #bag-body')).toBeTruthy();
+    expect(doc.querySelectorAll('[mask="url(#planet)"]')).toHaveLength(1);
+    expect(doc.querySelectorAll('[data-artwork="money-bag"] polygon')).toHaveLength(4);
+    expect(field('quantity').textContent).toBe('0.0000735 '+symbol);
+  });
+  test('old snapshots have no invented quantity, curve, referral or coin logo',()=>{
+    const {doc,field,visible}=rendered({...snapshot,symbol:'UNLISTEDUSDT'});
+    expect(field('quantity').textContent).toBe('—');
+    expect(field('pnl-history')).toBeNull();
+    expect(visible).toContain('История PnL недоступна');
+    expect(visible).toContain('Реферальный код недоступен');
+    expect(doc.querySelector('g[aria-label="UNLISTED"] svg')).toBeNull();
+  });
+  test('draws timestamped settled values, including flat series, and omits invalid histories',()=>{
+    const sample=(pnlHistory:object[])=>rendered({...snapshot,pnlHistory}).field('pnl-history');
+    expect(sample([{time:1,pnl:'0'},{time:2,pnl:'0'},{time:4,pnl:'0'}]).getAttribute('d')).toBe('M30.00 427.00H150.00V427.00H390.00V427.00');
+    expect(sample([{time:1,pnl:'1'},{time:1,pnl:'2'}])).toBeNull();
+    expect(sample([{time:1,pnl:'1'},{time:2,pnl:'NaN'}])).toBeNull();
   });
   test('card cannot omit simulation provenance and escapes server strings',()=>{
     expect(()=>cardRenderer.privateResultCardSvg({...snapshot,label:''})).toThrow();expect(()=>cardRenderer.privateResultCardSvg({...snapshot,mode:'REAL'})).toThrow();

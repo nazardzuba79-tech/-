@@ -1,3 +1,4 @@
+import type { CardOpeningGesture } from '../../lib/cardGesture';
 import { isBrowserInactive, addBrowserActivityListener, removeBrowserActivityListener, trackBrowserRead } from '../../lib/browserActivity';
 
 import { useCallback,useEffect,useRef,useState,useMemo } from 'react';
@@ -8,6 +9,7 @@ import { nativeDemoApi,type NativeState,type NativeDraft,type NativePosition,typ
 import { PrivateTradingError,privateTradingApi,privateErrorText,type PrivateResultCard } from '../../lib/privateTradingApi';
 import { NativeCommandLane,acceptsRevision } from '../../lib/nativeCommandLane';
 import { withNativeTransportRetry } from '../../lib/nativeTransportRetry';
+import { readNativePositionCard } from '../../lib/nativePositionCard';
 import { chartExits } from '../../lib/nativeChartExits';
 import type { ChartTradeCandle,ChartTradeOverlay,ChartTradingInteraction,ChartCandleLoader } from '../../lib/chartTrading';
 import { compactNativeUiState,shouldPollNativeLive,NATIVE_LIVE_POLL_MS } from '../../lib/nativeLivePolicy';
@@ -47,7 +49,7 @@ function readWarmState(token:string|null):NativeState|null{
 }
 function writeWarmState(token:string|null,state:NativeState){
   const storage=warmStorage(),key=warmKey(token);if(!storage||!key)return;
-  try{const value=JSON.stringify({at:Date.now(),state});if(value.length<=NATIVE_WARM_MAX_BYTES)storage.setItem(key,value);}catch{}
+  try{const value=JSON.stringify({at:Date.now(),state},(key,value)=>key==='cardSnapshot'||key==='cardValidUntil'?undefined:value);if(value.length<=NATIVE_WARM_MAX_BYTES)storage.setItem(key,value);}catch{}
 }
 function clearWarmState(){
   const storage=warmStorage();if(!storage)return;
@@ -69,6 +71,7 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
   // A cached transcript may paint immediately, but can NEVER authorize a
   // write. `stateLoaded` becomes true only after this session hears back from
   // the server (state/command/initialize).
+  const stateOwner=useRef<string|null>(null);
   const[stateLoaded,setStateLoaded]=useState(false);
   const stateRef=useRef<NativeState|null>(initialWarm.current);
   /**
@@ -82,6 +85,16 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
   const[engineHint]=useState(()=>readNativeEngineHint(getToken()));
   useEffect(()=>{if(binding!=='unknown')writeNativeEngineHint(getToken(),binding==='owner');},[binding]);
   const[error,setError]=useState(''),[busy,setBusy]=useState(false),[card,setCard]=useState<PrivateResultCard|null>(null);
+  const [cardLoading, setCardLoading] = useState(false);
+  const cardSelection = useRef<{ key:string; opening?:CardOpeningGesture; symbol?:string } | null>(null);
+  const cardRequest = useRef<{key:string; controller:AbortController} | null>(null);
+  const closeCard = useCallback(() => {
+    cardRequest.current?.controller.abort();
+    cardRequest.current = null;
+    cardSelection.current = null;
+    setCardLoading(false);
+    setCard(null);
+  }, []);
   const errorRef=useRef('');
   const[selecting,setSelecting]=useState<'entry'|'exit'|null>(null),[candle,setCandle]=useState<ChartTradeCandle|null>(null),[exitId,setExitId]=useState<string|null>(null);
   const[entryIntent,setEntryIntent]=useState(false);
@@ -101,14 +114,14 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
     // still applied, because its marks are fresher.
     if(!acceptsRevision(stateRef.current,next))return;
     next=compactNativeUiState(next);
-    stateRef.current=next;writeWarmState(getToken(),next);setStateLoaded(true);if(alive.current)setState(next);
+    stateRef.current=next;stateOwner.current=getToken();writeWarmState(stateOwner.current,next);setStateLoaded(true);if(alive.current)setState(next);
   },[]);
   /** A temporary access/control-plane outage makes the cached account
    * read-only; it does not erase true numbers and replace them with dashes. */
   // Preserve the unsent candle through transient access polling failures.
   // Clearing it here previously re-enabled a LIVE order after access recovered.
   // Only a real session boundary or an explicit chart cancellation clears it.
-  const suspend=useCallback(()=>{setAllowed(false);setCard(null);setDialog(null);},[]);
+  const suspend=useCallback(()=>{setAllowed(false);closeCard();setDialog(null);},[closeCard]);
   /** A real session boundary MUST clear the transcript so another user can
    * never inherit it — and must orphan every command still in the lane, so
    * a late answer for the previous user is never applied to the next. */
@@ -145,7 +158,7 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
     const visible=()=>{if(!isBrowserInactive())void reader.refresh();};
     addBrowserActivityListener(visible);
     const off=onSessionChange(()=>{resetSession();setBinding('unknown');setChecked(false);void reader.refresh();});
-    return()=>{cancelled=true;alive.current=false;controller.abort();reader.stop();removeBrowserActivityListener(visible);off();};
+    return()=>{cancelled=true;alive.current=false;cardRequest.current?.controller.abort();cardRequest.current=null;controller.abort();reader.stop();removeBrowserActivityListener(visible);off();};
   },[resetSession,suspend]);
   useEffect(()=>{if(!requested||!allowed)return;let cancelled=false;const controller=new AbortController();
     void trackBrowserRead(nativeDemoApi.activate(controller.signal).then(()=>nativeDemoApi.live(controller.signal)).then(s=>{if(!cancelled)commitState(s);})).catch(e=>{if(!cancelled)fail(e);});
@@ -198,7 +211,36 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
     addBrowserActivityListener(visible);
     return()=>{stop();removeBrowserActivityListener(visible);};
   },[requested,allowed,run,execute,fail]);
-  useEffect(()=>{const id=params.get('nativeCard');if(requested&&allowed&&id)nativeDemoApi.getCard(id).then(setCard).catch(fail);},[params,requested,allowed,fail]);
+  const openCard = useCallback(async (key: string, read: (signal: AbortSignal) => Promise<PrivateResultCard>, opening?:CardOpeningGesture, symbol?:string) => {
+    const owner = getToken();
+    if (!allowed || !owner || cardSelection.current?.key === key) return;
+    cardRequest.current?.controller.abort();
+    const request = {key, controller: new AbortController()};
+    cardRequest.current = request;
+    cardSelection.current = {key,opening,symbol};
+    setCard(null);
+    setCardLoading(true);
+    try {
+      const result = await read(request.controller.signal);
+      if (cardRequest.current === request && alive.current && getToken() === owner) setCard(result);
+    } catch (error) {
+      if (cardRequest.current === request && alive.current && getToken() === owner) {
+        cardSelection.current = null;
+        fail(error);
+      }
+    } finally {
+      if (cardRequest.current === request) {
+        cardRequest.current = null;
+        if (alive.current) setCardLoading(false);
+      }
+    }
+  }, [allowed, fail]);
+  const linkedCard = params.get('nativeCard');
+  useEffect(() => {
+    if (!requested || !allowed || !linkedCard) return;
+    void openCard(linkedCard, signal => nativeDemoApi.getCard(linkedCard, signal));
+    return () => { if (cardRequest.current?.key === linkedCard) closeCard(); };
+  }, [linkedCard, requested, allowed, openCard, closeCard]);
   const initialize=useCallback(async()=>{
     if(!state||!allowed)return;
     const version=state.model.version,started=epoch.current;
@@ -207,7 +249,10 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
     catch(e){fail(e);}
     finally{if(lane.current.pending===0&&alive.current)setBusy(false);}
   },[state,allowed,fail,commitState]);
-  async function showCard(id:string){try{const result=await nativeDemoApi.card(id);if(alive.current)setCard(result);}catch(e){fail(e);}}
+  function showCard(id: string, opening?:CardOpeningGesture) {
+    const row = stateLoaded && stateOwner.current === getToken() ? state?.positions.find(p => p.id === id) ?? state?.history.find(p => p.id === id) : undefined;
+    return openCard(id, signal => readNativePositionCard(nativeDemoApi, id, row, state?.revision ?? 0, signal), opening, row?.symbol);
+  }
   const normalized=symbol.replace(/[^A-Z0-9]/gi,'').toUpperCase();
   // Book/ticker renders do not change account overlays. Keep their identity
   // until the actual account, selected contract or lazy history changes.
@@ -229,7 +274,7 @@ export function useNativeDemo(symbol:string,onSymbol?:(symbol:string)=>void){
   function selectEntry(p:NativePosition){onSymbol?.(p.symbol.replace(/USDT$/,'/USDT'));setSelectedId(p.id);setFocus(f=>({tradeId:p.id,time:p.openedAt,sequence:(f?.sequence??0)+1}));}
   function exitOnChart(p:NativePosition){if(p.symbol!==normalized){pendingExit.current=p.id;onSymbol?.(p.symbol.replace(/USDT$/,'/USDT'));}setSelectedId(p.id);setExitId(p.id);setCandle(null);setSelecting('exit');}
   const getState=useCallback(()=>stateRef.current,[]),getError=useCallback(()=>errorRef.current,[]);
-  return{requested,allowed,checked,binding,engineHint,state,stateLoaded,getState,getError,error,busy,card,setCard,dialog,setDialog,candle,setCandle,entryIntent,exitId,setExitId,selectedId,run,execute,initialize,showCard,interaction,loader,selectEntry,exitOnChart,fail,
+  return{requested,allowed,checked,binding,engineHint,state,stateLoaded,getState,getError,error,busy,card,cardLoading,cardSelection:cardSelection.current,closeCard,dialog,setDialog,candle,setCandle,entryIntent,exitId,setExitId,selectedId,run,execute,initialize,showCard,interaction,loader,selectEntry,exitOnChart,fail,
     setHistoryDemand:history.setHistoryDemand,historyHasMore:history.historyHasMore,loadMoreHistory:history.loadMoreHistory,
     pickEntry:()=>{setEntryIntent(true);setCandle(null);setExitId(null);setSelecting('entry');}};
 }

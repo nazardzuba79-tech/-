@@ -49,6 +49,9 @@ export interface PrivatePreviewRequest {
 export interface PrivateResultCard {
   id:string;symbol:string;side:PrivateSide;leverage:string;mode:PrivateMode;netPnl:PrivateDecimal;unrealizedPnl:PrivateDecimal;
   roiPercent:PrivateDecimal;entryPrice:PrivateDecimal;valuationPrice:PrivateDecimal;usdPnl:PrivateDecimal;asOf:string;status:string;label:string;
+  quantity?:PrivateDecimal;
+  /** Booked position PnL in USDT, grouped by settlement time (Unix milliseconds). */
+  pnlHistory?:ReadonlyArray<{time:number;pnl:string}>;
   pnl?:PrivateDecimal;pnlKind?:'UNREALIZED'|'NET_REALIZED'|'NET_SCENARIO';
 }
 export interface PrivateMarket {
