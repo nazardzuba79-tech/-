@@ -141,6 +141,15 @@ const render = async (p, { token = tokens.admin, method = 'GET', body, ifMatch }
 let origin;
 
 /* ---- Time helpers: the admin types Kyiv wall-clock time; the store keeps UTC. ---- */
+const displayTime = instant => {
+  const at = new Date(instant).getTime();
+  const utc = new Date(at).toISOString();
+  const msk = new Date(at + 3 * 3600000).toISOString();
+  const day = text => [text.slice(8,10), text.slice(5,7), text.slice(0,4)].join('.');
+  return day(utc) + ' — ' + utc.slice(11,16) + ' UTC / ' +
+    (day(msk) === day(utc) ? '' : day(msk) + ' — ') + msk.slice(11,16) + ' МСК';
+};
+
 const kyivWall = (ms) => {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
     .formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
@@ -237,12 +246,6 @@ async function run() {
     const panel=queuePage.locator('.listing-queue');
     await panel.locator('li').last().waitFor();
     assert.equal(await panel.locator('li').count(),20);
-    const displayTime = iso => {
-      const utc = new Date(iso).toISOString(), msk = new Date(Date.parse(iso) + 3 * 3600000).toISOString();
-      const day = text => [text.slice(8,10), text.slice(5,7), text.slice(0,4)].join('.');
-      return day(utc) + ' — ' + utc.slice(11,16) + ' UTC / ' +
-        (day(msk) === day(utc) ? '' : day(msk) + ' — ') + msk.slice(11,16) + ' МСК';
-    };
     const times = await panel.locator('li time').evaluateAll(nodes => nodes.map(t => [t.dateTime, t.textContent]));
     assert.equal(times.length, 20);
     for (const [iso, label] of times) assert.equal(label, displayTime(iso));
@@ -301,6 +304,8 @@ async function run() {
         const card = privateLinks.nth(i);
         assert.ok((await card.innerText()).includes(listing.ticker + '/SIMUSDT'));
         assert.equal(await card.locator('img').getAttribute('src'), listing.logo);
+        const publishedTime = card.locator('time');
+        assert.equal(await publishedTime.innerText(), displayTime(await publishedTime.getAttribute('datetime')));
         assert.equal(await card.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), true);
       }
       assert.equal(await privateLinks.first().locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
@@ -310,6 +315,8 @@ async function run() {
       await privateLinks.first().click();
       await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       assert.equal(await marketsPage.locator('.training-chart').getByText('Miravelle', {exact:true}).count(), 1);
+      const headerTime = marketsPage.locator('main .page-intro time');
+      assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
       assert.ok(renderCalls.some(call => call === 'GET /admin/listings/queue/LQ-01/candles'));
       await noOverflow(marketsPage, 'same-site private listing ' + width);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
@@ -536,7 +543,9 @@ async function run() {
     const stripRow = markets.locator(`.test-market-row[data-pair="${symbol}/USDT"]`);
     await stripRow.waitFor({ timeout: 20000 });
     assert.equal(await stripRow.getAttribute('data-phase'), 'pre-listing');
-    assert.match(await stripRow.innerText(), /Europe\/Kyiv/);
+    const launchLabel = displayTime(listingAt);
+    assert.ok((await stripRow.innerText()).includes(launchLabel), launchLabel);
+    assert.doesNotMatch(await stripRow.innerText(), /Киев|Київ|Kyiv|Kiev/i);
     await stripRow.scrollIntoViewIfNeeded();
     await shot(markets, 'markets-prelisting-1440.png');
     await stripRow.locator('.test-market-open').click();
@@ -549,7 +558,7 @@ async function run() {
     await mobile.locator('.vta-prelisting[data-state="pre-listing"]').waitFor({ timeout: 20000 });
     await shot(mobile, 'trade-prelisting-390.png');
     await noOverflow(mobile, 'trade-prelisting-390');
-    check('Markets shows the new row with its Kyiv time; clicking opens /trade?pair=QRB/USDT with the countdown (1440 and 390, no horizontal overflow)');
+    check('Markets shows the new row with UTC and Moscow times; clicking opens /trade?pair=QRB/USDT with the countdown (1440 and 390, no horizontal overflow)');
 
     /* 8. Second listing with a later date, side by side. */
     const later = new Date(Math.ceil((Date.now() + 3 * 86_400_000) / 60_000) * 60_000).toISOString().replace('.000Z', 'Z');
