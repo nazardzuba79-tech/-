@@ -449,5 +449,23 @@
       ],
       "note": "Whale part effectively tests only Galaxy Digital and Jump Trading; ETH/SOL OI archive starts 2021-12"
     }
+  },
+  "atas_kb": {
+    "date": "2026-12-02",
+    "dir": "research/csi/tradingview/atas_kb",
+    "pages_unique": 1341,
+    "on_topic": 676,
+    "reads": 763,
+    "items": 783,
+    "status": {
+      "tested_no_edge": 227,
+      "in_csi": 3,
+      "testable_bars": 61,
+      "testable_ticks": 54,
+      "untestable": 313,
+      "not_a_rule": 125
+    },
+    "new_backtests": 0,
+    "next": "top-15 bar-testable patterns in ATAS_KB_UA.md section 7; needs preregistration before any calculation"
   }
 }

@@ -3898,3 +3898,11 @@ withdrawal was placed.
 ### 2026-12-02 — Claude — CSI: whale alert delivery fix (local session)
 
 - Owner did not see the test toast: it reached the notification centre but the banner was suppressed (full-screen browser). Added `whales/popup.ps1` (always-on-top, non-activating corner window, stays until "Закрити", optional "Транзакція" button; text via temp UTF-8 file, deleted after reading) started detached by `notify.js` for every alert next to the toast; toasts now use own AppUserModelID "CSI.Whales" (display name "CSI Кити") and the reminder scenario. Owner confirmed he saw the window. Commits 9e2ecd5 and the next one. Telegram still not configured (owner step).
+
+### 2026-12-02 — Claude — CSI: study of the ATAS knowledge base (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked to study the whole ATAS knowledge base. Workflow: mapper (sitemaps of atas.net blog, help.atas.net Freshdesk folders, learn.atas.net, product pages → `atas_kb/index.json`, 1,341 unique pages, 676 on topic), 9 parallel readers (`notes_01..09.md`), completeness critic (87 extra reads, `notes_gaps.md`), synthesizer (`ATAS_KB_UA.md` plain Ukrainian, `catalog.json` 783 items with status and a test rule for testable ones).
+- Status of items: 227 already tested here with no after-cost edge, 3 in CSI, 61 testable on bars+delta+OI, 54 need tick footprint (Binance aggTrades), 313 untestable (vague rule 134, order-book history 40, other data 39, indicator without rule 88, other 12), 125 not rules. ATAS publishes almost no measurable profitability; its own examples show no edge.
+- Not read: 3 ATAS e-books (file downloads), 2 marketplace 404s. No new backtests were run; "tested" refers to earlier result files. I corrected one leverage sentence in the summary to match RESULTS_LEVERAGE_UA.md.
+- Next (not started): preregister and test the top-15 bar-testable patterns (section 7). Preserved from other agents: everything.
