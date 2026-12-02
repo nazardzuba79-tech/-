@@ -15,9 +15,15 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const TELEGRAM_FILE = path.join(__dirname, 'telegram.json');
-const APP_ID = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe';
+// Own app id "CSI Кити", registered per user under HKCU\Software\Classes\AppUserModelId on every send (no admin rights),
+// so the notifications carry their own name and get their own line in the Windows notification settings.
+const APP_ID = 'CSI.Whales';
+const APP_NAME_B64 = Buffer.from('CSI Кити', 'utf8').toString('base64');
 const TOAST_PS = [
   "$ErrorActionPreference = 'Stop'",
+  `$k = 'HKCU:\\Software\\Classes\\AppUserModelId\\${APP_ID}'`,
+  'if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }',
+  `Set-ItemProperty -Path $k -Name DisplayName -Value ([System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${APP_NAME_B64}')))`,
   '$xmlText = [System.IO.File]::ReadAllText($env:CSI_TOAST_FILE, [System.Text.Encoding]::UTF8)',
   '[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null',
   '[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null',
@@ -31,7 +37,9 @@ function xmlEscape(s) { return String(s).replace(/[\u0000-\u0008\u000B\u000C\u00
 
 function toast(title, body) {
   if (process.platform !== 'win32') return { ok: false, error: 'not Windows' };
-  const xml = `<toast><visual><binding template="ToastGeneric"><text>${xmlEscape(title)}</text><text>${xmlEscape(body)}</text></binding></visual></toast>`;
+  // "reminder" stays on screen until the owner closes it (an ordinary toast disappears after ~5 s unnoticed);
+  // the reminder scenario needs at least one button
+  const xml = `<toast scenario="reminder"><visual><binding template="ToastGeneric"><text>${xmlEscape(title)}</text><text>${xmlEscape(body)}</text></binding></visual><actions><action content="Закрити" arguments="dismiss" activationType="system"/></actions><audio src="ms-winsoundevent:Notification.Reminder"/></toast>`;
   const file = path.join(os.tmpdir(), `csi_toast_${process.pid}_${crypto.randomBytes(4).toString('hex')}.xml`);
   try {
     fs.writeFileSync(file, xml, 'utf8');
