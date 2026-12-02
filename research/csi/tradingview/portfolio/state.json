@@ -153,8 +153,8 @@
   "MINIMAXB",
   "ZHIPUB"
  ],
- "updated_utc": "2026-12-01T16:49:43Z",
- "last_closed_day": "2026-11-30",
+ "updated_utc": "2026-12-02T08:37:19Z",
+ "last_closed_day": "2026-12-01",
  "view": {
   "in_market": [],
   "out": [
@@ -173,23 +173,23 @@
    "SUIUSDT",
    "LINKUSDT",
    "ADAUSDT",
-   "AVAXUSDT",
    "LTCUSDT",
-   "AAVEUSDT",
+   "AVAXUSDT",
    "WLDUSDT",
+   "AAVEUSDT",
    "TAOUSDT",
    "PUMPUSDT",
    "INJUSDT",
+   "ARBUSDT",
    "QNTUSDT",
    "TRUMPUSDT",
-   "ZROUSDT",
    "FETUSDT",
-   "ARBUSDT",
+   "ZROUSDT",
    "ONDOUSDT",
    "ASTERUSDT",
    "GRAMUSDT"
   ],
   "btc_above_200d": false,
-  "btc_from_ath_pct": -52.2
+  "btc_from_ath_pct": -52.1
  }
 }
