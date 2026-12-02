@@ -21,7 +21,10 @@ const ym = (y, m) => `${y}-${String(m).padStart(2, '0')}`;
   // ---- klines 5m
   const kl = new Map();
   const addK = (txt) => { for (const line of txt.split('\n')) { const r = line.split(','); if (r.length < 11 || !/^\d/.test(r[0])) continue; kl.set(+r[0], `${r[0]},${r[1]},${r[2]},${r[3]},${r[4]},${r[5]},${r[9]}`); } };
-  for (let y = 2020; y <= curY; y++) for (let m = 1; m <= 12; m++) { if (y === curY && m >= curM) break; const f = `BTCUSDT-5m-${ym(y, m)}.zip`; const b = await getZip(`${BASE}/monthly/klines/BTCUSDT/5m/${f}`, f); if (b) addK(unzipOne(b)); process.stdout.write('.'); await sleep(100); }
+  for (let y = 2020; y <= curY; y++) for (let m = 1; m <= 12; m++) { if (y === curY && m >= curM) break; const f = `BTCUSDT-5m-${ym(y, m)}.zip`; const b = await getZip(`${BASE}/monthly/klines/BTCUSDT/5m/${f}`, f); if (b) addK(unzipOne(b));
+    else { // the monthly file of a just-finished month is published later: use the daily files of that month
+      for (let d = new Date(Date.UTC(y, m - 1, 1)); d.getUTCMonth() === m - 1; d = new Date(d.getTime() + 864e5)) { const s = d.toISOString().slice(0, 10); const fd = `BTCUSDT-5m-${s}.zip`; const bd = await getZip(`${BASE}/daily/klines/BTCUSDT/5m/${fd}`, fd); if (bd) addK(unzipOne(bd)); await sleep(100); } }
+    process.stdout.write('.'); await sleep(100); }
   for (let d = new Date(Date.UTC(curY, curM - 1, 1)); d < new Date(Date.UTC(curY, curM - 1, now.getUTCDate())); d = new Date(d.getTime() + 864e5)) { const s = d.toISOString().slice(0, 10); const f = `BTCUSDT-5m-${s}.zip`; const b = await getZip(`${BASE}/daily/klines/BTCUSDT/5m/${f}`, f); if (b) addK(unzipOne(b)); await sleep(100); }
   // the previous month may still be only in daily files right after it ends
   const keys = [...kl.keys()].sort((a, b) => a - b);
