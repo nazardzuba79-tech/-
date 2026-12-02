@@ -2,7 +2,7 @@
   "schema": "whale-watch/1",
   "is_trade_signal": false,
   "disclaimer": "Information only. Public research found no evidence that following large wallets is profitable after costs; reactions last minutes, wallet labels can be wrong or assigned with hindsight, and a transfer is not necessarily a purchase. Do not trade on this alone.",
-  "generated_at": "2026-12-02T08:59:29Z",
+  "generated_at": "2026-12-02T09:03:38Z",
   "window_hours": 24,
   "settings": {
     "min_usd_per_transfer": 50000,
@@ -19,11 +19,11 @@
     "ethereum": {
       "ok": true,
       "error": null,
-      "from_block": 26534210,
-      "to_block": 26541376,
-      "from_time": "2026-12-01T08:56:23.000Z",
-      "to_time": "2026-12-02T08:56:23.000Z",
-      "transfers": 42700,
+      "from_block": 26534231,
+      "to_block": 26541397,
+      "from_time": "2026-12-01T09:00:35.000Z",
+      "to_time": "2026-12-02T09:00:35.000Z",
+      "transfers": 42699,
       "nonstandard_logs_skipped": 12,
       "endpoints_used": [
         "https://gateway.tenderly.co/public/mainnet"
@@ -32,11 +32,11 @@
     "arbitrum": {
       "ok": true,
       "error": null,
-      "from_block": 529102904,
-      "to_block": 529405605,
-      "from_time": "2026-12-01T08:56:54.000Z",
-      "to_time": "2026-12-02T08:56:54.000Z",
-      "transfers": 1965,
+      "from_block": 529103882,
+      "to_block": 529406521,
+      "from_time": "2026-12-01T09:01:06.000Z",
+      "to_time": "2026-12-02T09:01:06.000Z",
+      "transfers": 1953,
       "nonstandard_logs_skipped": 0,
       "endpoints_used": [
         "https://gateway.tenderly.co/public/arbitrum"
@@ -45,10 +45,10 @@
     "base": {
       "ok": true,
       "error": null,
-      "from_block": 64625197,
-      "to_block": 65057199,
-      "from_time": "2026-12-01T08:56:55.000Z",
-      "to_time": "2026-12-02T08:56:55.000Z",
+      "from_block": 64626452,
+      "to_block": 65058455,
+      "from_time": "2026-12-01T09:01:06.000Z",
+      "to_time": "2026-12-02T09:01:06.000Z",
       "transfers": 0,
       "nonstandard_logs_skipped": 0,
       "endpoints_used": [
@@ -57,10 +57,10 @@
     }
   },
   "prices": {
-    "eth_usd": 1679.6,
+    "eth_usd": 1678.14,
     "coingecko_map": "cache 2026-12-02T08:37:12Z",
     "binance": "ok",
-    "tokens_seen": 307,
+    "tokens_seen": 308,
     "tokens_priced": 283
   },
   "summary": {
@@ -81,7 +81,7 @@
       "symbol": "CBBTC",
       "cg_id": "coinbase-wrapped-btc",
       "binance_pair": "BTCUSDT",
-      "price_usd": 60082.06,
+      "price_usd": 59998,
       "contracts": [
         "ethereum:0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
       ],
@@ -89,39 +89,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": 2149695,
+          "net_usd": 2146688,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": 2149695
-    },
-    {
-      "symbol": "LINK",
-      "cg_id": "chainlink",
-      "binance_pair": "LINKUSDT",
-      "price_usd": 8.974,
-      "contracts": [
-        "ethereum:0x514910771af9ca656af840dff83e8264ecf986ca"
-      ],
-      "entities": [
-        {
-          "entity": "Coinbase",
-          "category": "exchange",
-          "net_usd": 847421,
-          "wallets": [
-            "Coinbase 10"
-          ]
-        }
-      ],
-      "total_net_usd": 847421
+      "total_net_usd": 2146688
     },
     {
       "symbol": "SQD",
       "cg_id": "subsquid",
       "binance_pair": null,
-      "price_usd": 0.01348836,
+      "price_usd": 0.01339252,
       "contracts": [
         "arbitrum:0x1337420ded5adb9980cfc35f8f2b054ea86f8ab1"
       ],
@@ -129,19 +109,19 @@
         {
           "entity": "Bybit",
           "category": "exchange",
-          "net_usd": 739915,
+          "net_usd": 734658,
           "wallets": [
             "Bybit: Hot Wallet (Arbitrum)"
           ]
         }
       ],
-      "total_net_usd": 739915
+      "total_net_usd": 734658
     },
     {
       "symbol": "H",
       "cg_id": "humanity",
       "binance_pair": null,
-      "price_usd": 0.00682793,
+      "price_usd": 0.00676386,
       "contracts": [
         "ethereum:0xe76c5b78f93909d34404e9eb4c1f19e7582a5de1"
       ],
@@ -149,19 +129,19 @@
         {
           "entity": "Bybit",
           "category": "exchange",
-          "net_usd": 629021,
+          "net_usd": 623119,
           "wallets": [
             "Bybit: Hot Wallet"
           ]
         }
       ],
-      "total_net_usd": 629021
+      "total_net_usd": 623119
     },
     {
       "symbol": "RE",
       "cg_id": "re",
       "binance_pair": "REUSDT",
-      "price_usd": 0.2077,
+      "price_usd": 0.2076,
       "contracts": [
         "ethereum:0x526526528f35ac738177003b8773b402b8df8143"
       ],
@@ -169,19 +149,19 @@
         {
           "entity": "Binance",
           "category": "exchange",
-          "net_usd": -623100,
+          "net_usd": -622800,
           "wallets": [
             "Binance: Cold Wallet 20"
           ]
         }
       ],
-      "total_net_usd": -623100
+      "total_net_usd": -622800
     },
     {
       "symbol": "UNI",
       "cg_id": "uniswap",
       "binance_pair": "UNIUSDT",
-      "price_usd": 4.851,
+      "price_usd": 4.842,
       "contracts": [
         "ethereum:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984"
       ],
@@ -189,19 +169,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": -564841,
+          "net_usd": -563793,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": -564841
+      "total_net_usd": -563793
     },
     {
       "symbol": "WLFI",
       "cg_id": "world-liberty-financial",
       "binance_pair": "WLFIUSDT",
-      "price_usd": 0.0141,
+      "price_usd": 0.0139,
       "contracts": [
         "ethereum:0xda5e1988097297dcdc1f90d4dfe7909e847cbef6"
       ],
@@ -209,7 +189,7 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": -215603,
+          "net_usd": -212544,
           "wallets": [
             "Coinbase 10"
           ]
@@ -217,19 +197,19 @@
         {
           "entity": "Bybit",
           "category": "exchange",
-          "net_usd": -241086,
+          "net_usd": -237666,
           "wallets": [
             "Bybit: Hot Wallet"
           ]
         }
       ],
-      "total_net_usd": -456689
+      "total_net_usd": -450210
     },
     {
       "symbol": "CRO",
       "cg_id": "crypto-com-chain",
       "binance_pair": null,
-      "price_usd": 0.03786044,
+      "price_usd": 0.03780489,
       "contracts": [
         "ethereum:0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b"
       ],
@@ -237,19 +217,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": -375549,
+          "net_usd": -374998,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": -375549
+      "total_net_usd": -374998
     },
     {
       "symbol": "PAXG",
       "cg_id": "pax-gold",
       "binance_pair": "PAXGUSDT",
-      "price_usd": 3620.93,
+      "price_usd": 3622.99,
       "contracts": [
         "ethereum:0x45804880de22913dafe09f4980848ece6ecbaf78"
       ],
@@ -257,19 +237,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": 348467,
+          "net_usd": 348665,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": 348467
+      "total_net_usd": 348665
     },
     {
       "symbol": "QNT",
       "cg_id": "quant-network",
       "binance_pair": "QNTUSDT",
-      "price_usd": 150.56,
+      "price_usd": 150.55,
       "contracts": [
         "ethereum:0x4a220e6096b25eadb88358cb44068a3248254675"
       ],
@@ -277,19 +257,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": -345451,
+          "net_usd": -345428,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": -345451
+      "total_net_usd": -345428
     },
     {
       "symbol": "PIEVERSE",
       "cg_id": "pieverse",
       "binance_pair": null,
-      "price_usd": 3.23,
+      "price_usd": 3.21,
       "contracts": [
         "ethereum:0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9"
       ],
@@ -297,13 +277,13 @@
         {
           "entity": "Bybit",
           "category": "exchange",
-          "net_usd": -312212,
+          "net_usd": -310279,
           "wallets": [
             "Bybit: Hot Wallet"
           ]
         }
       ],
-      "total_net_usd": -312212
+      "total_net_usd": -310279
     },
     {
       "symbol": "CVC",
@@ -329,7 +309,7 @@
       "symbol": "SKY",
       "cg_id": "sky",
       "binance_pair": "SKYUSDT",
-      "price_usd": 0.05164,
+      "price_usd": 0.05162,
       "contracts": [
         "ethereum:0x56072c95faa701256059aa122697b133aded9279"
       ],
@@ -337,19 +317,19 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": 207301,
+          "net_usd": 207221,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": 207301
+      "total_net_usd": 207221
     },
     {
       "symbol": "PEPE",
       "cg_id": "pepe",
       "binance_pair": "PEPEUSDT",
-      "price_usd": 0.00000345,
+      "price_usd": 0.00000344,
       "contracts": [
         "ethereum:0x6982508145454ce325ddbe47a25d4ec3d2311933"
       ],
@@ -357,20 +337,20 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": 184628,
+          "net_usd": 184092,
           "wallets": [
             "Coinbase 10",
             "Coinbase Prime 1"
           ]
         }
       ],
-      "total_net_usd": 184628
+      "total_net_usd": 184092
     },
     {
       "symbol": "PENDLE",
       "cg_id": "pendle",
       "binance_pair": "PENDLEUSDT",
-      "price_usd": 1.198,
+      "price_usd": 1.197,
       "contracts": [
         "ethereum:0x808507121b80c02388fad14726482e061b8da827"
       ],
@@ -378,13 +358,33 @@
         {
           "entity": "Coinbase",
           "category": "exchange",
-          "net_usd": -181726,
+          "net_usd": -181575,
           "wallets": [
             "Coinbase 10"
           ]
         }
       ],
-      "total_net_usd": -181726
+      "total_net_usd": -181575
+    },
+    {
+      "symbol": "LINK",
+      "cg_id": "chainlink",
+      "binance_pair": "LINKUSDT",
+      "price_usd": 8.955,
+      "contracts": [
+        "ethereum:0x514910771af9ca656af840dff83e8264ecf986ca"
+      ],
+      "entities": [
+        {
+          "entity": "Coinbase",
+          "category": "exchange",
+          "net_usd": -176754,
+          "wallets": [
+            "Coinbase 10"
+          ]
+        }
+      ],
+      "total_net_usd": -176754
     }
   ],
   "wallets": [
@@ -483,9 +483,9 @@
       "uncertain": false,
       "unsolicited_inflows": false,
       "status": "ok",
-      "transfers_seen": 180,
+      "transfers_seen": 179,
       "transfers_counted": 29,
-      "transfers_below_min": 138,
+      "transfers_below_min": 137,
       "transfers_unpriced": 13,
       "unpriced_tokens": 4,
       "tokens": [
@@ -493,22 +493,22 @@
           "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
           "symbol": "USDC",
           "cg_id": "usd-coin",
-          "price_usd": 1.001,
+          "price_usd": 1.00101,
           "price_source": "binance USDCUSDT",
           "binance_pair": "USDCUSDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 11833096,
+          "in_usd": 11833214,
           "out_usd": 0,
-          "net_usd": 11833096,
+          "net_usd": 11833214,
           "net_amount": 11821275,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 11833096,
+              "usd": 11833214,
               "amount": 11821275,
               "counterparty": "0x4f1a5a5d258522254933a6da9648c57fe230d17e",
               "counterparty_label": null,
@@ -520,22 +520,22 @@
           "contract": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
           "symbol": "USD1",
           "cg_id": "usd1-wlfi",
-          "price_usd": 0.99983,
+          "price_usd": 0.99981,
           "price_source": "binance USD1USDT",
           "binance_pair": "USD1USDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 576216,
-          "out_usd": 1178032,
-          "net_usd": -601816,
+          "in_usd": 576204,
+          "out_usd": 1178008,
+          "net_usd": -601804,
           "net_amount": -601918.04,
           "transfers": 6,
           "largest": [
             {
               "dir": "out",
-              "usd": 1178032,
+              "usd": 1178008,
               "amount": 1178232,
               "counterparty": "0xed89da9dd83a0d703991ee833969489278b260e7",
               "counterparty_label": null,
@@ -543,7 +543,7 @@
             },
             {
               "dir": "in",
-              "usd": 168229,
+              "usd": 168226,
               "amount": 168257.98,
               "counterparty": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
               "counterparty_label": null,
@@ -551,7 +551,7 @@
             },
             {
               "dir": "in",
-              "usd": 148144,
+              "usd": 148141,
               "amount": 148168.98,
               "counterparty": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
               "counterparty_label": null,
@@ -563,22 +563,22 @@
           "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
           "symbol": "USDT",
           "cg_id": "tether",
-          "price_usd": 0.999083,
+          "price_usd": 0.999091,
           "price_source": "coingecko tether",
           "binance_pair": null,
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 2015404,
-          "out_usd": 2180085,
-          "net_usd": -164681,
+          "in_usd": 2015420,
+          "out_usd": 2180102,
+          "net_usd": -164683,
           "net_amount": -164832.47,
           "transfers": 21,
           "largest": [
             {
               "dir": "out",
-              "usd": 509837,
+              "usd": 509841,
               "amount": 510305.29,
               "counterparty": "0xc7d3c88077d07b9ede6acd2060e5dacbcf08e668",
               "counterparty_label": null,
@@ -586,7 +586,7 @@
             },
             {
               "dir": "out",
-              "usd": 434461,
+              "usd": 434465,
               "amount": 434859.84,
               "counterparty": "0xc7d3c88077d07b9ede6acd2060e5dacbcf08e668",
               "counterparty_label": null,
@@ -594,7 +594,7 @@
             },
             {
               "dir": "in",
-              "usd": 386959,
+              "usd": 386962,
               "amount": 387314.21,
               "counterparty": "0xde1c31ef18a36e44125c641063544ed5d44bfe78",
               "counterparty_label": null,
@@ -633,13 +633,13 @@
       "native": {
         "available": true,
         "symbol": "ETH",
-        "start": 9940.1506,
+        "start": 9934.2706,
         "end": 9974.1646,
-        "change": 34.014,
-        "change_usd": 57130
+        "change": 39.894,
+        "change_usd": 66948
       },
       "net_usd_non_stable": -61846,
-      "net_usd_stablecoins": 11066599
+      "net_usd_stablecoins": 11066727
     },
     {
       "id": "jump-trading-2",
@@ -802,22 +802,22 @@
           "contract": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
           "symbol": "WLFI",
           "cg_id": "world-liberty-financial",
-          "price_usd": 0.0141,
+          "price_usd": 0.0139,
           "price_source": "binance WLFIUSDT",
           "binance_pair": "WLFIUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": true,
-          "in_usd": 70359000,
+          "in_usd": 69361000,
           "out_usd": 0,
-          "net_usd": 70359000,
+          "net_usd": 69361000,
           "net_amount": 4990000000,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 70359000,
+              "usd": 69361000,
               "amount": 4990000000,
               "counterparty": "0x003ca23fd5f0ca87d01f6ec6cd14a8ae60c2b97d",
               "counterparty_label": null,
@@ -829,7 +829,7 @@
           "contract": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
           "symbol": "WETH",
           "cg_id": "weth",
-          "price_usd": 1679.6,
+          "price_usd": 1678.14,
           "price_source": "binance ETHUSDT",
           "binance_pair": "ETHUSDT",
           "stablecoin": false,
@@ -837,14 +837,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 2455131,
-          "net_usd": -2455131,
+          "out_usd": 2452997,
+          "net_usd": -2452997,
           "net_amount": -1461.7358,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 1691357,
+              "usd": 1689887,
               "amount": 1007,
               "counterparty": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
               "counterparty_label": null,
@@ -852,7 +852,7 @@
             },
             {
               "dir": "out",
-              "usd": 763774,
+              "usd": 763110,
               "amount": 454.7358,
               "counterparty": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
               "counterparty_label": null,
@@ -864,22 +864,22 @@
           "contract": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
           "symbol": "USD1",
           "cg_id": "usd1-wlfi",
-          "price_usd": 0.99983,
+          "price_usd": 0.99981,
           "price_source": "binance USD1USDT",
           "binance_pair": "USD1USDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": true,
-          "in_usd": 2482667,
-          "out_usd": 2523698,
-          "net_usd": -41031,
+          "in_usd": 2482617,
+          "out_usd": 2523647,
+          "net_usd": -41030,
           "net_amount": -41037.5462,
           "transfers": 4,
           "largest": [
             {
               "dir": "out",
-              "usd": 1753070,
+              "usd": 1753035,
               "amount": 1753368.0887,
               "counterparty": "0xf8b2c637a68cf6a17b1df9f8992eebeff63d2dff",
               "counterparty_label": null,
@@ -887,7 +887,7 @@
             },
             {
               "dir": "in",
-              "usd": 1712039,
+              "usd": 1712005,
               "amount": 1712330.5425,
               "counterparty": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
               "counterparty_label": null,
@@ -895,7 +895,7 @@
             },
             {
               "dir": "out",
-              "usd": 770628,
+              "usd": 770612,
               "amount": 770758.6471,
               "counterparty": "0xf8b2c637a68cf6a17b1df9f8992eebeff63d2dff",
               "counterparty_label": null,
@@ -912,8 +912,8 @@
         "change": 0,
         "change_usd": 0
       },
-      "net_usd_non_stable": 67903869,
-      "net_usd_stablecoins": -41031
+      "net_usd_non_stable": 66908003,
+      "net_usd_stablecoins": -41030
     },
     {
       "id": "wlfi-1",
@@ -1010,11 +1010,11 @@
       "uncertain": false,
       "unsolicited_inflows": true,
       "status": "ok",
-      "transfers_seen": 1,
+      "transfers_seen": 2,
       "transfers_counted": 0,
       "transfers_below_min": 0,
-      "transfers_unpriced": 1,
-      "unpriced_tokens": 1,
+      "transfers_unpriced": 2,
+      "unpriced_tokens": 2,
       "tokens": [],
       "native": {
         "available": true,
@@ -1104,22 +1104,22 @@
           "contract": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
           "symbol": "STETH",
           "cg_id": "staked-ether",
-          "price_usd": 1677.83,
+          "price_usd": 1676.7,
           "price_source": "coingecko staked-ether",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": true,
           "low_liquidity": false,
           "own_token": true,
-          "in_usd": 67221,
+          "in_usd": 67176,
           "out_usd": 0,
-          "net_usd": 67221,
+          "net_usd": 67176,
           "net_amount": 40.0644,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 67221,
+              "usd": 67176,
               "amount": 40.0644,
               "counterparty": "0x23ed611be0e1a820978875c0122f92260804cddf",
               "counterparty_label": null,
@@ -1136,7 +1136,7 @@
         "change": 0,
         "change_usd": 0
       },
-      "net_usd_non_stable": 67221,
+      "net_usd_non_stable": 67176,
       "net_usd_stablecoins": 0
     },
     {
@@ -1160,7 +1160,7 @@
           "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
           "symbol": "USDT",
           "cg_id": "tether",
-          "price_usd": 0.999083,
+          "price_usd": 0.999091,
           "price_source": "coingecko tether",
           "binance_pair": null,
           "stablecoin": true,
@@ -1168,14 +1168,14 @@
           "low_liquidity": false,
           "own_token": true,
           "in_usd": 0,
-          "out_usd": 49954150,
-          "net_usd": -49954150,
+          "out_usd": 49954550,
+          "net_usd": -49954550,
           "net_amount": -50000000,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 49954150,
+              "usd": 49954550,
               "amount": 50000000,
               "counterparty": "0xed0c6079229e2d407672a117c22b62064f4a4312",
               "counterparty_label": null,
@@ -1193,7 +1193,7 @@
         "change_usd": 0
       },
       "net_usd_non_stable": 0,
-      "net_usd_stablecoins": -49954150
+      "net_usd_stablecoins": -49954550
     },
     {
       "id": "binance-14",
@@ -1244,7 +1244,7 @@
           "contract": "0x526526528f35ac738177003b8773b402b8df8143",
           "symbol": "RE",
           "cg_id": "re",
-          "price_usd": 0.2077,
+          "price_usd": 0.2076,
           "price_source": "binance REUSDT",
           "binance_pair": "REUSDT",
           "stablecoin": false,
@@ -1252,14 +1252,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 623100,
-          "net_usd": -623100,
+          "out_usd": 622800,
+          "net_usd": -622800,
           "net_amount": -3000000,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 623100,
+              "usd": 622800,
               "amount": 3000000,
               "counterparty": "0x690c3eebf6ee237f00fc96f9766282f096c191cc",
               "counterparty_label": null,
@@ -1276,7 +1276,7 @@
         "change": -0.0001,
         "change_usd": 0
       },
-      "net_usd_non_stable": -623100,
+      "net_usd_non_stable": -622800,
       "net_usd_stablecoins": 0
     },
     {
@@ -1318,9 +1318,9 @@
       "uncertain": false,
       "unsolicited_inflows": false,
       "status": "ok",
-      "transfers_seen": 39303,
-      "transfers_counted": 1438,
-      "transfers_below_min": 37850,
+      "transfers_seen": 39300,
+      "transfers_counted": 1434,
+      "transfers_below_min": 37851,
       "transfers_unpriced": 15,
       "unpriced_tokens": 8,
       "tokens": [
@@ -1328,22 +1328,22 @@
           "contract": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
           "symbol": "CBBTC",
           "cg_id": "coinbase-wrapped-btc",
-          "price_usd": 60082.06,
+          "price_usd": 59998,
           "price_source": "binance BTCUSDT",
           "binance_pair": "BTCUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 32238836,
-          "out_usd": 30089141,
-          "net_usd": 2149695,
+          "in_usd": 32193731,
+          "out_usd": 30047043,
+          "net_usd": 2146688,
           "net_amount": 35.7793,
           "transfers": 29,
           "largest": [
             {
               "dir": "in",
-              "usd": 14419694,
+              "usd": 14399520,
               "amount": 240,
               "counterparty": "0x8f091f878e7e9f7c952482fc5d85862516e410da",
               "counterparty_label": null,
@@ -1351,7 +1351,7 @@
             },
             {
               "dir": "out",
-              "usd": 7219137,
+              "usd": 7209037,
               "amount": 120.1546,
               "counterparty": "0xc2ddb1c13e566fd29ec86e3e2ed6eff1ab1701c3",
               "counterparty_label": null,
@@ -1359,7 +1359,7 @@
             },
             {
               "dir": "out",
-              "usd": 7209847,
+              "usd": 7199760,
               "amount": 120,
               "counterparty": "0xb60c61dbb7456f024f9338c739b02be68e3f545c",
               "counterparty_label": null,
@@ -1368,68 +1368,25 @@
           ]
         },
         {
-          "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-          "symbol": "USDC",
-          "cg_id": "usd-coin",
-          "price_usd": 1.001,
-          "price_source": "binance USDCUSDT",
-          "binance_pair": "USDCUSDT",
-          "stablecoin": true,
-          "wrapped_native": false,
-          "low_liquidity": false,
-          "own_token": false,
-          "in_usd": 835918576,
-          "out_usd": 837498673,
-          "net_usd": -1580097,
-          "net_amount": -1578518.316,
-          "transfers": 554,
-          "largest": [
-            {
-              "dir": "in",
-              "usd": 53302971,
-              "amount": 53249721.1687,
-              "counterparty": "0x5435bca90789f10c4eb19dcb20d0612e60d9c58f",
-              "counterparty_label": null,
-              "tx": "0xbd7b86de9a76cd700809ce3630016af1f1df96941601b26be861f906b8f29327"
-            },
-            {
-              "dir": "out",
-              "usd": 50050000,
-              "amount": 50000000.06,
-              "counterparty": "0xc0a2bc76be4cfda76594dcae17894317be2b265a",
-              "counterparty_label": null,
-              "tx": "0x17e357d4b26c455a4e0ed636bdbbef8514bc755b48f1a675145b80c5291c36b6"
-            },
-            {
-              "dir": "out",
-              "usd": 50050000,
-              "amount": 50000000.06,
-              "counterparty": "0xc0a2bc76be4cfda76594dcae17894317be2b265a",
-              "counterparty_label": null,
-              "tx": "0x2f7fddf5f2db8269bfc7168e144721e52cd16cd4497890459efe1f5aecf0a9d5"
-            }
-          ]
-        },
-        {
           "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
           "symbol": "USDT",
           "cg_id": "tether",
-          "price_usd": 0.999083,
+          "price_usd": 0.999091,
           "price_source": "coingecko tether",
           "binance_pair": null,
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 81355719,
-          "out_usd": 80077186,
-          "net_usd": 1278532,
+          "in_usd": 81356370,
+          "out_usd": 80077827,
+          "net_usd": 1278543,
           "net_amount": 1279705.9491,
           "transfers": 355,
           "largest": [
             {
               "dir": "in",
-              "usd": 5814531,
+              "usd": 5814578,
               "amount": 5819868.159,
               "counterparty": "0x1e5db372b9a594ca8b52356c65303aa6a03e96db",
               "counterparty_label": null,
@@ -1437,7 +1394,7 @@
             },
             {
               "dir": "in",
-              "usd": 4639273,
+              "usd": 4639310,
               "amount": 4643531.3356,
               "counterparty": "0x1e5db372b9a594ca8b52356c65303aa6a03e96db",
               "counterparty_label": null,
@@ -1445,7 +1402,7 @@
             },
             {
               "dir": "in",
-              "usd": 4558838,
+              "usd": 4558875,
               "amount": 4563022.5043,
               "counterparty": "0x1e5db372b9a594ca8b52356c65303aa6a03e96db",
               "counterparty_label": null,
@@ -1497,68 +1454,25 @@
           ]
         },
         {
-          "contract": "0x514910771af9ca656af840dff83e8264ecf986ca",
-          "symbol": "LINK",
-          "cg_id": "chainlink",
-          "price_usd": 8.974,
-          "price_source": "binance LINKUSDT",
-          "binance_pair": "LINKUSDT",
-          "stablecoin": false,
-          "wrapped_native": false,
-          "low_liquidity": false,
-          "own_token": false,
-          "in_usd": 1618046,
-          "out_usd": 770624,
-          "net_usd": 847421,
-          "net_amount": 94430.7258,
-          "transfers": 18,
-          "largest": [
-            {
-              "dir": "in",
-              "usd": 1024551,
-              "amount": 114168.7903,
-              "counterparty": "0x628f0371870b0997914b29ace817c2281e4ab268",
-              "counterparty_label": null,
-              "tx": "0xe847971478e841c7b66587f42d23a764a22b4964f9681b6acc41c691222abe3b"
-            },
-            {
-              "dir": "out",
-              "usd": 171924,
-              "amount": 19158,
-              "counterparty": "0x3d3f20583c80582b5db10724b8513e7fbc28b718",
-              "counterparty_label": null,
-              "tx": "0x9105342185b617101ab9a37fff2a1082df58992d5cca65141e6a8a4a85c28706"
-            },
-            {
-              "dir": "in",
-              "usd": 92495,
-              "amount": 10306.9664,
-              "counterparty": "0x1fa00be39c9b815b039fa5f3394405eeb9502c9c",
-              "counterparty_label": null,
-              "tx": "0xaba96256a0c32c748629c26bb587b5e1ad22054b7d437b08696a4f3947b04b56"
-            }
-          ]
-        },
-        {
           "contract": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
           "symbol": "UNI",
           "cg_id": "uniswap",
-          "price_usd": 4.851,
+          "price_usd": 4.842,
           "price_source": "binance UNIUSDT",
           "binance_pair": "UNIUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 627123,
-          "out_usd": 1191964,
-          "net_usd": -564841,
+          "in_usd": 625959,
+          "out_usd": 1189752,
+          "net_usd": -563793,
           "net_amount": -116438.0704,
           "transfers": 8,
           "largest": [
             {
               "dir": "in",
-              "usd": 572544,
+              "usd": 571482,
               "amount": 118026,
               "counterparty": "0x5dea912a75e178ad3a8fb8c91b5f9cda59c80719",
               "counterparty_label": null,
@@ -1566,7 +1480,7 @@
             },
             {
               "dir": "out",
-              "usd": 537825,
+              "usd": 536828,
               "amount": 110868.9815,
               "counterparty": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
               "counterparty_label": null,
@@ -1574,7 +1488,7 @@
             },
             {
               "dir": "out",
-              "usd": 180419,
+              "usd": 180084,
               "amount": 37192.1246,
               "counterparty": "0x40045a2aeb1c85e95e7598bb7b281bce40faff42",
               "counterparty_label": null,
@@ -1583,25 +1497,68 @@
           ]
         },
         {
+          "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "symbol": "USDC",
+          "cg_id": "usd-coin",
+          "price_usd": 1.00101,
+          "price_source": "binance USDCUSDT",
+          "binance_pair": "USDCUSDT",
+          "stablecoin": true,
+          "wrapped_native": false,
+          "low_liquidity": false,
+          "own_token": false,
+          "in_usd": 835831633,
+          "out_usd": 836285807,
+          "net_usd": -454175,
+          "net_amount": -453716.4504,
+          "transfers": 552,
+          "largest": [
+            {
+              "dir": "in",
+              "usd": 53303503,
+              "amount": 53249721.1687,
+              "counterparty": "0x5435bca90789f10c4eb19dcb20d0612e60d9c58f",
+              "counterparty_label": null,
+              "tx": "0xbd7b86de9a76cd700809ce3630016af1f1df96941601b26be861f906b8f29327"
+            },
+            {
+              "dir": "out",
+              "usd": 50050500,
+              "amount": 50000000.06,
+              "counterparty": "0xc0a2bc76be4cfda76594dcae17894317be2b265a",
+              "counterparty_label": null,
+              "tx": "0x17e357d4b26c455a4e0ed636bdbbef8514bc755b48f1a675145b80c5291c36b6"
+            },
+            {
+              "dir": "out",
+              "usd": 50050500,
+              "amount": 50000000.06,
+              "counterparty": "0xc0a2bc76be4cfda76594dcae17894317be2b265a",
+              "counterparty_label": null,
+              "tx": "0x2f7fddf5f2db8269bfc7168e144721e52cd16cd4497890459efe1f5aecf0a9d5"
+            }
+          ]
+        },
+        {
           "contract": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
           "symbol": "PYUSD",
           "cg_id": "paypal-usd",
-          "price_usd": 0.999855,
+          "price_usd": 0.99994,
           "price_source": "coingecko paypal-usd",
           "binance_pair": null,
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 16593011,
-          "out_usd": 16155358,
-          "net_usd": 437653,
+          "in_usd": 16594421,
+          "out_usd": 16156731,
+          "net_usd": 437690,
           "net_amount": 437715.9739,
           "transfers": 149,
           "largest": [
             {
               "dir": "in",
-              "usd": 4999275,
+              "usd": 4999700,
               "amount": 5000000,
               "counterparty": "0xbaa8f73befc06df041bbd53d601e9ed2b4ef940f",
               "counterparty_label": null,
@@ -1609,7 +1566,7 @@
             },
             {
               "dir": "out",
-              "usd": 1619765,
+              "usd": 1619903,
               "amount": 1620000.0015,
               "counterparty": "0x523f02eb15cd9a7033a2831802cfb868194307bb",
               "counterparty_label": null,
@@ -1617,7 +1574,7 @@
             },
             {
               "dir": "out",
-              "usd": 1619765,
+              "usd": 1619903,
               "amount": 1620000.0015,
               "counterparty": "0x6c8e3b9670330430ed9928c5c2288fd9a2f2c1b4",
               "counterparty_label": null,
@@ -1629,22 +1586,22 @@
           "contract": "0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b",
           "symbol": "CRO",
           "cg_id": "crypto-com-chain",
-          "price_usd": 0.03786044,
+          "price_usd": 0.03780489,
           "price_source": "coingecko crypto-com-chain",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 289411,
-          "out_usd": 664960,
-          "net_usd": -375549,
+          "in_usd": 288986,
+          "out_usd": 663984,
+          "net_usd": -374998,
           "net_amount": -9919295.4276,
           "transfers": 5,
           "largest": [
             {
               "dir": "out",
-              "usd": 301263,
+              "usd": 300821,
               "amount": 7957192,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -1652,7 +1609,7 @@
             },
             {
               "dir": "in",
-              "usd": 289411,
+              "usd": 288986,
               "amount": 7644143,
               "counterparty": "0xe027b897b097bff5ebab32a13ca61a6f61756406",
               "counterparty_label": null,
@@ -1660,7 +1617,7 @@
             },
             {
               "dir": "out",
-              "usd": 181288,
+              "usd": 181022,
               "amount": 4788334.7758,
               "counterparty": "0x18d46dc721f4ad347b8ad284f183ff16a99dd713",
               "counterparty_label": null,
@@ -1672,22 +1629,22 @@
           "contract": "0x45804880de22913dafe09f4980848ece6ecbaf78",
           "symbol": "PAXG",
           "cg_id": "pax-gold",
-          "price_usd": 3620.93,
+          "price_usd": 3622.99,
           "price_source": "binance PAXGUSDT",
           "binance_pair": "PAXGUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 8814567,
-          "out_usd": 8466100,
-          "net_usd": 348467,
+          "in_usd": 8819582,
+          "out_usd": 8470917,
+          "net_usd": 348665,
           "net_amount": 96.2369,
           "transfers": 35,
           "largest": [
             {
               "dir": "in",
-              "usd": 6900299,
+              "usd": 6904225,
               "amount": 1905.6704,
               "counterparty": "0x6596436e3768c07e640a82704b6010c968b0a00b",
               "counterparty_label": null,
@@ -1695,7 +1652,7 @@
             },
             {
               "dir": "out",
-              "usd": 5213968,
+              "usd": 5216935,
               "amount": 1439.9528,
               "counterparty": "0x891c3eab7945d7c7f8d3beed19f650cedc45b062",
               "counterparty_label": null,
@@ -1703,7 +1660,7 @@
             },
             {
               "dir": "out",
-              "usd": 1160046,
+              "usd": 1160706,
               "amount": 320.3724,
               "counterparty": "0xd8400e825d6f61237e780f6f68058f90db8ba6c5",
               "counterparty_label": null,
@@ -1715,22 +1672,22 @@
           "contract": "0x4a220e6096b25eadb88358cb44068a3248254675",
           "symbol": "QNT",
           "cg_id": "quant-network",
-          "price_usd": 150.56,
+          "price_usd": 150.55,
           "price_source": "binance QNTUSDT",
           "binance_pair": "QNTUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 122857,
-          "out_usd": 468308,
-          "net_usd": -345451,
+          "in_usd": 122849,
+          "out_usd": 468277,
+          "net_usd": -345428,
           "net_amount": -2294.442,
           "transfers": 4,
           "largest": [
             {
               "dir": "out",
-              "usd": 213773,
+              "usd": 213759,
               "amount": 1419.852,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -1738,7 +1695,7 @@
             },
             {
               "dir": "out",
-              "usd": 171727,
+              "usd": 171716,
               "amount": 1140.59,
               "counterparty": "0x3d3f20583c80582b5db10724b8513e7fbc28b718",
               "counterparty_label": null,
@@ -1746,7 +1703,7 @@
             },
             {
               "dir": "in",
-              "usd": 122857,
+              "usd": 122849,
               "amount": 816,
               "counterparty": "0x067883da175ece70af5287747e89d5a476bef0d1",
               "counterparty_label": null,
@@ -1785,22 +1742,22 @@
           "contract": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
           "symbol": "WLFI",
           "cg_id": "world-liberty-financial",
-          "price_usd": 0.0141,
+          "price_usd": 0.0139,
           "price_source": "binance WLFIUSDT",
           "binance_pair": "WLFIUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 62072,
-          "out_usd": 277675,
-          "net_usd": -215603,
+          "in_usd": 61192,
+          "out_usd": 273736,
+          "net_usd": -212544,
           "net_amount": -15290967.3736,
           "transfers": 5,
           "largest": [
             {
               "dir": "out",
-              "usd": 78467,
+              "usd": 77354,
               "amount": 5565061.2427,
               "counterparty": "0x6f13cc4e37bb749d74b67bdc81e29b5ed56617ac",
               "counterparty_label": null,
@@ -1808,7 +1765,7 @@
             },
             {
               "dir": "out",
-              "usd": 77246,
+              "usd": 76150,
               "amount": 5478404.3673,
               "counterparty": "0x6f13cc4e37bb749d74b67bdc81e29b5ed56617ac",
               "counterparty_label": null,
@@ -1816,7 +1773,7 @@
             },
             {
               "dir": "out",
-              "usd": 68555,
+              "usd": 67583,
               "amount": 4862054.4,
               "counterparty": "0x6f13cc4e37bb749d74b67bdc81e29b5ed56617ac",
               "counterparty_label": null,
@@ -1828,22 +1785,22 @@
           "contract": "0x56072c95faa701256059aa122697b133aded9279",
           "symbol": "SKY",
           "cg_id": "sky",
-          "price_usd": 0.05164,
+          "price_usd": 0.05162,
           "price_source": "binance SKYUSDT",
           "binance_pair": "SKYUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 454336,
-          "out_usd": 247035,
-          "net_usd": 207301,
+          "in_usd": 454160,
+          "out_usd": 246939,
+          "net_usd": 207221,
           "net_amount": 4014357.8834,
           "transfers": 6,
           "largest": [
             {
               "dir": "in",
-              "usd": 193395,
+              "usd": 193320,
               "amount": 3745065.4834,
               "counterparty": "0xa3df902bb8ba5a54cfa453dafba571c12fba6411",
               "counterparty_label": null,
@@ -1851,7 +1808,7 @@
             },
             {
               "dir": "in",
-              "usd": 163486,
+              "usd": 163423,
               "amount": 3165886,
               "counterparty": "0x1d3b7660e168d54e4c2959280f7f90298da5bfd8",
               "counterparty_label": null,
@@ -1859,7 +1816,7 @@
             },
             {
               "dir": "in",
-              "usd": 97455,
+              "usd": 97417,
               "amount": 1887197.9,
               "counterparty": "0x9bb50c7aafe9b671a0eda5a9ff1cad604a83fb53",
               "counterparty_label": null,
@@ -1871,22 +1828,22 @@
           "contract": "0x808507121b80c02388fad14726482e061b8da827",
           "symbol": "PENDLE",
           "cg_id": "pendle",
-          "price_usd": 1.198,
+          "price_usd": 1.197,
           "price_source": "binance PENDLEUSDT",
           "binance_pair": "PENDLEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 543775,
-          "out_usd": 725501,
-          "net_usd": -181726,
+          "in_usd": 543321,
+          "out_usd": 724896,
+          "net_usd": -181575,
           "net_amount": -151691.4358,
           "transfers": 7,
           "largest": [
             {
               "dir": "in",
-              "usd": 204814,
+              "usd": 204643,
               "amount": 170962.8598,
               "counterparty": "0x4894ae905cd45bef2a7aef9e650e336b815d0034",
               "counterparty_label": null,
@@ -1894,7 +1851,7 @@
             },
             {
               "dir": "out",
-              "usd": 183524,
+              "usd": 183371,
               "amount": 153191.8,
               "counterparty": "0x9b0c45d46d386cedd98873168c36efd0dcba8d46",
               "counterparty_label": null,
@@ -1902,7 +1859,7 @@
             },
             {
               "dir": "out",
-              "usd": 181077,
+              "usd": 180926,
               "amount": 151149.4,
               "counterparty": "0x4894ae905cd45bef2a7aef9e650e336b815d0034",
               "counterparty_label": null,
@@ -1911,25 +1868,68 @@
           ]
         },
         {
+          "contract": "0x514910771af9ca656af840dff83e8264ecf986ca",
+          "symbol": "LINK",
+          "cg_id": "chainlink",
+          "price_usd": 8.955,
+          "price_source": "binance LINKUSDT",
+          "binance_pair": "LINKUSDT",
+          "stablecoin": false,
+          "wrapped_native": false,
+          "low_liquidity": false,
+          "own_token": false,
+          "in_usd": 592239,
+          "out_usd": 768993,
+          "net_usd": -176754,
+          "net_amount": -19738.0645,
+          "transfers": 17,
+          "largest": [
+            {
+              "dir": "out",
+              "usd": 171560,
+              "amount": 19158,
+              "counterparty": "0x3d3f20583c80582b5db10724b8513e7fbc28b718",
+              "counterparty_label": null,
+              "tx": "0x9105342185b617101ab9a37fff2a1082df58992d5cca65141e6a8a4a85c28706"
+            },
+            {
+              "dir": "in",
+              "usd": 92299,
+              "amount": 10306.9664,
+              "counterparty": "0x1fa00be39c9b815b039fa5f3394405eeb9502c9c",
+              "counterparty_label": null,
+              "tx": "0xaba96256a0c32c748629c26bb587b5e1ad22054b7d437b08696a4f3947b04b56"
+            },
+            {
+              "dir": "out",
+              "usd": 88887,
+              "amount": 9926,
+              "counterparty": "0x6704278f6da60845386566185fa10229c5589578",
+              "counterparty_label": null,
+              "tx": "0x85c5286ad9b718ddd07f7f962f5685135b70522a20c49aee49a0a960c87f7990"
+            }
+          ]
+        },
+        {
           "contract": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
           "symbol": "PEPE",
           "cg_id": "pepe",
-          "price_usd": 0.00000345,
+          "price_usd": 0.00000344,
           "price_source": "binance PEPEUSDT",
           "binance_pair": "PEPEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 281724,
-          "out_usd": 104567,
-          "net_usd": 177158,
+          "in_usd": 280908,
+          "out_usd": 104264,
+          "net_usd": 176644,
           "net_amount": 51350016831,
           "transfers": 4,
           "largest": [
             {
               "dir": "in",
-              "usd": 134090,
+              "usd": 133702,
               "amount": 38866782011,
               "counterparty": "0x232830e8d925498e9acd67cc624554e4b07517f8",
               "counterparty_label": null,
@@ -1937,7 +1937,7 @@
             },
             {
               "dir": "out",
-              "usd": 104567,
+              "usd": 104264,
               "amount": 30309253102,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -1945,7 +1945,7 @@
             },
             {
               "dir": "in",
-              "usd": 94660,
+              "usd": 94386,
               "amount": 27437676182,
               "counterparty": "0x582b8f6577e5c4c979a7548f7ab674c3bcf4bdb7",
               "counterparty_label": null,
@@ -1981,52 +1981,25 @@
           ]
         },
         {
-          "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
-          "symbol": "ZRO",
-          "cg_id": "layerzero",
-          "price_usd": 1.085,
-          "price_source": "binance ZROUSDT",
-          "binance_pair": "ZROUSDT",
-          "stablecoin": false,
-          "wrapped_native": false,
-          "low_liquidity": false,
-          "own_token": false,
-          "in_usd": 154360,
-          "out_usd": 0,
-          "net_usd": 154360,
-          "net_amount": 142267.7306,
-          "transfers": 1,
-          "largest": [
-            {
-              "dir": "in",
-              "usd": 154360,
-              "amount": 142267.7306,
-              "counterparty": "0x8fda775a324a0970135b054a7df649342a9a7f17",
-              "counterparty_label": null,
-              "tx": "0xb59880a1315353cce087b11e969993d53b07beaed7f6f6bf8a9314a38e1d7854"
-            }
-          ]
-        },
-        {
           "contract": "0x814e0908b12a99fecf5bc101bb5d0b8b5cdf7d26",
           "symbol": "MDT",
           "cg_id": "measurable-data-token",
-          "price_usd": 0.00267285,
+          "price_usd": 0.00267305,
           "price_source": "coingecko measurable-data-token",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": true,
           "own_token": false,
-          "in_usd": 225906,
-          "out_usd": 71875,
-          "net_usd": 154032,
+          "in_usd": 225923,
+          "out_usd": 71880,
+          "net_usd": 154043,
           "net_amount": 57628208.3423,
           "transfers": 3,
           "largest": [
             {
               "dir": "in",
-              "usd": 154193,
+              "usd": 154205,
               "amount": 57688746.0763,
               "counterparty": "0x4f4d8f2ea3c7f7ab2dcd3e521cec535fcd8f0ca4",
               "counterparty_label": null,
@@ -2034,7 +2007,7 @@
             },
             {
               "dir": "out",
-              "usd": 71875,
+              "usd": 71880,
               "amount": 26890682.734,
               "counterparty": "0x4f4d8f2ea3c7f7ab2dcd3e521cec535fcd8f0ca4",
               "counterparty_label": null,
@@ -2042,7 +2015,7 @@
             },
             {
               "dir": "in",
-              "usd": 71713,
+              "usd": 71718,
               "amount": 26830145,
               "counterparty": "0x1fd7b96c778900a0889448907a2eb29a29a13de5",
               "counterparty_label": null,
@@ -2051,25 +2024,52 @@
           ]
         },
         {
+          "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "symbol": "ZRO",
+          "cg_id": "layerzero",
+          "price_usd": 1.082,
+          "price_source": "binance ZROUSDT",
+          "binance_pair": "ZROUSDT",
+          "stablecoin": false,
+          "wrapped_native": false,
+          "low_liquidity": false,
+          "own_token": false,
+          "in_usd": 153934,
+          "out_usd": 0,
+          "net_usd": 153934,
+          "net_amount": 142267.7306,
+          "transfers": 1,
+          "largest": [
+            {
+              "dir": "in",
+              "usd": 153934,
+              "amount": 142267.7306,
+              "counterparty": "0x8fda775a324a0970135b054a7df649342a9a7f17",
+              "counterparty_label": null,
+              "tx": "0xb59880a1315353cce087b11e969993d53b07beaed7f6f6bf8a9314a38e1d7854"
+            }
+          ]
+        },
+        {
           "contract": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
           "symbol": "CVX",
           "cg_id": "convex-finance",
-          "price_usd": 1.117,
+          "price_usd": 1.119,
           "price_source": "binance CVXUSDT",
           "binance_pair": "CVXUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 140755,
+          "in_usd": 141007,
           "out_usd": 0,
-          "net_usd": 140755,
+          "net_usd": 141007,
           "net_amount": 126011.9062,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 140755,
+              "usd": 141007,
               "amount": 126011.9062,
               "counterparty": "0x25c328fde836e241236f093ce54adae7530b5175",
               "counterparty_label": null,
@@ -2081,22 +2081,22 @@
           "contract": "0x64bc2ca1be492be7185faa2c8835d9b824c8a194",
           "symbol": "BIGTIME",
           "cg_id": "big-time",
-          "price_usd": 0.00416,
+          "price_usd": 0.00415,
           "price_source": "binance BIGTIMEUSDT",
           "binance_pair": "BIGTIMEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 127708,
+          "in_usd": 127401,
           "out_usd": 0,
-          "net_usd": 127708,
+          "net_usd": 127401,
           "net_amount": 30699137.9112,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 127708,
+              "usd": 127401,
               "amount": 30699137.9112,
               "counterparty": "0x0311938b6ed51517a6f2ac4ca1b92a8dbfc3b946",
               "counterparty_label": null,
@@ -2151,22 +2151,22 @@
           "contract": "0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
           "symbol": "EIGEN",
           "cg_id": "eigenlayer",
-          "price_usd": 0.1071,
+          "price_usd": 0.1069,
           "price_source": "binance EIGENUSDT",
           "binance_pair": "EIGENUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 578008,
-          "out_usd": 467050,
-          "net_usd": 110959,
+          "in_usd": 576929,
+          "out_usd": 466178,
+          "net_usd": 110751,
           "net_amount": 1036027.8328,
           "transfers": 8,
           "largest": [
             {
               "dir": "in",
-              "usd": 211774,
+              "usd": 211378,
               "amount": 1977346.9543,
               "counterparty": "0x9d1373ccd43102bd0fd2a2ceeabb38288c16e515",
               "counterparty_label": null,
@@ -2174,7 +2174,7 @@
             },
             {
               "dir": "in",
-              "usd": 209357,
+              "usd": 208966,
               "amount": 1954779.4,
               "counterparty": "0xc1f6b52a0213918187128412eadb0a2c3d446109",
               "counterparty_label": null,
@@ -2182,7 +2182,7 @@
             },
             {
               "dir": "out",
-              "usd": 169644,
+              "usd": 169327,
               "amount": 1583973.3228,
               "counterparty": "0xc333e80ef2dec2805f239e3f1e810612d294f771",
               "counterparty_label": null,
@@ -2194,22 +2194,22 @@
           "contract": "0xa2cd3d43c775978a96bdbf12d733d5a1ed94fb18",
           "symbol": "XCN",
           "cg_id": "chain-2",
-          "price_usd": 0.00293722,
+          "price_usd": 0.0029349,
           "price_source": "coingecko chain-2",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 197302,
-          "out_usd": 306469,
-          "net_usd": -109167,
+          "in_usd": 197146,
+          "out_usd": 306227,
+          "net_usd": -109081,
           "net_amount": -37166710.7081,
           "transfers": 5,
           "largest": [
             {
               "dir": "out",
-              "usd": 114272,
+              "usd": 114182,
               "amount": 38904871.7081,
               "counterparty": "0x0a40e9983b65c1384a7758984ebed8930585403d",
               "counterparty_label": null,
@@ -2217,7 +2217,7 @@
             },
             {
               "dir": "in",
-              "usd": 101212,
+              "usd": 101132,
               "amount": 34458505,
               "counterparty": "0xed1f1b4ee2a6849305dab5cd5b6f02a34be8cdae",
               "counterparty_label": null,
@@ -2225,7 +2225,7 @@
             },
             {
               "dir": "out",
-              "usd": 96186,
+              "usd": 96110,
               "amount": 32747328,
               "counterparty": "0x9b0c45d46d386cedd98873168c36efd0dcba8d46",
               "counterparty_label": null,
@@ -2237,22 +2237,22 @@
           "contract": "0xaa7a9ca87d3694b5755f213b5d04094b8d0f0a6f",
           "symbol": "TRAC",
           "cg_id": "origintrail",
-          "price_usd": 0.246798,
+          "price_usd": 0.246153,
           "price_source": "coingecko origintrail",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 278324,
-          "out_usd": 182024,
-          "net_usd": 96300,
+          "in_usd": 277597,
+          "out_usd": 181549,
+          "net_usd": 96048,
           "net_amount": 390196.756,
           "transfers": 5,
           "largest": [
             {
               "dir": "in",
-              "usd": 100547,
+              "usd": 100284,
               "amount": 407405.756,
               "counterparty": "0x3bc1238e3825af212ee28870b5ce31f0596023b1",
               "counterparty_label": null,
@@ -2260,7 +2260,7 @@
             },
             {
               "dir": "out",
-              "usd": 92980,
+              "usd": 92737,
               "amount": 376744,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -2268,7 +2268,7 @@
             },
             {
               "dir": "in",
-              "usd": 92504,
+              "usd": 92262,
               "amount": 374816,
               "counterparty": "0x024d1e782020f477a8046b85c654d18332e14d68",
               "counterparty_label": null,
@@ -2280,7 +2280,7 @@
           "contract": "0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0",
           "symbol": "TRB",
           "cg_id": "tellor",
-          "price_usd": 13.29,
+          "price_usd": 13.32,
           "price_source": "binance TRBUSDT",
           "binance_pair": "TRBUSDT",
           "stablecoin": false,
@@ -2288,14 +2288,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 70902,
-          "net_usd": -70902,
+          "out_usd": 71062,
+          "net_usd": -71062,
           "net_amount": -5334.9866,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 70902,
+              "usd": 71062,
               "amount": 5334.9866,
               "counterparty": "0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4",
               "counterparty_label": null,
@@ -2307,22 +2307,22 @@
           "contract": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
           "symbol": "AAVE",
           "cg_id": "aave",
-          "price_usd": 97.34,
+          "price_usd": 97.17,
           "price_source": "binance AAVEUSDT",
           "binance_pair": "AAVEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 175893,
-          "out_usd": 244129,
-          "net_usd": -68235,
+          "in_usd": 175586,
+          "out_usd": 243702,
+          "net_usd": -68116,
           "net_amount": -700.9983,
           "transfers": 3,
           "largest": [
             {
               "dir": "in",
-              "usd": 175893,
+              "usd": 175586,
               "amount": 1807,
               "counterparty": "0x03d7ece6c561fac0bbce5b650a6e386782042f8d",
               "counterparty_label": null,
@@ -2330,7 +2330,7 @@
             },
             {
               "dir": "out",
-              "usd": 143090,
+              "usd": 142840,
               "amount": 1469.9983,
               "counterparty": "0x84b38bc60f3bd82640ecefa320dab2be62e2da15",
               "counterparty_label": null,
@@ -2338,7 +2338,7 @@
             },
             {
               "dir": "out",
-              "usd": 101039,
+              "usd": 100862,
               "amount": 1038,
               "counterparty": "0xa028aacb060827454c7be66a11ee95bec5bd43df",
               "counterparty_label": null,
@@ -2350,7 +2350,7 @@
           "contract": "0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66",
           "symbol": "SYRUP",
           "cg_id": "syrup",
-          "price_usd": 0.0759,
+          "price_usd": 0.0756,
           "price_source": "binance SYRUPUSDT",
           "binance_pair": "SYRUPUSDT",
           "stablecoin": false,
@@ -2358,14 +2358,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 68113,
-          "net_usd": -68113,
+          "out_usd": 67844,
+          "net_usd": -67844,
           "net_amount": -897410.7716,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 68113,
+              "usd": 67844,
               "amount": 897410.7716,
               "counterparty": "0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
               "counterparty_label": null,
@@ -2447,7 +2447,7 @@
           "contract": "0x3b50805453023a91a8bf641e279401a0b23fa6f9",
           "symbol": "REZ",
           "cg_id": "renzo",
-          "price_usd": 0.002721,
+          "price_usd": 0.002719,
           "price_source": "binance REZUSDT",
           "binance_pair": "REZUSDT",
           "stablecoin": false,
@@ -2455,14 +2455,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 57702,
-          "net_usd": -57702,
+          "out_usd": 57659,
+          "net_usd": -57659,
           "net_amount": -21206019.047,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 57702,
+              "usd": 57659,
               "amount": 21206019.047,
               "counterparty": "0xac3a1542c37210fecbf3d39bdd29d905c35c59e4",
               "counterparty_label": null,
@@ -2474,22 +2474,22 @@
           "contract": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
           "symbol": "API3",
           "cg_id": "api3",
-          "price_usd": 0.1769,
+          "price_usd": 0.1767,
           "price_source": "binance API3USDT",
           "binance_pair": "API3USDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 57117,
+          "in_usd": 57052,
           "out_usd": 0,
-          "net_usd": 57117,
+          "net_usd": 57052,
           "net_amount": 322876,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 57117,
+              "usd": 57052,
               "amount": 322876,
               "counterparty": "0x02ea3a53bc546437740650e366e9ab1720c94670",
               "counterparty_label": null,
@@ -2501,7 +2501,7 @@
           "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
           "symbol": "ONDO",
           "cg_id": "ondo-finance",
-          "price_usd": 0.2821,
+          "price_usd": 0.2818,
           "price_source": "binance ONDOUSDT",
           "binance_pair": "ONDOUSDT",
           "stablecoin": false,
@@ -2509,14 +2509,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 54461,
-          "net_usd": -54461,
+          "out_usd": 54403,
+          "net_usd": -54403,
           "net_amount": -193054.7075,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 54461,
+              "usd": 54403,
               "amount": 193054.7075,
               "counterparty": "0x6a23a65cc75bc5e5390d9cd34c4b94b6fd7308b5",
               "counterparty_label": null,
@@ -2528,22 +2528,22 @@
           "contract": "0x0a092e544da31150b439a1aaa1a3a2214a867f46",
           "symbol": "CT",
           "cg_id": "concrete",
-          "price_usd": 0.14747,
+          "price_usd": 0.14693,
           "price_source": "coingecko concrete",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 112397,
-          "out_usd": 58988,
-          "net_usd": 53410,
+          "in_usd": 111986,
+          "out_usd": 58772,
+          "net_usd": 53214,
           "net_amount": 362172.2127,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 112397,
+              "usd": 111986,
               "amount": 762171.6754,
               "counterparty": "0x66639936460b9faae771fad790eb4c21fbf22a95",
               "counterparty_label": null,
@@ -2551,7 +2551,7 @@
             },
             {
               "dir": "out",
-              "usd": 58988,
+              "usd": 58772,
               "amount": 399999.4627,
               "counterparty": "0x4ea60790ac6355d22d7eeadc78550956435e64f5",
               "counterparty_label": null,
@@ -2590,7 +2590,7 @@
           "contract": "0x163f8c2467924be0ae7b5347228cabf260318753",
           "symbol": "WLD",
           "cg_id": "worldcoin-wld",
-          "price_usd": 0.2435,
+          "price_usd": 0.243,
           "price_source": "binance WLDUSDT",
           "binance_pair": "WLDUSDT",
           "stablecoin": false,
@@ -2598,14 +2598,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 51655,
-          "net_usd": -51655,
+          "out_usd": 51549,
+          "net_usd": -51549,
           "net_amount": -212135.4201,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 51655,
+              "usd": 51549,
               "amount": 212135.4201,
               "counterparty": "0x0281ec89ca421908842c8dc8ecd9482b50186e4d",
               "counterparty_label": null,
@@ -2617,7 +2617,7 @@
           "contract": "0x5a9610919f5e81183823a2be4bd1beb2b4da2a20",
           "symbol": "APR",
           "cg_id": "apriori",
-          "price_usd": 0.03096488,
+          "price_usd": 0.03078344,
           "price_source": "coingecko apriori",
           "binance_pair": null,
           "stablecoin": false,
@@ -2625,14 +2625,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 51467,
-          "net_usd": -51467,
+          "out_usd": 51165,
+          "net_usd": -51165,
           "net_amount": -1662110.7546,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 51467,
+              "usd": 51165,
               "amount": 1662110.7546,
               "counterparty": "0xd1909b1ad59d9ec394c1314dbbfb0d24d0f5ee49",
               "counterparty_label": null,
@@ -2641,52 +2641,25 @@
           ]
         },
         {
-          "contract": "0x5283d291dbcf85356a21ba090e6db59121208b44",
-          "symbol": "BLUR",
-          "cg_id": "blur",
-          "price_usd": 0.00412,
-          "price_source": "binance BLURUSDT",
-          "binance_pair": "BLURUSDT",
-          "stablecoin": false,
-          "wrapped_native": false,
-          "low_liquidity": false,
-          "own_token": false,
-          "in_usd": 50005,
-          "out_usd": 0,
-          "net_usd": 50005,
-          "net_amount": 12137246,
-          "transfers": 1,
-          "largest": [
-            {
-              "dir": "in",
-              "usd": 50005,
-              "amount": 12137246,
-              "counterparty": "0x618a40a1a45868dddc5b1316fd8874feb3eaab4d",
-              "counterparty_label": null,
-              "tx": "0x4e3004c96a9aefecb3b49aa2431546507ff42fe916f892be0d6cf30ffe0d3461"
-            }
-          ]
-        },
-        {
           "contract": "0xbe9895146f7af43049ca1c1ae358b0541ea49704",
           "symbol": "CBETH",
           "cg_id": "coinbase-wrapped-staked-eth",
-          "price_usd": 1921.67,
+          "price_usd": 1919.29,
           "price_source": "coingecko coinbase-wrapped-staked-eth",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": true,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 5622115,
-          "out_usd": 5659621,
-          "net_usd": -37506,
+          "in_usd": 5615152,
+          "out_usd": 5652611,
+          "net_usd": -37460,
           "net_amount": -19.5174,
           "transfers": 16,
           "largest": [
             {
               "dir": "in",
-              "usd": 2032733,
+              "usd": 2030216,
               "amount": 1057.7951,
               "counterparty": "0x8a3778d6c2623649bed0e342bf562fa2a46986e0",
               "counterparty_label": null,
@@ -2694,7 +2667,7 @@
             },
             {
               "dir": "in",
-              "usd": 1927881,
+              "usd": 1925493,
               "amount": 1003.232,
               "counterparty": "0x2b432f37f57b27cfabe9dc8a1e1da331bad7007c",
               "counterparty_label": null,
@@ -2702,7 +2675,7 @@
             },
             {
               "dir": "in",
-              "usd": 1661501,
+              "usd": 1659443,
               "amount": 864.6129,
               "counterparty": "0xb8261b3fc1d3970a58a4e5666ecb581d325a45a7",
               "counterparty_label": null,
@@ -2714,22 +2687,22 @@
           "contract": "0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb",
           "symbol": "ETHFI",
           "cg_id": "ether-fi",
-          "price_usd": 0.47,
+          "price_usd": 0.4694,
           "price_source": "binance ETHFIUSDT",
           "binance_pair": "ETHFIUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 88871,
-          "out_usd": 116092,
-          "net_usd": -27222,
+          "in_usd": 88757,
+          "out_usd": 115944,
+          "net_usd": -27187,
           "net_amount": -57918.6478,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 116092,
+              "usd": 115944,
               "amount": 247005.2478,
               "counterparty": "0x2e7bb979cc8e326302e8fb7bbf311c06ade86871",
               "counterparty_label": null,
@@ -2737,7 +2710,7 @@
             },
             {
               "dir": "in",
-              "usd": 88871,
+              "usd": 88757,
               "amount": 189086.6,
               "counterparty": "0xbd7210a709e4ab4548cb572080bdd36691de5c50",
               "counterparty_label": null,
@@ -2749,22 +2722,22 @@
           "contract": "0xba50933c268f567bdc86e1ac131be072c6b0b71a",
           "symbol": "ARPA",
           "cg_id": "arpa",
-          "price_usd": 0.00764,
+          "price_usd": 0.00762,
           "price_source": "binance ARPAUSDT",
           "binance_pair": "ARPAUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 78323,
-          "out_usd": 101305,
-          "net_usd": -22982,
+          "in_usd": 78118,
+          "out_usd": 101040,
+          "net_usd": -22922,
           "net_amount": -3008134,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 101305,
+              "usd": 101040,
               "amount": 13259828,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -2772,7 +2745,7 @@
             },
             {
               "dir": "in",
-              "usd": 78323,
+              "usd": 78118,
               "amount": 10251694,
               "counterparty": "0x4ba47dd3794342c0be276e30e0d8dcda0db2b172",
               "counterparty_label": null,
@@ -2784,22 +2757,22 @@
           "contract": "0xaaaaaa20d9e0e2461697782ef11675f668207961",
           "symbol": "AURORA",
           "cg_id": "aurora-near",
-          "price_usd": 0.03049812,
+          "price_usd": 0.0304879,
           "price_source": "coingecko aurora-near",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 91532,
-          "out_usd": 70931,
-          "net_usd": 20601,
+          "in_usd": 91501,
+          "out_usd": 70907,
+          "net_usd": 20594,
           "net_amount": 675483.9348,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 91532,
+              "usd": 91501,
               "amount": 3001222.0842,
               "counterparty": "0x83f81263b9ee7d98027fb3d6563568c8fb37ccb9",
               "counterparty_label": null,
@@ -2807,7 +2780,7 @@
             },
             {
               "dir": "out",
-              "usd": 70931,
+              "usd": 70907,
               "amount": 2325738.1494,
               "counterparty": "0x94e85aff19edcabfd0200f687f69f8e34bb9842a",
               "counterparty_label": null,
@@ -2819,22 +2792,22 @@
           "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
           "symbol": "RLUSD",
           "cg_id": "ripple-usd",
-          "price_usd": 1.0012,
+          "price_usd": 1.0011,
           "price_source": "binance RLUSDUSDT",
           "binance_pair": "RLUSDUSDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 38083438,
-          "out_usd": 38063647,
-          "net_usd": 19792,
+          "in_usd": 38079634,
+          "out_usd": 38059845,
+          "net_usd": 19790,
           "net_amount": 19767.8808,
           "transfers": 125,
           "largest": [
             {
               "dir": "in",
-              "usd": 10012000,
+              "usd": 10011000,
               "amount": 10000000.01,
               "counterparty": "0x39e163f977cb66f2270a0ace00c3274f26107271",
               "counterparty_label": null,
@@ -2842,7 +2815,7 @@
             },
             {
               "dir": "out",
-              "usd": 9062956,
+              "usd": 9062051,
               "amount": 9052093.2099,
               "counterparty": "0x0516ba82f25d00ea7f0109a4312fad661c8fa6db",
               "counterparty_label": null,
@@ -2850,7 +2823,7 @@
             },
             {
               "dir": "in",
-              "usd": 7670082,
+              "usd": 7669316,
               "amount": 7660889.162,
               "counterparty": "0xaf8af2b94d48f3a341f68aba35a2c9ec619094ae",
               "counterparty_label": null,
@@ -2862,22 +2835,22 @@
           "contract": "0x4d224452801aced8b2f0aebe155379bb5d594381",
           "symbol": "APE",
           "cg_id": "apecoin",
-          "price_usd": 0.0713,
+          "price_usd": 0.0712,
           "price_source": "binance APEUSDT",
           "binance_pair": "APEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 302211,
-          "out_usd": 285200,
-          "net_usd": 17011,
+          "in_usd": 301788,
+          "out_usd": 284800,
+          "net_usd": 16988,
           "net_amount": 238589,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 302211,
+              "usd": 301788,
               "amount": 4238589,
               "counterparty": "0x3d68eb76474163868a669e23f2bf1403f078146e",
               "counterparty_label": null,
@@ -2885,7 +2858,7 @@
             },
             {
               "dir": "out",
-              "usd": 285200,
+              "usd": 284800,
               "amount": 4000000,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -2897,22 +2870,22 @@
           "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
           "symbol": "ENA",
           "cg_id": "ethena",
-          "price_usd": 0.1072,
+          "price_usd": 0.1071,
           "price_source": "binance ENAUSDT",
           "binance_pair": "ENAUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 127877,
-          "out_usd": 142276,
-          "net_usd": -14399,
+          "in_usd": 127758,
+          "out_usd": 142144,
+          "net_usd": -14386,
           "net_amount": -134319.3434,
           "transfers": 4,
           "largest": [
             {
               "dir": "out",
-              "usd": 85413,
+              "usd": 85334,
               "amount": 796766.8868,
               "counterparty": "0xb323110a8a6a1be65f2c7e355f51805ad86c8c2c",
               "counterparty_label": null,
@@ -2920,7 +2893,7 @@
             },
             {
               "dir": "in",
-              "usd": 72343,
+              "usd": 72276,
               "amount": 674842.438,
               "counterparty": "0x07febb9530d13ee21538d365f2e24b371e64c8b2",
               "counterparty_label": null,
@@ -2928,7 +2901,7 @@
             },
             {
               "dir": "out",
-              "usd": 56863,
+              "usd": 56810,
               "amount": 530438.5076,
               "counterparty": "0xb323110a8a6a1be65f2c7e355f51805ad86c8c2c",
               "counterparty_label": null,
@@ -2983,22 +2956,22 @@
           "contract": "0x41545f8b9472d758bb669ed8eaeeecd7a9c4ec29",
           "symbol": "FORT",
           "cg_id": "forta",
-          "price_usd": 0.0189841,
+          "price_usd": 0.01900731,
           "price_source": "coingecko forta",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 85913,
-          "out_usd": 75069,
-          "net_usd": 10845,
+          "in_usd": 86019,
+          "out_usd": 75160,
+          "net_usd": 10858,
           "net_amount": 571263,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 85913,
+              "usd": 86019,
               "amount": 4525550,
               "counterparty": "0x779e82a04f6ea590f55cc31cfae86e5038dcc38c",
               "counterparty_label": null,
@@ -3006,7 +2979,7 @@
             },
             {
               "dir": "out",
-              "usd": 75069,
+              "usd": 75160,
               "amount": 3954287,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -3053,22 +3026,22 @@
           "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
           "symbol": "CAP",
           "cg_id": "cap-4",
-          "price_usd": 0.093499,
+          "price_usd": 0.093623,
           "price_source": "coingecko cap-4",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 68731,
-          "out_usd": 69004,
+          "in_usd": 68823,
+          "out_usd": 69096,
           "net_usd": -273,
           "net_amount": -2916,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 69004,
+              "usd": 69096,
               "amount": 738019,
               "counterparty": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
               "counterparty_label": null,
@@ -3076,7 +3049,7 @@
             },
             {
               "dir": "in",
-              "usd": 68731,
+              "usd": 68823,
               "amount": 735103,
               "counterparty": "0x9c9c81c9c12d8ec8b9a927246407e0c8011bb355",
               "counterparty_label": null,
@@ -3088,13 +3061,13 @@
       "native": {
         "available": true,
         "symbol": "ETH",
-        "start": 2011.2807,
-        "end": 10697.0143,
-        "change": 8685.7337,
-        "change_usd": 14588558
+        "start": 2005.7108,
+        "end": 10213.9498,
+        "change": 8208.2389,
+        "change_usd": 13774574
       },
-      "net_usd_non_stable": 2816567,
-      "net_usd_stablecoins": 1327201
+      "net_usd_non_stable": 1743585,
+      "net_usd_stablecoins": 2453169
     },
     {
       "id": "coinbase-1",
@@ -3135,9 +3108,9 @@
       "uncertain": false,
       "unsolicited_inflows": false,
       "status": "ok",
-      "transfers_seen": 1000,
-      "transfers_counted": 241,
-      "transfers_below_min": 730,
+      "transfers_seen": 1003,
+      "transfers_counted": 243,
+      "transfers_below_min": 731,
       "transfers_unpriced": 29,
       "unpriced_tokens": 5,
       "tokens": [
@@ -3145,22 +3118,22 @@
           "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
           "symbol": "USDC",
           "cg_id": "usd-coin",
-          "price_usd": 1.001,
+          "price_usd": 1.00101,
           "price_source": "binance USDCUSDT",
           "binance_pair": "USDCUSDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 475062768,
-          "out_usd": 474455253,
-          "net_usd": 607516,
-          "net_amount": 606908.6874,
-          "transfers": 180,
+          "in_usd": 475117515,
+          "out_usd": 474459992,
+          "net_usd": 657522,
+          "net_amount": 656858.6886,
+          "transfers": 181,
           "largest": [
             {
               "dir": "in",
-              "usd": 45045000,
+              "usd": 45045450,
               "amount": 45000000,
               "counterparty": "0xf9de7136f8efb8e051691740fd1f0465ebf9019e",
               "counterparty_label": null,
@@ -3168,7 +3141,7 @@
             },
             {
               "dir": "in",
-              "usd": 37641614,
+              "usd": 37641990,
               "amount": 37604009.6111,
               "counterparty": "0x52cebb43f86ed3c732f8ca4cfb75d9d369d625ee",
               "counterparty_label": null,
@@ -3176,7 +3149,7 @@
             },
             {
               "dir": "out",
-              "usd": 37537499,
+              "usd": 37537874,
               "amount": 37499999.3121,
               "counterparty": "0x0014cfb6bdc8518ec736594e54f1f158b410f3d9",
               "counterparty_label": null,
@@ -3188,22 +3161,22 @@
           "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
           "symbol": "USDT",
           "cg_id": "tether",
-          "price_usd": 0.999083,
+          "price_usd": 0.999091,
           "price_source": "coingecko tether",
           "binance_pair": null,
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 59187831,
-          "out_usd": 59089290,
-          "net_usd": 98541,
-          "net_amount": 98631.6881,
-          "transfers": 57,
+          "in_usd": 59188305,
+          "out_usd": 59218642,
+          "net_usd": -30337,
+          "net_amount": -30364.3691,
+          "transfers": 58,
           "largest": [
             {
               "dir": "in",
-              "usd": 9990830,
+              "usd": 9990910,
               "amount": 10000000,
               "counterparty": "0x0a3c503645c4644c469b33a2ecd92041807660b7",
               "counterparty_label": null,
@@ -3211,7 +3184,7 @@
             },
             {
               "dir": "in",
-              "usd": 9990830,
+              "usd": 9990910,
               "amount": 10000000,
               "counterparty": "0x0a3c503645c4644c469b33a2ecd92041807660b7",
               "counterparty_label": null,
@@ -3219,7 +3192,7 @@
             },
             {
               "dir": "in",
-              "usd": 9990830,
+              "usd": 9990910,
               "amount": 10000000,
               "counterparty": "0x0a3c503645c4644c469b33a2ecd92041807660b7",
               "counterparty_label": null,
@@ -3231,22 +3204,22 @@
           "contract": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
           "symbol": "PEPE",
           "cg_id": "pepe",
-          "price_usd": 0.00000345,
+          "price_usd": 0.00000344,
           "price_source": "binance PEPEUSDT",
           "binance_pair": "PEPEUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 189657,
-          "out_usd": 182187,
-          "net_usd": 7470,
+          "in_usd": 189107,
+          "out_usd": 181659,
+          "net_usd": 7448,
           "net_amount": 2165180839.3617,
           "transfers": 4,
           "largest": [
             {
               "dir": "in",
-              "usd": 94997,
+              "usd": 94721,
               "amount": 27535257716.8682,
               "counterparty": "0x0edda5d4e88bd7e4cc55ea50acc3b92d3683361d",
               "counterparty_label": null,
@@ -3254,7 +3227,7 @@
             },
             {
               "dir": "out",
-              "usd": 94660,
+              "usd": 94386,
               "amount": 27437676182,
               "counterparty": "0x582b8f6577e5c4c979a7548f7ab674c3bcf4bdb7",
               "counterparty_label": null,
@@ -3262,7 +3235,7 @@
             },
             {
               "dir": "in",
-              "usd": 94660,
+              "usd": 94386,
               "amount": 27437676182,
               "counterparty": "0x96bc6bb2eb48d7c34fdda619a153bd6ea9a1603a",
               "counterparty_label": null,
@@ -3275,12 +3248,12 @@
         "available": true,
         "symbol": "ETH",
         "start": 16807.377,
-        "end": 8412.0233,
-        "change": -8395.3537,
-        "change_usd": -14100836
+        "end": 8378.0836,
+        "change": -8429.2934,
+        "change_usd": -14145534
       },
-      "net_usd_non_stable": 7470,
-      "net_usd_stablecoins": 706057
+      "net_usd_non_stable": 7448,
+      "net_usd_stablecoins": 627185
     },
     {
       "id": "kraken-4",
@@ -3321,8 +3294,8 @@
       "uncertain": false,
       "unsolicited_inflows": false,
       "status": "ok",
-      "transfers_seen": 2208,
-      "transfers_counted": 56,
+      "transfers_seen": 2207,
+      "transfers_counted": 55,
       "transfers_below_min": 2032,
       "transfers_unpriced": 120,
       "unpriced_tokens": 6,
@@ -3331,22 +3304,22 @@
           "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
           "symbol": "USDT",
           "cg_id": "tether",
-          "price_usd": 0.999083,
+          "price_usd": 0.999091,
           "price_source": "coingecko tether",
           "binance_pair": null,
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 39963320,
-          "out_usd": 7459941,
-          "net_usd": 32503379,
+          "in_usd": 39963640,
+          "out_usd": 7460001,
+          "net_usd": 32503639,
           "net_amount": 32533211.9188,
           "transfers": 24,
           "largest": [
             {
               "dir": "in",
-              "usd": 39963320,
+              "usd": 39963640,
               "amount": 40000000,
               "counterparty": "0xc22166664e820cda6bf4cedbdbb4fa1e6a84c440",
               "counterparty_label": null,
@@ -3354,7 +3327,7 @@
             },
             {
               "dir": "out",
-              "usd": 2341737,
+              "usd": 2341756,
               "amount": 2343886.5762,
               "counterparty": "0xe49806cfcbc5f867320a479d031a3b6295d69b97",
               "counterparty_label": null,
@@ -3362,7 +3335,7 @@
             },
             {
               "dir": "out",
-              "usd": 799266,
+              "usd": 799273,
               "amount": 800000,
               "counterparty": "0x5e67dbf6d2d1af434eed4c20cf7eca2591d4d4a6",
               "counterparty_label": null,
@@ -3374,7 +3347,7 @@
           "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
           "symbol": "RLUSD",
           "cg_id": "ripple-usd",
-          "price_usd": 1.0012,
+          "price_usd": 1.0011,
           "price_source": "binance RLUSDUSDT",
           "binance_pair": "RLUSDUSDT",
           "stablecoin": true,
@@ -3382,14 +3355,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 4806244,
-          "net_usd": -4806244,
+          "out_usd": 4805764,
+          "net_usd": -4805764,
           "net_amount": -4800483.9155,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 3706439,
+              "usd": 3706069,
               "amount": 3701997,
               "counterparty": "0x549d835356d92983abb76e4cae639f7857963425",
               "counterparty_label": null,
@@ -3397,7 +3370,7 @@
             },
             {
               "dir": "out",
-              "usd": 1099805,
+              "usd": 1099695,
               "amount": 1098486.9155,
               "counterparty": "0xad8bf9037834a6987ceab4763710971a8cfd11b7",
               "counterparty_label": null,
@@ -3409,22 +3382,22 @@
           "contract": "0xe76c5b78f93909d34404e9eb4c1f19e7582a5de1",
           "symbol": "H",
           "cg_id": "humanity",
-          "price_usd": 0.00682793,
+          "price_usd": 0.00676386,
           "price_source": "coingecko humanity",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 682793,
-          "out_usd": 53772,
-          "net_usd": 629021,
+          "in_usd": 676386,
+          "out_usd": 53267,
+          "net_usd": 623119,
           "net_amount": 92124746,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 682793,
+              "usd": 676386,
               "amount": 100000000,
               "counterparty": "0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
               "counterparty_label": null,
@@ -3432,7 +3405,7 @@
             },
             {
               "dir": "out",
-              "usd": 53772,
+              "usd": 53267,
               "amount": 7875254,
               "counterparty": "0xf4bfb03db1e6964943f216a61188bbc0290e916e",
               "counterparty_label": null,
@@ -3444,22 +3417,22 @@
           "contract": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
           "symbol": "STETH",
           "cg_id": "staked-ether",
-          "price_usd": 1677.83,
+          "price_usd": 1676.7,
           "price_source": "coingecko staked-ether",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": true,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 139294,
-          "out_usd": 639884,
-          "net_usd": -500590,
+          "in_usd": 139200,
+          "out_usd": 639453,
+          "net_usd": -500252,
           "net_amount": -298.3554,
           "transfers": 10,
           "largest": [
             {
               "dir": "in",
-              "usd": 139294,
+              "usd": 139200,
               "amount": 83.0203,
               "counterparty": "0x4c49d4bd6a571827b4a556a0e1e3071da6231b9d",
               "counterparty_label": null,
@@ -3467,7 +3440,7 @@
             },
             {
               "dir": "out",
-              "usd": 74156,
+              "usd": 74106,
               "amount": 44.1973,
               "counterparty": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
               "counterparty_label": null,
@@ -3475,7 +3448,7 @@
             },
             {
               "dir": "out",
-              "usd": 72478,
+              "usd": 72429,
               "amount": 43.1973,
               "counterparty": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
               "counterparty_label": null,
@@ -3487,7 +3460,7 @@
           "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
           "symbol": "PIEVERSE",
           "cg_id": "pieverse",
-          "price_usd": 3.23,
+          "price_usd": 3.21,
           "price_source": "coingecko pieverse",
           "binance_pair": null,
           "stablecoin": false,
@@ -3495,14 +3468,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 312212,
-          "net_usd": -312212,
+          "out_usd": 310279,
+          "net_usd": -310279,
           "net_amount": -96659.9988,
           "transfers": 2,
           "largest": [
             {
               "dir": "out",
-              "usd": 159733,
+              "usd": 158744,
               "amount": 49453.0751,
               "counterparty": "0x13112547d7ef5dbd4f812e89cf92be70a2c6fe76",
               "counterparty_label": null,
@@ -3510,7 +3483,7 @@
             },
             {
               "dir": "out",
-              "usd": 152478,
+              "usd": 151534,
               "amount": 47206.9237,
               "counterparty": "0x13112547d7ef5dbd4f812e89cf92be70a2c6fe76",
               "counterparty_label": null,
@@ -3522,7 +3495,7 @@
           "contract": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
           "symbol": "USD1",
           "cg_id": "usd1-wlfi",
-          "price_usd": 0.99983,
+          "price_usd": 0.99981,
           "price_source": "binance USD1USDT",
           "binance_pair": "USD1USDT",
           "stablecoin": true,
@@ -3530,14 +3503,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 259843,
-          "net_usd": -259843,
+          "out_usd": 259838,
+          "net_usd": -259838,
           "net_amount": -259887,
           "transfers": 3,
           "largest": [
             {
               "dir": "out",
-              "usd": 107133,
+              "usd": 107131,
               "amount": 107151,
               "counterparty": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
               "counterparty_label": "Jump Trading",
@@ -3545,7 +3518,7 @@
             },
             {
               "dir": "out",
-              "usd": 102343,
+              "usd": 102341,
               "amount": 102360,
               "counterparty": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
               "counterparty_label": "Jump Trading",
@@ -3553,7 +3526,7 @@
             },
             {
               "dir": "out",
-              "usd": 50367,
+              "usd": 50366,
               "amount": 50376,
               "counterparty": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
               "counterparty_label": "Jump Trading",
@@ -3565,7 +3538,7 @@
           "contract": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
           "symbol": "WLFI",
           "cg_id": "world-liberty-financial",
-          "price_usd": 0.0141,
+          "price_usd": 0.0139,
           "price_source": "binance WLFIUSDT",
           "binance_pair": "WLFIUSDT",
           "stablecoin": false,
@@ -3573,14 +3546,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 241086,
-          "net_usd": -241086,
+          "out_usd": 237666,
+          "net_usd": -237666,
           "net_amount": -17098263,
           "transfers": 4,
           "largest": [
             {
               "dir": "out",
-              "usd": 66053,
+              "usd": 65117,
               "amount": 4684645,
               "counterparty": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
               "counterparty_label": null,
@@ -3588,7 +3561,7 @@
             },
             {
               "dir": "out",
-              "usd": 60903,
+              "usd": 60039,
               "amount": 4319345,
               "counterparty": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
               "counterparty_label": null,
@@ -3596,7 +3569,7 @@
             },
             {
               "dir": "out",
-              "usd": 58492,
+              "usd": 57663,
               "amount": 4148395,
               "counterparty": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
               "counterparty_label": null,
@@ -3635,22 +3608,22 @@
           "contract": "0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3",
           "symbol": "ZAMA",
           "cg_id": "zama",
-          "price_usd": 0.05402,
+          "price_usd": 0.05387,
           "price_source": "binance ZAMAUSDT",
           "binance_pair": "ZAMAUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 121126,
+          "in_usd": 120790,
           "out_usd": 0,
-          "net_usd": 121126,
+          "net_usd": 120790,
           "net_amount": 2242249.8,
           "transfers": 2,
           "largest": [
             {
               "dir": "in",
-              "usd": 62300,
+              "usd": 62127,
               "amount": 1153283,
               "counterparty": "0x68e523302f22abb537b1c8b5674d0f624ef3cfa2",
               "counterparty_label": null,
@@ -3658,7 +3631,7 @@
             },
             {
               "dir": "in",
-              "usd": 58826,
+              "usd": 58663,
               "amount": 1088966.8,
               "counterparty": "0x4fd6615334850cc1318349a58899f85a61c1e526",
               "counterparty_label": null,
@@ -3667,45 +3640,10 @@
           ]
         },
         {
-          "contract": "0x163f8c2467924be0ae7b5347228cabf260318753",
-          "symbol": "WLD",
-          "cg_id": "worldcoin-wld",
-          "price_usd": 0.2435,
-          "price_source": "binance WLDUSDT",
-          "binance_pair": "WLDUSDT",
-          "stablecoin": false,
-          "wrapped_native": false,
-          "low_liquidity": false,
-          "own_token": false,
-          "in_usd": 0,
-          "out_usd": 103058,
-          "net_usd": -103058,
-          "net_amount": -423236,
-          "transfers": 2,
-          "largest": [
-            {
-              "dir": "out",
-              "usd": 52888,
-              "amount": 217200.5,
-              "counterparty": "0xdc2692379ef39a8a115ccdf56080645d35d1eb20",
-              "counterparty_label": null,
-              "tx": "0x310b9bc908d11aa01ebfd2393799e6aa8df2719d606d350cf4c4f4a4d645c0fd"
-            },
-            {
-              "dir": "out",
-              "usd": 50170,
-              "amount": 206035.5,
-              "counterparty": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
-              "counterparty_label": null,
-              "tx": "0xbe3c0ba360211c27c725a2d41a0b0721b0ec8d748174bb8ba5c8ba25c75ee49e"
-            }
-          ]
-        },
-        {
           "contract": "0xf0db65d17e30a966c2ae6a21f6bba71cea6e9754",
           "symbol": "BARD",
           "cg_id": "lombard-protocol",
-          "price_usd": 0.0816,
+          "price_usd": 0.0831,
           "price_source": "binance BARDUSDT",
           "binance_pair": "BARDUSDT",
           "stablecoin": false,
@@ -3713,14 +3651,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 81397,
-          "net_usd": -81397,
+          "out_usd": 82893,
+          "net_usd": -82893,
           "net_amount": -997507,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 81397,
+              "usd": 82893,
               "amount": 997507,
               "counterparty": "0x64c78463de0ec607ca47a192cb3e73ecec0894e8",
               "counterparty_label": null,
@@ -3732,22 +3670,22 @@
           "contract": "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2",
           "symbol": "AZTEC",
           "cg_id": "aztec",
-          "price_usd": 0.0083973,
+          "price_usd": 0.00838767,
           "price_source": "coingecko aztec",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 67179,
+          "in_usd": 67102,
           "out_usd": 0,
-          "net_usd": 67179,
+          "net_usd": 67102,
           "net_amount": 8000100,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 67179,
+              "usd": 67102,
               "amount": 8000100,
               "counterparty": "0xa7242329fa88d501f2d2abe7d63ffc8c5da38a99",
               "counterparty_label": null,
@@ -3759,22 +3697,22 @@
           "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
           "symbol": "SENT",
           "cg_id": "sentient",
-          "price_usd": 0.02535,
+          "price_usd": 0.02541,
           "price_source": "binance SENTUSDT",
           "binance_pair": "SENTUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 57692,
+          "in_usd": 57828,
           "out_usd": 0,
-          "net_usd": 57692,
+          "net_usd": 57828,
           "net_amount": 2275816,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 57692,
+              "usd": 57828,
               "amount": 2275816,
               "counterparty": "0x4fd6615334850cc1318349a58899f85a61c1e526",
               "counterparty_label": null,
@@ -3786,26 +3724,53 @@
           "contract": "0xc20059e0317de91738d13af027dfc4a50781b066",
           "symbol": "SPK",
           "cg_id": "spark-2",
-          "price_usd": 0.013171,
+          "price_usd": 0.01312,
           "price_source": "binance SPKUSDT",
           "binance_pair": "SPKUSDT",
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 54023,
+          "in_usd": 53814,
           "out_usd": 0,
-          "net_usd": 54023,
+          "net_usd": 53814,
           "net_amount": 4101687.81,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 54023,
+              "usd": 53814,
               "amount": 4101687.81,
               "counterparty": "0x68e523302f22abb537b1c8b5674d0f624ef3cfa2",
               "counterparty_label": null,
               "tx": "0xe277aa899b2ef255ab1e6797da9790acc6f8a6bb8393933308539e0d88e4dedd"
+            }
+          ]
+        },
+        {
+          "contract": "0x163f8c2467924be0ae7b5347228cabf260318753",
+          "symbol": "WLD",
+          "cg_id": "worldcoin-wld",
+          "price_usd": 0.243,
+          "price_source": "binance WLDUSDT",
+          "binance_pair": "WLDUSDT",
+          "stablecoin": false,
+          "wrapped_native": false,
+          "low_liquidity": false,
+          "own_token": false,
+          "in_usd": 0,
+          "out_usd": 50067,
+          "net_usd": -50067,
+          "net_amount": -206035.5,
+          "transfers": 1,
+          "largest": [
+            {
+              "dir": "out",
+              "usd": 50067,
+              "amount": 206035.5,
+              "counterparty": "0xbc8a0f5e41857292d12ef620e2a5895ce65a5ce0",
+              "counterparty_label": null,
+              "tx": "0xbe3c0ba360211c27c725a2d41a0b0721b0ec8d748174bb8ba5c8ba25c75ee49e"
             }
           ]
         }
@@ -3813,13 +3778,13 @@
       "native": {
         "available": true,
         "symbol": "ETH",
-        "start": 2327.2582,
+        "start": 2327.2581,
         "end": 2331.8403,
-        "change": 4.5821,
-        "change_usd": 7696
+        "change": 4.5822,
+        "change_usd": 7690
       },
-      "net_usd_non_stable": -431527,
-      "net_usd_stablecoins": 27437292
+      "net_usd_non_stable": -380729,
+      "net_usd_stablecoins": 27438037
     },
     {
       "id": "robinhood",
@@ -3898,7 +3863,7 @@
           "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
           "symbol": "USDC",
           "cg_id": "usd-coin",
-          "price_usd": 1.001,
+          "price_usd": 1.00101,
           "price_source": "binance USDCUSDT",
           "binance_pair": "USDCUSDT",
           "stablecoin": true,
@@ -3906,14 +3871,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 230230,
-          "net_usd": -230230,
+          "out_usd": 230232,
+          "net_usd": -230232,
           "net_amount": -230000,
           "transfers": 1,
           "largest": [
             {
               "dir": "out",
-              "usd": 230230,
+              "usd": 230232,
               "amount": 230000,
               "counterparty": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
               "counterparty_label": null,
@@ -3931,7 +3896,7 @@
         "change_usd": 0
       },
       "net_usd_non_stable": 0,
-      "net_usd_stablecoins": -230230
+      "net_usd_stablecoins": -230232
     },
     {
       "id": "galaxy-otc-arb",
@@ -4000,9 +3965,9 @@
       "uncertain": true,
       "unsolicited_inflows": false,
       "status": "ok",
-      "transfers_seen": 1939,
+      "transfers_seen": 1927,
       "transfers_counted": 10,
-      "transfers_below_min": 1927,
+      "transfers_below_min": 1915,
       "transfers_unpriced": 2,
       "unpriced_tokens": 2,
       "tokens": [
@@ -4010,22 +3975,22 @@
           "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
           "symbol": "USDC",
           "cg_id": "usd-coin",
-          "price_usd": 1.001,
+          "price_usd": 1.00101,
           "price_source": "binance USDCUSDT",
           "binance_pair": "USDCUSDT",
           "stablecoin": true,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 4804800,
+          "in_usd": 4804848,
           "out_usd": 0,
-          "net_usd": 4804800,
+          "net_usd": 4804848,
           "net_amount": 4800000,
           "transfers": 1,
           "largest": [
             {
               "dir": "in",
-              "usd": 4804800,
+              "usd": 4804848,
               "amount": 4800000,
               "counterparty": "0xa0acdf9fa38b293f0bbdd01ca6bf3e7ed8291dd4",
               "counterparty_label": null,
@@ -4037,22 +4002,22 @@
           "contract": "0x1337420ded5adb9980cfc35f8f2b054ea86f8ab1",
           "symbol": "SQD",
           "cg_id": "subsquid",
-          "price_usd": 0.01348836,
+          "price_usd": 0.01339252,
           "price_source": "coingecko subsquid",
           "binance_pair": null,
           "stablecoin": false,
           "wrapped_native": false,
           "low_liquidity": false,
           "own_token": false,
-          "in_usd": 1304401,
-          "out_usd": 564486,
-          "net_usd": 739915,
+          "in_usd": 1295133,
+          "out_usd": 560475,
+          "net_usd": 734658,
           "net_amount": 54855810,
           "transfers": 4,
           "largest": [
             {
               "dir": "in",
-              "usd": 564487,
+              "usd": 560476,
               "amount": 41849900,
               "counterparty": "0x4b54e83ce3c1d7676c8c9989c4b90a9c3a37fbb9",
               "counterparty_label": null,
@@ -4060,7 +4025,7 @@
             },
             {
               "dir": "out",
-              "usd": 564486,
+              "usd": 560475,
               "amount": 41849890,
               "counterparty": "0x9bbee1f6078904338bde2ce87cd74b6e6f51927c",
               "counterparty_label": null,
@@ -4068,7 +4033,7 @@
             },
             {
               "dir": "in",
-              "usd": 564485,
+              "usd": 560474,
               "amount": 41849800,
               "counterparty": "0x5862796ce4939ab2b4840890383251e37d5548f8",
               "counterparty_label": null,
@@ -4080,7 +4045,7 @@
           "contract": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
           "symbol": "USDT0",
           "cg_id": "usdt0",
-          "price_usd": 0.998894,
+          "price_usd": 0.998892,
           "price_source": "coingecko usdt0",
           "binance_pair": null,
           "stablecoin": true,
@@ -4088,14 +4053,14 @@
           "low_liquidity": false,
           "own_token": false,
           "in_usd": 0,
-          "out_usd": 341849,
-          "net_usd": -341849,
+          "out_usd": 341848,
+          "net_usd": -341848,
           "net_amount": -342227.0067,
           "transfers": 4,
           "largest": [
             {
               "dir": "out",
-              "usd": 167525,
+              "usd": 167524,
               "amount": 167710.07,
               "counterparty": "0x46a9907e1abe74e37c725db44adb9f19e8ab6d1c",
               "counterparty_label": null,
@@ -4103,7 +4068,7 @@
             },
             {
               "dir": "out",
-              "usd": 62010,
+              "usd": 62009,
               "amount": 62078.2567,
               "counterparty": "0x7ca42f89c87751f8f9d35662262e9d50ea8235df",
               "counterparty_label": null,
@@ -4151,12 +4116,12 @@
         "available": true,
         "symbol": "ETH",
         "start": 1081.6397,
-        "end": 652.6032,
-        "change": -429.0366,
-        "change_usd": -720610
+        "end": 609.2697,
+        "change": -472.3701,
+        "change_usd": -792703
       },
-      "net_usd_non_stable": 811355,
-      "net_usd_stablecoins": 4462951
+      "net_usd_non_stable": 806098,
+      "net_usd_stablecoins": 4463000
     },
     {
       "id": "binance-cold-20-base",
