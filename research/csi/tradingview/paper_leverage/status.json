@@ -1,10 +1,10 @@
 {
- "updated_utc": "2026-12-01T19:11:12Z",
+ "updated_utc": "2026-12-02T08:40:04Z",
  "start_utc": "2026-12-02T00:00:00Z",
  "pretend_start": null,
- "last_closed_4h_bar": "2026-12-01T12:00Z",
- "days_since_start": 0,
- "price": 60993.6,
+ "last_closed_4h_bar": "2026-12-02T04:00Z",
+ "days_since_start": 0.3,
+ "price": 60156.8,
  "rules_now": [
   0,
   1,
@@ -17,7 +17,9 @@
    "maxdd_pct": 0,
    "trades": 0,
    "liquidations": 0,
-   "waiting_for_fresh_entry": [],
+   "waiting_for_fresh_entry": [
+    "Supertrend 4 години"
+   ],
    "open": []
   },
   "X5_M10": {
@@ -26,7 +28,9 @@
    "maxdd_pct": 0,
    "trades": 0,
    "liquidations": 0,
-   "waiting_for_fresh_entry": [],
+   "waiting_for_fresh_entry": [
+    "Supertrend 4 години"
+   ],
    "open": []
   },
   "X10_M5": {
@@ -35,7 +39,9 @@
    "maxdd_pct": 0,
    "trades": 0,
    "liquidations": 0,
-   "waiting_for_fresh_entry": [],
+   "waiting_for_fresh_entry": [
+    "Supertrend 4 години"
+   ],
    "open": []
   }
  },
