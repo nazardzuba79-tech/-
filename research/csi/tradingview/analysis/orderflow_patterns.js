@@ -49,6 +49,19 @@ function analyse(B, step) {
     'F лонг: аномальний обсяг на новому низі': (i) => v[i] > 4 * meanPrev(v, i, 20) && l[i] < minPrev(l, i, 20),
     'F шорт: аномальний обсяг на новому верху': (i) => v[i] > 4 * meanPrev(v, i, 20) && h[i] > maxPrev(h, i, 20),
   };
+  // G: swing divergences of CVD. A swing low at p (low[p] is the lowest of p-5..p+5) is known at bar p+5, the decision bar.
+  const swLo = new Array(N).fill(false), swHi = new Array(N).fill(false);
+  for (let p = 5; p + 5 < N; p++) { let lo = true, hi = true; for (let k = p - 5; k <= p + 5; k++) { if (k === p) continue; if (l[k] <= l[p]) lo = false; if (h[k] >= h[p]) hi = false; } swLo[p] = lo; swHi[p] = hi; }
+  const prevSwing = (sw, p) => { for (let q = p - 10; q >= Math.max(0, p - 100); q--) if (sw[q]) return q; return -1; };
+  const g = (sw, kind) => (i) => { const p = i - 5; if (p < 110 || !sw[p]) return false; const q = prevSwing(sw, p); if (q < 0) return false;
+    if (kind === 'G1L') return l[p] > l[q] && cvd[p] < cvd[q];
+    if (kind === 'G2L') return l[p] < l[q] && cvd[p] > cvd[q];
+    if (kind === 'G1S') return h[p] < h[q] && cvd[p] > cvd[q];
+    return h[p] > h[q] && cvd[p] < cvd[q]; };
+  rules['G1 лонг: вищий мінімум ціни, нижчий мінімум CVD'] = g(swLo, 'G1L');
+  rules['G2 лонг: нижчий мінімум ціни, вищий CVD'] = g(swLo, 'G2L');
+  rules['G1 шорт: нижчий максимум ціни, вищий CVD'] = g(swHi, 'G1S');
+  rules['G2 шорт: вищий максимум ціни, нижчий CVD'] = g(swHi, 'G2S');
   const res = {};
   for (const [name, sig] of Object.entries(rules)) {
     const dir = / лонг/.test(name) ? 1 : -1; const usesOI = /^E/.test(name);
