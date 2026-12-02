@@ -7927,3 +7927,5 @@ Commit `aaeb6b67e0841b8dc569c2dc1caa488c01338f6e` updates `frontend/src/lib/priv
 ## 2026-12-02 · Codex · Training listing times
 
 Commit f08f367c3dad2aa16c939e4a89d91e2695a22006. The training queue uses the Markets UTC/MSK formatter for scheduled, previewed and actual launches. Browser coverage in scripts/qa-admin-listings.cjs covers all slots and a Moscow midnight rollover. The #732 catalogue and queue operations are preserved.
+
+Commit 80fd836e0c6e66c28860385fb16e546e6bbe563d brings the already deployed UTC/MSK formatter and its tests into this branch. Markets rows and the detail header now have matching browser checks. The production backport changes only the admin queue component.
