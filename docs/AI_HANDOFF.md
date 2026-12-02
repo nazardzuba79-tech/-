@@ -3832,3 +3832,10 @@ withdrawal was placed.
 - ATAS was not running in this session (its local server refused the connection); nothing in ATAS or TradingView was touched.
 - Still not done from the earlier list: ETH and SOL with leverage, a futures mode in the bot, manual and README sections about the leverage paper record, a fresh backup tag and laptop copy.
 - Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: confirmation filters on the leverage signal (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked whether a confirming indicator would make the signal better. Plan `PREREGISTRATION_CONFIRM.md` (commit b6ea8c2), script `analysis/confirm_backtest.js`, result `analysis/results_confirm.json`, section in `RESULTS_LEVERAGE_UA.md`. Engine: `paper_leverage/paper_leverage.js` got an optional `gate` (entry only when rule on and filter true); `--selfcheck` still identical; frozen rule untouched.
+- x5, margin 2% per step, Binance perp 2019-12..2026-11: base 9.0%/yr, −22.0%, 36.5% winning steps. F1 daily close above 200-day SMA 8.7%/−18.3%/37.4% FAIL (win share fell in half 1); F2 ADX>20 FAIL; F3 RSI>50 identical to base FAIL; F4 volume FAIL; F5 positive delta formal PASS with +0.2 and +0.7 pp win share and equal ratio — treated as noise in the report. Five filters at once; no change to the product.
+- Preserved from other agents: everything.
