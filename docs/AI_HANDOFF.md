@@ -7929,3 +7929,9 @@ Commit `aaeb6b67e0841b8dc569c2dc1caa488c01338f6e` updates `frontend/src/lib/priv
 Commit f08f367c3dad2aa16c939e4a89d91e2695a22006. The training queue uses the Markets UTC/MSK formatter for scheduled, previewed and actual launches. Browser coverage in scripts/qa-admin-listings.cjs covers all slots and a Moscow midnight rollover. The #732 catalogue and queue operations are preserved.
 
 Commit 80fd836e0c6e66c28860385fb16e546e6bbe563d brings the already deployed UTC/MSK formatter and its tests into this branch. Markets rows and the detail header now have matching browser checks. The production backport changes only the admin queue component.
+
+## 2026-12-03 · Codex · Owner listing visibility in Markets and Spot
+
+Implementation commit b3cc0904a7589ae42607dd2d443ebbecf90fd53b. The owner's production Markets page returned 20 private listings, while the Spot terminal's Markets panel omitted every private pair. The panel now reads the existing authorized queue, shows its tickers, logos and UTC/MSK times alongside older listings, and opens each slot's private chart. Markets shows the listings at the top on desktop and mobile. The admin queue keeps its scheduling actions and omits the three requested presentation labels.
+
+The read-only production check found revision 2 approved and enabled, with 20 future starts from 2026-12-20 13:00 UTC through 2028-01-04 13:00 UTC at 480-hour intervals. The candidate was built against Pages source aec5b11ea79709c32c49253a75f7f0cf9f73a6f4 and reviewed at 1440 and 390 pixels using the recorded queue. The change is awaiting owner review before publication.
