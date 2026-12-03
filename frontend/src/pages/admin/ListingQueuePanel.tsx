@@ -1,10 +1,10 @@
 import './listingQueue.css';
 import { Link } from 'react-router-dom';
+import { formatListingMoment } from '../../lib/testMarkets';
 import { useEffect, useState } from 'react';
 import { TrainingListingChart } from './TrainingListingChart';
 import { adminListingsApi, type ListingQueueView } from './adminListingsApi';
 
-const statusNames: Record<string, string> = { READY: 'Готов к тренировке', ACTIVE: 'Запущен' };
 const reasons: Record<string, string> = {
   NEXT_NOT_READY: 'Тренировочный слот не готов',
   ACTIVATION_OFF: 'Автозапуск разрешён только в изолированной среде',
@@ -19,18 +19,8 @@ const reasons: Record<string, string> = {
   QUEUE_STORE_UNAVAILABLE: 'Хранилище очереди недоступно',
 };
 const reasonText = (code: string) => reasons[code] ?? code;
-const dateFormat = (zone: string) =>
-  new Intl.DateTimeFormat('ru-RU', {
-    timeZone: zone,
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  });
-const utc = dateFormat('UTC'),
-  kyiv = dateFormat('Europe/Kyiv');
+const queueTime = (at: number) => formatListingMoment(at, 'ru-RU');
+
 function Contents() {
   const [data, setData] = useState<ListingQueueView | null>(null),
     [preview, setPreview] = useState<ListingQueueView | null>(null);
@@ -101,13 +91,12 @@ function Contents() {
       {data && (
         <>
           <p>
-            <strong>{data.slots.length} тренировочных слотов</strong> ·{' '}
             {data.enabled ? 'Автозапуск включён' : 'Автозапуск выключен'} ·{' '}
             {data.approved ? 'Календарь согласован' : 'Календарь не согласован'}
           </p>
           {next && (
             <p>
-              Следующий запуск: {next.id} · {utc.format(next.at)} UTC
+              Следующий запуск: {next.id} · {queueTime(next.at)}
             </p>
           )}
           {data.reason && <p role="status">{reasonText(data.reason)}</p>}
@@ -136,8 +125,10 @@ function Contents() {
               {showChart ? 'Закрыть график' : 'Открыть график'}
             </button>
             <label>
-              Плановый старт (UTC)
+              <span id="listing-queue-start-label">Плановый старт (UTC)</span>
               <input
+                aria-labelledby="listing-queue-start-label"
+                aria-describedby={Number.isFinite(at) ? 'listing-queue-start-time' : undefined}
                 type="datetime-local"
                 step="1"
                 value={time}
@@ -146,6 +137,7 @@ function Contents() {
                   setPreview(null);
                 }}
               />
+              {Number.isFinite(at) && <small id="listing-queue-start-time">{queueTime(at)}</small>}
             </label>
             <button
               disabled={!Number.isFinite(at) || !slot || slot.status === 'ACTIVE'}
@@ -162,30 +154,27 @@ function Contents() {
           {preview && <p role="status">Предпросмотр. Изменённые даты показаны рядом с текущими.</p>}
           <ol className="listing-queue-list">
             {data.slots.map((v, i) => (
-              <li key={v.id}>
+              <li key={v.id} data-status={v.status}>
                 <div>
                   <img className="training-row-logo" src={v.training.logo} alt="" width="32" height="32" />
                   <strong>
                     <Link to={'/markets?listing=' + v.id}>{v.id} · {v.training.name}</Link>
                   </strong>{' '}
                   · {v.pair}
-                  <small>
-                    {statusNames[v.status] ?? v.status}
-                    {v.reason ? ' · ' + reasonText(v.reason) : ''}
-                  </small>
+                  {v.reason ? <small>{reasonText(v.reason)}</small>
+                    : v.status !== 'READY' && v.status !== 'ACTIVE' && <small>{v.status}</small>}
                 </div>
                 <div>
-                  <time dateTime={new Date(v.at).toISOString()}>{utc.format(v.at)} UTC</time>
-                  <small>{kyiv.format(v.at)} · Киев</small>
+                  <time dateTime={new Date(v.at).toISOString()}>{queueTime(v.at)}</time>
                 </div>
                 <div>
                   <small>
-                    {v.startedAt
-                      ? 'Старт модели: ' + utc.format(v.startedAt) + ' UTC'
+                    {v.startedAt !== null
+                      ? <time dateTime={new Date(v.startedAt).toISOString()}>{queueTime(v.startedAt)}</time>
                       : v.training.regime + ' · ' + v.training.title + ' · ' + v.training.hours + ' ч'}
                   </small>
                   {preview && preview.slots[i].at !== v.at && (
-                    <strong>→ {utc.format(preview.slots[i].at)} UTC</strong>
+                    <strong>→ {queueTime(preview.slots[i].at)}</strong>
                   )}
                 </div>
               </li>

@@ -141,6 +141,15 @@ const render = async (p, { token = tokens.admin, method = 'GET', body, ifMatch }
 let origin;
 
 /* ---- Time helpers: the admin types Kyiv wall-clock time; the store keeps UTC. ---- */
+const displayTime = instant => {
+  const at = new Date(instant).getTime();
+  const utc = new Date(at).toISOString();
+  const msk = new Date(at + 3 * 3600000).toISOString();
+  const day = text => [text.slice(8,10), text.slice(5,7), text.slice(0,4)].join('.');
+  return day(utc) + ' — ' + utc.slice(11,16) + ' UTC / ' +
+    (day(msk) === day(utc) ? '' : day(msk) + ' — ') + msk.slice(11,16) + ' МСК';
+};
+
 const kyivWall = (ms) => {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
     .formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
@@ -237,7 +246,13 @@ async function run() {
     const panel=queuePage.locator('.listing-queue');
     await panel.locator('li').last().waitFor();
     assert.equal(await panel.locator('li').count(),20);
-    assert.equal(await panel.getByText('Готов к тренировке',{exact:true}).count(),20);
+    const times = await panel.locator('li time').evaluateAll(nodes => nodes.map(t => [t.dateTime, t.textContent]));
+    assert.equal(times.length, 20);
+    for (const [iso, label] of times) assert.equal(label, displayTime(iso));
+    assert.doesNotMatch(await panel.innerText(), /Киев|Київ|Kyiv|Kiev/i);
+    assert.ok((await panel.getByText(/^Следующий запуск:/).innerText()).includes(displayTime(times[0][0])));
+    assert.equal(await panel.locator('li[data-status="READY"]').count(),20);
+    assert.doesNotMatch(await panel.innerText(), /тренировочных слотов|Готов к тренировке|Старт модели/i);
     assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
     for(const width of [1440,390]){
       await queuePage.setViewportSize({width,height:width===390?844:1000});
@@ -285,11 +300,14 @@ async function run() {
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
       assert.equal(await privateLinks.count(), 20);
+      assert.ok(await privateLinks.first().evaluate(link => link.getBoundingClientRect().top < innerHeight), 'owner sees the first listing on arrival');
       const catalogue = require('../src/shared/trainingListingDefinitions.json');
       for (const [i, listing] of catalogue.entries()) {
         const card = privateLinks.nth(i);
         assert.ok((await card.innerText()).includes(listing.ticker + '/SIMUSDT'));
         assert.equal(await card.locator('img').getAttribute('src'), listing.logo);
+        const publishedTime = card.locator('time');
+        assert.equal(await publishedTime.innerText(), displayTime(await publishedTime.getAttribute('datetime')));
         assert.equal(await card.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), true);
       }
       assert.equal(await privateLinks.first().locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
@@ -299,6 +317,8 @@ async function run() {
       await privateLinks.first().click();
       await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       assert.equal(await marketsPage.locator('.training-chart').getByText('Miravelle', {exact:true}).count(), 1);
+      const headerTime = marketsPage.locator('main .page-intro time');
+      assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
       assert.ok(renderCalls.some(call => call === 'GET /admin/listings/queue/LQ-01/candles'));
       await noOverflow(marketsPage, 'same-site private listing ' + width);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
@@ -306,21 +326,55 @@ async function run() {
       await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       await marketsPage.goBack();
       await privateLinks.nth(19).waitFor();
+      await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
+      const rail = marketsPage.locator('.pairs-section');
+      if (width === 390) {
+        await marketsPage.getByRole('tab', { name: 'График', exact: true }).click();
+        await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
+      }
+      const privateRows = rail.locator('.private-listing-row');
+      await privateRows.nth(19).waitFor({ state: 'visible' });
+      assert.equal(await privateRows.count(), 20);
+      for (const [i, slot] of catalogue.entries()) {
+        const row = privateRows.nth(i);
+        assert.equal(await row.getAttribute('data-pair'), slot.ticker + '/SIMUSDT');
+        assert.equal(await row.locator('a').getAttribute('href'), '/markets?listing=' + slot.slot);
+        assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
+        assert.equal(await row.locator('[data-listing-eta]').count(), 0, 'unapproved queue has no active countdown');
+        const time = row.locator('time');
+        assert.equal(await time.innerText(), displayTime(await time.getAttribute('datetime')));
+      }
+      await rail.getByRole('textbox').fill('Vordalis');
+      assert.equal(await privateRows.count(), 1);
+      assert.equal(await rail.locator('.empty-state').count(), 0);
+      await privateRows.getByRole('link').click();
+      await marketsPage.getByRole('heading', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
       await marketsPage.context().close();
     }
     const deniedPage = await newPage('user', 390, 'private-training-denied');
     await deniedPage.goto(origin + '/markets?listing=LQ-01');
     await deniedPage.locator('main [role="alert"]').waitFor();
     assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
+    await deniedPage.goto(origin + '/trade?pair=BTC%2FUSDT');
+    await deniedPage.locator('.pairs-section').waitFor({state:'attached'});
+    assert.equal(await deniedPage.locator('.private-listing-row').count(), 0);
     await deniedPage.context().close();
     check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
 
     await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
-    const newTime=new Date(Math.max(Date.now(),Date.UTC(2026,11,20,13))+86400000).toISOString().slice(0,16);
-    await panel.getByLabel('Плановый старт (UTC)').fill(newTime);
+    const nextDay = new Date(Math.max(Date.now(), Date.UTC(2026,11,20,13)) + 86400000);
+    nextDay.setUTCHours(22, 15, 0, 0);
+    const newTime = nextDay.toISOString().slice(0,16);
+    await panel.getByLabel('Плановый старт (UTC)',{exact:true}).fill(newTime);
+    assert.equal(await panel.locator('#listing-queue-start-time').innerText(), displayTime(nextDay.toISOString()));
     await panel.getByRole('button',{name:'Предпросмотр переноса'}).click();
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor();
-    assert.equal(await panel.locator('li strong').filter({hasText:'→'}).count(),20);
+    const previewTimes = await panel.locator('li strong').filter({hasText:'→'}).allTextContents();
+    assert.equal(previewTimes.length,20);
+    for (const [i, label] of previewTimes.entries()) {
+      const expected = new Date(nextDay.getTime() + i * 480 * 3600000).toISOString();
+      assert.equal(label, '→ ' + displayTime(expected));
+    }
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).click();
     await panel.getByRole('button',{name:'Сохранить новый календарь'}).waitFor({state:'hidden'});
     await queuePage.reload();await queuePage.getByText('Очередь листингов',{exact:true}).click();
@@ -517,7 +571,9 @@ async function run() {
     const stripRow = markets.locator(`.test-market-row[data-pair="${symbol}/USDT"]`);
     await stripRow.waitFor({ timeout: 20000 });
     assert.equal(await stripRow.getAttribute('data-phase'), 'pre-listing');
-    assert.match(await stripRow.innerText(), /Europe\/Kyiv/);
+    const launchLabel = displayTime(listingAt);
+    assert.ok((await stripRow.innerText()).includes(launchLabel), launchLabel);
+    assert.doesNotMatch(await stripRow.innerText(), /Киев|Київ|Kyiv|Kiev/i);
     await stripRow.scrollIntoViewIfNeeded();
     await shot(markets, 'markets-prelisting-1440.png');
     await stripRow.locator('.test-market-open').click();
@@ -530,7 +586,7 @@ async function run() {
     await mobile.locator('.vta-prelisting[data-state="pre-listing"]').waitFor({ timeout: 20000 });
     await shot(mobile, 'trade-prelisting-390.png');
     await noOverflow(mobile, 'trade-prelisting-390');
-    check('Markets shows the new row with its Kyiv time; clicking opens /trade?pair=QRB/USDT with the countdown (1440 and 390, no horizontal overflow)');
+    check('Markets shows the new row with UTC and Moscow times; clicking opens /trade?pair=QRB/USDT with the countdown (1440 and 390, no horizontal overflow)');
 
     /* 8. Second listing with a later date, side by side. */
     const later = new Date(Math.ceil((Date.now() + 3 * 86_400_000) / 60_000) * 60_000).toISOString().replace('.000Z', 'Z');

@@ -369,16 +369,23 @@ export function formatListingTime(listingAt: string | number): string {
   return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()} · ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
 }
 
-/** "28 сентября, 14:00 UTC" in the viewer's language — the zone is always UTC. */
+/** Show the same opening instant in UTC and Moscow time, including a date change. */
 export function formatListingMoment(listingAt: string | number, locale: string): string {
   const date = new Date(listingAt);
   if (!Number.isFinite(date.getTime())) return '—';
-  try {
-    const text = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' }).format(date);
-    return `${text} UTC`;
-  } catch {
-    return formatListingTime(listingAt);
-  }
+  let language: string;
+  try { language = Intl.getCanonicalLocales(locale)[0] ?? 'ru-RU'; }
+  catch { language = 'ru-RU'; }
+  const day = (timeZone: string) => new Intl.DateTimeFormat(language, {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(date);
+  const time = (timeZone: string) => new Intl.DateTimeFormat(language, {
+    timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(date);
+  const utcDay = day('UTC');
+  const moscowDay = day('Europe/Moscow');
+  const moscowDate = moscowDay === utcDay ? '' : moscowDay + ' — ';
+  return utcDay + ' — ' + time('UTC') + ' UTC / ' + moscowDate + time('Europe/Moscow') + ' МСК';
 }
 
 export interface CountdownParts { days: number; hours: number; minutes: number; seconds: number; done: boolean }
@@ -392,6 +399,14 @@ export function countdownParts(msLeft: number): CountdownParts {
     seconds: total % 60,
     done: msLeft <= 0,
   };
+}
+
+export function listingTimeLeft(at: number, now: number, unit: (key: 'listings.unitDay' | 'listings.unitHour' | 'listings.unitMinute') => string): string | null {
+  if (!Number.isFinite(at) || at <= now) return null;
+  const { days, hours, minutes } = countdownParts(at - now);
+  if (days > 0) return `${days} ${unit('listings.unitDay')} ${hours} ${unit('listings.unitHour')}`;
+  if (hours > 0) return `${hours} ${unit('listings.unitHour')} ${minutes} ${unit('listings.unitMinute')}`;
+  return `${Math.max(1, minutes)} ${unit('listings.unitMinute')}`;
 }
 
 /**
@@ -411,26 +426,7 @@ export function testMarketSlug(pair: string): string {
   return pair.toUpperCase().replace('/', '-');
 }
 
-/**
- * A managed listing's opening moment with its time zone spelled out, plus UTC:
- * «01.10.2026 · 15:00 Europe/Kyiv · 12:00 UTC». A listing entered in Moscow
- * time reads like NRX's, UTC first: «26.10.2026 — 13:00 UTC / 16:00 МСК».
- * An unknown zone falls back to UTC only.
- */
-export function managedListingTime(value: string, timeZone: string, locale = 'ru-RU'): string {
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return '—';
-  const part = (zone: string, withDate: boolean) => new Intl.DateTimeFormat(locale, {
-    ...(withDate ? { day: '2-digit', month: '2-digit', year: 'numeric' } : {}), hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: zone,
-  }).format(date).replace(',', ' ·');
-  try {
-    if (timeZone === 'UTC') return `${part('UTC', true)} UTC`;
-    if (timeZone === 'Europe/Moscow') {
-      const day = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(date);
-      return `${day} — ${part('UTC', false)} UTC / ${part('Europe/Moscow', false)} МСК`;
-    }
-    return `${part(timeZone, true)} ${timeZone} · ${part('UTC', false)} UTC`;
-  } catch {
-    return `${part('UTC', true)} UTC`;
-  }
+/** Public schedule labels are independent of the zone used to enter the listing. */
+export function managedListingTime(value: string, _timeZone: string, locale = 'ru-RU'): string {
+  return formatListingMoment(value, locale);
 }

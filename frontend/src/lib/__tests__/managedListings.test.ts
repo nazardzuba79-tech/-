@@ -69,13 +69,15 @@ describe('managed listings in the frontend', () => {
     expect(zonedWallTimeToUtc('2026-10-01T15:00', 'UTC')).toBe('2026-10-01T15:00:00Z');
     expect(utcToZonedWallTime('2026-10-01T12:00:00Z', 'Europe/Kyiv')).toBe('2026-10-01T15:00');
     expect(utcOffsetLabel(Date.parse('2026-10-01T12:00:00Z'), 'Europe/Kyiv')).toBe('UTC+3');
-    expect(managedListingTime('2026-10-01T12:00:00Z', 'Europe/Kyiv')).toBe('01.10.2026 · 15:00 Europe/Kyiv · 12:00 UTC');
+    expect(managedListingTime('2026-10-01T12:00:00Z', 'Europe/Kyiv')).toBe('01.10.2026 — 12:00 UTC / 15:00 МСК');
   });
 
   test('a listing entered in Moscow time reads UTC first, as NRX does: «26.10.2026 — 13:00 UTC / 16:00 МСК»', () => {
     expect(managedListingTime('2026-10-26T13:00:00Z', 'Europe/Moscow')).toBe('26.10.2026 — 13:00 UTC / 16:00 МСК');
     expect(managedListingTime('2026-10-26T13:00:00Z', 'Europe/Moscow', 'en-US')).toBe('10/26/2026 — 13:00 UTC / 16:00 МСК');
-    expect(managedListingTime('2026-10-26T13:00:00Z', 'UTC')).toBe('26.10.2026 · 13:00 UTC');
+    expect(managedListingTime('2026-10-26T13:00:00Z', 'UTC')).toBe('26.10.2026 — 13:00 UTC / 16:00 МСК');
+    expect(managedListingTime('2026-11-30T13:00:00Z', 'Europe/Kyiv')).toBe('30.11.2026 — 13:00 UTC / 16:00 МСК');
+    expect(managedListingTime('2026-12-31T21:00:00Z', 'UTC')).toBe('31.12.2026 — 21:00 UTC / 01.01.2027 — 00:00 МСК');
     expect(zonedWallTimeToUtc('2026-10-26T16:00', 'Europe/Moscow')).toBe('2026-10-26T13:00:00Z');
   });
 
