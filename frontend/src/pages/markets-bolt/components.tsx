@@ -129,6 +129,7 @@ function zoneColor(value: number): string {
  */
 export function MarketsBoltPage() {
   const training = useTrainingQueue()?.queue;
+  const hasPrivateListings = Boolean(training?.slots.length);
   const navigate = useNavigate();
   const [tickers, setTickers] = useState<Ticker[]>([]);
   const [rankByBase, setRankByBase] = useState<Map<string, CoinRanking> | null>(null);
@@ -266,8 +267,8 @@ export function MarketsBoltPage() {
 
         {error && <div className="markets-error-banner">{error}</div>}
 
-        {phone && (
-          <TestMarketsStrip heading top search="" favoritesOnly={false} favorites={favorites}
+        {(phone || hasPrivateListings) && activeKind === 'Spot' && (
+          <TestMarketsStrip heading top search={search} favoritesOnly={activeCategory === 'Favorites'} favorites={favorites}
             onToggleFavorite={toggleFavorite} onOpen={goToTrade} training={training} />
         )}
 
@@ -453,7 +454,7 @@ export function MarketsBoltPage() {
                   listed futures contract: a real subset of the tradable
                   set, not an invented category. */}
               <div id="markets-table-anchor" />
-              {activeKind === 'Spot' && !phone && (
+              {activeKind === 'Spot' && !phone && !hasPrivateListings && (
                 <TestMarketsStrip heading search={search} favoritesOnly={activeCategory === 'Favorites'} favorites={favorites}
                   onToggleFavorite={toggleFavorite} onOpen={goToTrade} training={training} />
               )}

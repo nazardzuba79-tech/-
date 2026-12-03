@@ -6,7 +6,7 @@ import { CryptoIcon } from '../../components/CryptoIcon';
 import { localeOf, useLanguage } from '../../lib/i18n';
 import { useTestMarkets } from '../../lib/testMarketStore';
 import { nrxListingTime } from '../../lib/nrxMarket';
-import { countdownParts, formatListingMoment, formatTestCompact, formatTestPercent, formatTestPrice, managedListingTime, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../../lib/testMarkets';
+import { listingTimeLeft, formatListingMoment, formatTestCompact, formatTestPercent, formatTestPrice, managedListingTime, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../../lib/testMarkets';
 import { orderListings, type ListingOrder } from '../../lib/listingsOrder';
 import { ListingReminder } from '../../components/ListingReminder';
 import './TestMarketsStrip.css';
@@ -42,13 +42,8 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
   if (rows.length === 0 && !error) return null;
 
   const eta = (asset: Pick<TestAsset, 'listingAt'>): string | null => {
-    const at = Date.parse(asset.listingAt);
-    if (!Number.isFinite(at) || at <= now) return null;
-    const parts = countdownParts(at - now);
-    const time = parts.days > 0 ? `${parts.days} ${t('listings.unitDay')} ${parts.hours} ${t('listings.unitHour')}`
-      : parts.hours > 0 ? `${parts.hours} ${t('listings.unitHour')} ${parts.minutes} ${t('listings.unitMinute')}`
-        : `${Math.max(1, parts.minutes)} ${t('listings.unitMinute')}`;
-    return t('listings.in', { time });
+    const time = listingTimeLeft(Date.parse(asset.listingAt), now, t);
+    return time ? t('listings.in', { time }) : null;
   };
 
   return (

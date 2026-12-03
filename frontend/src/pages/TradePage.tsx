@@ -21,6 +21,7 @@ import { useLanguage } from '../lib/i18n';
 import { Nav } from '../components/Nav';
 import { TickerBar } from '../components/TickerBar';
 import { PairListSidebar, PairListHandle } from '../components/PairListSidebar';
+import { useTrainingQueue } from './markets-bolt/useTrainingQueue';
 import { useSwipeTabs } from '../lib/useSwipeTabs';
 
 const MOBILE_TAB_ORDER = ['chart', 'trade', 'account'] as const;
@@ -197,6 +198,7 @@ export function TradePage() {
   // switching "CFD" -> "Спот" from the nav updates the URL but leaves
   // marketType — and the whole page — stuck on whatever it started as.
   const requestedMarketType: MarketType = searchParams.get('market') === 'cfd' ? 'cfd' : 'spot';
+  const privateListings = useTrainingQueue(requestedMarketType === 'spot')?.queue;
   const [marketType, setMarketType] = useState<MarketType>(requestedMarketType);
   useEffect(() => {
     setMarketType(requestedMarketType);
@@ -508,6 +510,7 @@ export function TradePage() {
             <PairListSidebar
               ref={pairListRef}
               pair={pair}
+              training={privateListings}
               onChange={selectSpotPair}
               onCollapse={() => setMarketPanelCollapsed(true)}
               onResizeStart={handleMarketResizeStart}

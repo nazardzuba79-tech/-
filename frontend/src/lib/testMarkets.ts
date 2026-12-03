@@ -405,6 +405,14 @@ export function countdownParts(msLeft: number): CountdownParts {
   };
 }
 
+export function listingTimeLeft(at: number, now: number, unit: (key: 'listings.unitDay' | 'listings.unitHour' | 'listings.unitMinute') => string): string | null {
+  if (!Number.isFinite(at) || at <= now) return null;
+  const { days, hours, minutes } = countdownParts(at - now);
+  if (days > 0) return `${days} ${unit('listings.unitDay')} ${hours} ${unit('listings.unitHour')}`;
+  if (hours > 0) return `${hours} ${unit('listings.unitHour')} ${minutes} ${unit('listings.unitMinute')}`;
+  return `${Math.max(1, minutes)} ${unit('listings.unitMinute')}`;
+}
+
 /**
  * Appends the dev-only preview clock. The caller decides whether preview is
  * allowed at all (a build flag); the server honours it only outside
