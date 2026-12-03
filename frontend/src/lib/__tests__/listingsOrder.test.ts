@@ -24,11 +24,12 @@ describe('listings order', () => {
   test('«Торгуются»: live newest first, then the countdowns by date', () => {
     expect(orderListings(rows, 'live').map(r => r.pair)).toEqual(['NEW/USDT', 'OLD/USDT', 'SOON/USDT', 'LATE/USDT', 'TBA/USDT']);
   });
-  test('the phone draws the strip with its heading at the top of the Markets page, the desktop keeps it above the catalogue', () => {
+  test('phones and authorized queue owners see listings above the overview; the ordinary desktop keeps the catalogue placement', () => {
     const page = readFileSync(resolve(__dirname, '../../pages/markets-bolt/components.tsx'), 'utf8');
     expect(page).toContain("const phone = useMediaQuery('(max-width: 900px)');");
-    expect(page).toContain('{phone && (\n          <TestMarketsStrip heading top search=""');
-    expect(page).toContain("{activeKind === 'Spot' && !phone && (");
+    expect(page).toContain("{(phone || hasPrivateListings) && activeKind === 'Spot' && (");
+    expect(page).toContain('<TestMarketsStrip heading top search={search}');
+    expect(page).toContain("{activeKind === 'Spot' && !phone && !hasPrivateListings && (");
     const strip = readFileSync(resolve(__dirname, '../../pages/markets-bolt/TestMarketsStrip.tsx'), 'utf8');
     expect(strip).toContain('data-listing-sort={value}');
     expect(strip).toContain("t('listings.in', { time })");

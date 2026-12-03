@@ -181,3 +181,93 @@ describe('History20 private test markets in the frontend', () => {
     }
   });
 });
+
+describe('private listing visibility follows the authenticated session', () => {
+  const React = req('react');
+  const { JSDOM } = req('jsdom');
+  const source = compile(resolve(frontend, 'src/pages/markets-bolt/useTrainingQueue.ts'));
+  class ReadError extends Error {
+    constructor(readonly status: number) { super(String(status)); }
+  }
+  const queue = { revision: 2, approved: true, enabled: true, slots: Array.from({length:20}, (_, i) => ({id:i+1})) };
+  let dom: any, root: any, token: string | null, snapshot: any;
+  let subscribers: Set<() => void>, timers: Set<() => void>;
+  let gate: jest.Mock, readQueue: jest.Mock, useQueue: (enabled: boolean) => unknown;
+  const render = async (enabled = true) => {
+    function Probe() { snapshot = useQueue(enabled); return null; }
+    await React.act(async () => root.render(React.createElement(Probe)));
+  };
+  const session = async (next: string | null) => {
+    await React.act(async () => { token = next; for (const notify of subscribers) notify(); });
+  };
+  const tick = async () => React.act(async () => { for (const callback of [...timers]) callback(); });
+  const online = async () => React.act(async () => { window.dispatchEvent(new dom.window.Event('online')); });
+
+  beforeEach(() => {
+    dom = new JSDOM('<main></main>', {url:'http://localhost', pretendToBeVisual:true});
+    Object.assign(globalThis,{window:dom.window,document:dom.window.document,IS_REACT_ACT_ENVIRONMENT:true});
+    root = req('react-dom/client').createRoot(document.querySelector('main'));
+    token = 'owner'; subscribers = new Set(); timers = new Set();
+    gate = jest.fn().mockResolvedValue({isAdmin:true});
+    readQueue = jest.fn().mockResolvedValue(queue);
+    const exported: any = {};
+    new Function('exports','require',source)(exported,(name: string) => {
+      if (name === 'react') return React;
+      if (name.endsWith('/api')) return {getToken:() => token,onSessionChange:(fn:()=>void) => {subscribers.add(fn);return () => subscribers.delete(fn);}};
+      if (name.endsWith('/adminReadApi')) return {AdminReadError:ReadError,getAdminGateMe:gate};
+      if (name.endsWith('/adminListingsApi')) return {ListingApiError:ReadError,adminListingsApi:{queue:readQueue}};
+      if (name.endsWith('/browserActivity')) return {
+        browserSetInterval:(fn:()=>void) => {timers.add(fn);return fn;},
+        browserClearInterval:(fn:()=>void) => timers.delete(fn),
+      };
+      throw Error(name);
+    });
+    useQueue = exported.useTrainingQueue;
+  });
+  afterEach(async () => {
+    await React.act(async () => root.unmount()); dom.window.close();
+    for (const key of ['window','document','IS_REACT_ACT_ENVIRONMENT']) delete (globalThis as any)[key];
+  });
+
+  it('recovers from a transient access or queue failure and clears rows on revocation', async () => {
+    gate.mockRejectedValueOnce(new ReadError(503));
+    await render();
+    expect(readQueue).not.toHaveBeenCalled();
+    await online();
+    expect(snapshot.queue).toBe(queue);
+    readQueue.mockRejectedValueOnce(new ReadError(503));
+    await tick();
+    expect(snapshot.queue).toBe(queue);
+    readQueue.mockRejectedValueOnce(new ReadError(403));
+    await online();
+    expect(snapshot.queue).toBeUndefined();
+    expect(timers.size).toBe(0);
+    await online(); await tick();
+    expect(readQueue).toHaveBeenCalledTimes(3);
+  });
+  it('does not reuse a pending owner response after switching accounts', async () => {
+    let finish!: (result: typeof queue) => void;
+    readQueue.mockImplementationOnce(() => new Promise(resolve => {finish=resolve;}));
+    await render();
+    expect(readQueue).toHaveBeenCalledTimes(1);
+    gate.mockResolvedValueOnce({isAdmin:false});
+    await session('ordinary');
+    await React.act(async () => finish(queue));
+    expect(snapshot.queue).toBeUndefined();
+    expect(timers.size).toBe(0);
+    await session(null);
+    expect(snapshot).toBeUndefined();
+    expect(readQueue).toHaveBeenCalledTimes(1);
+  });
+  it('does not read private endpoints on an unrelated route, as a guest or after denying access', async () => {
+    await render(false);
+    expect(gate).not.toHaveBeenCalled();
+    await session(null); await render();
+    expect(gate).not.toHaveBeenCalled();
+    gate.mockRejectedValueOnce(new ReadError(401));
+    await session('expired'); await online(); await tick();
+    expect(gate).toHaveBeenCalledTimes(1);
+    expect(readQueue).not.toHaveBeenCalled();
+    expect(timers.size).toBe(0);
+  });
+});

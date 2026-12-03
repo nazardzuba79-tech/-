@@ -251,7 +251,8 @@ async function run() {
     for (const [iso, label] of times) assert.equal(label, displayTime(iso));
     assert.doesNotMatch(await panel.innerText(), /Киев|Київ|Kyiv|Kiev/i);
     assert.ok((await panel.getByText(/^Следующий запуск:/).innerText()).includes(displayTime(times[0][0])));
-    assert.equal(await panel.getByText('Готов к тренировке',{exact:true}).count(),20);
+    assert.equal(await panel.locator('li[data-status="READY"]').count(),20);
+    assert.doesNotMatch(await panel.innerText(), /тренировочных слотов|Готов к тренировке|Старт модели/i);
     assert.equal(await panel.getByRole('button',{name:'Включить автозапуск'}).isDisabled(),true);
     for(const width of [1440,390]){
       await queuePage.setViewportSize({width,height:width===390?844:1000});
@@ -299,6 +300,7 @@ async function run() {
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
       assert.equal(await privateLinks.count(), 20);
+      assert.ok(await privateLinks.first().evaluate(link => link.getBoundingClientRect().top < innerHeight), 'owner sees the first listing on arrival');
       const catalogue = require('../src/shared/trainingListingDefinitions.json');
       for (const [i, listing] of catalogue.entries()) {
         const card = privateLinks.nth(i);
@@ -324,12 +326,35 @@ async function run() {
       await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       await marketsPage.goBack();
       await privateLinks.nth(19).waitFor();
+      await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
+      const rail = marketsPage.locator('.pairs-section');
+      if (width === 390) await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
+      const privateRows = rail.locator('.private-listing-row');
+      await privateRows.nth(19).waitFor({ state: 'visible' });
+      assert.equal(await privateRows.count(), 20);
+      for (const [i, slot] of catalogue.entries()) {
+        const row = privateRows.nth(i);
+        assert.equal(await row.getAttribute('data-pair'), slot.ticker + '/SIMUSDT');
+        assert.equal(await row.locator('a').getAttribute('href'), '/markets?listing=' + slot.slot);
+        assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
+        assert.equal(await row.locator('[data-listing-eta]').count(), 0, 'unapproved queue has no active countdown');
+        const time = row.locator('time');
+        assert.equal(await time.innerText(), displayTime(await time.getAttribute('datetime')));
+      }
+      await rail.getByRole('textbox').fill('Vordalis');
+      assert.equal(await privateRows.count(), 1);
+      assert.equal(await rail.locator('.empty-state').count(), 0);
+      await privateRows.getByRole('link').click();
+      await marketsPage.getByRole('heading', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
       await marketsPage.context().close();
     }
     const deniedPage = await newPage('user', 390, 'private-training-denied');
     await deniedPage.goto(origin + '/markets?listing=LQ-01');
     await deniedPage.locator('main [role="alert"]').waitFor();
     assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
+    await deniedPage.goto(origin + '/trade?pair=BTC%2FUSDT');
+    await deniedPage.locator('.pairs-section').waitFor({state:'attached'});
+    assert.equal(await deniedPage.locator('.private-listing-row').count(), 0);
     await deniedPage.context().close();
     check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
 
