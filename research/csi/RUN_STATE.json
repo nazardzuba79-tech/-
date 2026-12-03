@@ -513,5 +513,29 @@
     "primary_S4_real": 0,
     "attempt": 96,
     "verdict": "FAIL"
+  },
+  "wyckoff": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_WYCKOFF.md",
+    "plan_commit": "bd1dacd",
+    "report": "RESULTS_WYCKOFF_UA.md",
+    "notes": "wyckoff/NOTES_UA.md",
+    "coins": 649,
+    "delisted_coins": 145,
+    "big_moves": 487038,
+    "part1_tests": 1956,
+    "part1_robust": 247,
+    "part2_variants": 780,
+    "null_replicates": 100,
+    "trades_simulated": 17075384,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 2,
+    "min_p": 0.00019,
+    "primary_S4_real": 1,
+    "primary_S4_null_p": 0.0198,
+    "best_candidate": "S_T7R3_X4 (swing short, not PASS)",
+    "attempt": 97,
+    "verdict": "FAIL"
   }
 }
