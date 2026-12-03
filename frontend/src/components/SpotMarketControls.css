@@ -136,3 +136,25 @@
 .trade-terminal.trade-terminal.market-reference.spot-terminal .pairs-list .pair-row[data-phase="pre-listing"] .pair-select { grid-column: 2 / 3; }
 .trade-terminal .pairs-list .pair-row[data-phase="pre-listing"] .listing-reminder-key { min-height: 32px; min-width: 32px; color: var(--text-secondary); }
 .trade-terminal .pairs-list .pair-row[data-phase="pre-listing"] .listing-reminder-menu { right: 0; width: min(248px, calc(100vw - 32px)); }
+
+.trade-terminal .private-listing-row .private-listing-link {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 2px 6px;
+  align-items: center;
+  padding-block: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.trade-terminal .private-listing-link img { grid-row: 1 / 3; border-radius: 50%; }
+.trade-terminal .private-listing-identity { display: flex; align-items: baseline; gap: 2px; }
+.trade-terminal .private-listing-identity small { color: var(--text-secondary); font-size: 10px; }
+.trade-terminal .private-listing-link time {
+  grid-column: 2 / -1;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.trade-terminal .private-listing-eta { color: var(--accent-yellow, #f0b90b); font-size: 11px; }
+.trade-terminal .private-listing-link:focus-visible { outline: 2px solid var(--accent-yellow, #f0b90b); }

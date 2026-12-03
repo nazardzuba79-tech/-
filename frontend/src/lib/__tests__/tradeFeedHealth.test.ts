@@ -63,6 +63,7 @@ beforeEach(() => {
       if (name.endsWith('/testMarkets')) return testMarkets;
       // Demo Spot (Issue #592) is off: the ordinary Spot ledger, as before.
       if (name.endsWith('/demoSpot')) return { useDemoSpotMode: () => 'off', isDemoSpotPair: () => true };
+      if (name.endsWith('/useTrainingQueue')) return { useTrainingQueue: () => undefined };
       if (name.endsWith('/testMarketStore')) return evaluate('lib/testMarketStore.ts');
       if (name.endsWith('/nrxMarket')) return {
         NRX_EDGE_BASE: 'https://fixture.invalid', isNrxPair: (pair: string) => pair === 'NRX/USDT',

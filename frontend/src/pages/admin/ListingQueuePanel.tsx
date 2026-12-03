@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { TrainingListingChart } from './TrainingListingChart';
 import { adminListingsApi, type ListingQueueView } from './adminListingsApi';
 
-const statusNames: Record<string, string> = { READY: 'Готов к тренировке', ACTIVE: 'Запущен' };
 const reasons: Record<string, string> = {
   NEXT_NOT_READY: 'Тренировочный слот не готов',
   ACTIVATION_OFF: 'Автозапуск разрешён только в изолированной среде',
@@ -92,7 +91,6 @@ function Contents() {
       {data && (
         <>
           <p>
-            <strong>{data.slots.length} тренировочных слотов</strong> ·{' '}
             {data.enabled ? 'Автозапуск включён' : 'Автозапуск выключен'} ·{' '}
             {data.approved ? 'Календарь согласован' : 'Календарь не согласован'}
           </p>
@@ -156,25 +154,23 @@ function Contents() {
           {preview && <p role="status">Предпросмотр. Изменённые даты показаны рядом с текущими.</p>}
           <ol className="listing-queue-list">
             {data.slots.map((v, i) => (
-              <li key={v.id}>
+              <li key={v.id} data-status={v.status}>
                 <div>
                   <img className="training-row-logo" src={v.training.logo} alt="" width="32" height="32" />
                   <strong>
                     <Link to={'/markets?listing=' + v.id}>{v.id} · {v.training.name}</Link>
                   </strong>{' '}
                   · {v.pair}
-                  <small>
-                    {statusNames[v.status] ?? v.status}
-                    {v.reason ? ' · ' + reasonText(v.reason) : ''}
-                  </small>
+                  {v.reason ? <small>{reasonText(v.reason)}</small>
+                    : v.status !== 'READY' && v.status !== 'ACTIVE' && <small>{v.status}</small>}
                 </div>
                 <div>
                   <time dateTime={new Date(v.at).toISOString()}>{queueTime(v.at)}</time>
                 </div>
                 <div>
                   <small>
-                    {v.startedAt
-                      ? 'Старт модели: ' + queueTime(v.startedAt)
+                    {v.startedAt !== null
+                      ? <time dateTime={new Date(v.startedAt).toISOString()}>{queueTime(v.startedAt)}</time>
                       : v.training.regime + ' · ' + v.training.title + ' · ' + v.training.hours + ' ч'}
                   </small>
                   {preview && preview.slots[i].at !== v.at && (

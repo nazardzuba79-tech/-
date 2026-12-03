@@ -1,6 +1,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { ListingQueueView } from '../pages/admin/adminListingsApi';
 import { useMarketTickers } from '../lib/useMarketData';
-import { useLanguage } from '../lib/i18n';
+import { localeOf, useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
 import { useFavorites } from '../lib/useFavorites';
 import { parseChangePercentOrNull } from '../lib/priceChange';
@@ -10,7 +12,7 @@ import { ChevronDown, ChevronUp, GripVertical, PanelLeftClose, Star } from 'luci
 import './SpotMarketControls.css';
 import { MarketColumnSort, nextMarketColumnSort } from '../lib/marketColumnSort';
 import { useTestMarkets } from '../lib/testMarketStore';
-import { countdownParts, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
+import { formatListingMoment, listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import { orderListings } from '../lib/listingsOrder';
 import { ListingReminder } from './ListingReminder';
 
@@ -65,6 +67,7 @@ export const PairListSidebar = forwardRef<
   PairListHandle,
   {
     pair: string;
+    training?: ListingQueueView;
     /** `upcoming`: a listing still counting down — the phone opens its countdown, not the ticket. */
     onChange: (pair: string, options?: { upcoming?: boolean }) => void;
     onCollapse?: () => void;
@@ -73,8 +76,8 @@ export const PairListSidebar = forwardRef<
     marketWidth?: number;
   }
 >(
-  function PairListSidebar({ pair, onChange, onCollapse, onResizeStart, onResizeBy, marketWidth }, ref) {
-    const { t } = useLanguage();
+  function PairListSidebar({ pair, training, onChange, onCollapse, onResizeStart, onResizeBy, marketWidth }, ref) {
+    const { t, lang } = useLanguage();
     const [tickers, setTickers] = useState<TickerRow[]>([]);
     const [loadError, setLoadError] = useState(false);
     const [search, setSearch] = useState('');
@@ -120,6 +123,9 @@ export const PairListSidebar = forwardRef<
     // are used only when the trader explicitly asks for «Новые».
     const { assets: listedAssets, clockOffsetMs } = useTestMarkets();
     const now = Date.now() + (clockOffsetMs ?? 0);
+    const trainingSlots = useMemo(() => (training?.slots ?? []).map(slot => ({
+      ...slot, launchTime: formatListingMoment(slot.at, localeOf(lang)),
+    })), [training?.slots, lang]);
     // Listings that have not opened yet are not tickers, so the feed never
     // lists them; they come from the same listings store as the dates.
     const upcoming = useMemo(() => listedAssets.filter(asset => asset.state?.phase === 'pre-listing' && !(asset as { privateTest?: boolean }).privateTest), [listedAssets]);
@@ -248,6 +254,16 @@ export const PairListSidebar = forwardRef<
     // A pair that is still counting down is never also a traded row, in any order.
     const upcomingPairs = new Set(upcoming.map(asset => asset.pair));
     const liveRows = upcomingOnly ? [] : filtered.filter(tk => !upcomingPairs.has(tk.pair));
+    const scheduledCount = upcoming.length + trainingSlots.filter(slot => slot.startedAt === null).length;
+    // The normal USDT view also shows the administrator's isolated quote market.
+    // Preserve the actual SIMUSDT pair and open its read-only chart, never a Spot ticket.
+    const privateRows = favoritesOnly || (effectiveQuoteFilter && effectiveQuoteFilter !== 'USDT' && effectiveQuoteFilter !== 'SIMUSDT')
+      ? [] : trainingSlots.filter(slot => (!upcomingOnly || slot.startedAt === null)
+        && matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search));
+    const marketRows = !privateRows.length ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
+      ...liveRows.filter(row => listingAtByPair.has(row.pair)), ...privateRows,
+      ...liveRows.filter(row => !listingAtByPair.has(row.pair)),
+    ];
     const presentationShowsCountdown = (asset: TestAsset) => testMarketPresentation(asset, now).showCountdown;
     const listingCells = (asset: TestAsset): { date: string; title: string; eta: string } => {
       const presentation = testMarketPresentation(asset, now);
@@ -261,12 +277,7 @@ export const PairListSidebar = forwardRef<
         } catch { date = '—'; }
       }
       let eta = t('listings.sortSoon');
-      if (presentation.showCountdown) {
-        const parts = countdownParts(at - now);
-        eta = parts.days > 0 ? `${parts.days} ${t('listings.unitDay')} ${parts.hours} ${t('listings.unitHour')}`
-          : parts.hours > 0 ? `${parts.hours} ${t('listings.unitHour')} ${parts.minutes} ${t('listings.unitMinute')}`
-            : `${Math.max(1, parts.minutes)} ${t('listings.unitMinute')}`;
-      }
+      if (presentation.showCountdown) eta = listingTimeLeft(at, now, t) ?? `1 ${t('listings.unitMinute')}`;
       return { date, title, eta };
     };
 
@@ -314,7 +325,7 @@ export const PairListSidebar = forwardRef<
               {q}
             </button>
           ))}
-          {upcoming.length > 0 && (
+          {scheduledCount > 0 && (
             <button
               type="button"
               className={`pairs-tab pairs-tab-soon ${upcomingOnly ? 'active' : ''}`}
@@ -322,7 +333,7 @@ export const PairListSidebar = forwardRef<
               data-pairs-tab="soon"
               onClick={() => { setUpcomingOnly((v) => !v); setFavoritesOnly(false); if (listRef.current) listRef.current.scrollTop = 0; }}
             >
-              {t('listings.sortSoon')} <span className="pairs-tab-count">{upcoming.length}</span>
+              {t('listings.sortSoon')} <span className="pairs-tab-count">{scheduledCount}</span>
             </button>
           )}
         </div>
@@ -364,7 +375,20 @@ export const PairListSidebar = forwardRef<
               </div>
             );
           })}
-          {liveRows.map((tk) => {
+          {marketRows.map((tk) => {
+            if ('training' in tk) {
+              const timeLeft = training?.enabled && tk.startedAt === null ? listingTimeLeft(tk.at, now, t) : null;
+              return (
+                <div className="pair-row private-listing-row" key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
+                  <Link className="private-listing-link" to={'/markets?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair}>
+                    <img src={tk.training.logo} alt="" width="20" height="20" />
+                    <span className="private-listing-identity"><b>{tk.market}</b><small>/{tk.pair.split('/')[1]}</small></span>
+                    {timeLeft && <span className="private-listing-eta" data-listing-eta>{timeLeft}</span>}
+                    <time dateTime={new Date(tk.at).toISOString()}>{tk.launchTime}</time>
+                  </Link>
+                </div>
+              );
+            }
             // Rounded before the direction is picked from it, not after: a
             // change of -0.001% otherwise printed as a red, downward
             // "▼ -0.00%" — an arrow and a sign pointing at nothing.
@@ -422,7 +446,7 @@ export const PairListSidebar = forwardRef<
               <span className="p-name">{t('trade.loadPairsError')}</span>
             </button>
           )}
-          {tickers.length > 0 && filtered.length === 0 && <div className="empty-state">{t('trade.nothingFound')}</div>}
+          {tickers.length > 0 && marketRows.length === 0 && upcomingRows.length === 0 && <div className="empty-state">{t('trade.nothingFound')}</div>}
         </div>
 
         {(onResizeStart || onResizeBy) && (
