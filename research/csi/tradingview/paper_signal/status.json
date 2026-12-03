@@ -1,23 +1,23 @@
 {
- "updated_utc": "2026-12-02T08:25:04Z",
+ "updated_utc": "2026-12-03T08:25:03Z",
  "start_utc": "2026-12-02T00:00:00Z",
- "days_since_start": 0,
- "last_closed_4h_bar": "2026-12-02T04:00Z",
- "last_close": 60121.79,
+ "days_since_start": 1,
+ "last_closed_4h_bar": "2026-12-03T04:00Z",
+ "last_close": 56072.48,
  "rule_now": {
   "d1_donchian": 0,
-  "h4_supertrend": 1,
+  "h4_supertrend": 0,
   "h4_donchian": 0,
-  "exposure_pct": 33
+  "exposure_pct": 0
  },
  "accounts": {
   "E3": {
-   "equity": 9995,
-   "change_pct": -0.05,
-   "max_drawdown_pct": -0.05,
+   "equity": 9968.55,
+   "change_pct": -0.31,
+   "max_drawdown_pct": -0.7,
    "exposure_pct": 33,
    "exposure_changes": 1,
-   "decision_bars": 1,
+   "decision_bars": 7,
    "last_change_at": "2026-12-02T04:00Z",
    "last_step": "КУПИТИ"
   },
