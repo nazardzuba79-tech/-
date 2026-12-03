@@ -497,5 +497,21 @@
     "attempt": 95,
     "atas_indicator": "CSI Кластерні патерни on tab CSI Кластери (BTCUSDT@Bybit 15m)",
     "verdict": "FAIL"
+  },
+  "trend_delta": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_TREND_DELTA_SEARCH.md",
+    "plan_commit": "75de7da",
+    "report": "RESULTS_TREND_DELTA_UA.md",
+    "variants_per_coin": 6536,
+    "null_replicates": 100,
+    "trades_simulated": 28687674,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.0004,
+    "primary_S4_real": 0,
+    "attempt": 96,
+    "verdict": "FAIL"
   }
 }
