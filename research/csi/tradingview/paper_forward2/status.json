@@ -1,26 +1,29 @@
 {
- "updated_utc": "2026-12-02T10:09:13Z",
+ "updated_utc": "2026-12-03T08:50:01Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-02T09:00Z",
- "days_since_start": 0,
- "started": false,
+ "last_closed_hour": "2026-12-03T07:00Z",
+ "days_since_start": 0.3,
+ "started": true,
  "F1": {
   "equity_usd": 10000,
   "result_pct": 0,
   "maxdd_pct": 0,
   "positions_closed": 0,
-  "signals_after_start": 0,
+  "signals_after_start": 1,
   "mean_net_pct": null,
-  "btc_price": 59686.5,
+  "btc_price": 56142.8,
   "last_settlement": {
-   "t": "2026-12-02T08:00Z",
-   "rate": 0.00002246,
-   "percentile_pct": 24.4,
-   "signal": false
+   "t": "2026-12-03T08:00Z",
+   "rate": 0.00000178,
+   "percentile_pct": 9.3,
+   "signal": true
   },
   "open": null,
-  "pending_entry": null,
+  "pending_entry": {
+   "first_signal": "2026-12-03T08:00Z",
+   "entry": "2026-12-03T09:00Z"
+  },
   "last_positions": [],
   "verdict": "too early"
  },
