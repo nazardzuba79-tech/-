@@ -537,5 +537,25 @@
     "best_candidate": "S_T7R3_X4 (swing short, not PASS)",
     "attempt": 97,
     "verdict": "FAIL"
+  },
+  "confluence": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_CONFLUENCE.md",
+    "plan_commit": "98cb0f9",
+    "report": "RESULTS_CONFLUENCE_UA.md",
+    "coins": 649,
+    "oi_coins": 80,
+    "anchor_events": 189384,
+    "variants": 1536,
+    "primary_ladder_tests": 8,
+    "ladder_confirmed": 0,
+    "ladder_null_p": 0.218,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "adding_helps": "1 of 744; OI 0 of 768",
+    "forward_candidate": "M_S_B_00_Z6 = S_T7R3_X4 (anchor only, not PASS)",
+    "holdout_clean": false,
+    "attempt": 98,
+    "verdict": "FAIL"
   }
 }
