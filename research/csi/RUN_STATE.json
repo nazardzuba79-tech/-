@@ -481,5 +481,21 @@
     "min_p": 0.108,
     "attempt": 94,
     "verdict": "FAIL"
+  },
+  "clusters": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_CLUSTERS.md",
+    "plan_commit": "daa5c73",
+    "report": "RESULTS_CLUSTERS_UA.md",
+    "data": "Bybit trade archives BTC+ETH 2026-02-18..2026-12-02 (exports/big/clusters, git-ignored)",
+    "variants": 80,
+    "trades": 71550,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.101,
+    "attempt": 95,
+    "atas_indicator": "CSI Кластерні патерни on tab CSI Кластери (BTCUSDT@Bybit 15m)",
+    "verdict": "FAIL"
   }
 }
