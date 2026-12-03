@@ -557,5 +557,19 @@
     "holdout_clean": false,
     "attempt": 98,
     "verdict": "FAIL"
+  },
+  "paper_forward_confluence": {
+    "started": "2026-12-03",
+    "plan": "PREREGISTRATION_FORWARD_CONFLUENCE.md",
+    "plan_commit": "5e540c5",
+    "folder": "research/csi/tradingview/paper_forward_confluence",
+    "rule": "S_T7R3_X4 (Wyckoff breakdown short, 14-day box, 7-day exit), all Binance USDT perps",
+    "forward_entries_from": "2026-12-01T00:00Z",
+    "cohort_end": "2027-05-25",
+    "evaluation_from": "2027-06-01",
+    "success": "n>=100, mean net_015>0, two-way clustered t>=2",
+    "history_selfcheck": "4825 of 4825 trades reproduced exactly",
+    "scheduled_task": "CSI Paper Forward Confluence Update (daily)",
+    "verdict": "ще рано"
   }
 }

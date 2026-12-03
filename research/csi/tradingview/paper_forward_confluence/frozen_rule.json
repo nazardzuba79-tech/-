@@ -1,0 +1,56 @@
+{
+  "what": "Paper (no real money) forward test of the Wyckoff breakdown short S_T7R3_X4 (= confluence M_S_B_00_Z6). Machine-readable copy of sections 1, 2, 5, 6 and 8 of the plan. Where this file and the plan differ, the plan wins.",
+  "plan": {
+    "file": "PREREGISTRATION_FORWARD_CONFLUENCE.md",
+    "sha256": "197490dcfcf0a91275215a70f305e31f9322330f7000384ce7a13823bd968114",
+    "added_in_commit": "5e540c5cea4b51c1bbe4e1cc789c4eca7e58f250",
+    "commit_time": "2026-12-03T18:39:00+02:00",
+    "commit_time_ms": 1796315940000,
+    "references": ["PREREGISTRATION_WYCKOFF.md (WY)", "PREREGISTRATION_CONFLUENCE.md (CF) section 11", "analysis/wyckoff/wy_A.js", "analysis/wyckoff/trades_A_top.csv.gz (id S_T7R3_X4)"]
+  },
+  "ids": { "wyckoff": "S_T7R3_X4", "confluence": "M_S_B_00_Z6" },
+  "paper_only": "no real money, no orders, no exchange keys, no ATAS trading tools; public endpoints only: fapi.binance.com (/fapi/v1/time, /fapi/v1/exchangeInfo, /fapi/v1/klines, /fapi/v1/fundingRate) and data.binance.vision",
+  "rule": {
+    "direction": "short (dir = -1)",
+    "bars": "1h, ms = bar open time UTC, fields o,h,l,c,v,qv,trades,tb; Number() float64",
+    "segment_cut": "ms[i]-ms[i-1] != 3600000 or max(o[i]/c[i-1], c[i-1]/o[i]) >= 1.5",
+    "warm_up_rows": 720,
+    "ATR": "simple mean of TR over 24 rows (TR at s0 = h-l)",
+    "box_R3": { "N": 336, "k": 17, "prior_box": "rows [i-336, i-1]: RL-, RH-, W- = RH- - RL-, VMA- = mean v; valid- iff W- > 0 and W- <= 17*ATR[i-1]" },
+    "anchor_T6aR3_short": "valid-[s] and S[s] >= 1.5*ATR[s-1] and v[s] >= 1.5*VMA-[s] and c[s] < RL-[s] and d[s] <= -0.10 (d = (2*tb - v)/v)",
+    "signal_T7R3_short": "j = first row in [s+1, s+48] inside the segment with h[j] >= RL-[s] - 0.5*ATR[s]; signal at j iff c[j] <= RL-[s] + 0.25*W-[s] and mean(v[s+1..j]) <= 0.7*v[s]; first touch only; OR over anchors; signal rows j >= s0 + 720",
+    "entry": "E = o[i+1] at ms[i+1]; row i+1 must exist in the same segment",
+    "one_trade_per_symbol": "a signal at row i is taken only if ms[i] >= ms[exit bar] of the previous trade of the symbol (whole history, all segments); not queued",
+    "exit_X4": { "stop": "min(max(h[i-71..i]) + 0.25*ATR[i], 1.15*E)", "take": "E*0.80", "cap_bars": 168, "bar_order": "o>=stop -> sl at o; o<=take -> tp at o; h>=stop -> sl at stop; l<=take -> tp at take; same bar stop and take = stop", "time_exit": "c[i+168]", "exit_time": "ms[exit bar] + 1h" },
+    "segment_closed_exit": "c[b]*1.02 at the closed segment's last row b, reason delist",
+    "returns": "gross = -(exit/E - 1); fund = -(sum of funding rates with entry_ms < fms < exit_time); net_c = gross - 2c - fund",
+    "costs_per_side": { "primary": 0.0015, "also_reported": [0.0005, 0] }
+  },
+  "universe": {
+    "candidates": "USDT perpetuals (contractType PERPETUAL, quoteAsset USDT, symbol ends with USDT, no underscore) ever listed by exchangeInfo or in the Wyckoff manifest",
+    "pre_F0_segments": "Wyckoff classification: manifest assetClass crypto (ANTUSDT, MDTUSDT, NUUSDT only their first segment); non-included manifest crypto symbols by manifest assetClass",
+    "post_F0_segments_of_symbols_with_a_pre_F0_universe_segment": "inherit, unless the exchangeInfo record at first sight has contractType != PERPETUAL; later segments of ANTUSDT, MDTUSDT, NUUSDT stay excluded",
+    "other_post_F0_segments": "exchangeInfo at first sight: contractType PERPETUAL, underlyingType != INDEX, base asset (after removing 1000/10000/100000/1000000/1M prefix) not a stablecoin",
+    "named_exclusions": ["BTCDOMUSDT", "DEFIUSDT", "BLUEBIRDUSDT", "FOOTBALLUSDT", "USDCUSDT"],
+    "stablecoins": ["USDT", "USDC", "BUSD", "TUSD", "USDP", "PAX", "DAI", "UST", "FDUSD", "AEUR", "EURI", "EUR", "GBP", "AUD", "XUSD", "USD1", "BFUSD", "USDE", "RLUSD", "USDS", "KGST", "U", "RWUSD", "PYUSD", "SUSD", "USDJ", "IDRT", "BIDR", "BVND", "FRXUSD", "USDEB"],
+    "minimum_history": "none in live mode (no 4,320-row rule); every segment trades from its own s0 + 720",
+    "zero_trade_bars": "leading removed; inner runs >= 24 removed (cut); shorter kept; a trailing run < 24 is pending; a trailing run >= 24 closes the segment"
+  },
+  "forward_window": { "F0": "2026-12-01T00:00:00Z", "F0_ms": 1796083200000, "counts": "trades with entry_ms >= F0 on live-universe segments; carried-over trades (entry before F0) are shown but never counted" },
+  "evaluation": {
+    "statistic": "mean net_015 with two-way clustered t (symbol, week of entry_ms, symbol x week), V = max(V_sym, V_wk, V_sym + V_wk - V_sw), df = min(G_sym, G_wk) - 1",
+    "cohort": "forward trades with F0 <= entry_ms < C",
+    "C0": "2027-05-25T00:00:00Z", "C0_ms": 1811203200000,
+    "C_max": "2027-11-24T00:00:00Z", "C_max_ms": 1827014400000,
+    "verdict_from": "first daily run on or after 2027-06-01T00:00:00Z at which the cohort is complete", "verdict_from_ms": 1811808000000,
+    "cut_step": "if n(K(C0)) < 100: C_k = C0 + k days, the first k with n >= 100",
+    "success": "n >= 100 and mean net_015 > 0 and t >= 2 (t non-null)",
+    "verdicts": { "early": "ще рано", "success": "підтверджено на нових днях", "fail": "не підтверджено", "too_few": "недостатньо угод" }
+  },
+  "baselines": {
+    "B0": "S_T0R3_X4: short at the onset of flat (R3, current box [i-335, i]); same entry, X4 exit, costs, own one-trade state, forward window",
+    "B1": "random short at the same hour: pool of other live-universe symbols with row r at entry_ms - 1h (r >= a) and a row at entry_ms in the same segment; sorted; seed FNV-1a 32-bit of '<symbol>|<entry_ms>|20261201'; k = floor(mulberry32(seed)() * |pool|); X4 exit and costs, no one-trade rule"
+  },
+  "account": { "start_usd": 10000, "notional_per_trade_usd": 200, "leverage": "none", "max_concurrent": "unlimited", "carried_over_trades": "excluded", "pnl": "200 * net_015 at exit time; open trades marked at the close of bar D - 1h with both fees" },
+  "history_reference_2024_2026": { "n": 3719, "mean_net_015": 0.01901, "win_rate": 0.5773, "HA_mean": 0.0184, "HB_mean": 0.0196, "exit_share": { "sl": 0.250, "tp": 0.152, "time": 0.597 }, "B0_cell_means": { "RA": -0.0051, "HA": 0.0014, "RB": -0.0073, "HB": 0.0001 } }
+}
