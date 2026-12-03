@@ -1,6 +1,6 @@
 {
- "updated_utc": "2026-12-02T15:05:34Z",
- "signal_exposure_pct": 33,
- "hedge_short_pct": 67,
+ "updated_utc": "2026-12-03T08:45:01Z",
+ "signal_exposure_pct": 0,
+ "hedge_short_pct": 100,
  "alts_in_market": 0
 }
