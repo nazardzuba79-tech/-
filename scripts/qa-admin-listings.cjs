@@ -328,7 +328,10 @@ async function run() {
       await privateLinks.nth(19).waitFor();
       await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
       const rail = marketsPage.locator('.pairs-section');
-      if (width === 390) await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
+      if (width === 390) {
+        await marketsPage.getByRole('tab', { name: 'График', exact: true }).click();
+        await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
+      }
       const privateRows = rail.locator('.private-listing-row');
       await privateRows.nth(19).waitFor({ state: 'visible' });
       assert.equal(await privateRows.count(), 20);
