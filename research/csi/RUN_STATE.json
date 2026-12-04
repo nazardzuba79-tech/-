@@ -571,5 +571,23 @@
     "history_selfcheck": "4825 of 4825 trades reproduced exactly",
     "scheduled_task": "CSI Paper Forward Confluence Update (daily)",
     "verdict": "ще рано"
+  },
+  "alt_base": {
+    "date": "2026-12-04",
+    "plan": "PREREGISTRATION_ALT_BASE.md",
+    "plan_commit": "6c20a23",
+    "report": "RESULTS_ALT_BASE_UA.md",
+    "spot_coins": 594,
+    "spot_delisted": 196,
+    "perp_coins": 650,
+    "variants": 32,
+    "null_portfolios": 100,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "part1_bh": 0,
+    "part1_min_p": 0.073,
+    "h_cagr_range": "-42.3%..-22.6%",
+    "attempt": 99,
+    "verdict": "FAIL"
   }
 }
