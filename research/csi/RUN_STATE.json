@@ -589,5 +589,21 @@
     "h_cagr_range": "-42.3%..-22.6%",
     "attempt": 99,
     "verdict": "FAIL"
+  },
+  "whale_accum": {
+    "date": "2026-12-04",
+    "plan": "PREREGISTRATION_WHALE_ACCUM.md",
+    "plan_commit": "ffaab03",
+    "report": "RESULTS_WHALE_ACCUM_UA.md",
+    "tokens": 105,
+    "tokens_delisted": 39,
+    "transfers": 46713512,
+    "events": 884,
+    "variants": 16,
+    "null_replicates": 100,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "attempt": 100,
+    "verdict": "FAIL"
   }
 }

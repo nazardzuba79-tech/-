@@ -1,0 +1,979 @@
+[
+ {
+  "base": "AGLD",
+  "date": "2024-12-30",
+  "variant": "W60_S_M3_X0",
+  "NE": 3,
+  "usd": 91745216,
+  "x90": "-0.57049047",
+  "net90": "-0.68525294",
+  "whales": [
+   {
+    "address": "0x3a5b99fd34aaddfab8157c4b018e4d13dd368421",
+    "NQ_usd": 3738685,
+    "NQ_pct": 1.76,
+    "L_pct": 1.76,
+    "BM_pct": 1.76,
+    "buy_days": "6",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "AGLD",
+    "rows_in_token": 45,
+    "first": "2024-11-13",
+    "last": "2025-04-10",
+    "transfers_total_in_token": 45,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x478271c960137418c9d90082dddbf68aa72e4367",
+    "NQ_usd": 392889,
+    "NQ_pct": 0.19,
+    "L_pct": 0.19,
+    "BM_pct": 0.19,
+    "buy_days": "15",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "27",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "7",
+     "busy_tokens": "1",
+     "sink_forwarders": "4"
+    },
+    "acc_in_tokens": "AGLD AVA DIA ORN QKC SUSHI YFI AUCTION BANANA CYBER FTT MASK MFT OGN CVX ILV PORTAL",
+    "rows_in_token": 367,
+    "first": "2022-01-02",
+    "last": "2026-06-27",
+    "transfers_total_in_token": 367,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 14 38%",
+     "KNOWN:exchange:Binance 16 37%",
+     "KNOWN:exchange:Binance 15 25%"
+    ],
+    "out_next_90d_pct_of_window_in": 71,
+    "out_next_90d_to": [
+     "KNOWN:exchange:Gate Deposit: 0x0d0707963952f2fba59dd06f2b425ace40b492fe 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0xbd4810dad0ebeee48ee57050c28eee5be1e24a72",
+    "NQ_usd": 87613642,
+    "NQ_pct": 41.33,
+    "L_pct": 46.57,
+    "BM_pct": 20.05,
+    "buy_days": "14",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "1",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "AGLD",
+    "rows_in_token": 1230,
+    "first": "2023-05-02",
+    "last": "2026-11-26",
+    "transfers_total_in_token": 1230,
+    "in_window_sources": [
+     "SINK 34%",
+     "OTHER:eoa 0x5822f74c0a2db72d0f2fed4698df90548f6cde71 22%",
+     "HUB 0x33a12790ffa9826557f910259f4fac5077cfc5bf 18%",
+     "HUB 0x4a2c73d14a795c7c44708b7b81e1f7842f9bd175 10%"
+    ],
+    "out_next_90d_pct_of_window_in": 40,
+    "out_next_90d_to": [
+     "HUB 0x33a12790ffa9826557f910259f4fac5077cfc5bf 59%",
+     "HUB 0x4a2c73d14a795c7c44708b7b81e1f7842f9bd175 20%",
+     "HUB 0x5822f74c0a2db72d0f2fed4698df90548f6cde71 18%",
+     "SINK 3%"
+    ],
+    "final_balance_pct_of_maxbal": 93
+   }
+  ]
+ },
+ {
+  "base": "T",
+  "date": "2023-07-30",
+  "variant": "W60_S_M2_X0",
+  "NE": 2,
+  "usd": 52929404,
+  "x90": "-0.24494717",
+  "net90": "-0.08451108",
+  "whales": [
+   {
+    "address": "0x9f01706c21de075d3241e008c21850d913dbd4ef",
+    "NQ_usd": 52283040,
+    "NQ_pct": 20.44,
+    "L_pct": 20.44,
+    "BM_pct": 1.15,
+    "buy_days": "6",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "1",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "T",
+    "rows_in_token": 2414,
+    "first": "2023-06-19",
+    "last": "2026-11-30",
+    "transfers_total_in_token": 2414,
+    "in_window_sources": [
+     "OTHER:eoa 0x408dcc515362af0c71b86e0999f846314442aa94 93%",
+     "SINK 3%",
+     "HUB 0x762fa595f9f3616899ca35fa84f1cefec34f9c58 1%",
+     "OTHER:eoa 0x47f1f33b5409f2229f00e9f09bfd2ed795b924a8 1%"
+    ],
+    "out_next_90d_pct_of_window_in": 9,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 94
+   },
+   {
+    "address": "0xbdfbc9f2a873e07599cafa9bc18f80d4e07d7832",
+    "NQ_usd": 646364,
+    "NQ_pct": 0.25,
+    "L_pct": 0.25,
+    "BM_pct": 0.26,
+    "buy_days": "15",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "1",
+     "top_receiver_tokens": "0",
+     "busy_tokens": "0",
+     "sink_forwarders": "1"
+    },
+    "acc_in_tokens": "T",
+    "rows_in_token": 96,
+    "first": "2023-04-18",
+    "last": "2023-08-08",
+    "transfers_total_in_token": 96,
+    "in_window_sources": [
+     "KNOWN:dex:CoW Protocol: GPv2Settlement 49%",
+     "KNOWN:exchange:Binance 14 20%",
+     "HUB 0xdef171fe48cf0115b1d80b88dc8eab59176fee57 13%",
+     "HUB 0x1111111254fb6c44bac0bed2854e76f90643097d 13%"
+    ],
+    "out_next_90d_pct_of_window_in": 87,
+    "out_next_90d_to": [
+     "OTHER:contract 0xe566e99d65b17974fd9db02e25e24ea8020f7a0e 46%",
+     "KNOWN:dex:CoW Protocol: GPv2Settlement 26%",
+     "OTHER:contract 0x92f3f71cef740ed5784874b8c70ff87ecdf33588 18%",
+     "HUB 0xdef171fe48cf0115b1d80b88dc8eab59176fee57 10%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "ARPA",
+  "date": "2023-05-25",
+  "variant": "W30_S_M2_X0",
+  "NE": 2,
+  "usd": 33088980,
+  "x90": "-0.63772941",
+  "net90": "-0.64227423",
+  "whales": [
+   {
+    "address": "0xb32e543f4b5b44186be838735b00de552d995f68",
+    "NQ_usd": 32834190,
+    "NQ_pct": 19.16,
+    "L_pct": 19.16,
+    "BM_pct": 15.93,
+    "buy_days": "12",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "ARPA",
+    "rows_in_token": 393,
+    "first": "2023-05-02",
+    "last": "2026-11-29",
+    "transfers_total_in_token": 393,
+    "in_window_sources": [
+     "SINK 83%",
+     "OTHER:eoa 0x6a0b5a5b8f67ebb2a70087904fb025133f7ea7ca 17%"
+    ],
+    "out_next_90d_pct_of_window_in": 133,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 14
+   },
+   {
+    "address": "0xbf1da7614a63993ebf857226a7fc38ebcab6faae",
+    "NQ_usd": 254790,
+    "NQ_pct": 0.15,
+    "L_pct": 0.15,
+    "BM_pct": 0.15,
+    "buy_days": "5",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "16",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "2",
+     "busy_tokens": "0",
+     "sink_forwarders": "1"
+    },
+    "acc_in_tokens": "ARPA",
+    "rows_in_token": 290,
+    "first": "2022-01-02",
+    "last": "2026-01-30",
+    "transfers_total_in_token": 290,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 176,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "HIFI",
+  "date": "2023-09-15",
+  "variant": "W30_S_M2_X0",
+  "NE": 2,
+  "usd": 31760369,
+  "x90": "-1.15391298",
+  "net90": "-0.54138268",
+  "whales": [
+   {
+    "address": "0x548f27e2c1eb0c90c9c0ef3a4a61a6ae60038f02",
+    "NQ_usd": 432463,
+    "NQ_pct": 0.22,
+    "L_pct": 0.22,
+    "BM_pct": 2.36,
+    "buy_days": "22",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "1",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "7",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "HIFI",
+    "rows_in_token": 1966,
+    "first": "2023-06-14",
+    "last": "2025-04-25",
+    "transfers_total_in_token": 1966,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 16 37%",
+     "KNOWN:exchange:Binance 14 32%",
+     "KNOWN:exchange:Binance 15 31%"
+    ],
+    "out_next_90d_pct_of_window_in": 122,
+    "out_next_90d_to": [
+     "SINK 71%",
+     "HUB 0x908c02931379415c95f419a646d0e8dbb9dbf4e2 17%",
+     "HUB 0x6497764b5eb404275cbc984a0526f5a927e69111 11%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0xa07fec9fab3570a44313822783188ffcc911adec",
+    "NQ_usd": 31327907,
+    "NQ_pct": 16.21,
+    "L_pct": 64.09,
+    "BM_pct": 4.98,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "HIFI",
+    "rows_in_token": 828,
+    "first": "2023-05-25",
+    "last": "2026-06-07",
+    "transfers_total_in_token": 828,
+    "in_window_sources": [
+     "SINK 56%",
+     "OTHER:eoa 0x908c02931379415c95f419a646d0e8dbb9dbf4e2 24%",
+     "OTHER:eoa 0x6497764b5eb404275cbc984a0526f5a927e69111 20%"
+    ],
+    "out_next_90d_pct_of_window_in": 161,
+    "out_next_90d_to": [
+     "SINK 80%",
+     "HUB 0x908c02931379415c95f419a646d0e8dbb9dbf4e2 11%",
+     "HUB 0x6497764b5eb404275cbc984a0526f5a927e69111 9%"
+    ],
+    "final_balance_pct_of_maxbal": 10
+   }
+  ]
+ },
+ {
+  "base": "COMP",
+  "date": "2024-12-11",
+  "variant": "W30_L_M2_X0",
+  "NE": 3,
+  "usd": 31636569,
+  "x90": "-0.42745532",
+  "net90": "-0.60981006",
+  "whales": [
+   {
+    "address": "0x73af3bcf944a6559933396c1577b257e2054d935",
+    "NQ_usd": 23857060,
+    "NQ_pct": 2.31,
+    "L_pct": 7.88,
+    "BM_pct": 2.31,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "COMP",
+    "rows_in_token": 222,
+    "first": "2022-06-06",
+    "last": "2026-04-14",
+    "transfers_total_in_token": 222,
+    "in_window_sources": [
+     "HUB 0x2efb50e952580f4ff32d8d2122853432bbf2e204 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [
+     "KNOWN:exchange:Robinhood 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0xdf3288f9e54809c97edabdeb8f0c3c26ce0f5192",
+    "NQ_usd": 2588437,
+    "NQ_pct": 0.25,
+    "L_pct": 0.25,
+    "BM_pct": 0.26,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "3",
+     "busy_tokens": "0",
+     "sink_forwarders": "1"
+    },
+    "acc_in_tokens": "AUDIO COMP",
+    "rows_in_token": 103,
+    "first": "2023-04-26",
+    "last": "2026-11-07",
+    "transfers_total_in_token": 103,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 64%",
+     "HUB 0x48ec5560bfd59b95859965cce48cc244cfdf6b0c 36%"
+    ],
+    "out_next_90d_pct_of_window_in": 45,
+    "out_next_90d_to": [
+     "OTHER:eoa 0x4294b834db4fcb0c5390c9b6da7ae61b8237996f 86%",
+     "OTHER:? 0xf79dc01340277774d2fe67696134acce253501ad 9%",
+     "DEPOSIT_FWD 5%"
+    ],
+    "final_balance_pct_of_maxbal": 39
+   },
+   {
+    "address": "0xf4134190aa5b8d08da1b1c94ab921da2d618221c",
+    "NQ_usd": 5191072,
+    "NQ_pct": 0.5,
+    "L_pct": 0.5,
+    "BM_pct": 0.5,
+    "buy_days": "8",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "COMP",
+    "rows_in_token": 13,
+    "first": "2024-11-24",
+    "last": "2025-07-07",
+    "transfers_total_in_token": 13,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "GLM",
+  "date": "2024-03-29",
+  "variant": "W30_S_M2_X1",
+  "NE": 6,
+  "usd": 20131933,
+  "x90": "-0.309212",
+  "net90": "-0.42845291",
+  "whales": [
+   {
+    "address": "0x052b0844617736e674fe15e2860f1f1ae325ab6a",
+    "NQ_usd": 1493860,
+    "NQ_pct": 0.3,
+    "L_pct": 0.3,
+    "BM_pct": 0.3,
+    "buy_days": "5",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 26,
+    "first": "2024-03-01",
+    "last": "2024-06-01",
+    "transfers_total_in_token": 26,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 15 27%",
+     "KNOWN:exchange:Binance 14 27%",
+     "KNOWN:dex:CoW Protocol: GPv2Settlement 21%",
+     "KNOWN:exchange:Binance 16 15%"
+    ],
+    "out_next_90d_pct_of_window_in": 100,
+    "out_next_90d_to": [
+     "HUB 0xe37e799d5077682fa0a244d46e5649f71457bd09 54%",
+     "OTHER:contract 0x5f515f6c524b18ca30f7783fb58dd4be2e9904ec 46%",
+     "OTHER:? 0x489f0eb1f123be25a0275c2c07648aa4f5f44c9d 0%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x1f152f08d818f25fe9287c28e82f878103ff35ee",
+    "NQ_usd": 560907,
+    "NQ_pct": 0.11,
+    "L_pct": 0.11,
+    "BM_pct": 0.11,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 10,
+    "first": "2024-03-17",
+    "last": "2024-05-15",
+    "transfers_total_in_token": 10,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 118,
+    "out_next_90d_to": [
+     "DEPOSIT_FWD 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x3a98be0cd34f2ba75e8078149683dff9716793c8",
+    "NQ_usd": 3429594,
+    "NQ_pct": 0.69,
+    "L_pct": 0.69,
+    "BM_pct": 0.69,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 32,
+    "first": "2024-03-03",
+    "last": "2025-05-15",
+    "transfers_total_in_token": 32,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x413ec849a403504e806b4c1cce19defbbc9c303f",
+    "NQ_usd": 13371776,
+    "NQ_pct": 2.7,
+    "L_pct": 11.6,
+    "BM_pct": 2.7,
+    "buy_days": "16",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "1",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 1888,
+    "first": "2023-05-08",
+    "last": "2026-11-27",
+    "transfers_total_in_token": 1888,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 73,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 75
+   },
+   {
+    "address": "0xa55b69f51b44c221d87ef9f22b0942f7cb7ed8ef",
+    "NQ_usd": 685348,
+    "NQ_pct": 0.14,
+    "L_pct": 0.14,
+    "BM_pct": 0.14,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 8,
+    "first": "2024-03-02",
+    "last": "2024-04-10",
+    "transfers_total_in_token": 8,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 100,
+    "out_next_90d_to": [
+     "DEPOSIT_FWD 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0xa9beb650373ffffbbed53dfe535a480d5141ea76",
+    "NQ_usd": 590449,
+    "NQ_pct": 0.12,
+    "L_pct": 0.12,
+    "BM_pct": 0.12,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "GLM",
+    "rows_in_token": 9,
+    "first": "2024-03-07",
+    "last": "2024-05-01",
+    "transfers_total_in_token": 9,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 151,
+    "out_next_90d_to": [
+     "DEPOSIT_FWD 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "LRC",
+  "date": "2022-04-22",
+  "variant": "W30_S_M2_X1",
+  "NE": 5,
+  "usd": 19857904,
+  "x90": "-0.13316986",
+  "net90": "-0.55187405",
+  "whales": [
+   {
+    "address": "0x15757ca587b5cb4cf560eb46ad5cca2a3ff325ed",
+    "NQ_usd": 1624241,
+    "NQ_pct": 0.12,
+    "L_pct": 0.12,
+    "BM_pct": 0.12,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "1",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "0",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "AUDIO LRC OGN",
+    "rows_in_token": 41,
+    "first": "2022-04-14",
+    "last": "2022-06-29",
+    "transfers_total_in_token": 41,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 16 47%",
+     "KNOWN:exchange:Binance 15 36%",
+     "KNOWN:exchange:Binance 14 17%"
+    ],
+    "out_next_90d_pct_of_window_in": 230,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x1bf1601d49092ba59f9b32576edb0bf94ab46690",
+    "NQ_usd": 7049332,
+    "NQ_pct": 0.54,
+    "L_pct": 0.59,
+    "BM_pct": 0.54,
+    "buy_days": "19",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "1",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "0",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "LRC",
+    "rows_in_token": 128,
+    "first": "2022-03-16",
+    "last": "2022-04-28",
+    "transfers_total_in_token": 128,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 15 38%",
+     "KNOWN:exchange:Binance 14 32%",
+     "KNOWN:exchange:Binance 16 30%"
+    ],
+    "out_next_90d_pct_of_window_in": 110,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x2ee555c9006a9dc4674f01e0d4dfc58e013708f0",
+    "NQ_usd": 6357222,
+    "NQ_pct": 0.48,
+    "L_pct": 1.35,
+    "BM_pct": 0.48,
+    "buy_days": "14",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "AUDIO LRC SKL UMA BNT COMP",
+    "rows_in_token": 164,
+    "first": "2022-01-05",
+    "last": "2022-09-12",
+    "transfers_total_in_token": 164,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 52,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": -38
+   },
+   {
+    "address": "0x36ecc619957070ee79c2e18b7a2e2265c669f4f5",
+    "NQ_usd": 2133140,
+    "NQ_pct": 0.16,
+    "L_pct": 0.18,
+    "BM_pct": 0.16,
+    "buy_days": "9",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "1",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "0",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "OGN LRC",
+    "rows_in_token": 172,
+    "first": "2022-01-06",
+    "last": "2023-06-24",
+    "transfers_total_in_token": 172,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 16 46%",
+     "KNOWN:exchange:Binance 14 40%",
+     "KNOWN:exchange:Binance 15 13%"
+    ],
+    "out_next_90d_pct_of_window_in": 118,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": -36
+   },
+   {
+    "address": "0xda7de6d62b87f288dacac49bf91f715cd519cb7e",
+    "NQ_usd": 2693969,
+    "NQ_pct": 0.2,
+    "L_pct": 0.22,
+    "BM_pct": 0.2,
+    "buy_days": "13",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "LRC OGN",
+    "rows_in_token": 684,
+    "first": "2022-01-05",
+    "last": "2023-06-24",
+    "transfers_total_in_token": 684,
+    "in_window_sources": [
+     "KNOWN:exchange:Binance 15 45%",
+     "KNOWN:exchange:Binance 16 33%",
+     "KNOWN:exchange:Binance 14 21%"
+    ],
+    "out_next_90d_pct_of_window_in": 299,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": -6
+   }
+  ]
+ },
+ {
+  "base": "SNT",
+  "date": "2024-12-12",
+  "variant": "W60_S_M2_X0",
+  "NE": 2,
+  "usd": 16749846,
+  "x90": "-0.41551246",
+  "net90": "-0.58125557",
+  "whales": [
+   {
+    "address": "0x3542306769181e46c11ab665d82e96d61727b349",
+    "NQ_usd": 16263731,
+    "NQ_pct": 4.18,
+    "L_pct": 30.04,
+    "BM_pct": 4.18,
+    "buy_days": "19",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "1",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "SNT",
+    "rows_in_token": 1283,
+    "first": "2023-02-21",
+    "last": "2026-11-30",
+    "transfers_total_in_token": 1283,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 3,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 99
+   },
+   {
+    "address": "0x7a1cf8ce543f4838c964fb14d403cc6ed0bdbacc",
+    "NQ_usd": 486115,
+    "NQ_pct": 0.12,
+    "L_pct": 0.3,
+    "BM_pct": 0.12,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "0",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "CVC IQ MAVIA PERP SNT",
+    "rows_in_token": 98,
+    "first": "2024-06-11",
+    "last": "2025-11-12",
+    "transfers_total_in_token": 98,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "OCEAN",
+  "date": "2024-03-06",
+  "variant": "W30_S_M3_X0",
+  "NE": 3,
+  "usd": 16384253,
+  "x90": "-0.29249284",
+  "net90": "-0.22813557",
+  "whales": [
+   {
+    "address": "0x3500ca56e63305efc8431f0b71628ae6fe92dc65",
+    "NQ_usd": 4637858,
+    "NQ_pct": 0.28,
+    "L_pct": 0.28,
+    "BM_pct": 0.28,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "OCEAN",
+    "rows_in_token": 41,
+    "first": "2024-03-02",
+    "last": "2024-07-03",
+    "transfers_total_in_token": 41,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x9afa01995ff382f2bc6104c2de2d1e0ce881a461",
+    "NQ_usd": 5275752,
+    "NQ_pct": 0.32,
+    "L_pct": 0.41,
+    "BM_pct": 0.32,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "OCEAN",
+    "rows_in_token": 59,
+    "first": "2023-12-15",
+    "last": "2024-07-03",
+    "transfers_total_in_token": 59,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0xa991bed2edc5223c4f85179e1d8755cfc876bc70",
+    "NQ_usd": 6470642,
+    "NQ_pct": 0.39,
+    "L_pct": 0.39,
+    "BM_pct": 0.39,
+    "buy_days": "6",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "OCEAN",
+    "rows_in_token": 47,
+    "first": "2024-02-20",
+    "last": "2024-07-03",
+    "transfers_total_in_token": 47,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 0,
+    "out_next_90d_to": [],
+    "final_balance_pct_of_maxbal": 0
+   }
+  ]
+ },
+ {
+  "base": "TREE",
+  "date": "2025-09-16",
+  "variant": "W30_S_M2_X0",
+  "NE": 2,
+  "usd": 13720762,
+  "x90": "-0.39297909",
+  "net90": "-0.655127",
+  "whales": [
+   {
+    "address": "0x3bd71a80cc41474c26319bbfb849cf471bed8ca5",
+    "NQ_usd": 462037,
+    "NQ_pct": 0.15,
+    "L_pct": 0.15,
+    "BM_pct": 0.15,
+    "buy_days": "4",
+    "code": "eoa",
+    "known": null,
+    "flags": {},
+    "acc_in_tokens": "TREE",
+    "rows_in_token": 12,
+    "first": "2025-08-28",
+    "last": "2025-11-02",
+    "transfers_total_in_token": 12,
+    "in_window_sources": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 192,
+    "out_next_90d_to": [
+     "KNOWN:exchange:Coinbase 10 100%"
+    ],
+    "final_balance_pct_of_maxbal": 0
+   },
+   {
+    "address": "0x830d39d512d483e66eac57a4c8950b19736fc098",
+    "NQ_usd": 13258726,
+    "NQ_pct": 4.2,
+    "L_pct": 4.2,
+    "BM_pct": 4.2,
+    "buy_days": "7",
+    "code": "eoa",
+    "known": null,
+    "flags": {
+     "fwd_known_exchange_tokens": "0",
+     "fwd_candidate_sink_tokens": "0",
+     "mint_recipient_tokens": "0",
+     "top_receiver_tokens": "1",
+     "busy_tokens": "1",
+     "sink_forwarders": "0"
+    },
+    "acc_in_tokens": "TREE",
+    "rows_in_token": 1982,
+    "first": "2025-08-28",
+    "last": "2026-11-30",
+    "transfers_total_in_token": 1982,
+    "in_window_sources": [
+     "SINK 100%"
+    ],
+    "out_next_90d_pct_of_window_in": 90,
+    "out_next_90d_to": [
+     "SINK 100%"
+    ],
+    "final_balance_pct_of_maxbal": 96
+   }
+  ]
+ }
+]
