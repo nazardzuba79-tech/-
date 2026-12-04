@@ -1,9 +1,9 @@
 {
  "note": "contracts: USDT-M futures contracts with onboardDate after the start of the record (any type; exclusions are decided by paper_forward2.js). perpetuals_seen: every USDT-M perpetual ever seen, for the rename / relaunch exclusion. event_data: the exchange data of each F2 event (1h bars [t, open, high, low, close], daily closes [close time, close], funding [t, rate]), used only if the exchange stops serving the symbol. bybit_contracts, bybit_perpetuals_seen, bybit_event_data: the same three for record F3 (Bybit linear contracts by launchTime). Appended on every run, entries are never removed.",
  "contracts": {
-  "MEDIATEKUSDT": {"symbol":"MEDIATEKUSDT","baseAsset":"MEDIATEK","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:35:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-03T08:50:01Z","last_status":"TRADING"},
-  "FOXCONNUSDT": {"symbol":"FOXCONNUSDT","baseAsset":"FOXCONN","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:40:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-03T08:50:01Z","last_status":"TRADING"},
-  "ASEUSDT": {"symbol":"ASEUSDT","baseAsset":"ASE","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:45:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-03T08:50:01Z","last_status":"TRADING"}
+  "MEDIATEKUSDT": {"symbol":"MEDIATEKUSDT","baseAsset":"MEDIATEK","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:35:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"TRADING"},
+  "FOXCONNUSDT": {"symbol":"FOXCONNUSDT","baseAsset":"FOXCONN","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:40:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"TRADING"},
+  "ASEUSDT": {"symbol":"ASEUSDT","baseAsset":"ASE","contractType":"TRADIFI_PERPETUAL","quoteAsset":"USDT","underlyingType":"TW_EQUITY","underlyingSubType":["TradFi"],"onboardDate_utc":"2026-12-03T02:45:00.000Z","first_seen_utc":"2026-12-02T09:57:11Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"TRADING"}
  },
  "start_utc": "2026-12-03T00:00:00Z",
  "event_data": {
@@ -672,6 +672,14 @@
  "bybit_event_data": {
  },
  "bybit_contracts": {
+  "BTCUSDT-26FEB27": {"symbol":"BTCUSDT-26FEB27","baseCoin":"BTC","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "DOGEUSDT-29JAN27": {"symbol":"DOGEUSDT-29JAN27","baseCoin":"DOGE","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "ETHUSDT-26FEB27": {"symbol":"ETHUSDT-26FEB27","baseCoin":"ETH","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "HYPEUSDT-29JAN27": {"symbol":"HYPEUSDT-29JAN27","baseCoin":"HYPE","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "MNTUSDT-29JAN27": {"symbol":"MNTUSDT-29JAN27","baseCoin":"MNT","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "SOLUSDT-29JAN27": {"symbol":"SOLUSDT-29JAN27","baseCoin":"SOL","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "XAUTUSDT-29JAN27": {"symbol":"XAUTUSDT-29JAN27","baseCoin":"XAUT","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"},
+  "XRPUSDT-29JAN27": {"symbol":"XRPUSDT-29JAN27","baseCoin":"XRP","contractType":"LinearFutures","quoteCoin":"USDT","symbolType":"","is_pre_listing":false,"launch_utc":"2026-12-04T08:00:00.000Z","first_seen_utc":"2026-12-04T08:50:01Z","last_seen_utc":"2026-12-04T08:50:01Z","last_status":"Trading"}
  },
  "bybit_perpetuals_seen": {
   "10000000AIDOGEUSDT": {"base":"10000000AIDOGE","symbol_type":"","launch_utc":"2024-03-04T09:01:39.000Z","first_seen_utc":"2026-12-02T09:57:11Z"},

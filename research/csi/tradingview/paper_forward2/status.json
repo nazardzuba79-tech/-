@@ -1,29 +1,34 @@
 {
- "updated_utc": "2026-12-03T08:50:01Z",
+ "updated_utc": "2026-12-04T08:50:01Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-03T07:00Z",
- "days_since_start": 0.3,
+ "last_closed_hour": "2026-12-04T07:00Z",
+ "days_since_start": 1.3,
  "started": true,
  "F1": {
-  "equity_usd": 10000,
-  "result_pct": 0,
-  "maxdd_pct": 0,
+  "equity_usd": 9022.81,
+  "result_pct": -9.77,
+  "maxdd_pct": -10.6,
   "positions_closed": 0,
   "signals_after_start": 1,
   "mean_net_pct": null,
-  "btc_price": 56142.8,
+  "btc_price": 50589.7,
   "last_settlement": {
-   "t": "2026-12-03T08:00Z",
-   "rate": 0.00000178,
-   "percentile_pct": 9.3,
-   "signal": true
+   "t": "2026-12-04T08:00Z",
+   "rate": 0.00001172,
+   "percentile_pct": 15.6,
+   "signal": false
   },
-  "open": null,
-  "pending_entry": {
+  "open": {
    "first_signal": "2026-12-03T08:00Z",
-   "entry": "2026-12-03T09:00Z"
+   "entry": "2026-12-03T09:00Z",
+   "planned_exit": "2026-12-04T09:00Z",
+   "signals": 1,
+   "entry_px": 55878,
+   "last_px": 50589.7,
+   "unrealised_pct_if_closed_now": -9.772
   },
+  "pending_entry": null,
   "last_positions": [],
   "verdict": "too early"
  },
@@ -80,7 +85,48 @@
   "open": [],
   "waiting_for_entry": [],
   "premarket_events": [],
-  "excluded": [],
+  "excluded": [
+   {
+    "symbol": "BTCUSDT-26FEB27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "DOGEUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "ETHUSDT-26FEB27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "HYPEUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "MNTUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "SOLUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "XAUTUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "XRPUSDT-29JAN27",
+    "onboard": "2026-12-04T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   }
+  ],
   "missing_data": [],
   "from_saved_copy": [],
   "late_rename_entries": [],
