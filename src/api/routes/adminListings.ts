@@ -10,6 +10,7 @@
  * (publish: 2 — it re-reads the draft to re-check the venue collision).
  * Public market data for published listings never reaches Render.
  */
+import { catalogueArchiveForAdmin } from '../../shared/catalogueArchive';
 import { randomBytes, randomUUID } from 'crypto';
 import { Router, type Response } from 'express';
 import { PrismaClient } from '@prisma/client';
@@ -138,7 +139,8 @@ export function adminListingsRouter(
     noStore(res);
     try {
       const list = await store.list();
-      res.json(privateRegimes() ? { ...list, history20Regimes: regimeOptions } : list);
+      res.json({ ...list, ...catalogueArchiveForAdmin(list.listings, process.env.LISTING_CATALOGUE_ARCHIVE),
+        ...(privateRegimes() ? { history20Regimes: regimeOptions } : {}) });
     } catch (error) { failure(res, error); }
   });
 

@@ -104,7 +104,7 @@ describe('test-market list identity', () => {
     // A fresh array each render made useMarketTickers rebuild its Map on every render, which kept the
     // Markets page re-rendering and starved React Router transitions (Markets → Trade never committed).
     const source = require('fs').readFileSync(require('path').join(__dirname, '../testMarketStore.ts'), 'utf8') as string;
-    expect(source).toMatch(/const assets = useMemo\(\(\) => \[\.\.\.vta\.assets, \.\.\.managed\.assets, \.\.\.privateTests\.assets\], \[vta\.assets, managed\.assets, privateTests\.assets\]\);/);
+    expect(source).toMatch(/const assets = useMemo\(\(\) => \[\.\.\.vta\.assets, \.\.\.managed\.assets, \.\.\.privateTests\.assets\]\.filter\(asset => !asset\.archived\), \[vta\.assets, managed\.assets, privateTests\.assets\]\);/);
     expect(source).not.toMatch(/assets: \[\.\.\.vta\.assets/);
   });
 });
