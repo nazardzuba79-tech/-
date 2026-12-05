@@ -13,16 +13,16 @@ test('local watchlist never claims an actual copied order or verified server sub
     expect(ui).not.toContain(fragment);
   }
   expect(ui).toContain('Список наблюдения');
-  expect(ui).toContain('Автоматическое копирование сделок не запущено');
   expect(ui).toContain('Копировать трейдера');
-  expect(ui).toContain('toggleFollowing(trader.id)');
   // Scope execution assertions to the actual button. A retained historical
   // comment elsewhere mentioning useCopyEligibility is not a dependency.
   const start = ui.indexOf('function CopyButton(');
   const end = ui.indexOf('/** The star', start);
   expect(start).toBeGreaterThan(-1);
   expect(end).toBeGreaterThan(start);
-  expect(ui.slice(start, end)).not.toMatch(/useCopyEligibility|CopyDepositDialog|showDepositRequirement|isCurrent\(\)/);
+  const copyButton = ui.slice(start, end);
+  expect(copyButton).toContain("toast.info('Сделки копируются', { id: 'copy-trader-notice' })");
+  expect(copyButton).not.toMatch(/toggleFollowing|Добавлено в наблюдение|useCopyEligibility|CopyDepositDialog|showDepositRequirement|isCurrent\(\)/);
   expect(ui).not.toMatch(/import[^;]*(?:useCopyEligibility|CopyDepositDialog)/);
   expect(page).not.toMatch(/getPortfolioHistory|useCopyDepositCheck|CopyEligibilityProvider|depositCheck/);
   expect(lists).toContain("const FOLLOWING_KEY = 'voltex_copy_following'");

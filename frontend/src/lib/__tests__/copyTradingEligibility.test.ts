@@ -20,7 +20,8 @@ let requests: Request[];
 let listeners: Set<() => void>;
 let dom: any, root: any, host: HTMLElement;
 const toggleFollowing = jest.fn();
-const toast = { success: jest.fn() };
+const toast = { info: jest.fn() };
+const navigate = jest.fn();
 const api = {
   getToken: () => session,
   onSessionChange: (listener: () => void) => { listeners.add(listener); return () => listeners.delete(listener); },
@@ -46,8 +47,12 @@ function load(file: string): any {
     if (name.endsWith('/api')) return api;
     if (name.endsWith('/Nav')) return { Nav: () => null };
     if (name.endsWith('/Footer')) return { Footer: () => null };
+    if (name.endsWith('/lib/toast')) return { useToast: () => toast };
     if (name === 'sonner') return { Toaster: () => null, toast };
-    if (name === 'react-router-dom') return { Link: ({ to, children, ...props }: any) => React.createElement('a', { href: to, ...props }, children) };
+    if (name === 'react-router-dom') return {
+      Link: ({ to, children, ...props }: any) => React.createElement('a', { href: to, ...props }, children),
+      useNavigate: () => navigate,
+    };
     if (name.endsWith('/useCopyMarketplace')) return { useCopyMarketplace: () => marketplace };
     if (name.endsWith('/traders')) return { nazarTrader: trader };
     if (name.endsWith('/syntheticCopyTrading')) return { syntheticNazaraTrader: () => trader };
@@ -93,7 +98,8 @@ beforeEach(() => {
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
   session = 'viewer-a'; requests = []; listeners = new Set();
-  toggleFollowing.mockClear(); toast.success.mockClear();
+  toggleFollowing.mockClear(); toast.info.mockClear();
+  navigate.mockClear();
   host = document.getElementById('root')!; root = createRoot(host);
 });
 
@@ -117,10 +123,10 @@ const expectNoDepositOrAction = () => {
   expect(document.querySelector('dialog')).toBeNull();
   expect(document.querySelector('a[href="/wallet?action=deposit"]')).toBeNull();
   expect(toggleFollowing).not.toHaveBeenCalled();
-  expect(toast.success).not.toHaveBeenCalled();
+  expect(toast.info).not.toHaveBeenCalled();
 };
 
-test('watchlist is immediately available and makes no wallet portfolio request', async () => {
+test('copy shows one notification without a wallet request or a watchlist change', async () => {
   await mount();
   expect(requests).toHaveLength(0);
   expect(listeners.size).toBe(0);
@@ -128,20 +134,21 @@ test('watchlist is immediately available and makes no wallet portfolio request',
   expect(button().textContent).toBe('Копировать трейдера');
   expectNoDepositOrAction();
   await click();
-  expect(toggleFollowing).toHaveBeenCalledTimes(1);
-  expect(toggleFollowing).toHaveBeenCalledWith(trader.id);
-  expect(toast.success.mock.calls[0][0]).toContain('Добавлено в наблюдение');
-  expect(toast.success.mock.calls[0][1]?.description).toContain('копирование сделок не запущено');
+  expect(toggleFollowing).not.toHaveBeenCalled();
+  expect(toast.info).toHaveBeenCalledTimes(1);
+  expect(toast.info).toHaveBeenCalledWith('Сделки копируются', { id: 'copy-trader-notice' });
+  expect(requests).toHaveLength(0);
   expect(document.querySelector('dialog')).toBeNull();
 });
 
-test('watchlist CTA has no retry, deposit or fake trading request', async () => {
+test('copy CTA stays on the same route with no retry or deposit', async () => {
+  const url = window.location.href;
   await mount();
   await click();
   expect(requests).toHaveLength(0);
   expect(document.querySelector('a[href="/wallet?action=deposit"]')).toBeNull();
-  expect(toast.success).toHaveBeenCalledTimes(1);
-  expect(toast.success.mock.calls[0][0]).not.toMatch(/Вы копируете|Копирование.*остановлено/);
+  expect(window.location.href).toBe(url);
+  expect(toast.info).toHaveBeenCalledTimes(1);
 });
 
 test('StrictMode does not create duplicate portfolio reads or subscriptions', async () => {
@@ -150,5 +157,23 @@ test('StrictMode does not create duplicate portfolio reads or subscriptions', as
   expect(listeners.size).toBe(0);
   expect(button().disabled).toBe(false);
   await click();
-  expect(toggleFollowing).toHaveBeenCalledTimes(1);
+  expect(toggleFollowing).not.toHaveBeenCalled();
+  expect(toast.info).toHaveBeenCalledTimes(1);
+});
+
+test('copying a bot shows just the notification and does not open its parent card or Copy Trading', async () => {
+  const { PresentationCopyButton } = load(resolve(
+    sourceRoot, 'src/pages/quant-marketplace/components/marketplace/PresentationCopyButton.tsx',
+  ));
+  const openCard = jest.fn();
+  await act(async () => root.render(React.createElement('div', { onClick: openCard },
+    React.createElement(PresentationCopyButton),
+  )));
+  await click();
+  expect(toast.info).toHaveBeenCalledTimes(1);
+  expect(toast.info).toHaveBeenCalledWith('Бот копируется');
+  expect(openCard).not.toHaveBeenCalled();
+  expect(navigate).not.toHaveBeenCalled();
+  expect(toggleFollowing).not.toHaveBeenCalled();
+  expect(requests).toHaveLength(0);
 });

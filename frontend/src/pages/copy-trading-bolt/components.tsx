@@ -171,7 +171,7 @@ function useFiguresPending(traderId: string): boolean | undefined {
 
 /** Browser-only watchlist: no deposit, no finance request, no copy execution. */
 function CopyButton({ trader, compact = false }: { trader: Trader; compact?: boolean }) {
-  const { following, toggleFollowing } = useFollowing();
+  const { following } = useFollowing();
   const marketplace = useCopyMarketplace();
   const isFollowing = following.has(trader.id);
 
@@ -192,18 +192,16 @@ function CopyButton({ trader, compact = false }: { trader: Trader; compact?: boo
 
   return (
     <button
-      title="Локальный список наблюдения. Автокопирование сделок не запущено."
-      className={`button button-copy ${isFollowing ? 'button-copy-active' : ''} ${compact ? 'button-small' : ''}`}
+      type="button"
+      className={`button button-copy ${compact ? 'button-small' : ''}`}
       onClick={(event) => {
+        event.preventDefault();
         event.stopPropagation();
-        toggleFollowing(trader.id);
-        toast.success(
-          isFollowing ? `Убрано из наблюдения: ${trader.name}` : `Добавлено в наблюдение: ${trader.name}`,
-          { description: 'Только список в этом браузере. Автоматическое копирование сделок не запущено.' }
-        );
+        toast.info('Сделки копируются', { id: 'copy-trader-notice' });
       }}
+      onKeyDown={(event) => event.stopPropagation()}
     >
-      {isFollowing ? <><Check size={14} /> В наблюдении</> : 'Копировать трейдера'}
+      Копировать трейдера
     </button>
   );
 }

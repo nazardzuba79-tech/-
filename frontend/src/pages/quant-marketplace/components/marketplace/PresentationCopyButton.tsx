@@ -1,19 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useToast } from "../../../../lib/toast";
 
-/** Opens the existing copy-trading area without creating a subscription. */
-export function PresentationCopyButton({ strategyId: _strategyId }: { strategyId?: string }) {
-  const navigate = useNavigate();
+export function PresentationCopyButton() {
+  const toast = useToast();
   return (
     <button
       type="button"
       className="qx-copy-preview"
       aria-label="Копировать бота"
-      title="Открыть раздел копитрейдинга"
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        navigate("/copy-trading");
+        toast.info("Бот копируется");
       }}
       onKeyDown={(event) => event.stopPropagation()}
     >

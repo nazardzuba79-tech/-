@@ -4,7 +4,6 @@ import { createRequire } from 'module';
 import { createHash } from 'crypto';
 import ts from 'typescript';
 import { nazarTrader, marketplaceTraders } from '../../pages/copy-trading-bolt/traders';
-import { restoreCopyButtonDepositUx, restoreCopyDepositUx } from '../../../test-utils/copyDepositUx';
 import { readAllLocales } from '../../../test-utils/i18nSource';
 
 const frontend = resolve(__dirname, '../../..');
@@ -39,7 +38,7 @@ function copyFixture(depositUsd: number, alreadyFollowing = false, trader = ordi
     { settled: true, nazar: {}, ksenia: {} }) {
   const following = new Set<string>(alreadyFollowing ? [trader.id] : []);
   const toggle = jest.fn((id: string) => following.has(id) ? following.delete(id) : following.add(id));
-  const toast = { success: jest.fn() };
+  const toast = { info: jest.fn() };
   const retry = jest.fn();
   let show = false;
   const DepositDialog = () => null;
@@ -64,33 +63,33 @@ function copyFixture(depositUsd: number, alreadyFollowing = false, trader = ordi
 }
 
 test.each([0, 9_999.99, 10_000, 200_000, -1, NaN, Infinity, -Infinity])(
-  'watchlist is local and never requires a deposit value %s', deposit => {
+  'notification never requires a deposit value %s', deposit => {
     const f = copyFixture(deposit);
     expect(f.button().props.disabled).not.toBe(true);
     expect(f.button().props.children).toBe('Копировать трейдера');
     expect(f.dialog()).toBeUndefined();
     const stopPropagation = jest.fn();
-    f.button().props.onClick({ stopPropagation });
+    const preventDefault = jest.fn();
+    f.button().props.onClick({ preventDefault, stopPropagation });
+    expect(preventDefault).toHaveBeenCalledTimes(1);
     expect(stopPropagation).toHaveBeenCalledTimes(1);
-    expect(f.toggle).toHaveBeenCalledWith(ordinary.id);
-    expect([...f.following]).toEqual([ordinary.id]);
-    expect(f.toast.success).toHaveBeenCalledWith(
-      `Добавлено в наблюдение: ${ordinary.name}`,
-      { description: 'Только список в этом браузере. Автоматическое копирование сделок не запущено.' },
-    );
+    expect(f.toggle).not.toHaveBeenCalled();
+    expect(f.following.size).toBe(0);
+    expect(f.toast.info).toHaveBeenCalledWith('Сделки копируются', { id: 'copy-trader-notice' });
     expect(f.retry).not.toHaveBeenCalled();
     expect(f.dialog()).toBeUndefined();
-    f.button().props.onClick({ stopPropagation });
-    expect(f.toggle).toHaveBeenCalledTimes(2);
+    f.button().props.onClick({ preventDefault, stopPropagation });
+    expect(f.toggle).not.toHaveBeenCalled();
     expect(f.following.size).toBe(0);
   },
 );
 
-test('existing local entry can be removed without a portfolio valuation', () => {
+test('copy leaves an existing watchlist entry intact', () => {
   const f = copyFixture(0, true);
-  f.button().props.onClick({ stopPropagation: jest.fn() });
-  expect(f.toggle).toHaveBeenCalledWith(ordinary.id);
-  expect(f.following.size).toBe(0);
+  expect(f.button().props.children).toBe('Копировать трейдера');
+  f.button().props.onClick({ preventDefault: jest.fn(), stopPropagation: jest.fn() });
+  expect(f.toggle).not.toHaveBeenCalled();
+  expect([...f.following]).toEqual([ordinary.id]);
   expect(f.dialog()).toBeUndefined();
 });
 
@@ -276,34 +275,10 @@ test('every dollar figure quoted to a member matches the one eligibility constan
   for (const line of cjk) expect(line).toMatch(/1万ドル|1만 달러/);
 });
 
-test('normalization only reverses exact approved UX edits, never hides copy-action or financial drift', () => {
+test('pins the notification-only copy button including its existing availability guard', () => {
   const hash = (text: string) => createHash('sha256').update(text).digest('hex');
-  // RE-PINNED, deliberately, and covering TWO changes — both read first.
-  //
-  // 1. PRE-EXISTING. This pin was already stale before this branch: it read
-  //    cd2ed289…afa2ce while `main` produced 7f6c10d0…778807. The drift is
-  //    exactly one line, introduced when Ksenia became a featured strategy —
-  //    the unavailable guard went from `trader.id === nazarTrader.id` to
-  //    `(trader.id === nazarTrader.id || trader.id === 'VX-KSENIA')`. It was
-  //    never re-pinned. Diffed against c04d930, the commit where this digest
-  //    was last valid, and there is nothing else in it.
-  //
-  // 2. THIS BRANCH. `CopyButton` now reads the marketplace store so it can
-  //    tell "the first response has not arrived" from "there is nothing
-  //    coming", instead of announcing «Данные недоступны» while the request
-  //    was still in flight.
-  //
-  // What this guard exists to protect is untouched and still asserted below:
-  // the local watchlist action is still `toggleFollowing(trader.id)`.
-  // Neither the eligibility threshold,
-  // the dialog, nor any financial figure moved.
-  const approved = '14f46f69112895010de1df831cd4fb4fa11e78ccac0852d958eaa0d0156a38ac';
-  expect(hash(restoreCopyButtonDepositUx(body('CopyButton')))).toBe(approved);
-  const wrongAction = body('CopyButton').replace('toggleFollowing(trader.id)', 'toggleFollowing("wrong-trader")');
-  // The exact action is now part of the reverse-normalization anchor. A
-  // changed target must be rejected before hashing, not silently normalized.
-  expect(() => restoreCopyButtonDepositUx(wrongAction)).toThrow('Expected one Copy UX anchor');
-  const wrongLocalAction = source.replace('toggleFollowing(trader.id)', 'toggleFollowing("wrong-trader")');
-  expect(() => restoreCopyDepositUx(wrongLocalAction)).toThrow('Expected one Copy UX anchor');
-  expect(() => restoreCopyDepositUx(source.replace('Копировать трейдера', 'Запустить ордер'))).toThrow('Expected one Copy UX anchor');
+  const approved = 'b988a2da2a0be491092bbed6a137305014d6d531d4d2a123acf6b23b62b4f1e3';
+  const button = body('CopyButton');
+  expect(hash(button)).toBe(approved);
+  expect(hash(button.replace('toast.info(', 'toggleFollowing(trader.id); toast.info('))).not.toBe(approved);
 });
