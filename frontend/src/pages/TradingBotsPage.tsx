@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, useCallback, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
 import type { QuantPresentation } from "../../../src/shared/quantPresentation";
 import { ApiError, onSessionChange, request } from "../lib/api";
 import { Nav } from "../components/Nav";
@@ -53,6 +54,7 @@ export function TradingBotsPage() {
             shadow,
           )}
       </div>
+      <Toaster position="top-right" richColors />
     </>
   );
 }

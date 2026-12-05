@@ -21,7 +21,7 @@ test('local watchlist never claims an actual copied order or verified server sub
   expect(start).toBeGreaterThan(-1);
   expect(end).toBeGreaterThan(start);
   const copyButton = ui.slice(start, end);
-  expect(copyButton).toContain("toast.info(`Вы начали копировать сделки трейдера ${trader.name}`, { id: 'copy-trader-notice' })");
+  expect(copyButton).toContain("toast.success(`Вы начали копировать сделки трейдера ${trader.name}`");
   expect(copyButton).not.toMatch(/toggleFollowing|Добавлено в наблюдение|useCopyEligibility|CopyDepositDialog|showDepositRequirement|isCurrent\(\)/);
   expect(ui).not.toMatch(/import[^;]*(?:useCopyEligibility|CopyDepositDialog)/);
   expect(page).not.toMatch(/getPortfolioHistory|useCopyDepositCheck|CopyEligibilityProvider|depositCheck/);

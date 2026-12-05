@@ -20,7 +20,7 @@ let requests: Request[];
 let listeners: Set<() => void>;
 let dom: any, root: any, host: HTMLElement;
 const toggleFollowing = jest.fn();
-const toast = { info: jest.fn() };
+const toast = { success: jest.fn() };
 const navigate = jest.fn();
 const api = {
   getToken: () => session,
@@ -46,9 +46,7 @@ function load(file: string): any {
     if (name.endsWith('.css')) return {};
     if (name.endsWith('/api')) return api;
     if (name.endsWith('/Nav')) return { Nav: () => null };
-    if (name.endsWith('/Footer')) return { Footer: () => null };
-    if (name.endsWith('/lib/toast')) return { useToast: () => toast };
-    if (name === 'sonner') return { Toaster: () => null, toast };
+    if (name.endsWith('/Footer')) return { Footer: () => null };    if (name === 'sonner') return { Toaster: () => null, toast };
     if (name === 'react-router-dom') return {
       Link: ({ to, children, ...props }: any) => React.createElement('a', { href: to, ...props }, children),
       useNavigate: () => navigate,
@@ -98,7 +96,7 @@ beforeEach(() => {
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
   session = 'viewer-a'; requests = []; listeners = new Set();
-  toggleFollowing.mockClear(); toast.info.mockClear();
+  toggleFollowing.mockClear(); toast.success.mockClear();
   navigate.mockClear();
   host = document.getElementById('root')!; root = createRoot(host);
 });
@@ -123,7 +121,7 @@ const expectNoDepositOrAction = () => {
   expect(document.querySelector('dialog')).toBeNull();
   expect(document.querySelector('a[href="/wallet?action=deposit"]')).toBeNull();
   expect(toggleFollowing).not.toHaveBeenCalled();
-  expect(toast.info).not.toHaveBeenCalled();
+  expect(toast.success).not.toHaveBeenCalled();
 };
 
 test('copy shows one notification without a wallet request or a watchlist change', async () => {
@@ -135,8 +133,8 @@ test('copy shows one notification without a wallet request or a watchlist change
   expectNoDepositOrAction();
   await click();
   expect(toggleFollowing).not.toHaveBeenCalled();
-  expect(toast.info).toHaveBeenCalledTimes(1);
-  expect(toast.info).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${trader.name}`, { id: 'copy-trader-notice' });
+  expect(toast.success).toHaveBeenCalledTimes(1);
+  expect(toast.success).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${trader.name}`, { id: 'copy-trader-notice', style: { minHeight: 76 } });
   expect(requests).toHaveLength(0);
   expect(document.querySelector('dialog')).toBeNull();
 });
@@ -148,7 +146,7 @@ test('copy CTA stays on the same route with no retry or deposit', async () => {
   expect(requests).toHaveLength(0);
   expect(document.querySelector('a[href="/wallet?action=deposit"]')).toBeNull();
   expect(window.location.href).toBe(url);
-  expect(toast.info).toHaveBeenCalledTimes(1);
+  expect(toast.success).toHaveBeenCalledTimes(1);
 });
 
 test('StrictMode does not create duplicate portfolio reads or subscriptions', async () => {
@@ -158,7 +156,7 @@ test('StrictMode does not create duplicate portfolio reads or subscriptions', as
   expect(button().disabled).toBe(false);
   await click();
   expect(toggleFollowing).not.toHaveBeenCalled();
-  expect(toast.info).toHaveBeenCalledTimes(1);
+  expect(toast.success).toHaveBeenCalledTimes(1);
 });
 
 test('copying a bot shows just the notification and does not open its parent card or Copy Trading', async () => {
@@ -170,8 +168,8 @@ test('copying a bot shows just the notification and does not open its parent car
     React.createElement(PresentationCopyButton, { strategyName: 'Thomas Quant AI' }),
   )));
   await click();
-  expect(toast.info).toHaveBeenCalledTimes(1);
-  expect(toast.info).toHaveBeenCalledWith('Вы начали копировать бота Thomas Quant AI');
+  expect(toast.success).toHaveBeenCalledTimes(1);
+  expect(toast.success).toHaveBeenCalledWith('Вы начали копировать бота Thomas Quant AI', { id: 'copy-bot-notice', style: { minHeight: 76 } });
   expect(openCard).not.toHaveBeenCalled();
   expect(navigate).not.toHaveBeenCalled();
   expect(toggleFollowing).not.toHaveBeenCalled();

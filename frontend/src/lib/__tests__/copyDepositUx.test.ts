@@ -38,7 +38,7 @@ function copyFixture(depositUsd: number, alreadyFollowing = false, trader = ordi
     { settled: true, nazar: {}, ksenia: {} }) {
   const following = new Set<string>(alreadyFollowing ? [trader.id] : []);
   const toggle = jest.fn((id: string) => following.has(id) ? following.delete(id) : following.add(id));
-  const toast = { info: jest.fn() };
+  const toast = { success: jest.fn() };
   const retry = jest.fn();
   let show = false;
   const DepositDialog = () => null;
@@ -75,7 +75,7 @@ test.each([0, 9_999.99, 10_000, 200_000, -1, NaN, Infinity, -Infinity])(
     expect(stopPropagation).toHaveBeenCalledTimes(1);
     expect(f.toggle).not.toHaveBeenCalled();
     expect(f.following.size).toBe(0);
-    expect(f.toast.info).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${ordinary.name}`, { id: 'copy-trader-notice' });
+    expect(f.toast.success).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${ordinary.name}`, { id: 'copy-trader-notice', style: { minHeight: 76 } });
     expect(f.retry).not.toHaveBeenCalled();
     expect(f.dialog()).toBeUndefined();
     f.button().props.onClick({ preventDefault, stopPropagation });
@@ -277,8 +277,8 @@ test('every dollar figure quoted to a member matches the one eligibility constan
 
 test('pins the notification-only copy button including its existing availability guard', () => {
   const hash = (text: string) => createHash('sha256').update(text).digest('hex');
-  const approved = 'e4316dba6d64d32c8f2aa1dbc9d3176af06624c49aa2f62bd6d6ddcc68477d53';
+  const approved = '1e41abbb052c0f8a1e34c3b1ceb22632d9a28d1cec9c1b1f33b8c559b98f2635';
   const button = body('CopyButton');
   expect(hash(button)).toBe(approved);
-  expect(hash(button.replace('toast.info(', 'toggleFollowing(trader.id); toast.info('))).not.toBe(approved);
+  expect(hash(button.replace('toast.success(', 'toggleFollowing(trader.id); toast.success('))).not.toBe(approved);
 });

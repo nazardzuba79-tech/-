@@ -1,8 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { useToast } from "../../../../lib/toast";
+import { toast } from "sonner";
 
 export function PresentationCopyButton({ strategyName }: { strategyName: string }) {
-  const toast = useToast();
   return (
     <button
       type="button"
@@ -11,7 +10,10 @@ export function PresentationCopyButton({ strategyName }: { strategyName: string 
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        toast.info(`Вы начали копировать бота ${strategyName}`);
+        toast.success(`Вы начали копировать бота ${strategyName}`, {
+          id: "copy-bot-notice",
+          style: { minHeight: 76 },
+        });
       }}
       onKeyDown={(event) => event.stopPropagation()}
     >
