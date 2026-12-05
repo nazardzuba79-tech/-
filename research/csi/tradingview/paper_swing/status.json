@@ -1,10 +1,10 @@
 {
- "updated_utc": "2026-12-04T08:20:03Z",
+ "updated_utc": "2026-12-05T08:20:03Z",
  "start_utc": "2026-12-02T00:00:00Z",
- "days_since_start": 2,
- "last_closed_4h_bar": "2026-12-04T04:00Z",
- "last_closed_day": "2026-12-03",
- "last_close": 52758.53,
+ "days_since_start": 3,
+ "last_closed_4h_bar": "2026-12-05T04:00Z",
+ "last_closed_day": "2026-12-04",
+ "last_close": 45413.76,
  "accounts": {
   "D1 Donchian 20/10": {
    "equity": 10000,
@@ -12,7 +12,7 @@
    "max_drawdown_pct": 0,
    "position": 0,
    "position_changes": 0,
-   "decision_bars": 1,
+   "decision_bars": 2,
    "last_change_at": null
   },
   "4H Donchian 55/20": {
@@ -21,7 +21,7 @@
    "max_drawdown_pct": 0,
    "position": 0,
    "position_changes": 0,
-   "decision_bars": 13,
+   "decision_bars": 19,
    "last_change_at": null
   },
   "4H Supertrend 10/3": {
@@ -30,7 +30,7 @@
    "max_drawdown_pct": -6.89,
    "position": 0,
    "position_changes": 2,
-   "decision_bars": 13,
+   "decision_bars": 19,
    "last_change_at": "2026-12-03T08:00Z"
   },
   "200D only": {
@@ -39,16 +39,16 @@
    "max_drawdown_pct": 0,
    "position": 0,
    "position_changes": 0,
-   "decision_bars": 1,
+   "decision_bars": 2,
    "last_change_at": null
   },
   "buy and hold": {
-   "equity": 9985,
-   "change_pct": -0.15,
-   "max_drawdown_pct": -0.15,
+   "equity": 8949.56,
+   "change_pct": -10.5,
+   "max_drawdown_pct": -10.5,
    "position": 1,
    "position_changes": 1,
-   "decision_bars": 1,
+   "decision_bars": 2,
    "last_change_at": "2026-12-03T00:00Z"
   }
  },
