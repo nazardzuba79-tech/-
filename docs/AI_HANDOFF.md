@@ -7974,3 +7974,9 @@ TypeScript and frontend production build passed; 50 unit/API tests and 47 Chrome
 
 Commit: the commit containing this entry. Restore the idle CTA to «Копировать трейдера» in the shared card/profile button and its empty-list instruction. Update exact label expectations and historical restoration anchors only. Preserve handlers, active watchlist state, truthful outcome notices, profile-name synchronization, design, permissions and all financial behavior. Production-base 36b1011ad2aa1bac1ccfebe775442ed322d29e59; user authorized this label correction. No merge. Verification recorded with the release receipt.
 
+
+## 2026-12-05 — Codex — copy buttons in Trading Bots and Copy Trading
+- Commit `9986d974b0a750e46c2177ccfae5f455e5bfd7d7` on deployed Pages source `8fd263f07994fe3c69e94edb816e7ceed94ad48f`.
+- Trading Bots copy buttons show one-line feedback in place. Copy Trading shows one-line feedback and leaves the local watchlist intact. Existing availability checks, independent favorites and trading code are preserved.
+- Material sources: `copy-trading-bolt/components.tsx`, `quant-marketplace/components/marketplace/PresentationCopyButton.tsx` and its Thomas card/profile callers. Three targeted test files cover route, notification, and side effects.
+- TypeScript and Vite PASS. Jest 22/22 PASS. Isolated Chromium click/touch 8/8 PASS at 1440/390 px, zero API calls from the clicks. No live deployment was performed.
