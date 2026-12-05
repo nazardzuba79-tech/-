@@ -197,7 +197,7 @@ function CopyButton({ trader, compact = false }: { trader: Trader; compact?: boo
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        toast.info('Сделки копируются', { id: 'copy-trader-notice' });
+        toast.info(`Вы начали копировать сделки трейдера ${trader.name}`, { id: 'copy-trader-notice' });
       }}
       onKeyDown={(event) => event.stopPropagation()}
     >

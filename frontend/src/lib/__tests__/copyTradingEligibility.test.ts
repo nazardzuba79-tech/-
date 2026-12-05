@@ -136,7 +136,7 @@ test('copy shows one notification without a wallet request or a watchlist change
   await click();
   expect(toggleFollowing).not.toHaveBeenCalled();
   expect(toast.info).toHaveBeenCalledTimes(1);
-  expect(toast.info).toHaveBeenCalledWith('Сделки копируются', { id: 'copy-trader-notice' });
+  expect(toast.info).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${trader.name}`, { id: 'copy-trader-notice' });
   expect(requests).toHaveLength(0);
   expect(document.querySelector('dialog')).toBeNull();
 });
@@ -167,11 +167,11 @@ test('copying a bot shows just the notification and does not open its parent car
   ));
   const openCard = jest.fn();
   await act(async () => root.render(React.createElement('div', { onClick: openCard },
-    React.createElement(PresentationCopyButton),
+    React.createElement(PresentationCopyButton, { strategyName: 'Thomas Quant AI' }),
   )));
   await click();
   expect(toast.info).toHaveBeenCalledTimes(1);
-  expect(toast.info).toHaveBeenCalledWith('Бот копируется');
+  expect(toast.info).toHaveBeenCalledWith('Вы начали копировать бота Thomas Quant AI');
   expect(openCard).not.toHaveBeenCalled();
   expect(navigate).not.toHaveBeenCalled();
   expect(toggleFollowing).not.toHaveBeenCalled();

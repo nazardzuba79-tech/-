@@ -587,7 +587,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                         >
                           Подробнее
                         </button>
-                        <span className="qx-copy-table"><PresentationCopyButton /></span>
+                        <span className="qx-copy-table"><PresentationCopyButton strategyName={s.name} /></span>
                       </td>
                     </tr>
                   );
@@ -694,7 +694,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="qx-copy-mobile relative z-10"><PresentationCopyButton /></div>
+                <div className="qx-copy-mobile relative z-10"><PresentationCopyButton strategyName={s.name} /></div>
               </div>
             );
           })

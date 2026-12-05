@@ -75,7 +75,7 @@ test.each([0, 9_999.99, 10_000, 200_000, -1, NaN, Infinity, -Infinity])(
     expect(stopPropagation).toHaveBeenCalledTimes(1);
     expect(f.toggle).not.toHaveBeenCalled();
     expect(f.following.size).toBe(0);
-    expect(f.toast.info).toHaveBeenCalledWith('Сделки копируются', { id: 'copy-trader-notice' });
+    expect(f.toast.info).toHaveBeenCalledWith(`Вы начали копировать сделки трейдера ${ordinary.name}`, { id: 'copy-trader-notice' });
     expect(f.retry).not.toHaveBeenCalled();
     expect(f.dialog()).toBeUndefined();
     f.button().props.onClick({ preventDefault, stopPropagation });
@@ -277,7 +277,7 @@ test('every dollar figure quoted to a member matches the one eligibility constan
 
 test('pins the notification-only copy button including its existing availability guard', () => {
   const hash = (text: string) => createHash('sha256').update(text).digest('hex');
-  const approved = 'b988a2da2a0be491092bbed6a137305014d6d531d4d2a123acf6b23b62b4f1e3';
+  const approved = 'e4316dba6d64d32c8f2aa1dbc9d3176af06624c49aa2f62bd6d6ddcc68477d53';
   const button = body('CopyButton');
   expect(hash(button)).toBe(approved);
   expect(hash(button.replace('toast.info(', 'toggleFollowing(trader.id); toast.info('))).not.toBe(approved);

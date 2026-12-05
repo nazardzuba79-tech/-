@@ -183,7 +183,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
       )}
 
       <footer className="qx-flag-foot">
-        <PresentationCopyButton />
+        <PresentationCopyButton strategyName={strategy.name} />
         <button type="button" className="qx-flag-detail" onClick={() => onOpenProfile(strategy.id)}>
           <span>Подробнее о стратегии</span>
           <ArrowUpRight aria-hidden="true" />
