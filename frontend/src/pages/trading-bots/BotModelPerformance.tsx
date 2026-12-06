@@ -31,7 +31,7 @@ export function BotModelPerformance({ cardRoi, dailySeries, period }: { cardRoi:
   return <>
     <section className="vb-model-trend" aria-label="График модельной доходности">
       <h4>{shortWindow ? 'Модельная доходность от начала периода' : 'Доходность по условным месяцам'}</h4>
-      <Sparkline key={period} series={series} name="Thomas Quant AI" large
+      <Sparkline key={period} series={series} name="Quant AI" large
         unit={shortWindow ? 'День' : 'Месяц'} firstPoint={shortWindow ? 0 : months.length - series.length + 1}/>
     </section>
     <section className="vb-model-months" aria-label="Модельная доходность по месяцам">
@@ -39,7 +39,7 @@ export function BotModelPerformance({ cardRoi, dailySeries, period }: { cardRoi:
       <div>
         <span className="vb-model-eyebrow">АНАЛИТИКА СТРАТЕГИИ · СЦЕНАРИЙ</span>
         <h3>Результаты модели по месяцам</h3>
-        <p>24 условных месяца, без календарных дат. Последний месяц синхронизирован с карточкой Thomas Quant AI.</p>
+        <p>24 условных месяца, без календарных дат. Последний месяц синхронизирован с карточкой Quant AI.</p>
       </div>
       <span className="vb-model-method">Иллюстрация · не история сделок</span>
     </div>

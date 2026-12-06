@@ -165,11 +165,11 @@ test('copying a bot shows just the notification and does not open its parent car
   ));
   const openCard = jest.fn();
   await act(async () => root.render(React.createElement('div', { onClick: openCard },
-    React.createElement(PresentationCopyButton, { strategyName: 'Thomas Quant AI' }),
+    React.createElement(PresentationCopyButton, { strategyName: 'Quant AI' }),
   )));
   await click();
   expect(toast.success).toHaveBeenCalledTimes(1);
-  expect(toast.success).toHaveBeenCalledWith('Вы начали копировать бота Thomas Quant AI', { id: 'copy-bot-notice', style: { minHeight: 76 } });
+  expect(toast.success).toHaveBeenCalledWith('Вы начали копировать бота Quant AI', { id: 'copy-bot-notice', style: { minHeight: 76 } });
   expect(openCard).not.toHaveBeenCalled();
   expect(navigate).not.toHaveBeenCalled();
   expect(toggleFollowing).not.toHaveBeenCalled();

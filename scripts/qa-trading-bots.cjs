@@ -90,16 +90,16 @@ const check = (name, condition) => { assert.ok(condition, name); report.checks.p
       check(width+' ordinary marketplace preview action visibly disclosed',await ordinaryHeroCopy.getByText('Предпросмотр · не подключено',{exact:true}).isVisible() && await ordinaryHeroCopy.isEnabled());
       const ordinaryUrl=page.url(), ordinaryText=await page.locator('.qx-flag').innerText();
       await ordinaryHeroCopy.click();
-      await rows.filter({hasText:'Thomas Quant AI'}).getByRole('button',{name:'Копировать бота',exact:true}).click();
+      await rows.filter({hasText:'Quant AI'}).getByRole('button',{name:'Копировать бота',exact:true}).click();
       check(width+' ordinary preview actions do not navigate or change content',page.url()===ordinaryUrl && await page.locator('.qx-flag').innerText()===ordinaryText);
       check(width+' marketplace fits the viewport', await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       const ids=await rows.evaluateAll(els=>els.map(e=>e.dataset.bot));
       check(width+' stable IDs',new Set(ids).size===7&&ids.includes('range'));
       const flagship=page.locator('main section').filter({has:page.getByRole('button',{name:'Подробнее о стратегии',exact:true})});
       await flagship.getByText('Thomas QA',{exact:true}).waitFor();
-      check(width+' flagship and catalogue agree',Number(await rows.filter({hasText:'Thomas Quant AI'}).getAttribute('data-roi'))===180.26 && (await flagship.locator('.qx-flag-return b').innerText()).replace(',','.').includes('180.26'));
+      check(width+' flagship and catalogue agree',Number(await rows.filter({hasText:'Quant AI'}).getAttribute('data-roi'))===180.26 && (await flagship.locator('.qx-flag-return b').innerText()).replace(',','.').includes('180.26'));
       if (width <= 640) {
-        const title = page.locator('.qx-intel-card h3').filter({hasText:'Thomas Quant AI'});
+        const title = page.locator('.qx-intel-card h3').filter({hasText:'Quant AI'});
         await title.waitFor();
         check(width+' complete mobile recommendation title', await title.evaluate(el => {
           const range = document.createRange();
@@ -127,7 +127,7 @@ const check = (name, condition) => { assert.ok(condition, name); report.checks.p
       await page.locator('#strategy-leaderboard').getByRole('button',{name:'DCA',exact:true}).first().click();
       check(width+' category filter',await rows.count()===1&&await rows.first().getAttribute('data-bot')==='ether');
       await flagship.getByRole('button',{name:'Подробнее о стратегии'}).click();
-      await page.waitForURL('**/trading-bots/strategy/range');await page.reload();await page.getByRole('heading',{name:'Thomas Quant AI',exact:true}).first().waitFor();
+      await page.waitForURL('**/trading-bots/strategy/range');await page.reload();await page.getByRole('heading',{name:'Quant AI',exact:true}).first().waitFor();
       const ordinaryProfileCopy=page.getByRole('button',{name:'Копировать бота',exact:true});
       await ordinaryProfileCopy.waitFor();
       const ordinaryProfileUrl=page.url();
@@ -206,7 +206,7 @@ const check = (name, condition) => { assert.ok(condition, name); report.checks.p
         const profileUrl=base+'/trading-bots/presentation/strategy/range';
         await page.waitForURL(profileUrl);
         await page.getByRole('button',{name:'Помесячная доходность',exact:true}).waitFor();
-        await page.getByRole('heading',{name:'Thomas Quant AI',exact:true}).waitFor();
+        await page.getByRole('heading',{name:'Quant AI',exact:true}).waitFor();
         const profileBefore=await page.locator('[data-quant-theme]').innerText();
         copyRequests.length=0;
         page.on('request',collectCopyRequest);

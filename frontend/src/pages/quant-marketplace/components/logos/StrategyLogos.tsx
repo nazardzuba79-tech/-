@@ -56,7 +56,7 @@ export const StrategyLogo: React.FC<{
           viewBox="0 0 48 48"
           fill="none"
           className={className}
-          aria-label="Thomas Quant AI логотип"
+          aria-label="Quant AI логотип"
         >
           <defs>
             <linearGradient

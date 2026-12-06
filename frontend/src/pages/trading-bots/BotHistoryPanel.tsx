@@ -58,7 +58,7 @@ export function BotHistoryPanel({ history, modelRoi, modelSeries }: { history: H
     {data && stats ? <>
       <p>С начала стратегии · {data.inceptionDate}<br/>Данные на {data.asOf.replace('T', ' ').slice(0, 16)} UTC</p>
       <strong className="vb-roi">{monthlyPercent(stats.roi).text}</strong>
-      <Sparkline key={period} series={stats.series} name="Thomas Quant AI" verified large/>
+      <Sparkline key={period} series={stats.series} name="Quant AI" verified large/>
       <small>{stats.firstDate} — {stats.lastDate} UTC</small>
       <dl className="vb-metrics vb-modal-metrics">
         <div><dt>Чистый PnL за период</dt><dd>{money(stats.netPnl)}</dd></div>
@@ -72,7 +72,7 @@ export function BotHistoryPanel({ history, modelRoi, modelSeries }: { history: H
       </dl>
       <p>Чистый PnL учитывает комиссии и исключает ввод и вывод средств. ROI рассчитан по дневной доходности с учётом денежных потоков. Просадка измерена по дневным значениям.</p>
       <button type="button" className="monthly-performance-open" onClick={() => setCalendar(true)}>Помесячная доходность</button>
-      {calendar && <MonthlyPerformanceDialog table={data.monthly} trader={{id: data.strategyId, name: 'Thomas Quant AI'}}
+      {calendar && <MonthlyPerformanceDialog table={data.monthly} trader={{id: data.strategyId, name: 'Quant AI'}}
         allTimeRoi={data.periods.ALL.roi} onClose={() => setCalendar(false)}/>}
     </> : <p role="status">{history.error ? 'Не удалось загрузить историю доходности.' :
       history.data ? 'Подтверждённой истории этой стратегии пока нет.' : 'Загрузка истории доходности…'}</p>}

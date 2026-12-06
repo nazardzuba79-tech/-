@@ -332,7 +332,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
         <div className="space-y-6">
           {/* Thomas presentation uses one integrated exchange-style metrics strip. */}
           {isThomas && (readOnly || showcase) ? (
-            <div className="thomas-terminal-metrics" role="group" aria-label="Презентационный сценарий Thomas Quant AI">
+            <div className="thomas-terminal-metrics" role="group" aria-label="Презентационный сценарий Quant AI">
               {([
                 ["Доходность за весь период", strategy.returnAllArithmetic, "gold"],
                 ["За 1 год", strategy.return1yArithmetic, "gold"],

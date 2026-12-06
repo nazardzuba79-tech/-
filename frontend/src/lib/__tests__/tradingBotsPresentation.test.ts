@@ -10,7 +10,7 @@ describe('presentation bot catalogue — synthetic, stable weekly scenarios', ()
   });
   it('preserves the multi-asset strategy identity, weekly return and chart endpoint after the rename', () => {
     const bot = BOT_CATALOGUE.find(entry => entry.id === 'range')!;
-    expect(bot).toMatchObject({ name: 'Thomas Quant AI', symbol: 'Цифровые активы', creatorName: 'Thomas', category: 'portfolio' });
+    expect(bot).toMatchObject({ name: 'Quant AI', symbol: 'Цифровые активы', creatorName: 'Thomas', category: 'portfolio' });
     const stats = botPresentation(bot, presentationWeek(Date.parse('2026-11-22T12:00:00Z')));
     expect(stats.roi).toBe(180.26);
     expect(stats.series[stats.series.length - 1]).toBe(stats.roi);
