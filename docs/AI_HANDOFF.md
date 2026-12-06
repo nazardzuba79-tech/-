@@ -7980,3 +7980,10 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - Trading Bots copy buttons show one-line feedback in place. Copy Trading shows one-line feedback and leaves the local watchlist intact. Existing availability checks, independent favorites and trading code are preserved.
 - Material sources: `copy-trading-bolt/components.tsx`, `quant-marketplace/components/marketplace/PresentationCopyButton.tsx` and its Thomas card/profile callers. Three targeted test files cover route, notification, and side effects.
 - TypeScript and Vite PASS. Jest 22/22 PASS. Isolated Chromium click/touch 8/8 PASS at 1440/390 px, zero API calls from the clicks. No live deployment was performed.
+
+## 2026-12-06 — Codex — Quant AI display name
+- Code commit `7a3d79adb70edb9b6bd8f7572b4bfe0c96d38397`, based on the live frontend source `507c46ecb`.
+- Renamed the built-in bot in its catalogue, profile, chart labels, academy text, and QA expectations.
+- Preserved the strategy key, author identity, market data, statistics, controls, and styling.
+- TypeScript and Vite passed. Jest passed 44 checks. The distinct-minimum assertion fails on both commits because two existing strategies have a 5,000 USDT minimum.
+- Avatar awaits the approved blue hexagon asset. The supplied PNG contains a gold wave and lettering.
