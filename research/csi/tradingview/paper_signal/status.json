@@ -1,9 +1,9 @@
 {
- "updated_utc": "2026-12-05T08:25:03Z",
+ "updated_utc": "2026-12-06T08:25:03Z",
  "start_utc": "2026-12-02T00:00:00Z",
- "days_since_start": 3,
- "last_closed_4h_bar": "2026-12-05T04:00Z",
- "last_close": 44793.32,
+ "days_since_start": 4,
+ "last_closed_4h_bar": "2026-12-06T04:00Z",
+ "last_close": 43963.84,
  "rule_now": {
   "d1_donchian": 0,
   "h4_supertrend": 0,
@@ -17,7 +17,7 @@
    "max_drawdown_pct": -2.31,
    "exposure_pct": 0,
    "exposure_changes": 2,
-   "decision_bars": 19,
+   "decision_bars": 25,
    "last_change_at": "2026-12-03T08:00Z",
    "last_step": "ВИЙТИ"
   },
@@ -27,17 +27,17 @@
    "max_drawdown_pct": 0,
    "exposure_pct": 0,
    "exposure_changes": 0,
-   "decision_bars": 2,
+   "decision_bars": 3,
    "last_change_at": null,
    "last_step": null
   },
   "buy and hold": {
-   "equity": 8949.56,
-   "change_pct": -10.5,
-   "max_drawdown_pct": -10.5,
+   "equity": 7707.56,
+   "change_pct": -22.92,
+   "max_drawdown_pct": -22.92,
    "exposure_pct": 100,
    "exposure_changes": 1,
-   "decision_bars": 2,
+   "decision_bars": 3,
    "last_change_at": "2026-12-03T00:00Z",
    "last_step": "КУПИТИ"
   }
