@@ -2,7 +2,7 @@
  "schema": "whale-alerts/1",
  "is_trade_signal": false,
  "disclaimer": "Information only. The 18-month test found no profitable whale rule; tokens that market makers received in size on average fell vs BTC over 7 days in the held-back part (-5.43%, 20 cases; the earlier part, 28 cases, was +1.05%). Not a buy or sell instruction.",
- "generated_at": "2026-12-05T08:00:02Z",
+ "generated_at": "2026-12-06T08:00:01Z",
  "thresholds": {
   "Q": 0.99,
   "W1_FLOOR": 250000,
@@ -35,42 +35,42 @@
   "LOCK_STALE_MIN": 20
  },
  "last_check": {
-  "at": "2026-12-05T08:00:02Z",
+  "at": "2026-12-06T08:00:01Z",
   "chains": {
    "ethereum": {
     "ok": true,
     "error": null,
-    "from_block": 26562034,
-    "to_block": 26562633,
-    "from_time": "2026-12-05T05:59:35.000Z",
-    "to_time": "2026-12-05T07:59:35.000Z",
-    "transfers": 4163
+    "from_block": 26569219,
+    "to_block": 26569818,
+    "from_time": "2026-12-06T05:59:35.000Z",
+    "to_time": "2026-12-06T07:59:35.000Z",
+    "transfers": 3245
    },
    "arbitrum": {
     "ok": true,
     "error": null,
-    "from_block": 530351995,
-    "to_block": 530379659,
-    "from_time": "2026-12-05T05:59:56.000Z",
-    "to_time": "2026-12-05T07:59:56.000Z",
-    "transfers": 16
+    "from_block": 530688306,
+    "to_block": 530715951,
+    "from_time": "2026-12-06T05:59:56.000Z",
+    "to_time": "2026-12-06T07:59:56.000Z",
+    "transfers": 9
    },
    "base": {
     "ok": true,
     "error": null,
-    "from_block": 66300112,
-    "to_block": 66336113,
-    "from_time": "2026-12-05T05:59:58.000Z",
-    "to_time": "2026-12-05T07:59:58.000Z",
+    "from_block": 66732107,
+    "to_block": 66768107,
+    "from_time": "2026-12-06T05:59:57.000Z",
+    "to_time": "2026-12-06T07:59:57.000Z",
     "transfers": 0
    }
   },
-  "new_transfers": 2159,
-  "counted_sides": 1104,
+  "new_transfers": 1820,
+  "counted_sides": 943,
   "native_checked": 43,
-  "native_moves": 4,
-  "eth_usd": 1408.09,
-  "btc_usd": 44778,
+  "native_moves": 2,
+  "eth_usd": 1401.59,
+  "btc_usd": 43986.67,
   "native_failed": 0,
   "native_suspect_skipped": 0,
   "native_chains_skipped": [],
@@ -87,9 +87,9 @@
   },
   "fresh_state": false,
   "days_added_to_history": [],
-  "duration_s": 33,
+  "duration_s": 31,
   "prices": {
-   "source": "cache 2026-12-04T09:00:18Z",
+   "source": "cache 2026-12-05T10:00:18Z",
    "exchanges": {
     "binance": true,
     "bybit": true,
@@ -102,6 +102,38 @@
   }
  },
  "alerts": [
+  {
+   "key": "W4|Coinbase|grp:btc|in",
+   "type": "W4",
+   "at": "2026-12-05T16:00:01Z",
+   "entity": "Coinbase",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:btc",
+   "symbol": "grp:btc",
+   "direction": "in",
+   "usd": 9218488,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/tx/0xb9274f6469dddcf8662fc203bacd674828e713b07d474f6995151cd0ae05b3e2",
+   "text": "Біржа: на відстежувані гаманці Coinbase за 24 год надійшло на 9,2 млн $ обгорнутого BTC (WBTC, cbBTC) більше, ніж виведено — більше, ніж будь-коли за час спостереження (днів: 60). Надходження на біржу часто готують до продажу, але показник грубий: ми бачимо лише кілька гаманців біржі. Це інформація, не сигнал. https://etherscan.io/tx/0xb9274f6469dddcf8662fc203bacd674828e713b07d474f6995151cd0ae05b3e2"
+  },
+  {
+   "key": "W4|Coinbase|grp:eth|out",
+   "type": "W4",
+   "at": "2026-12-05T12:00:02Z",
+   "entity": "Coinbase",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:eth",
+   "symbol": "grp:eth",
+   "direction": "out",
+   "usd": -97470277,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+   "text": "Біржа: з відстежуваних гаманців Coinbase за 24 год виведено на 97,5 млн $ ETH (разом з WETH) більше, ніж надійшло — більше, ніж будь-коли за час спостереження (днів: 60). Показник грубий: це можуть бути перекази між власними гаманцями біржі. Це інформація, не сигнал. https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b"
+  },
   {
    "key": "W4|Coinbase|grp:eth|in",
    "type": "W4",
