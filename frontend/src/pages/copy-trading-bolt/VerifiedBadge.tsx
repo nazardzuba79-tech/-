@@ -1,7 +1,10 @@
 /** Identity verification only; callers must supply the bound backend status. */
 export function VerifiedBadge({ verified, label = 'Верифицирован' }: { verified?: boolean; label?: string }) {
   if (verified !== true) return null;
+  return <BlueCheckBadge label={label} />;
+}
 
+export function BlueCheckBadge({ label }: { label: string }) {
   return (
     <svg className="copy-verified-badge" width="15" height="15" viewBox="0 0 24 24" role="img" aria-label={label} focusable="false">
       <title>{label}</title>

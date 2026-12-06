@@ -53,7 +53,7 @@ import { demoChartData, selectDemoPerformance } from './demoPerformance';
 import { getTraderVisual } from './traderVisuals';
 import { TraderAvatarArt } from './TraderAvatarArt';
 import { isModeledResponse, isModeledTraderData, isModeledAggregate, preserveModeledSource } from '../../lib/modeledCopyData';
-import { VerifiedBadge } from './VerifiedBadge';
+import { BlueCheckBadge, VerifiedBadge } from './VerifiedBadge';
 import { MonthlyPerformanceLauncher } from './CopyMonthlyPerformanceModal';
 import { kseniaTraderShell } from '../../lib/kseniaCopyTrading';
 import type { CopyMarketplaceState } from '../../lib/copyMarketplaceStore';
@@ -119,8 +119,11 @@ const RANKING_FILTERS = [
   { label: 'Самая низкая просадка', sort: 'Lowest Drawdown' },
 ] as const;
 
-function VipBadge({ nata = false }: { nata?: boolean }) {
-  return <span className="vip-badge">{nata ? <Check size={12} aria-hidden="true" /> : <Crown size={12} />} VIP</span>;
+function VipBadge({ showMark = false }: { showMark?: boolean }) {
+  return <>
+    {showMark && <BlueCheckBadge label="VIP-стратегия" />}
+    <span className="vip-badge"><Crown size={12} /> VIP</span>
+  </>;
 }
 
 /** Uploaded operator photos take precedence. Catalogue artwork belongs only
@@ -294,7 +297,7 @@ function TraderCard({ trader, period, onOpen, synthetic }: { trader: Trader; per
             {isNazara ? <div className="nazara-identity-copy">
               <div className="nazara-name trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} />{trader.vip && <VipBadge />}</div>
             </div> : <>
-              <div><div className="trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} />{isNata && trader.vip && <VipBadge nata />}</div><p><Users size={11} /> <LiveMetric value={numberLabel(trader.copiers, 0)} /> подписчиков</p></div>
+              <div><div className="trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} />{isNata && trader.vip && <VipBadge showMark={!trader.identityVerified} />}</div><p><Users size={11} /> <LiveMetric value={numberLabel(trader.copiers, 0)} /> подписчиков</p></div>
               {!isNata && trader.vip && <VipBadge />}
             </>}
           </div>
@@ -799,7 +802,7 @@ export function Profile({ trader, onBack, synthetic }: { trader: Trader; onBack:
       <section className="trader-profile-hero" data-trader-id={trader.id}>
         <div className="trader-profile-identity">
           <div className="profile-avatar-wrap"><Avatar trader={trader} large /></div>
-          <div><div className="profile-title-row"><h1 className="trader-display-name">{trader.name}<VerifiedBadge verified={trader.identityVerified} /></h1>{trader.vip && <VipBadge nata={trader.id === 'VX-KSENIA'} />}</div><p>{trader.strategy} · {trader.id}</p><StrategySocialLinks traderId={trader.id} /></div>
+          <div><div className="profile-title-row"><h1 className="trader-display-name">{trader.name}<VerifiedBadge verified={trader.identityVerified} /></h1>{trader.vip && <VipBadge showMark={trader.id === 'VX-KSENIA' && !trader.identityVerified} />}</div><p>{trader.strategy} · {trader.id}</p><StrategySocialLinks traderId={trader.id} /></div>
         </div>
         <div className={`trader-hero-metrics${simpleReturn ? ' trader-hero-metrics-simple' : ''}`}>
           <div><span>Followers</span><strong><LiveMetric value={numberLabel(heroFollowers, 0)} /></strong></div>

@@ -7,10 +7,6 @@
   color: #f4d89e; border-color: #896c46; background: #463522;
 }
 
-.copytrading-bolt-root :is(.trader-card, .trader-profile-hero)[data-trader-id="VX-KSENIA"] .vip-badge .lucide-check {
-  color: #1d9bf0;
-}
-
 .copytrading-bolt-root :is(.trader-card, .trader-profile-hero)[data-trader-id="VX-KSENIA"] .button-copy:not(:disabled) {
   color: #241900;
   border-color: #d9ae58;
