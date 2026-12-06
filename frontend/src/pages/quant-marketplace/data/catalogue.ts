@@ -1,5 +1,6 @@
 import {
   BOT_CATALOGUE,
+  QUANT_AI_LOGO,
   botPresentation,
   maxDrawdown,
   presentationPeriod,
@@ -124,12 +125,14 @@ export function catalogue(
       dist.set(k, (dist.get(k) ?? 0) + 1);
     }
     const author = creators[bot.id];
+    const displayName = author?.displayName;
     return {
       id: bot.id,
       rank: 0,
       name: bot.name,
-      author: author?.displayName || "—",
-      avatar: author?.avatarUrl ?? null,
+      author: isThomas && displayName === "Thomas" ? bot.name : displayName || "—",
+      avatar: isThomas ? QUANT_AI_LOGO : (author?.avatarUrl ?? null),
+      logoUrl: isThomas ? QUANT_AI_LOGO : undefined,
       authorRole: author?.displayName
         ? "Автор стратегии"
         : "Данные автора отсутствуют",

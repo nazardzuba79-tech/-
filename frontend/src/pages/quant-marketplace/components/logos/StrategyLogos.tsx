@@ -1,5 +1,6 @@
 import { visuals } from "../../data/visuals";
 import React from "react";
+import { QUANT_AI_LOGO } from "../../../../lib/tradingBotsPresentation";
 
 export const VoltexEmblem: React.FC<{ className?: string }> = ({
   className = "w-6 h-6",
@@ -37,7 +38,7 @@ export const StrategyLogo: React.FC<{
   size?: number;
   className?: string;
 }> = ({ strategyId, customLogo, size = 40, className = "" }) => {
-  if (customLogo?.startsWith("data:image/webp;base64,"))
+  if (customLogo === QUANT_AI_LOGO || customLogo?.startsWith("data:image/webp;base64,"))
     return (
       <img
         src={customLogo}
@@ -45,6 +46,7 @@ export const StrategyLogo: React.FC<{
         height={size}
         alt=""
         className={className}
+        style={customLogo === QUANT_AI_LOGO ? { objectFit: "contain" } : undefined}
       />
     );
   switch (visuals[strategyId as keyof typeof visuals]?.logo ?? strategyId) {

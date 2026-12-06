@@ -2,6 +2,8 @@
  * performance, backtests, forecasts or an execution engine. Never feed these
  * values into balances, financial calculations or trading endpoints. */
 export type BotCategory = 'grid' | 'dca' | 'trend' | 'portfolio';
+export const QUANT_AI_LOGO = '/assets/quant-ai-e0a65974a6a4.gif';
+
 export type BotCreator = { displayName: string | null; avatarUrl: string | null };
 
 /** Keep profiles independently usable when a rollout or partial response omits creators. */

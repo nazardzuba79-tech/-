@@ -1,9 +1,9 @@
-import { readBotCreators } from '../tradingBotsPresentation';
+import { BOT_CATALOGUE, QUANT_AI_LOGO, readBotCreators } from '../tradingBotsPresentation';
 import { catalogue } from "../../pages/quant-marketplace/data/catalogue";
-import { BOT_CATALOGUE } from "../tradingBotsPresentation";
 import type { BotHistory } from "../../../../src/shared/thomasPerformance";
 const owner = {
-  range: { displayName: "Public name", avatarUrl: "/author.png" },
+  range: { displayName: "Thomas", avatarUrl: "/author.png" },
+  atlas: { displayName: "Atlas Owner", avatarUrl: "/atlas.png" },
 };
 it("uses catalogue identity and the same ordinal monthly results across every model window", () => {
   const list = catalogue(20, owner, false, { status: "unavailable" });
@@ -15,7 +15,9 @@ it("uses catalogue identity and the same ordinal monthly results across every mo
     s.isVip,
     s.return30d,
     s.minInvestmentUsdt,
-  ]).toEqual(["Public name", "/author.png", false, 180.26, 5000]);
+  ]).toEqual(["Quant AI", QUANT_AI_LOGO, false, 180.26, 5000]);
+  expect(s.logoUrl).toBe(QUANT_AI_LOGO);
+  expect(list.find((item) => item.id === "atlas")).toMatchObject({ author: "Atlas Owner", avatar: "/atlas.png" });
   expect(s.monthly24).toHaveLength(24);
   expect(new Set(s.monthly24.map((m) => m.year))).toEqual(new Set([1, 2]));
   for (const [period, start] of [

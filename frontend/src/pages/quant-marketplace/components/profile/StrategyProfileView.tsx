@@ -257,8 +257,8 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                       style={{
                         width: "100%",
                         height: "100%",
-                        objectFit: "cover",
-                        borderRadius: "50%",
+                        objectFit: isThomas ? "contain" : "cover",
+                        borderRadius: isThomas ? 0 : "50%",
                       }}
                     />
                   ) : (
@@ -529,7 +529,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                     strategy.verified.asOf.slice(0, 10) +
                     " UTC."
                   : strategy.source === "model"
-                    ? "Иллюстративная модель. Для длинных периодов Thomas отображается сумма условных месячных результатов."
+                    ? "Иллюстративная модель. Для длинных периодов Quant AI отображается сумма условных месячных результатов."
                     : "Данные отсутствуют."}
               </span>}
               <button
@@ -1253,8 +1253,8 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                     style={{
                       width: "100%",
                       height: "100%",
-                      objectFit: "cover",
-                      borderRadius: "50%",
+                      objectFit: isThomas ? "contain" : "cover",
+                      borderRadius: isThomas ? 0 : "50%",
                     }}
                   />
                 ) : (
@@ -1277,7 +1277,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                   {strategy.authorRole}
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] mt-2">
-                  {strategy.avatar || strategy.author !== "—"
+                  {strategy.author !== "—" || (!isThomas && strategy.avatar)
                     ? "Публичные данные профиля VOLTEX."
                     : "Профиль автора не указан."}
                 </div>

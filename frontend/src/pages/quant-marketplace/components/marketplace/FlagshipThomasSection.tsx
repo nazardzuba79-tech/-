@@ -83,7 +83,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
           <div className="qx-flag-author">
             <span className="qx-flag-avatar" title={strategy.author}>
               {strategy.avatar ? (
-                <img src={strategy.avatar} alt="" />
+                <img src={strategy.avatar} alt="" className="qx-quant-ai-avatar" />
               ) : (
                 strategy.author[0]
               )}
