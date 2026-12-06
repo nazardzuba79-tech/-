@@ -119,8 +119,8 @@ const RANKING_FILTERS = [
   { label: 'Самая низкая просадка', sort: 'Lowest Drawdown' },
 ] as const;
 
-function VipBadge() {
-  return <span className="vip-badge"><Crown size={12} /> VIP</span>;
+function VipBadge({ nata = false }: { nata?: boolean }) {
+  return <span className="vip-badge">{nata ? <Check size={12} aria-hidden="true" /> : <Crown size={12} />} VIP</span>;
 }
 
 /** Uploaded operator photos take precedence. Catalogue artwork belongs only
@@ -268,6 +268,7 @@ function MiniPerformanceChart({ trader, period, synthetic }: { trader: Trader; p
 function TraderCard({ trader, period, onOpen, synthetic }: { trader: Trader; period: Period; onOpen: (trader: Trader) => void; synthetic?: SyntheticCopyTradingResponse | null }) {
   const { following } = useFollowing();
   const isNazara = trader.id === nazarTrader.id;
+  const isNata = trader.id === 'VX-KSENIA';
   const visual = getTraderVisual(trader.id);
   const selectedMetrics = trader.id === nazarTrader.id || trader.id === 'VX-KSENIA'
     ? synthetic ? selectSyntheticPeriod(synthetic, trader.id === 'VX-KSENIA' ? 'ALL' : period) : undefined
@@ -293,8 +294,8 @@ function TraderCard({ trader, period, onOpen, synthetic }: { trader: Trader; per
             {isNazara ? <div className="nazara-identity-copy">
               <div className="nazara-name trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} />{trader.vip && <VipBadge />}</div>
             </div> : <>
-              <div><div className="trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} /></div><p><Users size={11} /> <LiveMetric value={numberLabel(trader.copiers, 0)} /> подписчиков</p></div>
-              {trader.vip && <VipBadge />}
+              <div><div className="trader-display-name"><h3>{trader.name}</h3><VerifiedBadge verified={trader.identityVerified} />{isNata && trader.vip && <VipBadge nata />}</div><p><Users size={11} /> <LiveMetric value={numberLabel(trader.copiers, 0)} /> подписчиков</p></div>
+              {!isNata && trader.vip && <VipBadge />}
             </>}
           </div>
         </div>
@@ -308,7 +309,7 @@ function TraderCard({ trader, period, onOpen, synthetic }: { trader: Trader; per
         <div className="card-roi-copy">
           {/* Always the selected period, because the figure always IS that
               period: nothing is held past the window it belongs to. */}
-          <span>ROI <small>{period}</small></span>
+          <span>{isNata ? 'Модельный ROI' : 'ROI'} <small>{period}</small></span>
           <strong className={roiClass(periodRoi)}><LiveMetric value={formatPercent(periodRoi)} /></strong>
         </div>
         <MiniPerformanceChart trader={trader} period={period} synthetic={synthetic} />
@@ -469,7 +470,7 @@ function ProfilePerformanceChart({ trader, period, mode, onMode, periodData }: {
         {period === 'ALL' ? 'ALL · С момента запуска' : `${period} · Скользящий период`} · {formatSyntheticHistoryDate(periodData.equity[0].date)} — {formatSyntheticHistoryDate(periodData.equity[periodData.equity.length - 1].date)} · {periodData.calendarDays} календарных дней
       </p> : (trader.id === nazarTrader.id || trader.id === 'VX-KSENIA') && <p className="profile-period-range"><LiveMetric value="—" /></p>}
       <div className="chart-readouts" aria-label="Результат за выбранный период">
-        <div><span>{`ROI · ${period}`}</span><strong className={roiClass(displayedRoi)}><LiveMetric value={formatPercent(displayedRoi)} /></strong></div>
+        <div><span>{`${trader.id === 'VX-KSENIA' ? 'Модельный ROI' : 'ROI'} · ${period}`}</span><strong className={roiClass(displayedRoi)}><LiveMetric value={formatPercent(displayedRoi)} /></strong></div>
         <div><span>Накопленный PnL · USDT</span><strong className={periodData ? roiClass(periodData.pnl) : undefined}><LiveMetric value={periodData ? signedUsd(periodData.pnl) : '—'} /></strong></div>
       </div>
       {periodData && !simpleReturn && <div className="profile-equity-readouts" aria-label="Торговый оборот за выбранный период">
@@ -546,10 +547,10 @@ export function periodLabelKey(period: Period): Key {
  * formats it. Labels come from the dictionary: switching language changes
  * words, never a number. ROI, P&L and USDT are the same in every language.
  */
-function MetricsPanel({ metrics, period, facts }: { metrics: ProfileMetrics; period: Period; facts?: PeriodRatioFacts }) {
+function MetricsPanel({ metrics, period, facts, modeledRoi = false }: { metrics: ProfileMetrics; period: Period; facts?: PeriodRatioFacts; modeledRoi?: boolean }) {
   const { t } = useLanguage();
   const rows: { id: string; label: string; value: string; className?: string; title?: string }[] = [
-    { id: 'roi', label: t('copyPerformance.roi'), value: formatPercent(metrics.roi), className: roiClass(metrics.roi) },
+    { id: 'roi', label: modeledRoi ? 'Модельный ROI' : t('copyPerformance.roi'), value: formatPercent(metrics.roi), className: roiClass(metrics.roi) },
     { id: 'masterPnl', label: t('copyPerformance.masterPnl'), value: signedUsd(metrics.pnl), className: roiClass(metrics.pnl) },
     { id: 'followersPnl', label: t('copyPerformance.followersPnl'), value: signedUsd(metrics.followerPnl), className: roiClass(metrics.followerPnl) },
     { id: 'winRate', label: t('copyPerformance.winRate'), value: unsignedPercent(metrics.winRate),
@@ -795,10 +796,10 @@ export function Profile({ trader, onBack, synthetic }: { trader: Trader; onBack:
     <MetricPendingContext.Provider value={pending}>
     <main className="page-shell profile-page trader-profile-page">
       <button className="back-button" onClick={onBack}><ArrowLeft size={16} /> Назад к копитрейдингу</button>
-      <section className="trader-profile-hero">
+      <section className="trader-profile-hero" data-trader-id={trader.id}>
         <div className="trader-profile-identity">
           <div className="profile-avatar-wrap"><Avatar trader={trader} large /></div>
-          <div><div className="profile-title-row"><h1 className="trader-display-name">{trader.name}<VerifiedBadge verified={trader.identityVerified} /></h1>{trader.vip && <VipBadge />}</div><p>{trader.strategy} · {trader.id}</p><StrategySocialLinks traderId={trader.id} /></div>
+          <div><div className="profile-title-row"><h1 className="trader-display-name">{trader.name}<VerifiedBadge verified={trader.identityVerified} /></h1>{trader.vip && <VipBadge nata={trader.id === 'VX-KSENIA'} />}</div><p>{trader.strategy} · {trader.id}</p><StrategySocialLinks traderId={trader.id} /></div>
         </div>
         <div className={`trader-hero-metrics${simpleReturn ? ' trader-hero-metrics-simple' : ''}`}>
           <div><span>Followers</span><strong><LiveMetric value={numberLabel(heroFollowers, 0)} /></strong></div>
@@ -817,7 +818,7 @@ export function Profile({ trader, onBack, synthetic }: { trader: Trader; onBack:
 
       {!detailsReady ? <div className="profile-detail-loading" role="status" aria-live="polite"><span>Загрузка аналитики…</span></div> : activeTab === 'statistics' ? <>
         <div className="profile-analytics-workspace">
-          <aside><MetricsPanel metrics={metrics} period={period} facts={facts} /><TradingProfilePanel trader={trader} metrics={strategyData ?? metrics} periodData={periodData} strategyTrades={liveSynthetic?.trades} strategyMainMarkets={liveSynthetic?.mainMarkets} /></aside>
+          <aside><MetricsPanel metrics={metrics} period={period} facts={facts} modeledRoi={trader.id === 'VX-KSENIA'} /><TradingProfilePanel trader={trader} metrics={strategyData ?? metrics} periodData={periodData} strategyTrades={liveSynthetic?.trades} strategyMainMarkets={liveSynthetic?.mainMarkets} /></aside>
           <div className="profile-chart-column"><ProfilePerformanceChart trader={trader} period={period} mode={chartMode} onMode={setChartMode} periodData={periodData} /><DailyReturnChart data={periodData} /><MonthlyPerformanceLauncher synthetic={liveSynthetic} /></div>
         </div>
         <FollowersPanel trader={trader} metrics={metrics} synthetic={liveSynthetic} period={period} />

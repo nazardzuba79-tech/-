@@ -93,7 +93,7 @@ export function MonthlyPerformanceDialog({ table, trader, allTimeRoi, onClose }:
           <div>
             <span className="mcp-trader">{trader.name} · {trader.id}</span>
             <h2 id={titleId}>Помесячная доходность</h2>
-            <p>Результаты по месяцам с накопительным итогом</p>
+            <p>{trader.id === 'VX-KSENIA' ? 'Модельный ROI по месяцам с накопительным итогом' : 'Результаты по месяцам с накопительным итогом'}</p>
           </div>
           <button type="button" className="mcp-close" aria-label="Закрыть" onClick={onClose}><X size={18} /></button>
         </header>

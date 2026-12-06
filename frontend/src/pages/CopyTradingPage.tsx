@@ -10,6 +10,7 @@ import { Marketplace, Profile } from './copy-trading-bolt/components';
 import { FeaturedAvatarProvider } from './copy-trading-bolt/FeaturedAvatarContext';
 import { syntheticNazaraTrader } from '../lib/syntheticCopyTrading';
 import { kseniaTrader, KSENIA_TRADER_ID, withStrategyIdentityVerification } from '../lib/kseniaCopyTrading';
+import { projectNataModelRoi } from '../lib/nataModelRoi';
 import { useCopyMarketplace } from '../lib/useCopyMarketplace';
 import { DemoRoiProvider } from './copy-trading-bolt/DemoRoiContext';
 import { StrategySocialProvider } from './copy-trading-bolt/StrategySocials';
@@ -29,7 +30,8 @@ export function CopyTradingPage() {
   const [view, setView] = useState<'marketplace' | 'profile'>('marketplace');
   const [selectedTrader, setSelectedTrader] = useState<Trader>(nazarTrader);
   const marketplace = useCopyMarketplace();
-  const { nazar: synthetic, ksenia, identities } = marketplace;
+  const { nazar: synthetic, ksenia: rawKsenia, identities } = marketplace;
+  const ksenia = useMemo(() => projectNataModelRoi(rawKsenia), [rawKsenia]);
 
   const liveNazara = useMemo(() => withStrategyIdentityVerification(
     syntheticNazaraTrader(synthetic), identities.find(i => i.traderId === nazarTrader.id),
