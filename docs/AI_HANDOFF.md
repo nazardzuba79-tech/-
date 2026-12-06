@@ -7992,3 +7992,6 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - Code commit `9f15958de86cb80f87845fab9fbd8ca020694875` in PR #742.
 - Quant Marketplace uses the original 380×337, 12-frame GIF in the existing bot logo and author avatar. Its content-versioned path uses the existing Pages cache. Other strategy logos, account data, financial calculations, permissions and layouts were preserved.
 - Build and 45 focused tests passed. Chromium verified frame changes beyond one full loop in the card and profile at 1440 and 390 px in both themes. Mobile was emulated.
+
+## 2026-12-06 — Codex — Quant AI featured logo size
+- Commit 3880be627e8364511cbd51ac8257663878579dd5 updates FlagshipThomasSection.tsx to render the main range logo at 68 px. The original animation and author avatar are preserved. Local Chrome verified the width, heading clearance and animation loop at 1440 px and emulated 390 px.
