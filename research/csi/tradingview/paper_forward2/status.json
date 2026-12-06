@@ -1,29 +1,34 @@
 {
- "updated_utc": "2026-12-05T08:50:01Z",
+ "updated_utc": "2026-12-06T08:50:01Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-05T07:00Z",
- "days_since_start": 2.3,
+ "last_closed_hour": "2026-12-06T07:00Z",
+ "days_since_start": 3.3,
  "started": true,
  "F1": {
-  "equity_usd": 9124.26,
-  "result_pct": -8.76,
-  "maxdd_pct": -10.7,
+  "equity_usd": 8856.18,
+  "result_pct": -11.44,
+  "maxdd_pct": -17.9,
   "positions_closed": 1,
   "signals_after_start": 2,
   "mean_net_pct": -8.757,
-  "btc_price": 44825.9,
+  "btc_price": 43992.1,
   "last_settlement": {
-   "t": "2026-12-05T08:00Z",
-   "rate": -0.00002168,
-   "percentile_pct": 2.6,
-   "signal": true
+   "t": "2026-12-06T08:00Z",
+   "rate": 0.00005857,
+   "percentile_pct": 53.9,
+   "signal": false
   },
-  "open": null,
-  "pending_entry": {
+  "open": {
    "first_signal": "2026-12-05T08:00Z",
-   "entry": "2026-12-05T09:00Z"
+   "entry": "2026-12-05T09:00Z",
+   "planned_exit": "2026-12-06T09:00Z",
+   "signals": 1,
+   "entry_px": 45179.9,
+   "last_px": 43992.1,
+   "unrealised_pct_if_closed_now": -2.938
   },
+  "pending_entry": null,
   "last_positions": [
    {
     "first_signal": "2026-12-03T08:00Z",
@@ -81,8 +86,8 @@
   "verdict": "too early"
  },
  "F3": {
-  "equity_usd": 10000,
-  "result_pct": 0,
+  "equity_usd": 10001.82,
+  "result_pct": 0.02,
   "maxdd_pct": 0,
   "events_closed": 0,
   "liquidations": 0,
@@ -91,14 +96,21 @@
   "mean_event_pct": null,
   "median_event_pct": null,
   "share_positive_pct": null,
-  "open": [],
-  "waiting_for_entry": [
+  "open": [
    {
     "symbol": "FETUSDT",
     "onboard": "2026-12-04T10:07Z",
-    "entry_time": "2026-12-06T00:00Z"
+    "entry_time": "2026-12-06T00:00Z",
+    "planned_exit": "2026-12-13T00:00Z",
+    "entry_px": 0.0951,
+    "liq_price": 0.189725,
+    "last_px": 0.0941,
+    "margin_usd": 200,
+    "unrealised_pct": 0.76,
+    "funding_pct": 0.01
    }
   ],
+  "waiting_for_entry": [],
   "premarket_events": [],
   "excluded": [
    {
@@ -146,7 +158,16 @@
   "from_saved_copy": [],
   "late_rename_entries": [],
   "first_bar_after_launch_day": [],
-  "last_events": [],
+  "last_events": [
+   {
+    "t": "2026-12-06T00:00Z",
+    "what": "entry",
+    "symbol": "FETUSDT",
+    "price": 0.0951,
+    "liq_price": 0.189725,
+    "margin_usd": 200
+   }
+  ],
   "closed": [],
   "skipped": [],
   "verdict": "too early"
