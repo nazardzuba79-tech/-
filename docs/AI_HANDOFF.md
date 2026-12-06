@@ -7987,3 +7987,8 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - Preserved the strategy key, author identity, market data, statistics, controls, and styling.
 - TypeScript and Vite passed. Jest passed 44 checks. The distinct-minimum assertion fails on both commits because two existing strategies have a 5,000 USDT minimum.
 - Avatar awaits the approved blue hexagon asset. The supplied PNG contains a gold wave and lettering.
+
+## 2026-12-06 — Codex — animated Quant AI branding
+- Code commit `9f15958de86cb80f87845fab9fbd8ca020694875` in PR #742.
+- Quant Marketplace uses the original 380×337, 12-frame GIF in the existing bot logo and author avatar. Its content-versioned path uses the existing Pages cache. Other strategy logos, account data, financial calculations, permissions and layouts were preserved.
+- Build and 45 focused tests passed. Chromium verified frame changes beyond one full loop in the card and profile at 1440 and 390 px in both themes. Mobile was emulated.
