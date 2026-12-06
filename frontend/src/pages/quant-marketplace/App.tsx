@@ -17,6 +17,7 @@ import {
 import { useStudio, type Draft } from "../trading-bots/QuantStudio";
 import { useBotHistory } from "../trading-bots/BotHistoryPanel";
 import { catalogue } from "./data/catalogue";
+import { THOMAS_SHOWCASE, updateLegacyThomasShowcase } from "./data/thomasShowcase";
 import { AcademySection } from "./components/marketplace/AcademySection";
 import { FlagshipThomasSection } from "./components/marketplace/FlagshipThomasSection";
 import { LeaderboardSection } from "./components/marketplace/LeaderboardSection";
@@ -29,14 +30,6 @@ import { ACADEMY_ARTICLES } from "./data/learning";
 // The marketplace is shown on its light stage only (owner, 25 Nov 2026). The dark values stay in the
 // stylesheet, so a second theme can return by making this a state again.
 const QUANT_THEME: ThemeMode = "light";
-
-// Investor-facing example values are an illustrative 24-month arithmetic scenario,
-// not realized account returns. Keep separate from verified trading history.
-const THOMAS_SHOWCASE: import("../../../../src/shared/quantPresentation").QuantPresentation = {
-  source: "presentation",
-  monthlyReturns: [...Array<number>(23).fill(306), 310],
-  exampleWinRate: 97.1,
-};
 
 export default function App({presentation}: {presentation?: import("../../../../src/shared/quantPresentation").QuantPresentation}) {
   const base = presentation ? "/trading-bots/presentation" : "/trading-bots";
@@ -87,7 +80,7 @@ export default function App({presentation}: {presentation?: import("../../../../
         studio.data?.thomasVip === true,
         history.data,
         shared && shared.id===missingPublication ? [...(studio.data?.published??[]),shared] : studio.data?.published,
-        presentation,
+        presentation && updateLegacyThomasShowcase(presentation),
       ),
     [now, creators, studio.data, history.data, shared,missingPublication,presentation],
   );
