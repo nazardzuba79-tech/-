@@ -95,7 +95,7 @@ export function ThomasResearch({ summary }: { summary: string }) {
   return (
     <section className="th-panel">
       <header>
-        <h2>Архитектура стратегии Thomas Quant AI</h2>
+        <h2>Архитектура стратегии Quant AI</h2>
         <p>{summary}</p>
       </header>
       <div className="th-research-grid">

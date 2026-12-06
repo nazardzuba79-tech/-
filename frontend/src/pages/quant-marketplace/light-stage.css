@@ -267,6 +267,10 @@
   border-radius: 50%;
   object-fit: cover;
 }
+.quant-skin .qx-flag-avatar img.qx-quant-ai-avatar {
+  border-radius: 0;
+  object-fit: contain;
+}
 /* The crown sits on the avatar's rim, the way a VIP mark sits on a profile photo. */
 .quant-skin .qx-flag-avatar svg {
   position: absolute;

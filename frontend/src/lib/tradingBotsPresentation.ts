@@ -2,6 +2,8 @@
  * performance, backtests, forecasts or an execution engine. Never feed these
  * values into balances, financial calculations or trading endpoints. */
 export type BotCategory = 'grid' | 'dca' | 'trend' | 'portfolio';
+export const QUANT_AI_LOGO = '/assets/quant-ai-e0a65974a6a4.gif';
+
 export type BotCreator = { displayName: string | null; avatarUrl: string | null };
 
 /** Keep profiles independently usable when a rollout or partial response omits creators. */
@@ -41,9 +43,9 @@ export const BOT_CATALOGUE: readonly BotDefinition[] = [
   { id: 'delta', name: 'Delta Balance', mark: 'DB', symbol: 'BTC + ETH', category: 'portfolio', strategy: 'Баланс позиций', minimum: 10000, risk: 'Высокий', baseRoi: 134,
     description: 'Исследует связку BTC и ETH через направленную экспозицию и компенсирующие позиции.',
     detail: 'Парная конфигурация оценивает согласованность движений BTC и ETH. Даже компенсирующая позиция не исключает проскальзывание, издержки и риск расхождения активов.' },
-  { id: 'range', name: 'Thomas Quant AI', mark: 'TQ', symbol: 'Цифровые активы', category: 'portfolio', strategy: 'Multi-Asset Intelligence', creatorName: 'Thomas', minimum: 5000, risk: 'Умеренный', baseRoi: 180.26,
+  { id: 'range', name: 'Quant AI', mark: 'TQ', symbol: 'Цифровые активы', category: 'portfolio', strategy: 'Multi-Asset Intelligence', creatorName: 'Thomas', minimum: 5000, risk: 'Умеренный', baseRoi: 180.26,
     description: 'AI-стратегия для динамического анализа цифровых активов.',
-    detail: 'Архитектура Thomas Quant AI предусматривает одновременный анализ до 100 цифровых активов, обработку рыночных данных, оценку корреляций и динамическое распределение торгового риска.' },
+    detail: 'Архитектура Quant AI предусматривает одновременный анализ до 100 цифровых активов, обработку рыночных данных, оценку корреляций и динамическое распределение торгового риска.' },
   { id: 'balance', name: 'Smart Rebalance', mark: 'SR', symbol: 'BTC · ETH · SOL · BNB · XRP', category: 'portfolio', strategy: 'Ребалансировка', minimum: 15000, risk: 'Умеренный', baseRoi: 166,
     description: 'Модель портфеля из пяти активов с контролем целевых весов и концентрации риска.',
     detail: 'Портфельный сценарий сравнивает текущие и целевые доли BTC, ETH, SOL, BNB и XRP. Отклонение более пяти процентных пунктов рассматривается как сигнал для ребалансировки.' },

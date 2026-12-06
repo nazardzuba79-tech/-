@@ -75,7 +75,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         <StrategyLogo
           strategyId={strategy.logoId ?? strategy.id}
           customLogo={strategy.logoUrl}
-          size={56}
+          size={strategy.id === "range" ? 68 : 56}
           className="qx-flag-logo shrink-0"
         />
         <div className="qx-flag-name">
@@ -83,7 +83,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
           <div className="qx-flag-author">
             <span className="qx-flag-avatar" title={strategy.author}>
               {strategy.avatar ? (
-                <img src={strategy.avatar} alt="" />
+                <img src={strategy.avatar} alt="" className="qx-quant-ai-avatar" />
               ) : (
                 strategy.author[0]
               )}

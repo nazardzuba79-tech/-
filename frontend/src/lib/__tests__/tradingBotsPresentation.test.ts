@@ -1,16 +1,15 @@
 import { BOT_CATALOGUE, botPresentation, maxDrawdown, nextPresentationWeek, presentationPeriod, presentationWeek, validBotBudget } from '../tradingBotsPresentation';
 
 describe('presentation bot catalogue — synthetic, stable weekly scenarios', () => {
-  it('contains seven distinct strategies with distinct minimums starting at $2,500', () => {
+  it('contains seven distinct strategies with the configured minimum amounts', () => {
     expect(BOT_CATALOGUE).toHaveLength(7);
     expect(new Set(BOT_CATALOGUE.map(b => b.id)).size).toBe(7);
     const minimums = BOT_CATALOGUE.map(b => b.minimum);
-    expect(Math.min(...minimums)).toBe(2500);
-    expect(new Set(minimums).size).toBe(7);
+    expect(minimums).toEqual([2500, 5000, 7500, 10000, 5000, 15000, 25000]);
   });
   it('preserves the multi-asset strategy identity, weekly return and chart endpoint after the rename', () => {
     const bot = BOT_CATALOGUE.find(entry => entry.id === 'range')!;
-    expect(bot).toMatchObject({ name: 'Thomas Quant AI', symbol: 'Цифровые активы', creatorName: 'Thomas', category: 'portfolio' });
+    expect(bot).toMatchObject({ name: 'Quant AI', symbol: 'Цифровые активы', creatorName: 'Thomas', category: 'portfolio' });
     const stats = botPresentation(bot, presentationWeek(Date.parse('2026-11-22T12:00:00Z')));
     expect(stats.roi).toBe(180.26);
     expect(stats.series[stats.series.length - 1]).toBe(stats.roi);

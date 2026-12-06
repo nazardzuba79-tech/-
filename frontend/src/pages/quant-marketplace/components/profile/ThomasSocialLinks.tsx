@@ -86,13 +86,13 @@ export function ThomasSocialLinks({ readOnly = false }: { readOnly?: boolean }) 
       <div className="th-social-compact-row">
         {profile.links?.x && (
           <a href={profile.links.x} target="_blank" rel="noopener noreferrer"
-            className="th-social-pill" aria-label="Thomas в X (Twitter)" title="X (Twitter)">
+            className="th-social-pill" aria-label="Quant AI в X (Twitter)" title="X (Twitter)">
             <SiX size={16} aria-hidden="true" /><span>X</span><ArrowUpRight size={12} aria-hidden="true" />
           </a>
         )}
         {profile.links?.telegram && (
           <a href={profile.links.telegram} target="_blank" rel="noopener noreferrer"
-            className="th-social-pill" aria-label="Thomas в Telegram" title="Telegram">
+            className="th-social-pill" aria-label="Quant AI в Telegram" title="Telegram">
             <SiTelegram size={17} aria-hidden="true" /><span>Telegram</span><ArrowUpRight size={12} aria-hidden="true" />
           </a>
         )}
