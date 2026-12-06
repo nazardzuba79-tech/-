@@ -75,7 +75,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         <StrategyLogo
           strategyId={strategy.logoId ?? strategy.id}
           customLogo={strategy.logoUrl}
-          size={56}
+          size={strategy.id === "range" ? 68 : 56}
           className="qx-flag-logo shrink-0"
         />
         <div className="qx-flag-name">
