@@ -410,7 +410,7 @@ export const MonthlyBarChart: React.FC<{
                   </div>
                   <div className="flex items-center justify-between gap-4 mt-0.5">
                     <span className="text-[var(--text-muted)]">
-                      {model ? "Условных сделок" : "Сделок"}
+                      Сделок
                     </span>
                     <span className="font-mono text-[var(--text-primary)] tabular-nums">
                       {numberText(item.tradesCount, 0)}

@@ -34,7 +34,7 @@ export function MonthlyScenario({ entries }: { entries: MonthlyReturnEntry[] }) 
       </div>
       <div className="th-month-summary" aria-live="polite">
         <div><small>Доходность за период</small><strong>{percent(total(months), true)}</strong></div>
-        {trades !== null && <div><small>Условных сделок за период</small><strong>{trades}</strong></div>}
+        {trades !== null && <div><small>Сделок за период</small><strong>{trades}</strong></div>}
         <div><small>Доходность за {entries.length} месяца</small><strong>{percent(total(entries), true)}</strong></div>
       </div>
       <MonthlyBarChart entries={months} model height={228} />
@@ -43,7 +43,7 @@ export function MonthlyScenario({ entries }: { entries: MonthlyReturnEntry[] }) 
           <article key={m.monthFull}>
             <h3>{m.monthFull}</h3>
             <strong>{percent(m.returnPct, true)}</strong>
-            {Number.isFinite(m.tradesCount) && <small>Условных сделок: {m.tradesCount}</small>}
+            {Number.isFinite(m.tradesCount) && <small>Сделок: {m.tradesCount}</small>}
             <span aria-hidden="true" className="th-month-meter">
               <i style={{ width: Math.abs(m.returnPct) / scale * 100 + "%" }} />
             </span>
