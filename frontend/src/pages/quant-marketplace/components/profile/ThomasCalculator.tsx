@@ -1,3 +1,4 @@
+import BigNumber from "bignumber.js";
 import { useId, useState } from "react";
 import {
   Area,
@@ -18,6 +19,16 @@ const compact = new Intl.NumberFormat("ru-RU", {
   notation: "compact",
   maximumFractionDigits: 1,
 });
+const groupFormat = { groupSeparator: "\u00a0", groupSize: 3, decimalSeparator: "," };
+function fullAmount(n: BigNumber) {
+  return n.toFormat(Math.min(2, n.decimalPlaces() ?? 0), BigNumber.ROUND_HALF_UP, groupFormat);
+}
+function shortAmount(n: BigNumber) {
+  const exponent = (n.e ?? 0);
+  if (exponent < 15) return fullAmount(n);
+  const power = String(exponent).replace(/\d/g, digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(digit)]);
+  return n.shiftedBy(-exponent).toFormat(2, BigNumber.ROUND_HALF_UP, groupFormat) + "·10" + power;
+}
 const terms = [
   [1, "Месяц"],
   [3, "3 месяца"],
@@ -49,13 +60,22 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
               ? "Старт"
               : (record.observationDates?.[i - 1] ?? "Шаг " + i),
           capital: initial * (1 + r / 100),
+          exactCapital: String(initial * (1 + r / 100)),
         }))
       : !historical && validCapital
-        ? scenarioCapital(initial, monthlyReturns, months, reinvest)
+        ? scenarioCapital(principal, monthlyReturns, months, reinvest)
         : [];
   const series = calculated.every(point => Number.isFinite(point.capital)) ? calculated : [];
-  const closing = series[series.length - 1]?.capital,
-    delta = closing === undefined ? null : closing - initial;
+  const lastPoint = series[series.length - 1];
+  const closing = lastPoint ? new BigNumber(lastPoint.exactCapital) : null;
+  const opening = closing ? new BigNumber(principal) : null;
+  const profit = closing && opening ? closing.minus(opening) : null;
+  const amounts = [
+    { label: "Начальный капитал", amount: opening },
+    { label: "Расчётный результат", amount: profit },
+    { label: "Конечный капитал", amount: closing },
+  ];
+  const largeResult = amounts.some(({ amount }) => amount && (amount.e ?? 0) >= 15);
   return (
     <section
       className="th-panel th-calculator"
@@ -135,25 +155,24 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
         </div>
         <div className="th-output">
           <div className="th-values" aria-live="polite">
-            {[
-              ["Начальный капитал", series.length ? initial : null],
-              ["Расчётный результат", delta],
-              ["Конечный капитал", closing],
-            ].map(([label, n]) => (
+            {amounts.map(({ label, amount }) => (
               <div key={label}>
                 <small>{label}</small>
-                <strong
-                  data-negative={(typeof n === "number" && n < 0) || undefined}
-                >
-                  {typeof n === "number"
-                    ? (label === "Расчётный результат" && n > 0 ? "+" : "") +
-                      money.format(n)
-                    : "—"}
+                <strong data-negative={amount?.isNegative() || undefined}>
+                  {amount ? ((amount.e ?? 0) >= 15 ? "≈ " : "") +
+                    (label === "Расчётный результат" && amount.gt(0) ? "+" : "") + shortAmount(amount) : "—"}
                 </strong>
                 <small>USDT</small>
               </div>
             ))}
           </div>
+          {largeResult && profit && closing && (
+            <details className="th-exact-capital">
+              <summary>Полные суммы в USDT</summary>
+              <p>Расчётный результат: {fullAmount(profit)}</p>
+              <p>Конечный капитал: {fullAmount(closing)}</p>
+            </details>
+          )}
           {series.length > 0 ? (
             <div
               role="img"
@@ -191,13 +210,13 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
                   />
                   <YAxis
                     domain={["auto", "auto"]}
-                    width={56}
-                    tickFormatter={(n) => compact.format(n)}
+                    width={largeResult ? 82 : 62}
+                    tickFormatter={n => Math.abs(n) >= 1e15 ? shortAmount(new BigNumber(n)) : compact.format(n)}
                     tick={{ fill: "var(--chart-axis)", fontSize: 11 }}
                   />
                   <Tooltip
-                    formatter={(n) => [
-                      money.format(Number(n)) + " USDT",
+                    formatter={(n, _name, item) => [
+                      fullAmount(new BigNumber(item.payload?.exactCapital ?? Number(n))) + " USDT",
                       "Капитал",
                     ]}
                     contentStyle={{
