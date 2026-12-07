@@ -56,9 +56,11 @@ export default function App({presentation}: {presentation?: import("../../../../
     return () => controller.abort();
   }, []);
   useEffect(() => {
+    const date = new Date(now);
+    const nextMonth = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1);
     const timer = setTimeout(
       () => setNow(Date.now()),
-      Math.max(1, nextPresentationWeek(now) - Date.now() + 5),
+      Math.max(1, Math.min(nextMonth, nextPresentationWeek(now)) - Date.now() + 5),
     );
     return () => clearTimeout(timer);
   }, [now]);
@@ -81,6 +83,7 @@ export default function App({presentation}: {presentation?: import("../../../../
         history.data,
         shared && shared.id===missingPublication ? [...(studio.data?.published??[]),shared] : studio.data?.published,
         presentation && updateLegacyThomasShowcase(presentation),
+        now,
       ),
     [now, creators, studio.data, history.data, shared,missingPublication,presentation],
   );
@@ -95,6 +98,7 @@ export default function App({presentation}: {presentation?: import("../../../../
       undefined,
       [],
       THOMAS_SHOWCASE,
+      now,
     ).find((s) => s.id === "range")!,
     [now, creators, studio.data?.thomasVip],
   );

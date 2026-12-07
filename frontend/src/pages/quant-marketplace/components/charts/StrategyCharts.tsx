@@ -354,7 +354,8 @@ export const TerminalPerformanceChart: React.FC<{
 export const MonthlyBarChart: React.FC<{
   entries: MonthlyReturnEntry[];
   height?: number;
-}> = ({ entries, height = 270 }) => {
+  model?: boolean;
+}> = ({ entries, height = 270, model = false }) => {
   return (
     <div style={{ width: "100%", height }} className="select-none">
       <ResponsiveContainer width="100%" height="100%">
@@ -389,11 +390,11 @@ export const MonthlyBarChart: React.FC<{
               return (
                 <div className="bg-white/95 dark:bg-[#0D132B]/95 border border-slate-200 dark:border-indigo-400/25 rounded-lg px-3 py-2 text-xs shadow-lg">
                   <div className="font-medium text-[var(--text-primary)] mb-1">
-                    {item.monthFull} {item.year}
+                    {item.monthFull}
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[var(--text-muted)]">
-                      Модельный результат
+                      {model ? "Модельная доходность" : "Доходность"}
                     </span>
                     <span
                       className={`font-mono font-semibold tabular-nums ${
@@ -409,12 +410,13 @@ export const MonthlyBarChart: React.FC<{
                   </div>
                   <div className="flex items-center justify-between gap-4 mt-0.5">
                     <span className="text-[var(--text-muted)]">
-                      Сделок в модели
+                      {model ? "Условных сделок" : "Сделок"}
                     </span>
                     <span className="font-mono text-[var(--text-primary)] tabular-nums">
                       {numberText(item.tradesCount, 0)}
                     </span>
                   </div>
+                  {Number.isFinite(item.maxDrawdownPct) && (
                   <div className="flex items-center justify-between gap-4 mt-0.5">
                     <span className="text-[var(--text-muted)]">
                       Внутримесячная просадка
@@ -423,6 +425,7 @@ export const MonthlyBarChart: React.FC<{
                       {percent(item.maxDrawdownPct)}
                     </span>
                   </div>
+                  )}
                 </div>
               );
             }}

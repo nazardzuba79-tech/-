@@ -11,6 +11,7 @@ import {
   MODEL_SECOND_YEAR,
   summedModelPercent,
 } from "../../trading-bots/BotModelPerformance";
+import { THOMAS_SHOWCASE, showcaseMonths } from "./thomasShowcase";
 import { visuals } from "./visuals";
 import { calculateThomasRiskScenario } from "./thomasRiskScenario";
 import type {
@@ -63,18 +64,23 @@ export function catalogue(
   history?: BotHistory,
   publications: Draft[] = [],
   presentation?: QuantPresentation,
+  now = Date.now(),
 ): Strategy[] {
   const items = BOT_CATALOGUE.map((bot): Strategy => {
     const identity = visuals[bot.id as keyof typeof visuals];
     const model = botPresentation(bot, week);
     const isThomas = bot.id === "range";
     const scenario = isThomas ? presentation : undefined;
-    const daily = scenario ? model.series.map(value => Math.round(value / model.roi * scenario.monthlyReturns[23] * 100) / 100) : model.series;
+    const datedMonths = scenario && scenario.monthlyReturns.length === 24 &&
+      scenario.monthlyReturns.every((rate, i) => rate === THOMAS_SHOWCASE.monthlyReturns[i])
+      ? showcaseMonths(now) : undefined;
+    const scenarioReturns = datedMonths?.map(month => month.returnPct) ?? scenario?.monthlyReturns;
+    const daily = scenarioReturns ? model.series.map(value => Math.round(value / model.roi * scenarioReturns[23] * 100) / 100) : model.series;
     const verified =
       isThomas && !scenario && history?.status === "verified" ? history : null;
     const monthly =
       isThomas && !verified
-        ? scenario?.monthlyReturns ?? [...MODEL_FIRST_YEAR, ...MODEL_SECOND_YEAR, model.roi]
+        ? scenarioReturns ?? [...MODEL_FIRST_YEAR, ...MODEL_SECOND_YEAR, model.roi]
         : [];
     const day = (i: number) => "День " + i;
     const series: Strategy["series"] = {
@@ -110,7 +116,7 @@ export function catalogue(
             tradesCount: c.trades ?? NaN,
             maxDrawdownPct: c.maximumDrawdown,
           }))
-      : monthly.map((returnPct, i) => ({
+      : datedMonths ?? monthly.map((returnPct, i) => ({
           year: 1 + Math.floor(i / 12),
           monthIndex: i % 12,
           monthShort: "М" + (1 + (i % 12)),
@@ -162,7 +168,7 @@ export function catalogue(
       series,
       monthly24,
       statistics: scenario && isThomas
-        ? calculateThomasRiskScenario(scenario.monthlyReturns, scenario.exampleWinRate) ?? {}
+        ? calculateThomasRiskScenario(monthly, scenario.exampleWinRate) ?? {}
         : {},
       distribution: [...dist]
         .sort(([a], [b]) => a - b)

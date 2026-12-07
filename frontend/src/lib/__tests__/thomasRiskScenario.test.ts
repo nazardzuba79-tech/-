@@ -40,7 +40,7 @@ test("risk model applies only to invited Thomas scenario and never to verified/s
 });
 
 test("Thomas monthly model varies across both years while keeping all period totals consistent", () => {
-  const thomas = catalogue(20, {}, false, undefined, [], THOMAS_SHOWCASE).find(s => s.id === "range")!;
+  const thomas = catalogue(20, {}, false, undefined, [], THOMAS_SHOWCASE, Date.UTC(2026, 11, 7)).find(s => s.id === "range")!;
   const months = thomas.monthly24.map(month => month.returnPct);
   const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
@@ -68,4 +68,20 @@ test("only the legacy flat invitation sample is updated", () => {
   expect(legacy.monthlyReturns.every((value, index) => value === (index === 23 ? 310 : 306))).toBe(true);
   const custom = { ...legacy, monthlyReturns: [200, ...legacy.monthlyReturns.slice(1)] };
   expect(updateLegacyThomasShowcase(custom)).toBe(custom);
+});
+
+test("the model rolls once at month close in UTC and retains its previous 23 observations", () => {
+  const model = (now: number) => catalogue(20, {}, false, undefined, [], THOMAS_SHOWCASE, now).find(s => s.id === "range")!;
+  const before = model(Date.UTC(2026, 11, 31, 23, 59, 59, 999));
+  const after = model(Date.UTC(2027, 0, 1));
+  expect(before.monthly24[23].monthFull).toBe("ноябрь 2026");
+  expect(after.monthly24[23].monthFull).toBe("декабрь 2026");
+  expect(after.monthly24.slice(0, 23)).toEqual(before.monthly24.slice(1));
+  expect(after.monthly24).toEqual(model(Date.UTC(2027, 0, 31)).monthly24);
+  expect(after.returnAllArithmetic).toBe(7348 - 254 + after.monthly24[23].returnPct);
+  expect(after.returnAllArithmetic).not.toBe(7348);
+  for (const strategy of [before, after]) {
+    expect(strategy.monthly24.reduce((n, m) => n + m.tradesCount, 0)).toBe(1000);
+    expect(strategy.monthly24.slice(-12).reduce((n, m) => n + m.returnPct, 0)).toBe(strategy.return1yArithmetic);
+  }
 });
