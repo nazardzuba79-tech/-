@@ -1,22 +1,22 @@
 {
- "updated_utc": "2026-12-06T08:30:06Z",
+ "updated_utc": "2026-12-07T10:10:36Z",
  "start_utc": "2026-12-02T00:00:00Z",
- "days_since_start": 4,
- "decision_bars": 24,
- "last_closed_4h_bar": "2026-12-06T04:00Z",
- "spot_close": 44012.56,
- "perp_close": 43992.1,
+ "days_since_start": 5,
+ "decision_bars": 30,
+ "last_closed_4h_bar": "2026-12-07T04:00Z",
+ "spot_close": 47879.16,
+ "perp_close": 47844.6,
  "rule_now": {
   "e3_exposure_pct": 0,
   "hedge_short_pct": 100
  },
- "funding_last_rate_pct": 0.0059,
- "funding_last_7_days_pct": 0.1,
- "funding_7_days_as_yearly_pct": 5.2,
+ "funding_last_rate_pct": -0.0091,
+ "funding_last_7_days_pct": 0.071,
+ "funding_7_days_as_yearly_pct": 3.7,
  "accounts": {
   "S0": {
-   "equity": 7364.01,
-   "change_pct": -26.36,
+   "equity": 7873.48,
+   "change_pct": -21.27,
    "max_drawdown_pct": -29.78,
    "changes": 0,
    "funding_received_usd": 0
@@ -29,18 +29,18 @@
    "funding_received_usd": 0
   },
   "K1": {
-   "equity": 9767.38,
-   "change_pct": -2.33,
+   "equity": 9770.27,
+   "change_pct": -2.3,
    "max_drawdown_pct": -2.35,
    "changes": 2,
-   "funding_received_usd": 3.66
+   "funding_received_usd": 4.12
   },
   "K2": {
-   "equity": 9973.82,
-   "change_pct": -0.26,
+   "equity": 9976.77,
+   "change_pct": -0.23,
    "max_drawdown_pct": -0.31,
    "changes": 0,
-   "funding_received_usd": 4.23
+   "funding_received_usd": 4.68
   }
  },
  "verdict": "ще зарано"
