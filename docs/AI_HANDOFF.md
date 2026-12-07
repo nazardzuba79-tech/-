@@ -8007,3 +8007,7 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 ## 2026-12-07 — Codex — Quant AI calculator precision and palette
 - Commit f2f053d05caf45e59a6b87d4f69dfba9c5f1115c updates thomasScenario.ts, its regression tests, ThomasCalculator.tsx and thomas-profile.css. Decimal capital and profit retain cent precision for the compounding model. Chart coordinates remain numeric. Scoped orange and mint controls preserve the monthly model and its rates.
 - 18 focused tests, TypeScript, Vite and local desktop and touch-emulated Chrome checks passed.
+
+### 2026-12-07 · Codex · Quant AI profile chart and calculator
+- Code commit 58c791a50e3993f4f6f4298a3be89eb10cf40aaa. StrategyProfileView and StrategyCharts hide the drawdown row in the Quant AI profile tooltip. ThomasCalculator and thomas-profile.css remove the reinvestment control. The scenario uses initial capital for each month.
+- Preserved existing strategy series, recorded returns, verified-history calculation and prior calculator styling. TypeScript, production build and 18 targeted tests passed. Local Chrome at 1440 and touch-emulated 390 verified month 20 and the one- and two-year totals. Production verification follows publication.
