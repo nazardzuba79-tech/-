@@ -7995,3 +7995,7 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 
 ## 2026-12-06 — Codex — Quant AI featured logo size
 - Commit 3880be627e8364511cbd51ac8257663878579dd5 updates FlagshipThomasSection.tsx to render the main range logo at 68 px. The original animation and author avatar are preserved. Local Chrome verified the width, heading clearance and animation loop at 1440 px and emulated 390 px.
+
+## 2026-12-07 — Codex — Quant AI calculator
+- Code commit 541053892f8745792c178c3520e8ecb7030cc758 updates ThomasCalculator, thomasScenario and its tests, and calculator controls in thomas-profile.css. The chart and final balance use the same trailing monthly model series, with optional monthly reinvestment. Historical TWR, the card and all other bots retain their prior behavior.
+- Focused Jest 13/13, TypeScript, Vite, and local Chrome interactions at 1440 and emulated 390 px passed.
