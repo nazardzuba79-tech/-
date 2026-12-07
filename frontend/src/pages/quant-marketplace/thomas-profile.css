@@ -384,18 +384,6 @@
   .quant-skin .th-social-pill { transition: none; }
 }
 
-.th-controls .th-reinvestment {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  cursor: pointer;
-}
-.th-reinvestment input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--text-teal);
-}
 .th-calculator .th-options {
   display: flex;
   flex-wrap: wrap;
@@ -429,8 +417,7 @@
   overflow-wrap: anywhere;
 }
 .th-exact-capital summary { cursor: pointer; color: var(--text-teal); }
-.th-calculator .th-options button:focus-visible,
-.th-reinvestment input:focus-visible {
+.th-calculator .th-options button:focus-visible {
   outline: 2px solid var(--text-teal);
   outline-offset: 2px;
 }

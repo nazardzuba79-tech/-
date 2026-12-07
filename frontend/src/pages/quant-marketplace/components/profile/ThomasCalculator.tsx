@@ -39,7 +39,6 @@ const terms = [
 const windows: TimeframeKey[] = ["7D", "30D", "90D", "1Y", "ALL"];
 export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
   const [principal, setPrincipal] = useState("5000");
-  const [reinvest, setReinvest] = useState(false);
   const [months, setMonths] = useState(24);
   const [mode, setMode] = useState<"scenario" | "history">("scenario"),
     [period, setPeriod] = useState<TimeframeKey>("30D");
@@ -63,7 +62,7 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
           exactCapital: String(initial * (1 + r / 100)),
         }))
       : !historical && validCapital
-        ? scenarioCapital(principal, monthlyReturns, months, reinvest)
+        ? scenarioCapital(principal, monthlyReturns, months, false)
         : [];
   const series = calculated.every(point => Number.isFinite(point.capital)) ? calculated : [];
   const lastPoint = series[series.length - 1];
@@ -143,12 +142,6 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
                   </button>
                 ))}
           </div>
-          {!historical && (
-            <label className="th-reinvestment">
-              <input type="checkbox" checked={reinvest} onChange={e => setReinvest(e.target.checked)} />
-              Учитывать сложный процент
-            </label>
-          )}
           {!validCapital && <small role="status">
             Минимальный капитал — {money.format(minCapital)} USDT.
           </small>}
@@ -258,9 +251,7 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
         </small>
       ) : (
         <small>
-          {reinvest
-            ? "Модельный расчёт с ежемесячным реинвестированием. Доходность каждого месяца применяется к капиталу на начало этого месяца."
-            : "Модельный расчёт без реинвестирования. Доходность каждого месяца применяется к начальной сумме инвестиции."}
+          Модельный расчёт без реинвестирования. Доходность каждого месяца применяется к начальной сумме инвестиции.
         </small>
       )}
     </section>
