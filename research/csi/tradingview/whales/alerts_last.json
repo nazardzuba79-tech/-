@@ -2,7 +2,7 @@
  "schema": "whale-alerts/1",
  "is_trade_signal": false,
  "disclaimer": "Information only. The 18-month test found no profitable whale rule; tokens that market makers received in size on average fell vs BTC over 7 days in the held-back part (-5.43%, 20 cases; the earlier part, 28 cases, was +1.05%). Not a buy or sell instruction.",
- "generated_at": "2026-12-06T08:00:01Z",
+ "generated_at": "2026-12-07T10:10:32Z",
  "thresholds": {
   "Q": 0.99,
   "W1_FLOOR": 250000,
@@ -35,42 +35,42 @@
   "LOCK_STALE_MIN": 20
  },
  "last_check": {
-  "at": "2026-12-06T08:00:01Z",
+  "at": "2026-12-07T10:10:32Z",
   "chains": {
    "ethereum": {
     "ok": true,
     "error": null,
-    "from_block": 26569219,
-    "to_block": 26569818,
-    "from_time": "2026-12-06T05:59:35.000Z",
-    "to_time": "2026-12-06T07:59:35.000Z",
-    "transfers": 3245
+    "from_block": 26577052,
+    "to_block": 26577648,
+    "from_time": "2026-12-07T08:09:59.000Z",
+    "to_time": "2026-12-07T10:09:59.000Z",
+    "transfers": 3028
    },
    "arbitrum": {
     "ok": true,
     "error": null,
-    "from_block": 530688306,
-    "to_block": 530715951,
-    "from_time": "2026-12-06T05:59:56.000Z",
-    "to_time": "2026-12-06T07:59:56.000Z",
+    "from_block": 531044331,
+    "to_block": 531071788,
+    "from_time": "2026-12-07T08:10:27.000Z",
+    "to_time": "2026-12-07T10:10:27.000Z",
     "transfers": 9
    },
    "base": {
     "ok": true,
     "error": null,
-    "from_block": 66732107,
-    "to_block": 66768107,
-    "from_time": "2026-12-06T05:59:57.000Z",
-    "to_time": "2026-12-06T07:59:57.000Z",
+    "from_block": 67203262,
+    "to_block": 67239263,
+    "from_time": "2026-12-07T08:10:28.000Z",
+    "to_time": "2026-12-07T10:10:28.000Z",
     "transfers": 0
    }
   },
-  "new_transfers": 1820,
-  "counted_sides": 943,
+  "new_transfers": 3037,
+  "counted_sides": 2067,
   "native_checked": 43,
-  "native_moves": 2,
-  "eth_usd": 1401.59,
-  "btc_usd": 43986.67,
+  "native_moves": 0,
+  "eth_usd": 1498.1,
+  "btc_usd": 47959.21,
   "native_failed": 0,
   "native_suspect_skipped": 0,
   "native_chains_skipped": [],
@@ -87,9 +87,9 @@
   },
   "fresh_state": false,
   "days_added_to_history": [],
-  "duration_s": 31,
+  "duration_s": 33,
   "prices": {
-   "source": "cache 2026-12-05T10:00:18Z",
+   "source": "cache 2026-12-06T11:00:16Z",
    "exchanges": {
     "binance": true,
     "bybit": true,
