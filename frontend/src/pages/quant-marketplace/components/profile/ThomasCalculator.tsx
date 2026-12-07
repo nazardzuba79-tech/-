@@ -11,7 +11,7 @@ import {
 import type { Strategy, TimeframeKey } from "../../types/strategy";
 
 import { scenarioCapital } from "../../../../lib/thomasScenario";
-import { THOMAS_SHOWCASE } from "../../data/thomasShowcase";
+import { showcaseMonths } from "../../data/thomasShowcase";
 
 const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const compact = new Intl.NumberFormat("ru-RU", {
@@ -38,7 +38,7 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
   const validCapital = principal.trim() !== "" && Number.isFinite(initial) && initial >= minCapital;
   const historical = mode === "history" && !!strategy.verified;
   const monthlyReturns = strategy.verified
-    ? THOMAS_SHOWCASE.monthlyReturns
+    ? showcaseMonths(Date.now()).map(month => month.returnPct)
     : strategy.monthly24.map(month => month.returnPct);
   const record = historical ? strategy.verified?.periods[period] : null;
   const calculated =

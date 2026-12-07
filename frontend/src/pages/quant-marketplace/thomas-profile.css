@@ -431,3 +431,45 @@
 @media (max-width: 720px) {
   .th-calculator .th-options button { min-height: 44px; flex: 1 0 auto; }
 }
+
+.th-monthly header { margin-bottom: 1rem; }
+.th-month-periods { display: flex; flex-wrap: wrap; gap: .5rem; }
+.th-month-periods button {
+  padding: .6rem 1rem; min-height: 44px; border-radius: 2rem;
+  border: 1px solid var(--border-subtle); color: var(--text-secondary);
+  font-weight: 600; font-size: .85rem; text-transform: capitalize;
+}
+.th-month-periods button[aria-pressed="true"] { background: #f7bd44; color: #251903; border-color: #dda22c; }
+.th-month-periods button:focus-visible { outline: 2px solid var(--text-teal); outline-offset: 2px; }
+.th-month-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem; margin: 1.4rem 0 .9rem; padding: 1rem; border-radius: .8rem;
+  background: linear-gradient(115deg, var(--bg-thomas-from), var(--bg-surface));
+  border: 1px solid var(--border-subtle);
+}
+.th-month-summary div, .th-month-grid article { display: grid; gap: .3rem; }
+.th-month-summary strong { font-size: clamp(1.3rem, 2vw, 1.9rem); font-variant-numeric: tabular-nums; }
+.th-month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; margin-top: 1rem; }
+.th-month-grid article { padding: .8rem; border: 1px solid var(--border-subtle); border-radius: .75rem; }
+.th-month-grid h3 { font-size: .85rem; text-transform: capitalize; }
+.th-month-grid strong { color: var(--text-teal); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.th-month-meter { margin-top: .35rem; height: 3px; background: var(--border-subtle); border-radius: 3px; overflow: hidden; }
+.th-month-meter i { display: block; height: 100%; background: var(--text-teal); }
+@media(max-width: 600px) {
+  .th-month-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .th-month-grid article { padding: .65rem; }
+}
+
+.quant-skin .th-monthly {
+  font-family: 'Inter Terminal', Arial, sans-serif;
+  --font-display: 'Inter Terminal', Arial, sans-serif;
+  --font-mono: 'Inter Terminal', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.th-monthly header h2 { font-weight: 600; letter-spacing: -.025em; }
+.th-monthly header p { font-size: .9375rem; line-height: 1.5; }
+.th-monthly .th-month-periods button { font-family: inherit; font-weight: 500; }
+.th-month-summary strong, .th-month-grid strong { font-weight: 600; letter-spacing: -.025em; }
+.th-month-grid h3 { font-family: inherit; font-weight: 500; font-size: .9375rem; }
+.th-monthly small { font-size: .8125rem; }
+@media (min-width: 1100px) { .th-month-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

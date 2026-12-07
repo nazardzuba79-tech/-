@@ -7999,3 +7999,7 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 ## 2026-12-07 — Codex — Quant AI calculator
 - Code commit 541053892f8745792c178c3520e8ecb7030cc758 updates ThomasCalculator, thomasScenario and its tests, and calculator controls in thomas-profile.css. The chart and final balance use the same trailing monthly model series, with optional monthly reinvestment. Historical TWR, the card and all other bots retain their prior behavior.
 - Focused Jest 13/13, TypeScript, Vite, and local Chrome interactions at 1440 and emulated 390 px passed.
+
+## 2026-12-07 — Codex — Quant AI monthly scenario
+- Code commit 14a8851e1c545f7a62febd0d03f7668e22871f1c. Quant Marketplace catalogue, showcase, profile and charts now derive the public scenario from the last 24 completed UTC months, preserving the approved base model and calculator formulas. The selected period shows dated cards, model trades, returns and an arithmetic total. Verified history is kept separate.
+- Targeted Jest 17/17, TypeScript and Vite passed. Local Chromium verified both periods, totals and the UTC year transition in an open page at 1440 px and emulated 390 px.

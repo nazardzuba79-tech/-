@@ -1,3 +1,4 @@
+import { MonthlyScenario } from "./MonthlyScenario";
 import { ThomasCalculator } from "./ThomasCalculator";
 import { ThomasPortfolio, ThomasResearch } from "./ThomasResearch";
 import { ThomasAuthor } from "./ThomasAuthor";
@@ -5,14 +6,13 @@ import { ThomasSocialLinks } from "./ThomasSocialLinks";
 import { PlanActions } from "./PlanActions";
 import { PresentationCopyButton } from "../marketplace/PresentationCopyButton";
 import { numberText, percent } from "../../data/catalogue";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
   ArrowLeft,
   Award,
   BarChart3,
   Calendar,
   FileText,
-  Info,
   Layers,
   ShieldCheck,
   User,
@@ -49,7 +49,6 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<ProfileTab>("overview");
   const [chartPeriod, setChartPeriod] = useState<TimeframeKey>(strategy.id === "range" ? "ALL" : "30D");
-  const [selectedYear, setSelectedYear] = useState<1 | 2>(2);
   const [showBenchmark, setShowBenchmark] = useState(true);
 
   const isThomas = strategy.id === "range";
@@ -69,42 +68,6 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
 
   const currentPeriodReturn =
     activeSeries[activeSeries.length - 1]?.value ?? NaN;
-
-  const months1 = useMemo(
-    () => strategy.monthly24.filter((m) => m.year === 1),
-    [strategy.monthly24],
-  );
-  const months2 = useMemo(
-    () => strategy.monthly24.filter((m) => m.year === 2),
-    [strategy.monthly24],
-  );
-
-  const yearStats = useMemo(() => {
-    const calc = (list: typeof months1) => {
-      const arith = list.reduce((acc, m) => acc + m.returnPct, 0);
-
-      const positive = list.filter((m) => m.returnPct > 0).length;
-      const best = Math.max(...list.map((m) => m.returnPct));
-      const worst = Math.min(...list.map((m) => m.returnPct));
-      const trades = list.reduce((acc, m) => acc + m.tradesCount, 0);
-      const maxDd = Math.min(...list.map((m) => m.maxDrawdownPct));
-      return {
-        arith: Math.round(arith * 100) / 100,
-        positive,
-        best,
-        worst,
-        trades,
-        maxDd,
-      };
-    };
-    return {
-      y1: calc(months1),
-      y2: calc(months2),
-    };
-  }, [months1, months2]);
-
-  const activeYearEntries = selectedYear === 2 ? months2 : months1;
-  const activeYearSummary = selectedYear === 2 ? yearStats.y2 : yearStats.y1;
 
   const otherStrategies = allStrategies
     .filter((s) => s.id !== strategy.id)
@@ -658,7 +621,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                   <p className="mt-1 leading-relaxed">
                     Условная выборка: 971 прибыльная и 29 убыточных операций,
                     убыток −10% на убыточную операцию; прибыльная ставка рассчитана
-                    для итогового роста +7 348% с реинвестированием.
+                    для итогового роста {percent(strategy.returnAllArithmetic, true)} с реинвестированием.
                     Безрисковая ставка 0%, 500 операций в год.
                     Это не история исполненных сделок.
                   </p>
@@ -829,311 +792,8 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
       {activeTab === "monthly" &&
         strategy.source === "model" &&
         strategy.monthly24.length > 0 && (
-          <div className="space-y-6">
-            {/* Top Arithmetic vs Compounded vs PnL Clarification Banner */}
-            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-gold)] p-4 flex items-start gap-3">
-              <Info className="w-4 h-4 text-[var(--text-gold)] shrink-0 mt-0.5" />
-              <div className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                <strong className="text-[var(--text-gold)] font-semibold">
-                  Методология расчёта:
-                </strong>{" "}
-                Годовые и общие итоги на этой странице представлены как{" "}
-                <span className="text-[var(--text-primary)] font-medium">
-                  арифметическая сумма месячных модельных результатов
-                </span>{" "}
-                (например,{" "}
-                {yearStats.y1.arith > 0
-                  ? `+${yearStats.y1.arith}%`
-                  : `${yearStats.y1.arith}%`}{" "}
-                за первый условный год и +{yearStats.y2.arith}% за второй
-                условный год = {percent(strategy.returnAllArithmetic, true)} за
-                24 месяца). Арифметическая сумма отличается от{" "}
-                <span className="text-[var(--text-teal)] font-medium">
-                  сложного процента (Compounded ROI)
-                </span>{" "}
-                и не равна фактическому денежному PnL, который зависит от
-                размера позиции, комиссий, проскальзывания и момента входа.
-              </div>
-            </div>
-
-            {/* Summary KPI strip for 24M */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4">
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  Год 1 (арифметическая сумма)
-                </div>
-                <div className="font-mono text-xl font-bold text-[var(--text-primary)] tabular-nums mt-1">
-                  +{yearStats.y1.arith.toFixed(2)}%
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1 tabular-nums"></div>
-              </div>
-
-              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4">
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  Год 2 (арифметическая сумма)
-                </div>
-                <div className="font-mono text-xl font-bold text-[var(--text-gold)] tabular-nums mt-1">
-                  +{yearStats.y2.arith.toFixed(2)}%
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1 tabular-nums"></div>
-              </div>
-
-              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-gold)] p-4">
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  За весь период · 24 месяца (арифм.)
-                </div>
-                <div className="font-mono text-xl font-bold text-[var(--text-teal)] tabular-nums mt-1">
-                  {percent(strategy.returnAllArithmetic, true)}
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">
-                  Модельная сводка без комиссий
-                </div>
-              </div>
-
-              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4">
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  Прибыльных месяцев (24М)
-                </div>
-                <div className="font-mono text-xl font-bold text-[var(--text-emerald)] tabular-nums mt-1">
-                  {yearStats.y1.positive + yearStats.y2.positive} / 24
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1 tabular-nums">
-                  {Math.round(
-                    ((yearStats.y1.positive + yearStats.y2.positive) / 24) *
-                      100,
-                  )}
-                  % положительных месяцев
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Monthly Bar Chart with Year Selector */}
-            <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div>
-                  <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                    Помесячная динамика ({selectedYear})
-                  </h2>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                    Арифметический итог за {selectedYear} год:{" "}
-                    <span className="font-mono font-semibold text-[var(--text-gold)] tabular-nums">
-                      +{activeYearSummary.arith.toFixed(2)}%
-                    </span>{" "}
-                    · Сделок:{" "}
-                    <span className="font-mono text-[var(--text-primary)]">
-                      {numberText(activeYearSummary.trades, 0)}
-                    </span>
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] self-start">
-                  {([1, 2] as const).map((yr) => (
-                    <button
-                      key={yr}
-                      type="button"
-                      aria-pressed={selectedYear === yr}
-                      onClick={() => setSelectedYear(yr)}
-                      className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-medium transition-colors cursor-pointer ${
-                        selectedYear === yr
-                          ? "bg-[var(--bg-surface)] text-[var(--text-gold)] border border-[var(--border-gold)] shadow-xs"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      Год {yr}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <MonthlyBarChart entries={activeYearEntries} height={270} />
-            </div>
-
-            {/* 24-Month Heatmap Matrix */}
-            <div className="relative overflow-hidden rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-6">
-              <NeuralWebOverlay variant="teal" />
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                    Тепловая карта доходности (24 месяца)
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Модельные результаты по каждому месяцу двух условных лет с
-                    годовыми арифметическими итогами.
-                  </p>
-                </div>
-              </div>
-
-              <div className="relative z-10 space-y-4">
-                {[
-                  {
-                    year: 1 as const,
-                    entries: months1,
-                    arith: yearStats.y1.arith,
-                  },
-                  {
-                    year: 2 as const,
-                    entries: months2,
-                    arith: yearStats.y2.arith,
-                  },
-                ].map((block) => (
-                  <div
-                    key={block.year}
-                    className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-3 sm:p-4"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-sm font-semibold text-[var(--text-primary)]">
-                        {block.year} год
-                      </span>
-                      <span className="text-xs text-[var(--text-muted)]">
-                        Арифметический итог:{" "}
-                        <strong className="font-mono text-[var(--text-gold)] tabular-nums">
-                          +{block.arith.toFixed(2)}%
-                        </strong>
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 sm:grid-cols-6 xl:grid-cols-12 gap-2">
-                      {block.entries.map((m) => (
-                        <div
-                          data-month={m.monthIndex + 1}
-                          data-year={m.year}
-                          data-return={m.returnPct}
-                          key={`${m.year}-${m.monthIndex}`}
-                          className={`rounded-lg border p-2.5 text-center transition-transform hover:-translate-y-0.5 ${getHeatmapStyle(
-                            m.returnPct,
-                          )}`}
-                        >
-                          <div className="text-[10px] opacity-85">
-                            {m.monthShort}
-                          </div>
-                          <div className="font-mono text-xs sm:text-[13px] font-bold tabular-nums mt-0.5">
-                            {percent(m.returnPct, true)}
-                          </div>
-                          <div className="text-[9px] opacity-70 font-mono mt-0.5 tabular-nums">
-                            {numberText(m.tradesCount, 0)} сд.
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Year-over-Year Comparison Table */}
-            <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-6">
-              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)] mb-1">
-                Сравнение условных лет
-              </h3>
-              <p className="text-xs text-[var(--text-muted)] mb-4">
-                Сопоставление ключевых модельных метрик между двумя 12-месячными
-                циклами.
-              </p>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
-                      <th className="py-2.5 pr-4 font-medium">Показатель</th>
-                      <th className="py-2.5 px-4 text-right font-mono font-medium">
-                        1
-                      </th>
-                      <th className="py-2.5 px-4 text-right font-mono font-medium">
-                        2
-                      </th>
-                      <th className="py-2.5 pl-4 text-right font-mono font-medium">
-                        Изменение
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border-subtle)]">
-                    <tr>
-                      <td className="py-3 pr-4 text-[var(--text-secondary)]">
-                        Годовой итог (арифметическая сумма)
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-primary)] tabular-nums">
-                        +{yearStats.y1.arith.toFixed(2)}%
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono font-semibold text-[var(--text-gold)] tabular-nums">
-                        +{yearStats.y2.arith.toFixed(2)}%
-                      </td>
-                      <td className="py-3 pl-4 text-right font-mono text-[var(--text-teal)] tabular-nums">
-                        {yearStats.y2.arith - yearStats.y1.arith >= 0
-                          ? "+"
-                          : ""}
-                        {(yearStats.y2.arith - yearStats.y1.arith).toFixed(1)}{" "}
-                        п.п.
-                      </td>
-                    </tr>
-
-                    <tr>
-                      <td className="py-3 pr-4 text-[var(--text-secondary)]">
-                        Прибыльные месяцы
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-primary)] tabular-nums">
-                        {yearStats.y1.positive} / 12
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-primary)] tabular-nums">
-                        {yearStats.y2.positive} / 12
-                      </td>
-                      <td className="py-3 pl-4 text-right font-mono text-[var(--text-muted)] tabular-nums">
-                        {yearStats.y2.positive - yearStats.y1.positive >= 0
-                          ? "+"
-                          : ""}
-                        {yearStats.y2.positive - yearStats.y1.positive} мес.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-[var(--text-secondary)]">
-                        Лучший месяц
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-emerald)] tabular-nums">
-                        +{yearStats.y1.best.toFixed(1)}%
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-emerald)] tabular-nums">
-                        +{yearStats.y2.best.toFixed(1)}%
-                      </td>
-                      <td className="py-3 pl-4 text-right font-mono text-[var(--text-muted)] tabular-nums">
-                        {(yearStats.y2.best - yearStats.y1.best).toFixed(1)}{" "}
-                        п.п.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-[var(--text-secondary)]">
-                        Худший месяц
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-crimson)] tabular-nums">
-                        {yearStats.y1.worst.toFixed(1)}%
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-crimson)] tabular-nums">
-                        {yearStats.y2.worst.toFixed(1)}%
-                      </td>
-                      <td className="py-3 pl-4 text-right font-mono text-[var(--text-muted)] tabular-nums">
-                        {(yearStats.y2.worst - yearStats.y1.worst).toFixed(1)}{" "}
-                        п.п.
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-[var(--text-secondary)]">
-                        Внутримесячная просадка (макс.)
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-crimson)] tabular-nums">
-                        {percent(yearStats.y1.maxDd)}
-                      </td>
-                      <td className="py-3 px-4 text-right font-mono text-[var(--text-crimson)] tabular-nums">
-                        {percent(yearStats.y2.maxDd)}
-                      </td>
-                      <td className="py-3 pl-4 text-right font-mono text-[var(--text-muted)] tabular-nums">
-                        {numberText(yearStats.y2.maxDd - yearStats.y1.maxDd)}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <MonthlyScenario entries={strategy.monthly24} />
         )}
-
-      {/* TAB 4: О СТРАТЕГИИ */}
       {activeTab === "about" && isThomas && <ThomasResearch summary={strategy.methodologySummary}/>}
       {activeTab === "about" && !isThomas && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
