@@ -481,6 +481,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 accentColor={strategy.accentColor}
                 secondaryColor={strategy.secondaryColor}
                 showBenchmark={showBenchmark}
+                showDrawdown={!isThomas}
                 height={340}
               />
             </div>

@@ -31,12 +31,14 @@ const QuantTooltip: React.FC<{
   label?: string;
   accentColor?: string;
   showBenchmark?: boolean;
+  showDrawdown?: boolean;
 }> = ({
   active,
   payload,
   label,
   accentColor = "#0F766E",
   showBenchmark = false,
+  showDrawdown = true,
 }) => {
   if (!active || !payload || !payload.length) return null;
   const pt = payload[0]?.payload;
@@ -60,12 +62,14 @@ const QuantTooltip: React.FC<{
           {val >= 0 ? `+${val.toFixed(2)}%` : `${val.toFixed(2)}%`}
         </span>
       </div>
-      <div className="flex items-center justify-between gap-4 mt-0.5">
-        <span className="text-[var(--text-muted)]">Просадка</span>
-        <span className="font-mono text-[var(--text-crimson)] tabular-nums">
-          {dd.toFixed(2)}%
-        </span>
-      </div>
+      {showDrawdown && (
+        <div className="flex items-center justify-between gap-4 mt-0.5">
+          <span className="text-[var(--text-muted)]">Просадка</span>
+          <span className="font-mono text-[var(--text-crimson)] tabular-nums">
+            {dd.toFixed(2)}%
+          </span>
+        </div>
+      )}
       {showBenchmark && bench !== undefined && (
         <div className="flex items-center justify-between gap-4 mt-0.5 pt-1 border-t border-[var(--border-subtle)]">
           <span className="text-[var(--text-muted)]">Базовый индекс</span>
@@ -262,12 +266,14 @@ export const TerminalPerformanceChart: React.FC<{
   accentColor: string;
   secondaryColor: string;
   showBenchmark?: boolean;
+  showDrawdown?: boolean;
   height?: number;
 }> = ({
   data,
   accentColor,
   secondaryColor,
   showBenchmark = true,
+  showDrawdown = true,
   height = 340,
 }) => {
   return (
@@ -317,6 +323,7 @@ export const TerminalPerformanceChart: React.FC<{
               <QuantTooltip
                 accentColor={secondaryColor}
                 showBenchmark={showBenchmark}
+                showDrawdown={showDrawdown}
               />
             }
           />
