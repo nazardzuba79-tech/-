@@ -33,3 +33,16 @@ test.each([false, true])("rejects invalid or missing inputs, reinvest %s", reinv
   expect(scenarioCapital(5000, [3], 3, reinvest)).toEqual([]);
   expect(scenarioCapital(1e300, [1e20], 1, reinvest)).toEqual([]);
 });
+
+test("24-month compounded capital keeps cents above the safe integer limit", () => {
+  const points = scenarioCapital("5000", rates, 24, true);
+  // Independent integer-ratio calculation, with a single rounding to cents.
+  const numerator = rates.reduce((n, rate) => n * BigInt(100 + rate), 500000n);
+  const denominator = 100n ** 24n;
+  const cents = (numerator + denominator / 2n) / denominator;
+  expect(cents.toString()).toBe("132256701352441057088");
+  const [whole, fraction] = points[24].exactCapital.split(".");
+  const firstThree = fraction.slice(0, 3);
+  expect(BigInt(whole) * 100n + (BigInt(firstThree) + 5n) / 10n).toBe(cents);
+  expect(points[1].exactCapital).toBe("17700");
+});

@@ -397,32 +397,38 @@
   accent-color: var(--text-teal);
 }
 .th-calculator .th-options {
-  width: fit-content;
-  max-width: 100%;
-  padding: 4px;
-  gap: 3px;
-  background: var(--bg-muted, var(--bg-thomas-from));
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  background: transparent;
 }
 .th-calculator .th-options button {
-  min-height: 36px;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  font-weight: 600;
+  min-height: 38px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 600 .85rem 'Inter Terminal', Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .th-calculator .th-options button:hover {
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  border-color: var(--text-teal);
+  color: var(--text-teal);
 }
 .th-calculator .th-options button[aria-pressed="true"] {
-  background: #f7bd44;
-  border-color: #dda22c;
-  color: #251903;
+  background: #ff9f29;
+  color: #21160d;
+  border-color: #f49a26;
 }
+.th-exact-capital {
+  margin-top: .65rem;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.th-exact-capital summary { cursor: pointer; color: var(--text-teal); }
 .th-calculator .th-options button:focus-visible,
 .th-reinvestment input:focus-visible {
   outline: 2px solid var(--text-teal);
@@ -473,3 +479,23 @@
 .th-month-grid h3 { font-family: inherit; font-weight: 500; font-size: .9375rem; }
 .th-monthly small { font-size: .8125rem; }
 @media (min-width: 1100px) { .th-month-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.quant-skin.light .th-calculator {
+  background: radial-gradient(ellipse at 100% 0%, #ddf6f1 0, transparent 45%), #fff;
+  border-color: #dfe9e7;
+  color: #15191e;
+}
+.quant-skin.light .th-calculator .th-options button:not([aria-pressed="true"]) {
+  background: #fff;
+  color: #20252b;
+  border-color: #dce4e7;
+}
+.quant-skin.light .th-calculator .th-options button:not([aria-pressed="true"]):hover {
+  background: #fff5e7;
+  border-color: #efa43c;
+}
+.quant-skin.light .th-calculator .th-output { background: #fff; border-color: #e1e9e8; }
+.quant-skin.light .th-calculator .th-values strong { color: #087e68; }
+.quant-skin.light .th-calculator .th-values > div:first-child strong { color: #1a2025; }
+.quant-skin.light .th-calculator .th-values strong[data-negative="true"] { color: #b62d43; }
+.quant-skin.light .th-calculator { --text-teal: #087e68; }
