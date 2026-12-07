@@ -1,36 +1,35 @@
 import { scenarioCapital } from "../thomasScenario";
-test("illustrative monthly reinvestment preserves the opening capital and permits a loss", () => {
-  expect(scenarioCapital(5000, 2, 12)[12].capital).toBeCloseTo(6341.21, 2);
-  expect(scenarioCapital(5000, 0, 24).map((p) => p.capital)).toEqual(
-    Array(25).fill(5000),
-  );
-  expect(scenarioCapital(5000, -100, 3).map((p) => p.capital)).toEqual([
-    5000, 0, 0, 0,
-  ]);
-  expect(scenarioCapital(2500, -10, 1)[1].capital).toBe(2250);
-});
-test.each([
-  [0, 1, 1],
-  [0.001, 1, 1],
-  [NaN, 2, 12],
-  [5000, Infinity, 12],
-  [5000, -101, 12],
-  [5000, 2, 18],
-])("rejects invalid scenario %s/%s/%s", (initial, rate, months) =>
-  expect(scenarioCapital(initial, rate, months)).toEqual([]),
+import { THOMAS_SHOWCASE } from "../../pages/quant-marketplace/data/thomasShowcase";
+
+const rates = THOMAS_SHOWCASE.monthlyReturns;
+
+test.each([[1, 20500], [3, 51100], [6, 91250], [12, 188800], [24, 372400]])(
+  "simple capital uses the latest %i months", (months, expected) => {
+    const points = scenarioCapital(5000, rates, months, false);
+    expect(points).toHaveLength(months + 1);
+    expect(points[0].capital).toBe(5000);
+    expect(points[months].capital).toBeCloseTo(expected, 2);
+  },
 );
 
-it("accepts explicitly entered rates above 100% and rejects overflow", () => {
-  expect(scenarioCapital(5000, 180.26, 1)[1].capital).toBeCloseTo(14013, 2);
-  expect(scenarioCapital(1e300, 1e20, 24)).toEqual([]);
+test("both modes use the same monthly rates in chronological order", () => {
+  const values = [99, 10, -20, 50];
+  const simple = scenarioCapital(100, values, 3, false);
+  const compounded = scenarioCapital(100, values, 3, true);
+  [100, 110, 90, 140].forEach((n, i) => expect(simple[i].capital).toBeCloseTo(n, 8));
+  [100, 110, 88, 132].forEach((n, i) => expect(compounded[i].capital).toBeCloseTo(n, 8));
+  expect(scenarioCapital(5000, [-100, 10, 25], 3, true).map(p => p.capital)).toEqual([5000, 0, 0, 0]);
 });
 
-test("6-month option calculates compounding from the 24-month scenario", () => {
-  const reference = 7348;
-  const rate = ((1 + reference / 100) ** (1 / 24) - 1) * 100;
-  const series = scenarioCapital(5000, rate, 6);
-  expect(series).toHaveLength(7);
-  expect(series[0].capital).toBe(5000);
-  expect(series[6].capital).toBeCloseTo(5000 * (1 + reference / 100) ** (6 / 24), 4);
-  expect(scenarioCapital(5000, rate, 24)[24].capital).toBeCloseTo(372400, 2);
+test("a flat month preserves capital and a single month agrees in both modes", () => {
+  expect(scenarioCapital(5000, [0], 1, false)[1].capital).toBe(5000);
+  expect(scenarioCapital(5000, rates, 1, true)).toEqual(scenarioCapital(5000, rates, 1, false));
+});
+
+test.each([false, true])("rejects invalid or missing inputs, reinvest %s", reinvest => {
+  for (const initial of [0, 0.001, NaN]) expect(scenarioCapital(initial, rates, 12, reinvest)).toEqual([]);
+  for (const rate of [Infinity, NaN, -101]) expect(scenarioCapital(5000, [rate], 1, reinvest)).toEqual([]);
+  expect(scenarioCapital(5000, rates, 18, reinvest)).toEqual([]);
+  expect(scenarioCapital(5000, [3], 3, reinvest)).toEqual([]);
+  expect(scenarioCapital(1e300, [1e20], 1, reinvest)).toEqual([]);
 });

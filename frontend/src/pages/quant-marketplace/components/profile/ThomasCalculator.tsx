@@ -10,6 +10,9 @@ import {
 } from "recharts";
 import type { Strategy, TimeframeKey } from "../../types/strategy";
 
+import { scenarioCapital } from "../../../../lib/thomasScenario";
+import { THOMAS_SHOWCASE } from "../../data/thomasShowcase";
+
 const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const compact = new Intl.NumberFormat("ru-RU", {
   notation: "compact",
@@ -23,9 +26,9 @@ const terms = [
   [24, "2 года"],
 ] as const;
 const windows: TimeframeKey[] = ["7D", "30D", "90D", "1Y", "ALL"];
-import { scenarioCapital } from "../../../../lib/thomasScenario";
 export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
   const [principal, setPrincipal] = useState("5000");
+  const [reinvest, setReinvest] = useState(false);
   const [months, setMonths] = useState(24);
   const [mode, setMode] = useState<"scenario" | "history">("scenario"),
     [period, setPeriod] = useState<TimeframeKey>("30D");
@@ -34,12 +37,9 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
   const minCapital = strategy.minInvestmentUsdt;
   const validCapital = principal.trim() !== "" && Number.isFinite(initial) && initial >= minCapital;
   const historical = mode === "history" && !!strategy.verified;
-  // Arithmetic reference windows are not compounded trading history.
-  // Use an equivalent uniform geometric rate for the 24-month endpoint.
-  const fullPeriodFactor = 1 + strategy.returnAllArithmetic / 100;
-  const monthlyPct = Number.isFinite(fullPeriodFactor) && fullPeriodFactor >= 0
-    ? (fullPeriodFactor ** (1 / 24) - 1) * 100
-    : NaN;
+  const monthlyReturns = strategy.verified
+    ? THOMAS_SHOWCASE.monthlyReturns
+    : strategy.monthly24.map(month => month.returnPct);
   const record = historical ? strategy.verified?.periods[period] : null;
   const calculated =
     record && validCapital
@@ -50,8 +50,8 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
               : (record.observationDates?.[i - 1] ?? "Шаг " + i),
           capital: initial * (1 + r / 100),
         }))
-      : !historical && validCapital && Number.isFinite(monthlyPct)
-        ? scenarioCapital(initial, monthlyPct, months)
+      : !historical && validCapital
+        ? scenarioCapital(initial, monthlyReturns, months, reinvest)
         : [];
   const series = calculated.every(point => Number.isFinite(point.capital)) ? calculated : [];
   const closing = series[series.length - 1]?.capital,
@@ -63,9 +63,6 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
     >
       <header>
         <h2>Инвестиционный калькулятор</h2>
-        <p>
-          Расчёт с учётом сложного процента.
-        </p>
       </header>
       {strategy.verified && (
         <div className="th-options">
@@ -126,6 +123,12 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
                   </button>
                 ))}
           </div>
+          {!historical && (
+            <label className="th-reinvestment">
+              <input type="checkbox" checked={reinvest} onChange={e => setReinvest(e.target.checked)} />
+              Учитывать сложный процент
+            </label>
+          )}
           {!validCapital && <small role="status">
             Минимальный капитал — {money.format(minCapital)} USDT.
           </small>}
@@ -216,7 +219,7 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
             </div>
           ) : (
             <p role="status">
-              Проверьте сумму инвестиции. Минимум — {money.format(minCapital)} USDT.
+              {validCapital ? "Расчёт за выбранный период недоступен." : "Проверьте сумму инвестиции."}
             </p>
           )}
         </div>
@@ -236,7 +239,9 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
         </small>
       ) : (
         <small>
-          Сценарий со сложным процентом. Средний месячный темп рассчитан из 24-месячного результата.
+          {reinvest
+            ? "Модельный расчёт с ежемесячным реинвестированием. Доходность каждого месяца применяется к капиталу на начало этого месяца."
+            : "Модельный расчёт без реинвестирования. Доходность каждого месяца применяется к начальной сумме инвестиции."}
         </small>
       )}
     </section>
