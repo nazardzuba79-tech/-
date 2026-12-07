@@ -1,10 +1,10 @@
 {
- "updated_utc": "2026-12-06T08:40:04Z",
+ "updated_utc": "2026-12-07T10:10:37Z",
  "start_utc": "2026-12-02T00:00:00Z",
  "pretend_start": null,
- "last_closed_4h_bar": "2026-12-06T04:00Z",
- "days_since_start": 4.3,
- "price": 43992.1,
+ "last_closed_4h_bar": "2026-12-07T04:00Z",
+ "days_since_start": 5.3,
+ "price": 47844.6,
  "rules_now": [
   0,
   0,
