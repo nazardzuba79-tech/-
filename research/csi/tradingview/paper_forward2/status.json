@@ -1,32 +1,32 @@
 {
- "updated_utc": "2026-12-06T08:50:01Z",
+ "updated_utc": "2026-12-07T10:10:32Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-06T07:00Z",
- "days_since_start": 3.3,
+ "last_closed_hour": "2026-12-07T09:00Z",
+ "days_since_start": 4.4,
  "started": true,
  "F1": {
-  "equity_usd": 8856.18,
-  "result_pct": -11.44,
+  "equity_usd": 9085.72,
+  "result_pct": -9.14,
   "maxdd_pct": -17.9,
-  "positions_closed": 1,
-  "signals_after_start": 2,
-  "mean_net_pct": -8.757,
-  "btc_price": 43992.1,
+  "positions_closed": 2,
+  "signals_after_start": 4,
+  "mean_net_pct": -5.902,
+  "btc_price": 48060.4,
   "last_settlement": {
-   "t": "2026-12-06T08:00Z",
-   "rate": 0.00005857,
-   "percentile_pct": 53.9,
-   "signal": false
+   "t": "2026-12-07T08:00Z",
+   "rate": -0.00009068,
+   "percentile_pct": 0,
+   "signal": true
   },
   "open": {
-   "first_signal": "2026-12-05T08:00Z",
-   "entry": "2026-12-05T09:00Z",
-   "planned_exit": "2026-12-06T09:00Z",
-   "signals": 1,
-   "entry_px": 45179.9,
-   "last_px": 43992.1,
-   "unrealised_pct_if_closed_now": -2.938
+   "first_signal": "2026-12-06T16:00Z",
+   "entry": "2026-12-06T17:00Z",
+   "planned_exit": "2026-12-08T09:00Z",
+   "signals": 2,
+   "entry_px": 46661,
+   "last_px": 48060.4,
+   "unrealised_pct_if_closed_now": 2.707
   },
   "pending_entry": null,
   "last_positions": [
@@ -42,6 +42,19 @@
     "funding_pct": -0.009,
     "net_pct": -8.757,
     "account_after_usd": 9124.26
+   },
+   {
+    "first_signal": "2026-12-05T08:00Z",
+    "entry": "2026-12-05T09:00Z",
+    "exit": "2026-12-06T09:00Z",
+    "hours": 24,
+    "signals": 1,
+    "entry_px": 45179.9,
+    "exit_px": 43945.4,
+    "price_pct": -2.732,
+    "funding_pct": -0.015,
+    "net_pct": -3.047,
+    "account_after_usd": 8846.23
    }
   ],
   "verdict": "too early"
@@ -86,9 +99,9 @@
   "verdict": "too early"
  },
  "F3": {
-  "equity_usd": 10001.82,
-  "result_pct": 0.02,
-  "maxdd_pct": 0,
+  "equity_usd": 9998.52,
+  "result_pct": -0.01,
+  "maxdd_pct": -0.2,
   "events_closed": 0,
   "liquidations": 0,
   "skipped_10_open": 0,
@@ -104,10 +117,10 @@
     "planned_exit": "2026-12-13T00:00Z",
     "entry_px": 0.0951,
     "liq_price": 0.189725,
-    "last_px": 0.0941,
+    "last_px": 0.0957,
     "margin_usd": 200,
-    "unrealised_pct": 0.76,
-    "funding_pct": 0.01
+    "unrealised_pct": -0.89,
+    "funding_pct": 0.04
    }
   ],
   "waiting_for_entry": [],
