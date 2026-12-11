@@ -81,6 +81,16 @@ test('API drops expired or unavailable AITH while retaining other listings; late
   expect(slow.snapshot()).toEqual([]);
 });
 
+test.each(['ECLV', 'NRYIA', 'AELRI', 'AITH'])('%s public model aliases never admit real orders or supply a trigger price', async symbol => {
+  setManagedListingAssets([]);
+  const venue = { getTicker: jest.fn(async () => ({ lastPrice: '1' })) };
+  for (const pair of [symbol, symbol + '/USDT', symbol + '-USDT', symbol + '_USDT', symbol + 'USDT']) {
+    expect(() => assertSpotListing(pair)).toThrow();
+    expect(await spotPriceSource(venue).getTicker(pair)).toBeNull();
+  }
+  expect(venue.getTicker).not.toHaveBeenCalled();
+});
+
 test('AITH Spot/Futures classification remains blocked with no registry and no venue price fallback', async () => {
   setManagedListingAssets([]);
   for (const pair of ['AITH', 'AITH/USDT', 'AITH-USDT']) {

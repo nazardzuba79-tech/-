@@ -14,6 +14,7 @@ test('AITH SQLite replacement drains leases, survives restart, preserves v1 and 
   const bundle = await build({ stdin: { contents: `import worker, { ManagedListingsDO } from './src/worker';
     import { DurableObject } from 'cloudflare:workers';
     export default worker;
+    export { ListingDisplayDO } from './src/worker';
     // Test-only RPC wrapper permits read-only SQLite inspection; every request runs the real store.
     export class InspectableListingsDO extends DurableObject {
       constructor(ctx, env) { super(ctx, env); this.store = new ManagedListingsDO(ctx, env); }
@@ -29,7 +30,7 @@ test('AITH SQLite replacement drains leases, survives restart, preserves v1 and 
       // Fixed clock exists only in this disposable test bundle.
       script: `Date.now = () => ${clock};\n${bundle.outputFiles[0].text}`, compatibilityDate: '2026-09-01',
       bindings: { LISTINGS_STORE_TOKEN: token, LISTINGS_PUBLIC_CACHE_MS: '0' },
-      durableObjects: { LISTINGS: { className: 'InspectableListingsDO', useSQLite: true } },
+      durableObjects: { LISTINGS: { className: 'InspectableListingsDO', useSQLite: true }, LISTING_DISPLAY: { className: 'ListingDisplayDO', useSQLite: true } },
       outboundService: () => { outbound++; throw new Error('External network forbidden'); },
     }] }), isolatedResourcePersistencePath: path, resourcePersistencePath: path, telemetry: { enabled: false } });
   };

@@ -1,4 +1,4 @@
-import { browserFetch as fetch } from './browserActivity';
+import { browserFetch as fetch, browserFallbackFetch, trackBrowserRead } from './browserActivity';
 import { MARKET_EDGE_BASE } from './marketEdge';
 import { isManagedListingPair } from './testMarkets';
 
@@ -28,7 +28,32 @@ export function nrxPublicUrl(input: string): string {
   return `${NRX_EDGE_BASE}${url.pathname}${url.search}`;
 }
 
+async function readListing<T>(url: string, signal?: AbortSignal): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    signal?.throwIfAborted();
+    const deadline = AbortSignal.timeout(6000);
+    const readSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+    try {
+      const response = await browserFallbackFetch(url, {
+        signal: readSignal, credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' },
+      });
+      if (response.ok) return await response.json();
+      if (attempt === 1 || ![500, 502, 503, 504].includes(response.status))
+        throw new Error(`market_http_${response.status}`);
+      await response.body?.cancel();
+    } catch (error) {
+      if (signal?.aborted || attempt === 1 || (!(error instanceof TypeError) && !deadline.aborted)) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 350));
+  }
+}
+
 export async function fetchNrxPublic<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const url = new URL(nrxPublicUrl(path));
+  if (url.pathname === '/market/listings' || /\/(AITH|ECLV|NRYIA|AELRI)-USDT(?:\/|$)/.test(url.pathname)) {
+    // Track the logical GET through recovery so an intermediate 503 does not permanently fail the wake barrier.
+    return trackBrowserRead(readListing<T>(url.href, signal), true, 'GET ' + url.pathname);
+  }
   const response = await fetch(nrxPublicUrl(path), { signal, credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`market_http_${response.status}`);
   return response.json();

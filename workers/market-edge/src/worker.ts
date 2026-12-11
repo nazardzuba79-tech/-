@@ -51,26 +51,39 @@ export default {
       return stub ? stub.fetch(request) : unavailable();
     }
     const isCatalogue = url.pathname === PUBLIC_CATALOGUE_PATH;
-    const isAithPath = /(?:^|\/)AITH-USDT(?:\/|$)/i.test(url.pathname);
+    const isLaunchedPath = /(?:^|\/)(?:AITH|ECLV|NRYIA|AELRI)-USDT(?:\/|$)/i.test(url.pathname);
     // Only the catalogue and paths shaped like a pair route cost a store read (cached per isolate).
     if (isCatalogue || /^\/(market|orderbook)\//.test(url.pathname)) {
       const published = await publishedListings(env);
       if (!published) {
-        if (isCatalogue || isAithPath) return unavailable();
+        if (isCatalogue || isLaunchedPath) return unavailable();
       } else {
         const listing = listingForPath(url.pathname, published.listings);
-        if (!isCatalogue && !listing) return isAithPath ? unavailable() : existingWorker.fetch(request);
+        if (!isCatalogue && !listing) return isLaunchedPath ? unavailable() : existingWorker.fetch(request);
         if (env.LISTING_DISPLAY && (request.method === 'GET' || request.method === 'HEAD')) {
           const market = listing?.config.symbol ?? 'catalogue';
           const object = env.LISTING_DISPLAY.get(env.LISTING_DISPLAY.idFromName(market));
-          return object.fetch(new Request(request.url, { method: 'POST', body: JSON.stringify({
-            method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision,
-          }) }));
+          const protectedRead = isLaunchedPath || isCatalogue;
+          const displayRequest = new Request(request.url, {
+            method: 'POST',
+            signal: protectedRead ? AbortSignal.timeout(4500) : undefined,
+            body: JSON.stringify({ method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision }),
+          });
+          if (!protectedRead) return object.fetch(displayRequest);
+          try {
+            return await object.fetch(displayRequest);
+          } catch (error) {
+            // A failed display RPC must remain a visible, recoverable read failure.
+            console.warn('listing_display_unavailable', market, published.revision, error instanceof Error ? error.name : 'transport');
+            return unavailable();
+          }
         }
+        // Reconstructing these mature charts inline previously exhausted the public Worker's CPU budget.
+        if (isLaunchedPath && !env.LISTING_DISPLAY) return unavailable();
         const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE);
         if (response) return response;
       }
-      if (isAithPath) return unavailable();
+      if (isLaunchedPath) return unavailable();
     }
     return existingWorker.fetch(request);
   },

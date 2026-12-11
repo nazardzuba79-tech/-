@@ -7957,3 +7957,7 @@ Implementation commit f39e205030b95518c0952bd4dbe2bb6f89564c44. Added the local 
 ## 2026-12-11 — Codex — isolated scheduled History20 replay
 
 Implementation 567cfdd982da3a15e6e89b1dac937c483456859e. The private training reader follows the existing queue receipts, runs #749 per permanent slot, and serves its local closed candles. New integration coverage runs in the existing listing test job. Verified all 20 actual scheduler dispatches offline with the pinned History20 archive, including restart, 90 days plus one minute for the final slot, and retirement. Original Spot presentation, submission behavior and the queue calendar are untouched. Integration branch absent on origin; based on main at merge #749. Awaiting owner review.
+
+## 2026-12-11 — Codex — PR #751 launched Spot listing reads
+
+Implementation commits 20eba98ee4d3d91e02a6735b64af706d13f45b3a and b803729070ea6c07203664411f5125d959e41107. The listing Worker, public response, terminal data stores and offline History20 importer now handle the four launched models. Evidence and reproduction steps are in docs/qa/spot-listing-recovery. The 20-launch calendar, public closed candles, financial records and existing private NRYIA ledger were preserved. Credentials only permitted a live Worker/DO tail and sampled historical analytics. The continuous browser test and exact-head CI results are recorded on PR #751. Awaiting owner review.

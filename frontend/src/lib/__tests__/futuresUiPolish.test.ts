@@ -12,6 +12,12 @@ function restoreBookPresentation(source) {
  // Only display amount strings and their tooltips changed. Restore those exact
  // statements before checking the frozen aggregation/click-selection fingerprint.
  return source.replace(/\r\n/g, '\n')
+  // Only the launched Spot display reads a listing reference. Futures keeps its midpoint.
+  .replace('  referenceLastPrice,\n', '')
+  .replace('  referenceLastPrice?: number | null;\n', '')
+  .replace('  const displayedPrice = referenceLastPrice === undefined ? midPrice : referenceLastPrice;\n', '')
+  .replace("{displayedPrice !== null ? priceLabel(displayedPrice) : '—'}", "{midPrice !== null ? priceLabel(midPrice) : '—'}")
+  .replace('{showUsd && displayedPrice !== null && <span className="usd">≈ ${priceLabel(displayedPrice)}</span>}', '{showUsd && midPrice !== null && <span className="usd">≈ ${priceLabel(midPrice)}</span>}')
   // NRX supplies its own book/tape tab title. All existing callers retain the
   // original title; reverse only this optional presentation slot, not book logic.
   .replace(', type ReactNode', '')

@@ -89,6 +89,31 @@ export function sleepBrowser() {
   generation++; clearTimeout(idle); idle = undefined;
   phase = 'sleeping'; publish(true);
 }
+// Re-enter the ordinary session + reads barrier. A failed or stale read can never unlock a ticket.
+export function watchListingRecovery() {
+  let attempts = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const changed = () => {
+    clearTimeout(timer);
+    const phase = getBrowserPhase();
+    if (phase === 'active') attempts = 0;
+    if (phase !== 'error' || document.hidden || attempts >= 2) return;
+    const failure = getBrowserResumeFailure();
+    const transient = failure?.kind === 'timeout' || (failure?.kind === 'read' &&
+      ([500, 502, 503, 504].includes(failure.status ?? 0) ||
+        /market_http_50[0234]|timeout|failed to fetch|networkerror|network request failed/i.test(failure.detail)));
+    if (!transient) return;
+    timer = setTimeout(() => {
+      if (getBrowserPhase() !== 'error' || document.hidden) return;
+      attempts++;
+      void resumeBrowser();
+    }, attempts ? 5000 : 1500);
+  };
+  const off = onBrowserPhase(changed);
+  changed();
+  return () => { off(); clearTimeout(timer); };
+}
+
 /** Track reads only; a submitted mutation is never aborted, queued or replayed here.
  *  `label` names the read in the failure the notice shows (the transport passes "GET url"). */
 export function trackBrowserRead<T>(promise: Promise<T>, reportFailure = true, label?: string): Promise<T> {

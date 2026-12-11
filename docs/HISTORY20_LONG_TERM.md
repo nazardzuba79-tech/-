@@ -23,6 +23,17 @@ Bots use the same authenticated GET endpoint, `/api/v1/private/training/listings
 
 Run the queue integration test with `node --test workers/market-edge/history20-queue.integration.test.cjs`. Set `HISTORY20_PRIVATE_REGIME_DIR` for the verified archive run. Public CI uses the same scheduler, HTTP router and SQLite writer with a small in-memory archive fixture. The integration checks all 20 dispatches, stress exits, post-day-90 reads, restart, retries and archival.
 
+## Fork a launched display listing
+
+For AITH, ECLV and AELRI, save the pair's public `1m` simulation response locally. Initialize each private ledger once, then use the existing `follow` command. The first historical minute opens at the last completed minute's close. The ledger records the snapshot digest and source. An existing file is never replaced.
+
+```sh
+node scripts/history20/replay-cli.cjs import-launched ECLV.sqlite ECLV private-eclv ECLV-1m.json /private/history20-v2
+node scripts/history20/replay-cli.cjs follow ECLV.sqlite /private/history20-v2
+```
+
+For NRYIA, resume its existing ledger with `follow`. The archived fork import below applies when restoring from that archive.
+
 ## Resume the existing NRYIA fork
 
 ```sh

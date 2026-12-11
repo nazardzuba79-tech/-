@@ -69,7 +69,7 @@ async function startEdge() {
       script: bundle.outputFiles[0].text, compatibilityDate: '2026-09-01',
       // Minimum lead lowered to the 5 s floor so the QA can watch the opening; production keeps 60 s.
       bindings: { LISTING_QUEUE_TRAINING: 'isolated', LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_MIN_LEAD_MS: '5000', LISTINGS_PUBLIC_CACHE_MS: '1000' },
-      durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true } },
+      durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true }, LISTING_DISPLAY: { className: 'ListingDisplayDO', useSQLite: true } },
       outboundService: () => { report.outbound++; throw new Error('QA: the Worker may not call out'); },
     }] }), isolatedResourcePersistencePath: persist, resourcePersistencePath: persist, telemetry: { enabled: false }, host: '127.0.0.1', port: EDGE_PORT };
   }

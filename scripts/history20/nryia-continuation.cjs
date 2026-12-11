@@ -9,10 +9,10 @@ const minute = 60_000;
 const pair = 'NRYIA/USDT';
 const regime = 'R01'; // BTC March 2020 capitulation and rebound.
 
-function lastClosedMinute(snapshot) {
-  if (snapshot?.source !== 'simulation' || snapshot.pair !== pair || snapshot.interval !== '1m' ||
+function lastClosedMinute(snapshot, expectedPair = pair) {
+  if (snapshot?.source !== 'simulation' || snapshot.pair !== expectedPair || snapshot.interval !== '1m' ||
       !Number.isSafeInteger(snapshot.serverTime) || !Array.isArray(snapshot.candles)) {
-    throw Error('Expected a timestamped NRYIA/USDT 1m simulation response');
+    throw Error('Expected a timestamped ' + expectedPair + ' 1m simulation response');
   }
   const boundary = Math.floor(snapshot.serverTime / minute) * 60;
   let last;

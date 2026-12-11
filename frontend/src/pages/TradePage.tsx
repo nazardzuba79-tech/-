@@ -70,7 +70,7 @@ import './trade-terminal/TerminalMobileHeader.css';
 // Spot and CFD on a phone in the Futures phone layout (owner, 2026-11-19).
 import './trade-terminal/SpotMobileReference.css';
 import { BOOK_REFRESH_MS } from '../lib/bookFreshness';
-import { isKnownPrivateTestMarket, isManagedListingPair, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
+import { isKnownPrivateTestMarket, isLaunchedModelPair, isManagedListingPair, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
 import { isEdgeMarketPair } from '../lib/nrxMarket';
 import { useManagedListingDiscovery, usePrivateTestMarketDiscovery, useTestMarket, TEST_MARKET_TERMINAL_INTERVAL_MS } from '../lib/testMarketStore';
 import { useMarketData } from '../lib/useMarketData';
@@ -123,9 +123,6 @@ export function TradePage() {
   }, [requestedPair]);
   const [book, setBook] = useState<{ pair: string; bids: any[]; asks: any[]; asOf?: number | null }>({ pair, bids: [], asks: [] });
   const [bookFeed, setBookFeed] = useState({ pair, healthy: false });
-  // Effects run after render: never expose the previous instrument's depth
-  // during that first new-pair render or initialize grouping from its prices.
-  const visibleBook = book.pair === pair ? book : { bids: [], asks: [] };
   // An upcoming listing (VOLTORA): the ordinary terminal — ticker bar, book,
   // order form — with the listing card and countdown in the chart area. Its
   // book has no depth to fetch, and the order form declines to submit until
@@ -151,6 +148,9 @@ export function TradePage() {
   // countdown card lives; CFD keeps its chart-first workspace. `null` means
   // "not chosen yet": the default follows the pair until the trader picks.
   const [mobileTabChoice, setMobileTab] = useState<'chart' | 'trade' | 'account' | null>(null);
+  const modelPair = isLaunchedModelPair(pair);
+  const modelReadable = !modelPair || (!testMarket.error && testMarket.asset?.state.phase === 'live');
+  const visibleBook = book.pair === pair && modelReadable ? book : { bids: [], asks: [] };
   const [mobilePane, setMobilePane] = useState<'chart' | 'book' | 'markets'>('chart');
   const [sideRequest, setSideRequest] = useState<{ side: 'BUY' | 'SELL'; seq: number } | null>(null);
   const mobileTabsRef = useRef<HTMLDivElement>(null);
@@ -209,7 +209,7 @@ export function TradePage() {
   // 2026-10-04). The chart stays first for CFD, for a listing still counting
   // down, and for a display-only test market whose ticket only refuses.
   const prelisting = testPair && testMarket.asset?.state.phase !== 'live';
-  const displayOnly = pair === 'AITH/USDT' || (testPair && testMarket.asset?.isTradable === false);
+  const displayOnly = isLaunchedModelPair(pair) || (testPair && testMarket.asset?.isTradable === false);
   const mobileTab = mobileTabChoice ?? (marketType === 'cfd' || prelisting || displayOnly ? 'chart' : 'trade');
   // A sideways swipe on the ticket or the account tab moves to the neighbouring tab (2026-11-04); the chart keeps its own gestures.
   const terminalSwipeRef = useRef<HTMLDivElement>(null);
@@ -307,7 +307,7 @@ export function TradePage() {
   }, [pair, marketType]);
 
   // Local VTA depth follows the canonical 10s tick; venue snapshots stay at 60s.
-  const bookLive = !testPair || testMarket.asset?.state.phase === 'live';
+  const bookLive = modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');
   useEffect(() => {
     bookGenerationRef.current += 1;
     if (bookShownPairRef.current !== pair) {
@@ -533,6 +533,7 @@ export function TradePage() {
                 <OrderBookPanel
               bids={visibleBook.bids}
               asks={visibleBook.asks}
+              referenceLastPrice={modelPair ? (modelReadable ? testMarket.asset?.state.lastPrice ?? null : null) : undefined}
               pair={pair}
               spotPrecision
               onPickPrice={(value) => setPickedPrice((prev) => ({ value, pair, seq: (prev?.seq ?? 0) + 1 }))}

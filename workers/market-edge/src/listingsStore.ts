@@ -17,6 +17,7 @@ import {
   listingOpened, nextListingCountdown, parseListingConfig, withStableProfile, withStableSeed,
   type ListingConfig, type ListingCountdown, type ListingCountdownAction, type PublishedListing,
 } from '../../../src/services/listings/listingConfig';
+import { isLaunchedModelSymbol } from '../../../src/shared/launchedModelListing';
 import { aithReplacementConfig } from '../../../src/services/listings/aithReplacement';
 import { ListingQueueController, type QueueEnv, type QueueStorage } from './listingQueue';
 import { queueCommand, QueueError } from '../../../src/shared/listingQueue';
@@ -539,22 +540,37 @@ function usablePublished(snapshot: { revision: string; listings: PublishedListin
   return snapshot && { ...snapshot, listings: snapshot.listings.filter(item => !isAith(item.config.symbol) || validAithLease(item.readLease, item.version, now)) };
 }
 
+// Only AITH has an authority-issued lease valid beyond the local cache window.
+// An expired fallback cannot authorize a generation for the other launched charts.
+function onAuthorityFailure() {
+  return cache && { ...cache, listings: cache.listings.filter(item =>
+    !isLaunchedModelSymbol(item.config.symbol) || isAith(item.config.symbol)) };
+}
+
 export async function publishedListings(env: ListingsEnv, now = Date.now()): Promise<{ revision: string; listings: PublishedListing[] } | null> {
   if (cache && now - cache.at < envMs(env.LISTINGS_PUBLIC_CACHE_MS, PUBLISHED_CACHE_MS, 0)) return usablePublished(cache, now);
   const stub = listingsStub(env);
-  if (!stub) return usablePublished(cache, now);
+  if (!stub) return usablePublished(onAuthorityFailure(), now);
   if (!inFlight) {
-    inFlight = stub.fetch(new Request('https://listings.internal/published'))
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`store ${response.status}`);
-        const body = await response.json() as { revision: string; listings: PublishedListing[] };
-        // Validate before serving: a malformed row is dropped, never shown.
-        const listings = body.listings.filter((item) => { try { parseListingConfig(item.config, item.id === 'eclv-7a4cc6fe' && item.version === 1); return true; } catch { return false; } });
-        cache = { at: Date.now(), revision: String(body.revision), listings };
-        return cache;
-      })
-      .catch(() => cache)
-      .finally(() => { inFlight = null; });
+    // Bound the whole authority read, including its response body. A stuck
+    // request must release the single-flight slot for the next reader.
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => { controller.abort(); reject(new Error('listing authority timeout')); }, 4000);
+    });
+    const read = Promise.resolve().then(async () => {
+      const response = await stub.fetch(new Request('https://listings.internal/published', { signal: controller.signal }));
+      if (!response.ok) throw new Error(`store ${response.status}`);
+      const body = await response.json() as { revision: string; listings: PublishedListing[] };
+      // Validate before serving: a malformed row is dropped, never shown.
+      const listings = body.listings.filter((item) => { try { parseListingConfig(item.config, item.id === 'eclv-7a4cc6fe' && item.version === 1); return true; } catch { return false; } });
+      return { at: Date.now(), revision: String(body.revision), listings };
+    });
+    inFlight = Promise.race([read, deadline])
+      .then(snapshot => { cache = snapshot; return snapshot; })
+      .catch(onAuthorityFailure)
+      .finally(() => { clearTimeout(timer); inFlight = null; });
   }
   return usablePublished(await inFlight, Date.now());
 }
