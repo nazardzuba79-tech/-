@@ -58,3 +58,15 @@ Short synchronized pulses initially failed the performance target. The final rep
 ## Offline bot episodes
 
 Run `node scripts/replay-training-listings.cjs --out NEW_DIRECTORY --history20 VERIFIED_PACK_DIRECTORY` in the private training environment. The exporter checks each pinned digest before replaying the 20 episodes on the local scheduler. Each manifest records the original pair and date range. Volume is relative to the source mean. The replay stops at the final recorded minute. Use `--original` only to reproduce the original synthetic fixture.
+
+## Private NRYIA continuation
+
+Save the timestamped response from the existing NRYIA/USDT simulation candle endpoint with the 1m interval. On the offline training machine run the following command from the repository root, supplying a new output filename in a private directory.
+
+```sh
+node scripts/history20/nryia-continuation.cjs NRYIA_1M_SNAPSHOT VERIFIED_PACK NEW_PRIVATE_FILE
+```
+
+The exporter starts at the next minute after the last fully closed NRYIA candle in the snapshot. Its first open equals that candle’s close. It scales the verified R01 BTCUSDT March 2020 price sequence by the anchor and retains the source-relative volumes. The path includes the observed selloff, rebound and corrections and ends after 10,080 minutes. The file records the source window, input and pack digests, rights status and private non-tradable scope. The exporter performs local file I/O and has no publication or order submission step.
+
+For the closed-contour regression, set `HISTORY20_PRIVATE_REGIME_DIR` to the verified pack directory and run `node --test scripts/history20/nryia-continuation.test.cjs`.
