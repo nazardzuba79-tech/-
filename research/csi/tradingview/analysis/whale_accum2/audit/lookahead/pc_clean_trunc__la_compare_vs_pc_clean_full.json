@@ -1,0 +1,47 @@
+{
+ "K": 20269,
+ "iso": "2025-06-30",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_clean_trunc/out",
+ "ref": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_clean_full/out",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 107303,
+  "trunc": 107303,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 104960,
+  "trunc": 104960,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 178574,
+  "trunc": 178574,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 8559,
+  "trunc": 8559,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 8529,
+  "trunc": 8529,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "total_mismatches": 0
+}

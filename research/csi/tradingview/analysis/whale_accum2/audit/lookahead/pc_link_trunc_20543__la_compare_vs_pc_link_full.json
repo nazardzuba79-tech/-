@@ -1,0 +1,71 @@
+{
+ "K": 20543,
+ "iso": "2026-03-31",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_link_trunc_20543/out",
+ "ref": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_link_full/out",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 132866,
+  "trunc": 132866,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 132205,
+  "trunc": 132205,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 170,
+  "examples": [
+   "diff 60,S,SUPER,20429,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 ref=1,,0x12a2d159d557eb3f7554123e66470451bda7d8fd,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 trunc=1,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09",
+   "diff 60,S,SUPER,20430,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 ref=1,,0x12a2d159d557eb3f7554123e66470451bda7d8fd,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 trunc=1,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09",
+   "diff 60,S,SUPER,20431,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 ref=1,,0x12a2d159d557eb3f7554123e66470451bda7d8fd,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 trunc=1,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09",
+   "diff 60,S,SUPER,20432,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 ref=1,,0x12a2d159d557eb3f7554123e66470451bda7d8fd,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09 trunc=1,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09,,0xa525bf1adc2156aeee1b67cf1f39e792408bca09",
+   "diff 30,S,TRB,20399,0xc88e238ff8fcc68d4f1003b300efbaad9310424a ref=1,,0x0dfad29f2c616742b5ffade8af5ea32e32abebf3,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a trunc=1,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a",
+   "diff 30,L,TRB,20399,0xc88e238ff8fcc68d4f1003b300efbaad9310424a ref=1,,0x0dfad29f2c616742b5ffade8af5ea32e32abebf3,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a trunc=1,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a,,0xc88e238ff8fcc68d4f1003b300efbaad9310424a"
+  ]
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 218633,
+  "trunc": 219639,
+  "only_ref": 0,
+  "only_trunc": 1006,
+  "different": 482,
+  "examples": [
+   "diff E,E_W30_L_M2_X0,TRB,20443 ref=20413,2,0.4535151,0.13616927 trunc=20413,3,0.4535151,0.13616927",
+   "diff E,E_W30_L_M2_X0,TRB,20444 ref=20414,2,0.58772742,0.25727838 trunc=20414,3,0.58772742,0.25727838",
+   "diff E,E_W30_S_M2_X0,TRB,20440 ref=20410,2,0.20268754,0.37743159 trunc=20410,3,0.20268754,0.37743159",
+   "diff E,E_W30_S_M2_X0,TRB,20441 ref=20411,2,0.20267449,0.54554601 trunc=20411,3,0.20267449,0.54554601",
+   "diff E,E_W30_S_M2_X0,TRB,20442 ref=20412,2,0.18162272,0.32897065 trunc=20412,3,0.18162272,0.32897065",
+   "diff E,E_W30_S_M2_X0,TRB,20443 ref=20413,2,0.4535151,0.13616927 trunc=20413,3,0.4535151,0.13616927"
+  ]
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 10610,
+  "trunc": 10634,
+  "only_ref": 35,
+  "only_trunc": 59,
+  "different": 166,
+  "examples": [
+   "only_ref P_W30_S_M2_X0,TRB,20440 {\"q\":169,\"d_und\":20410,\"c\":20440,\"e\":20441,\"instrument\":\"spot\",\"P0\":18.07,\"NO\":2,\"wallets\":3,\"AGG\":0.20268754,\"EXF\":0.37743159,\"half\":\"K2\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,CVX,20441 ref={\"q\":170,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":1.733,\"NO\":2,\"wallets\":2,\"AGG\":1.74092173,\"EXF\":-0.05070556,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":169,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":1.733,\"NO\":2,\"wallets\":2,\"AGG\":1.74092173,\"EXF\":-0.05070556,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,PYR,20441 ref={\"q\":171,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":0.479,\"NO\":2,\"wallets\":2,\"AGG\":0.97420966,\"EXF\":0.60015574,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"} trunc={\"q\":170,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":0.479,\"NO\":2,\"wallets\":2,\"AGG\":0.97420966,\"EXF\":0.60015574,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,GLM,20443 ref={\"q\":172,\"d_und\":20413,\"c\":20443,\"e\":20444,\"instrument\":\"spot\",\"P0\":0.2032,\"NO\":2,\"wallets\":2,\"AGG\":2.39092319,\"EXF\":-0.27359847,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"} trunc={\"q\":171,\"d_und\":20413,\"c\":20443,\"e\":20444,\"instrument\":\"spot\",\"P0\":0.2032,\"NO\":2,\"wallets\":2,\"AGG\":2.39092319,\"EXF\":-0.27359847,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"}"
+  ]
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 10580,
+  "trunc": 10604,
+  "only_ref": 9,
+  "only_trunc": 33,
+  "different": 220,
+  "examples": [
+   "diff P_W30_S_M2_X0,167 ref=|TRB:20430:spot:21.34|BAT:20430:spot:0.2558|SNX:20430:spot:0.497|MANA:20430:spot:0.1506|LPT:20430:spot:3.815 trunc=|BAT:20430:spot:0.2558|SNX:20430:spot:0.497|MANA:20430:spot:0.1506|LPT:20430:spot:3.815|SUSHI:20430:spot:0.333",
+   "diff P_W30_S_M2_X0,168 ref=|SNX:20430:spot:0.497|BAT:20430:spot:0.2558|TRB:20430:spot:21.34|INJ:20430:spot:5.62|MANA:20430:spot:0.1506 trunc=|SNX:20430:spot:0.497|BAT:20430:spot:0.2558|INJ:20430:spot:5.62|MANA:20430:spot:0.1506|LPT:20430:spot:3.815",
+   "diff P_W30_S_M2_X0,169 ref=|BAT:20440:spot:0.2137|SNX:20440:spot:0.39|MANA:20440:spot:0.1224|LPT:20440:spot:3.014|INJ:20440:spot:4.434 trunc=|GTC:20441:spot:0.127|SYN:20441:spot:0.0493|DIA:20441:spot:0.2758|CTSI:20441:spot:0.0336|OGN:20441:spot:0.0312",
+   "diff P_W30_S_M2_X0,170 ref=|GTC:20441:spot:0.127|SYN:20441:spot:0.0493|DIA:20441:spot:0.2758|CTSI:20441:spot:0.0336|OGN:20441:spot:0.0312 trunc=|T:20441:spot:0.00916|OXT:20441:spot:0.0253|AUDIO:20441:spot:0.0298|RAD:20441:spot:0.261|MDT:20441:spot:0.01379"
+  ]
+ },
+ "total_mismatches": 2180
+}

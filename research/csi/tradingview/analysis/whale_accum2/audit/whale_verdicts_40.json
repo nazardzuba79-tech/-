@@ -1,0 +1,2049 @@
+{
+ "note": "manual verdicts by the auditor after reading every wallet profile; rule-based fields are copied from whale_inspect_40.json",
+ "counts": {
+  "top20": {
+   "CB_LOOP": 13,
+   "EX_OPS": 3,
+   "EX_TRANSIT": 1,
+   "MIXED": 3
+  },
+  "random20": {
+   "EX_TRANSIT": 3,
+   "CB_LOOP": 15,
+   "TRADERS": 1,
+   "MIXED": 1
+  }
+ },
+ "events": [
+  {
+   "set": "top20",
+   "n": 1,
+   "base": "JASMY",
+   "date_c": "2022-05-20",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 13,
+   "wallets": 13,
+   "sumNQ_usd": 59103388,
+   "sumNQ_pct_supply": 4.88,
+   "verdict": "CB_LOOP",
+   "note": "13 wallets, each ~0.49% of supply, all filled only from \"Coinbase 54\", all swept to \"Coinbase 10\" in 2025; 1-2 outgoing transactions ever",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x42f227fb2a83266939723c0298eeecc64e482e67",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x42f227fb2a83266939723c0298eeecc64e482e67",
+     "NQ_usd": 3947863,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x5238579ba835db9f3920f439632b602e236fd37a",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x5238579ba835db9f3920f439632b602e236fd37a",
+     "NQ_usd": 3818349,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x6d3569d587bc76250012ee9724929e71e9f0adaf",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x6d3569d587bc76250012ee9724929e71e9f0adaf",
+     "NQ_usd": 3694247,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x79a3f238da3f945b83b3c343c92dcb7c7dcc4a2a",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x79a3f238da3f945b83b3c343c92dcb7c7dcc4a2a",
+     "NQ_usd": 3914060,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x7e5b33ee85cd7e080f33fe01220b81763be7e66c",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x7e5b33ee85cd7e080f33fe01220b81763be7e66c",
+     "NQ_usd": 4291281,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x8453a4b4a1133aa106e7c89d432abc8367b61e83",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x8453a4b4a1133aa106e7c89d432abc8367b61e83",
+     "NQ_usd": 4399015,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x8ab73c8dbdcddeb941d80ef83d6f895e4ee28dc5",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x8ab73c8dbdcddeb941d80ef83d6f895e4ee28dc5",
+     "NQ_usd": 5172751,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x987d2f2c1a7b3329fac045b43809f5f57ae44821",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x987d2f2c1a7b3329fac045b43809f5f57ae44821",
+     "NQ_usd": 5995533,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xa0e713a15c6a462c4a1d5a1d20d51d104673afd3",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xa0e713a15c6a462c4a1d5a1d20d51d104673afd3",
+     "NQ_usd": 3818349,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xab5a13b31b98c502ad305c68ac7a6c6d79a42a27",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xab5a13b31b98c502ad305c68ac7a6c6d79a42a27",
+     "NQ_usd": 4428022,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb28205d53e057fccf088ea555714c75f0fdb035f",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xb28205d53e057fccf088ea555714c75f0fdb035f",
+     "NQ_usd": 5995533,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xc579b622453479e7df31db9a62b63155c5d10b68",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xc579b622453479e7df31db9a62b63155c5d10b68",
+     "NQ_usd": 3689478,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xfe0ad0c79d32b0abfd679457e379460df2ec224f",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xfe0ad0c79d32b0abfd679457e379460df2ec224f",
+     "NQ_usd": 5938907,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 2,
+   "base": "ZRO",
+   "date_c": "2024-09-08",
+   "variant": "P_W60_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 43747228,
+   "sumNQ_pct_supply": 1.34,
+   "verdict": "EX_OPS",
+   "note": "one $36M wallet fed by three unnamed exchange-sink wallets, later 2,392 transfers (nonce 299); the other two are Coinbase loops",
+   "rule_based_majority": "C_later_busy_wallet",
+   "wallets_list": [
+    {
+     "address": "0x521361cb48ac36c68946c3d579f5b60be6666d39",
+     "etherscan": "https://etherscan.io/token/0x6985884c4392d348587b19cb9eaaf157f13271cd?a=0x521361cb48ac36c68946c3d579f5b60be6666d39",
+     "NQ_usd": 3795201,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x63be42b40816eb08f6ea480e5875e6f4668da379",
+     "etherscan": "https://etherscan.io/token/0x6985884c4392d348587b19cb9eaaf157f13271cd?a=0x63be42b40816eb08f6ea480e5875e6f4668da379",
+     "NQ_usd": 35635103,
+     "top_sender": "0x166b1a160cab177b8634c3308cfc015472df29ba",
+     "top_destination_after_entry": "0x6540f4a2f4c4fbac288fa738a249924a636020d0",
+     "nonce_now": 299,
+     "token_balance_now_over_NQ": 1.58,
+     "who": "C_later_busy_wallet(hub/bot/MM/exchange)"
+    },
+    {
+     "address": "0x6ffac0817f03d1f4e555f1e39ebe819a2cd1f277",
+     "etherscan": "https://etherscan.io/token/0x6985884c4392d348587b19cb9eaaf157f13271cd?a=0x6ffac0817f03d1f4e555f1e39ebe819a2cd1f277",
+     "NQ_usd": 4316924,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 3,
+   "base": "ZRO",
+   "date_c": "2024-09-07",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 41371526,
+   "sumNQ_pct_supply": 1.23,
+   "verdict": "EX_OPS",
+   "note": "same wallets as #2",
+   "rule_based_majority": "C_later_busy_wallet",
+   "wallets_list": [
+    {
+     "address": "0x63be42b40816eb08f6ea480e5875e6f4668da379",
+     "etherscan": "https://etherscan.io/token/0x6985884c4392d348587b19cb9eaaf157f13271cd?a=0x63be42b40816eb08f6ea480e5875e6f4668da379",
+     "NQ_usd": 36901221,
+     "top_sender": "0x166b1a160cab177b8634c3308cfc015472df29ba",
+     "top_destination_after_entry": "0x6540f4a2f4c4fbac288fa738a249924a636020d0",
+     "nonce_now": 299,
+     "token_balance_now_over_NQ": 1.58,
+     "who": "C_later_busy_wallet(hub/bot/MM/exchange)"
+    },
+    {
+     "address": "0x6ffac0817f03d1f4e555f1e39ebe819a2cd1f277",
+     "etherscan": "https://etherscan.io/token/0x6985884c4392d348587b19cb9eaaf157f13271cd?a=0x6ffac0817f03d1f4e555f1e39ebe819a2cd1f277",
+     "NQ_usd": 4470305,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 4,
+   "base": "ARKM",
+   "date_c": "2024-09-18",
+   "variant": "P_W30_S_M2_X1",
+   "owners": 18,
+   "wallets": 18,
+   "sumNQ_usd": 34177219,
+   "sumNQ_pct_supply": 3.17,
+   "verdict": "CB_LOOP",
+   "note": "18 equal wallets (~0.22% each) filled only from \"Coinbase Prime 1\", all swept back to Coinbase Prime in 2025",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x001935820450a4d0040e46ad16e22f9152dc4fd1",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x001935820450a4d0040e46ad16e22f9152dc4fd1",
+     "NQ_usd": 1786138,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x060c0c393d65deae650a7daecd0bde872a8171d9",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x060c0c393d65deae650a7daecd0bde872a8171d9",
+     "NQ_usd": 1791110,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x0f29379e0077fd1b9e67a006903e2dc7c24b2e6c",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x0f29379e0077fd1b9e67a006903e2dc7c24b2e6c",
+     "NQ_usd": 2036769,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x174d19d4bc2085fb6138ccc34e80cfa9d06dc044",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x174d19d4bc2085fb6138ccc34e80cfa9d06dc044",
+     "NQ_usd": 2036155,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x1fd7c89843876cfceaaf5013437c580ad27bafdc",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x1fd7c89843876cfceaaf5013437c580ad27bafdc",
+     "NQ_usd": 2096586,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x246a9def081ff614e2c2ec49ca73f96030884170",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x246a9def081ff614e2c2ec49ca73f96030884170",
+     "NQ_usd": 1872177,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x335e44afb71de29bb8a919bfc461279effb0148e",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x335e44afb71de29bb8a919bfc461279effb0148e",
+     "NQ_usd": 1931219,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x341f9f3d83368c0ff7624c19c22c3fb3992ea6dc",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x341f9f3d83368c0ff7624c19c22c3fb3992ea6dc",
+     "NQ_usd": 1770474,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x4510ea08e381c6fb9a6439e70fab353b00e92059",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x4510ea08e381c6fb9a6439e70fab353b00e92059",
+     "NQ_usd": 1708200,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x454838e08b6c4fb2b7711872ad799c32793915a3",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x454838e08b6c4fb2b7711872ad799c32793915a3",
+     "NQ_usd": 1954473,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x770f3bbe314c0aedbd2d6475478fc57472be0ecb",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x770f3bbe314c0aedbd2d6475478fc57472be0ecb",
+     "NQ_usd": 1873406,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x8d82ef2106f1a903c109157caef7bab11d3bb3a2",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x8d82ef2106f1a903c109157caef7bab11d3bb3a2",
+     "NQ_usd": 2033026,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 2 (Etherscan tag, cached)",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x9fad2b811cbaefdbf8faef92fd2ab77f06e7e2e8",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x9fad2b811cbaefdbf8faef92fd2ab77f06e7e2e8",
+     "NQ_usd": 2118450,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xaac10e70e8edef36c325a8b31a171edfebe29281",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xaac10e70e8edef36c325a8b31a171edfebe29281",
+     "NQ_usd": 1846744,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xcc23c028025c90b25411d32c20f2bde4f9cfa3a3",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xcc23c028025c90b25411d32c20f2bde4f9cfa3a3",
+     "NQ_usd": 2036769,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xce38294b73a6c362bdaef675fbaacdef34841db6",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xce38294b73a6c362bdaef675fbaacdef34841db6",
+     "NQ_usd": 1791110,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xf635af0ba403eb9c619c3ef57e1bde7063e02ba9",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xf635af0ba403eb9c619c3ef57e1bde7063e02ba9",
+     "NQ_usd": 1519404,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xfa84b50bb29c19fec7ccb5870942c9a4195c9cf8",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xfa84b50bb29c19fec7ccb5870942c9a4195c9cf8",
+     "NQ_usd": 1975010,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 5,
+   "base": "OMG",
+   "date_c": "2022-05-01",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 21167516,
+   "sumNQ_pct_supply": 2.55,
+   "verdict": "EX_OPS",
+   "note": "Upbit 14 -> wallet with 438 outgoing transactions -> other wallets; second wallet: sink -> deposit addresses",
+   "rule_based_majority": "G_other",
+   "wallets_list": [
+    {
+     "address": "0x23735750a6ed0119e778d9bb969137df8cc8c3d1",
+     "etherscan": "https://etherscan.io/token/0xd26114cd6ee289accf82350c8d8487fedb8a0c07?a=0x23735750a6ed0119e778d9bb969137df8cc8c3d1",
+     "NQ_usd": 18118188,
+     "top_sender": "Upbit 14 (Etherscan tag, cached)",
+     "top_destination_after_entry": "0x0b2fe43d07fde277ac15b2391a4d9c5681052eb9",
+     "nonce_now": 438,
+     "token_balance_now_over_NQ": 0,
+     "who": "G_other(moved to private wallets / mixed)"
+    },
+    {
+     "address": "0x3a7a6f42d5a32ca7418ab0be828b755127f89a7f",
+     "etherscan": "https://etherscan.io/token/0xd26114cd6ee289accf82350c8d8487fedb8a0c07?a=0x3a7a6f42d5a32ca7418ab0be828b755127f89a7f",
+     "NQ_usd": 3049329,
+     "top_sender": "0x2be8279d6fcaa16e3544cbaf91f554cab3760fc8",
+     "top_destination_after_entry": "0x165f3e0a9725c2174df5e64b7591edcaab617943",
+     "nonce_now": 223,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 6,
+   "base": "TRB",
+   "date_c": "2023-11-25",
+   "variant": "P_W30_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 20331386,
+   "sumNQ_pct_supply": 6.98,
+   "verdict": "EX_TRANSIT",
+   "note": "Binance / Coinbase withdrawals of 1.2-3.6% of supply each, sent to exchange deposit addresses 1-3 months later",
+   "rule_based_majority": "B_exchange_to_exchange_transit",
+   "wallets_list": [
+    {
+     "address": "0x3a6735d9641cfe11b51ebf4284c412d200add8c0",
+     "etherscan": "https://etherscan.io/token/0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0?a=0x3a6735d9641cfe11b51ebf4284c412d200add8c0",
+     "NQ_usd": 10618681,
+     "top_sender": "Binance 16",
+     "top_destination_after_entry": "0xc06e12b468108b185ac0e792719813243240701c",
+     "nonce_now": 9,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0xe57035569b0ee159478dc64b90cbc1bc7469c7db",
+     "etherscan": "https://etherscan.io/token/0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0?a=0xe57035569b0ee159478dc64b90cbc1bc7469c7db",
+     "NQ_usd": 3430631,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0x4e927629b75f02f2dd5e32a1e1475199b4f5ebab",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0xfcd1e86c20a8b6c987a9a21883b1fafd12aa0b6f",
+     "etherscan": "https://etherscan.io/token/0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0?a=0xfcd1e86c20a8b6c987a9a21883b1fafd12aa0b6f",
+     "NQ_usd": 6282075,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0xe930fd8716db1a51ccf8929896c5df3b4de917a6",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 7,
+   "base": "SYRUP",
+   "date_c": "2026-02-05",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 18751587,
+   "sumNQ_pct_supply": 3.96,
+   "verdict": "MIXED",
+   "note": "0xfd4587cc.. (3.7% of supply from Coinbase 10, still holds 79%, 116 transactions) is a plausible outside holder; 0xaa58d64f.. is an active multi-token trading wallet (4,849 transactions, 33 tokens)",
+   "rule_based_majority": "G_other",
+   "wallets_list": [
+    {
+     "address": "0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+     "NQ_usd": 1328692,
+     "top_sender": "Bitget 6 (Etherscan tag, cached)",
+     "top_destination_after_entry": "0x2c9f282067c5962c0a96719400b419add9e7293a",
+     "nonce_now": 4849,
+     "token_balance_now_over_NQ": 0.35,
+     "who": "C_later_busy_wallet(hub/bot/MM/exchange)"
+    },
+    {
+     "address": "0xfd4587cc7eed80ff09c483d3d85704859f20311b",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0xfd4587cc7eed80ff09c483d3d85704859f20311b",
+     "NQ_usd": 17422895,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0x79c2374c7335512754e706dc07f96aa224a63b72",
+     "nonce_now": 116,
+     "token_balance_now_over_NQ": 0.79,
+     "who": "G_other(moved to private wallets / mixed)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 8,
+   "base": "SYRUP",
+   "date_c": "2026-02-06",
+   "variant": "P_W60_L_M2_X1",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 18174171,
+   "sumNQ_pct_supply": 3.96,
+   "verdict": "MIXED",
+   "note": "same wallets as #7",
+   "rule_based_majority": "G_other",
+   "wallets_list": [
+    {
+     "address": "0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+     "NQ_usd": 1287778,
+     "top_sender": "Bitget 6 (Etherscan tag, cached)",
+     "top_destination_after_entry": "0x2c9f282067c5962c0a96719400b419add9e7293a",
+     "nonce_now": 4849,
+     "token_balance_now_over_NQ": 0.35,
+     "who": "C_later_busy_wallet(hub/bot/MM/exchange)"
+    },
+    {
+     "address": "0xfd4587cc7eed80ff09c483d3d85704859f20311b",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0xfd4587cc7eed80ff09c483d3d85704859f20311b",
+     "NQ_usd": 16886393,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0x79c2374c7335512754e706dc07f96aa224a63b72",
+     "nonce_now": 116,
+     "token_balance_now_over_NQ": 0.79,
+     "who": "G_other(moved to private wallets / mixed)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 9,
+   "base": "SUPER",
+   "date_c": "2024-01-03",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 17476362,
+   "sumNQ_pct_supply": 2.45,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x2a82f83f4192fd8a003dd12ad39d41d3e9796ff9",
+     "etherscan": "https://etherscan.io/token/0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55?a=0x2a82f83f4192fd8a003dd12ad39d41d3e9796ff9",
+     "NQ_usd": 4903430,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb9cc6e65de7ace783eefc452b70a5e44d5344158",
+     "etherscan": "https://etherscan.io/token/0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55?a=0xb9cc6e65de7ace783eefc452b70a5e44d5344158",
+     "NQ_usd": 12572933,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 10,
+   "base": "OCEAN",
+   "date_c": "2024-04-05",
+   "variant": "P_W30_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 16384253,
+   "sumNQ_pct_supply": 1,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x3500ca56e63305efc8431f0b71628ae6fe92dc65",
+     "etherscan": "https://etherscan.io/token/0x967da4048cd07ab37855c090aaf366e4ce1b9f48?a=0x3500ca56e63305efc8431f0b71628ae6fe92dc65",
+     "NQ_usd": 4637858,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x9afa01995ff382f2bc6104c2de2d1e0ce881a461",
+     "etherscan": "https://etherscan.io/token/0x967da4048cd07ab37855c090aaf366e4ce1b9f48?a=0x9afa01995ff382f2bc6104c2de2d1e0ce881a461",
+     "NQ_usd": 5275752,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xa991bed2edc5223c4f85179e1d8755cfc876bc70",
+     "etherscan": "https://etherscan.io/token/0x967da4048cd07ab37855c090aaf366e4ce1b9f48?a=0xa991bed2edc5223c4f85179e1d8755cfc876bc70",
+     "NQ_usd": 6470642,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 11,
+   "base": "ARKM",
+   "date_c": "2024-09-04",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 7,
+   "wallets": 7,
+   "sumNQ_usd": 14966108,
+   "sumNQ_pct_supply": 1.54,
+   "verdict": "CB_LOOP",
+   "note": "subset of the Coinbase Prime wallets of #4",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x0f29379e0077fd1b9e67a006903e2dc7c24b2e6c",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x0f29379e0077fd1b9e67a006903e2dc7c24b2e6c",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x335e44afb71de29bb8a919bfc461279effb0148e",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x335e44afb71de29bb8a919bfc461279effb0148e",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x4510ea08e381c6fb9a6439e70fab353b00e92059",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x4510ea08e381c6fb9a6439e70fab353b00e92059",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x770f3bbe314c0aedbd2d6475478fc57472be0ecb",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x770f3bbe314c0aedbd2d6475478fc57472be0ecb",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x8d82ef2106f1a903c109157caef7bab11d3bb3a2",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x8d82ef2106f1a903c109157caef7bab11d3bb3a2",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 2 (Etherscan tag, cached)",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x9fad2b811cbaefdbf8faef92fd2ab77f06e7e2e8",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0x9fad2b811cbaefdbf8faef92fd2ab77f06e7e2e8",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xfa84b50bb29c19fec7ccb5870942c9a4195c9cf8",
+     "etherscan": "https://etherscan.io/token/0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050?a=0xfa84b50bb29c19fec7ccb5870942c9a4195c9cf8",
+     "NQ_usd": 2138015,
+     "top_sender": "Coinbase Prime 1",
+     "top_destination_after_entry": "Coinbase Prime 1",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 12,
+   "base": "PYR",
+   "date_c": "2023-12-31",
+   "variant": "P_W60_L_M3_X1",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 14564535,
+   "sumNQ_pct_supply": 4.38,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "NQ_usd": 4416756,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "NQ_usd": 4183827,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "NQ_usd": 5963952,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 13,
+   "base": "PYR",
+   "date_c": "2023-12-18",
+   "variant": "P_W30_L_M3_X1",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 14081423,
+   "sumNQ_pct_supply": 4.28,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "NQ_usd": 4372276,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "NQ_usd": 3805256,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "NQ_usd": 5903891,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 14,
+   "base": "PYR",
+   "date_c": "2023-12-26",
+   "variant": "P_W60_S_M2_X1",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 13916541,
+   "sumNQ_pct_supply": 4.38,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "NQ_usd": 4220249,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "NQ_usd": 3997684,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "NQ_usd": 5698609,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 15,
+   "base": "SYRUP",
+   "date_c": "2025-07-18",
+   "variant": "P_W60_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 13823328,
+   "sumNQ_pct_supply": 2.26,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x00e29faed8ddce7a07ea42267007faa54ea5ed1b",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0x00e29faed8ddce7a07ea42267007faa54ea5ed1b",
+     "NQ_usd": 5696233,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x2ce5ece8f27b30aab595d384b9d18945100acb91",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0x2ce5ece8f27b30aab595d384b9d18945100acb91",
+     "NQ_usd": 2883543,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xea5f890236537fc2e7cb000e31892fd29ad3f0ba",
+     "etherscan": "https://etherscan.io/token/0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66?a=0xea5f890236537fc2e7cb000e31892fd29ad3f0ba",
+     "NQ_usd": 5243551,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 16,
+   "base": "INJ",
+   "date_c": "2023-05-27",
+   "variant": "P_W30_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 13589374,
+   "sumNQ_pct_supply": 1.52,
+   "verdict": "CB_LOOP",
+   "note": "Coinbase 10 -> three single-token wallets; one swept back to Coinbase 10, two sent to exchange deposit addresses 7-13 months later",
+   "rule_based_majority": "B_exchange_to_exchange_transit",
+   "wallets_list": [
+    {
+     "address": "0x6d94339ed4e395262f44c84eda91058456727f8a",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0x6d94339ed4e395262f44c84eda91058456727f8a",
+     "NQ_usd": 3832124,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x809d4748c5dc9cc51c6e1e33389915024bdd9bc6",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0x809d4748c5dc9cc51c6e1e33389915024bdd9bc6",
+     "NQ_usd": 4462969,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0xa96b3824ff139c9650bfb0eb408bfaf5185a5a4f",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0xae5e6269cf7fed6fe44db38b7fa27d0e8f9c00bd",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0xae5e6269cf7fed6fe44db38b7fa27d0e8f9c00bd",
+     "NQ_usd": 5294281,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0x5c9b428d920f12272bc048b45e109b7e65d32bb4",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 17,
+   "base": "COMP",
+   "date_c": "2025-01-11",
+   "variant": "P_W30_L_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 13448367,
+   "sumNQ_pct_supply": 1.2,
+   "verdict": "MIXED",
+   "note": "two Coinbase loops plus 0xdf3288f9.. (6,924 transactions, 6,771 ETH, 11 tokens; an institutional/trading desk wallet that still holds)",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0xb78c2c3d08ab4414c9fa2c49b8f909a9832961b5",
+     "etherscan": "https://etherscan.io/token/0xc00e94cb662c3520282e6f5717214004a7f26888?a=0xb78c2c3d08ab4414c9fa2c49b8f909a9832961b5",
+     "NQ_usd": 4294884,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xdf3288f9e54809c97edabdeb8f0c3c26ce0f5192",
+     "etherscan": "https://etherscan.io/token/0xc00e94cb662c3520282e6f5717214004a7f26888?a=0xdf3288f9e54809c97edabdeb8f0c3c26ce0f5192",
+     "NQ_usd": 3505690,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "0x3d7954643247bf5b5a5ba9233a284bfb2d554732",
+     "nonce_now": 6924,
+     "token_balance_now_over_NQ": 0.85,
+     "who": "C_later_busy_wallet(hub/bot/MM/exchange)"
+    },
+    {
+     "address": "0xf4134190aa5b8d08da1b1c94ab921da2d618221c",
+     "etherscan": "https://etherscan.io/token/0xc00e94cb662c3520282e6f5717214004a7f26888?a=0xf4134190aa5b8d08da1b1c94ab921da2d618221c",
+     "NQ_usd": 5647794,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 18,
+   "base": "PYR",
+   "date_c": "2023-12-17",
+   "variant": "P_W30_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 13264675,
+   "sumNQ_pct_supply": 4.28,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0x1c390df9d712fa9a2f769818eaa6f4fab0980f1b",
+     "NQ_usd": 4118676,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xd81901f2fed7c3d1b042cef01c9384d27f6f21b1",
+     "NQ_usd": 3584544,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "etherscan": "https://etherscan.io/token/0x430ef9263e76dae63c84292c3409d61c598e9682?a=0xeb3fda74e8a22f9a55d910ea3986b3ba45a86d69",
+     "NQ_usd": 5561455,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 19,
+   "base": "SUPER",
+   "date_c": "2024-04-16",
+   "variant": "P_W60_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 12800811,
+   "sumNQ_pct_supply": 0.97,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x91c4648799fe9db95e0fc37f506f857df15c1226",
+     "etherscan": "https://etherscan.io/token/0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55?a=0x91c4648799fe9db95e0fc37f506f857df15c1226",
+     "NQ_usd": 3876823,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb6f6a0c09ee735f576cf4dd19be02793ecb7a768",
+     "etherscan": "https://etherscan.io/token/0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55?a=0xb6f6a0c09ee735f576cf4dd19be02793ecb7a768",
+     "NQ_usd": 3972648,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xf2170b672cafaf430878743c7a471eb92823c3e2",
+     "etherscan": "https://etherscan.io/token/0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55?a=0xf2170b672cafaf430878743c7a471eb92823c3e2",
+     "NQ_usd": 4951339,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "top20",
+   "n": 20,
+   "base": "INJ",
+   "date_c": "2023-12-14",
+   "variant": "P_W30_L_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 12688822,
+   "sumNQ_pct_supply": 0.82,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x2639e5ef6b364c8fbd9d03815a4c33e065452230",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0x2639e5ef6b364c8fbd9d03815a4c33e065452230",
+     "NQ_usd": 3968519,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x40d53bf3dc58bff86c90db3d113595ea1490ba5a",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0x40d53bf3dc58bff86c90db3d113595ea1490ba5a",
+     "NQ_usd": 4523074,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x71d7e039956e247c2c7030f62e94194f8f87037b",
+     "etherscan": "https://etherscan.io/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30?a=0x71d7e039956e247c2c7030f62e94194f8f87037b",
+     "NQ_usd": 4197229,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 1,
+   "base": "AGLD",
+   "date_c": "2022-05-14",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 980340,
+   "sumNQ_pct_supply": 1.01,
+   "verdict": "EX_TRANSIT",
+   "note": "unnamed exchange-sink wallet -> two fresh wallets -> exchange deposit addresses",
+   "rule_based_majority": "B_exchange_to_exchange_transit",
+   "wallets_list": [
+    {
+     "address": "0x0cdd932ff17df13047be23889d28bedd61b23f43",
+     "etherscan": "https://etherscan.io/token/0x32353a6c91143bfd6c7d363b546e62a9a2489a20?a=0x0cdd932ff17df13047be23889d28bedd61b23f43",
+     "NQ_usd": 485178,
+     "top_sender": "0x7c195d981abfdc3ddecd2ca0fed0958430488e34",
+     "top_destination_after_entry": "0x198d386c4b72140e0d6a81bf461b20271ba9c976",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0x1a1b031b1e1c4e892d370f486543778629000f39",
+     "etherscan": "https://etherscan.io/token/0x32353a6c91143bfd6c7d363b546e62a9a2489a20?a=0x1a1b031b1e1c4e892d370f486543778629000f39",
+     "NQ_usd": 495163,
+     "top_sender": "0x7c195d981abfdc3ddecd2ca0fed0958430488e34",
+     "top_destination_after_entry": "0x899d84fd3b71faefeff55a183b81eadb129a6f82",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 2,
+   "base": "JASMY",
+   "date_c": "2022-05-24",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 4,
+   "wallets": 4,
+   "sumNQ_usd": 8619109,
+   "sumNQ_pct_supply": 0.69,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x8ab73c8dbdcddeb941d80ef83d6f895e4ee28dc5",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0x8ab73c8dbdcddeb941d80ef83d6f895e4ee28dc5",
+     "NQ_usd": 1885851,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xab5a13b31b98c502ad305c68ac7a6c6d79a42a27",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xab5a13b31b98c502ad305c68ac7a6c6d79a42a27",
+     "NQ_usd": 1320314,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb28205d53e057fccf088ea555714c75f0fdb035f",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xb28205d53e057fccf088ea555714c75f0fdb035f",
+     "NQ_usd": 2517714,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xfe0ad0c79d32b0abfd679457e379460df2ec224f",
+     "etherscan": "https://etherscan.io/token/0x7420b4b9a0110cdc71fb720908340c03f9bc03ec?a=0xfe0ad0c79d32b0abfd679457e379460df2ec224f",
+     "NQ_usd": 2895230,
+     "top_sender": "Coinbase 54",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 3,
+   "base": "LRC",
+   "date_c": "2022-06-22",
+   "variant": "P_W60_S_M2_X1",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 4840294,
+   "sumNQ_pct_supply": 0.64,
+   "verdict": "EX_TRANSIT",
+   "note": "Binance hot wallets -> two wallets -> \"Paribu 5\" (another exchange) within 90 days",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x15757ca587b5cb4cf560eb46ad5cca2a3ff325ed",
+     "etherscan": "https://etherscan.io/token/0xbbbbca6a901c926f240b89eacb641d8aec7aeafd?a=0x15757ca587b5cb4cf560eb46ad5cca2a3ff325ed",
+     "NQ_usd": 2153464,
+     "top_sender": "Binance 16",
+     "top_destination_after_entry": "Paribu 5 (Etherscan tag, cached)",
+     "nonce_now": 35,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Binance+Paribu)"
+    },
+    {
+     "address": "0x53d8ab26fceaa1916469693df38ceecfd8ba3a12",
+     "etherscan": "https://etherscan.io/token/0xbbbbca6a901c926f240b89eacb641d8aec7aeafd?a=0x53d8ab26fceaa1916469693df38ceecfd8ba3a12",
+     "NQ_usd": 2686830,
+     "top_sender": "Binance 15",
+     "top_destination_after_entry": "Paribu 5 (Etherscan tag, cached)",
+     "nonce_now": 20,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Binance+Paribu)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 4,
+   "base": "SPELL",
+   "date_c": "2022-07-14",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1913524,
+   "sumNQ_pct_supply": 0.65,
+   "verdict": "EX_TRANSIT",
+   "note": "Coinbase 1 -> three wallets -> exchange deposit addresses within 90 days",
+   "rule_based_majority": "B_exchange_to_exchange_transit",
+   "wallets_list": [
+    {
+     "address": "0x18e35fe0240faefa36311340c1504d122dad1be8",
+     "etherscan": "https://etherscan.io/token/0x090185f2135308bad17527004364ebcc2d37e5f6?a=0x18e35fe0240faefa36311340c1504d122dad1be8",
+     "NQ_usd": 711818,
+     "top_sender": "Coinbase 1",
+     "top_destination_after_entry": "0x903f4ad6064a7317398bf14ed26c8509f8285050",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0x71934ff973168d14bc7377eaa33437db8da84efd",
+     "etherscan": "https://etherscan.io/token/0x090185f2135308bad17527004364ebcc2d37e5f6?a=0x71934ff973168d14bc7377eaa33437db8da84efd",
+     "NQ_usd": 600853,
+     "top_sender": "Coinbase 1",
+     "top_destination_after_entry": "0x5633edfadaae8fc5f87fb9a5232baef4fc3132d3",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0xad12ec01eed9f4169ee5c0487a613cb8f1b2f15a",
+     "etherscan": "https://etherscan.io/token/0x090185f2135308bad17527004364ebcc2d37e5f6?a=0xad12ec01eed9f4169ee5c0487a613cb8f1b2f15a",
+     "NQ_usd": 600853,
+     "top_sender": "Coinbase 1",
+     "top_destination_after_entry": "0xb9020134c821fab9a86cbcc14d0a0bfa6fd6b7f4",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "B_exchange_to_exchange_transit"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 5,
+   "base": "ILV",
+   "date_c": "2023-12-23",
+   "variant": "P_W30_L_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 11875592,
+   "sumNQ_pct_supply": 1.52,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x6a083366281fef931723e902ec68b8bfe7aa59fd",
+     "etherscan": "https://etherscan.io/token/0x767fe9edc9e0df98e07454847909b5e959d7ca0e?a=0x6a083366281fef931723e902ec68b8bfe7aa59fd",
+     "NQ_usd": 2691521,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x75b845bd69bed86fd84591a2d6d978839d32e229",
+     "etherscan": "https://etherscan.io/token/0x767fe9edc9e0df98e07454847909b5e959d7ca0e?a=0x75b845bd69bed86fd84591a2d6d978839d32e229",
+     "NQ_usd": 4648517,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xc6471b57dde389ca4d80dc5e183a995ce30fcf30",
+     "etherscan": "https://etherscan.io/token/0x767fe9edc9e0df98e07454847909b5e959d7ca0e?a=0xc6471b57dde389ca4d80dc5e183a995ce30fcf30",
+     "NQ_usd": 4535554,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 6,
+   "base": "SKL",
+   "date_c": "2024-01-27",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 3921849,
+   "sumNQ_pct_supply": 0.95,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x004264d6a222e808449e6645f2c58d8d511ba207",
+     "etherscan": "https://etherscan.io/token/0x00c83aecc790e8a4453e5dd3b0b4b3680501a7a7?a=0x004264d6a222e808449e6645f2c58d8d511ba207",
+     "NQ_usd": 999363,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x741fc909fcf821923454062c5d1a91abef551517",
+     "etherscan": "https://etherscan.io/token/0x00c83aecc790e8a4453e5dd3b0b4b3680501a7a7?a=0x741fc909fcf821923454062c5d1a91abef551517",
+     "NQ_usd": 2922485,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 7,
+   "base": "RLC",
+   "date_c": "2024-03-18",
+   "variant": "P_W30_L_M2_X1",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 6575754,
+   "sumNQ_pct_supply": 2.5,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x0e4147d5db352899e540ca66e272a336787db203",
+     "etherscan": "https://etherscan.io/token/0x607f4c5bb672230e8672085532f7e901544a7375?a=0x0e4147d5db352899e540ca66e272a336787db203",
+     "NQ_usd": 3177521,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb4f574872cc16fffd024b31192509b0247b57669",
+     "etherscan": "https://etherscan.io/token/0x607f4c5bb672230e8672085532f7e901544a7375?a=0xb4f574872cc16fffd024b31192509b0247b57669",
+     "NQ_usd": 3398233,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase+unnamed)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 8,
+   "base": "RLC",
+   "date_c": "2024-03-23",
+   "variant": "P_W30_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 11283056,
+   "sumNQ_pct_supply": 3.15,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x0e4147d5db352899e540ca66e272a336787db203",
+     "etherscan": "https://etherscan.io/token/0x607f4c5bb672230e8672085532f7e901544a7375?a=0x0e4147d5db352899e540ca66e272a336787db203",
+     "NQ_usd": 4956637,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb4f574872cc16fffd024b31192509b0247b57669",
+     "etherscan": "https://etherscan.io/token/0x607f4c5bb672230e8672085532f7e901544a7375?a=0xb4f574872cc16fffd024b31192509b0247b57669",
+     "NQ_usd": 3270308,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase+unnamed)"
+    },
+    {
+     "address": "0xf73222de1ae82dd8a0a8b79f5e4df951b1d2d2a2",
+     "etherscan": "https://etherscan.io/token/0x607f4c5bb672230e8672085532f7e901544a7375?a=0xf73222de1ae82dd8a0a8b79f5e4df951b1d2d2a2",
+     "NQ_usd": 3056111,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 9,
+   "base": "LOKA",
+   "date_c": "2024-05-19",
+   "variant": "P_W60_L_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 679059,
+   "sumNQ_pct_supply": 1.24,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x27e55040966dda7ab5d10b20857ca6e21d3ec688",
+     "etherscan": "https://etherscan.io/token/0x61e90a50137e1f645c9ef4a0d3a4f01477738406?a=0x27e55040966dda7ab5d10b20857ca6e21d3ec688",
+     "NQ_usd": 368584,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x6ca74392f8318bf8cfd3ca942f88fbc08dcc4a61",
+     "etherscan": "https://etherscan.io/token/0x61e90a50137e1f645c9ef4a0d3a4f01477738406?a=0x6ca74392f8318bf8cfd3ca942f88fbc08dcc4a61",
+     "NQ_usd": 310475,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 10,
+   "base": "CTSI",
+   "date_c": "2024-06-12",
+   "variant": "P_W60_L_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 1006353,
+   "sumNQ_pct_supply": 0.53,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0xca7d0a9feccc6df5df5ecda9e20299c28d3e66da",
+     "etherscan": "https://etherscan.io/token/0x491604c0fdf08347dd1fa4ee062a822a5dd06b5d?a=0xca7d0a9feccc6df5df5ecda9e20299c28d3e66da",
+     "NQ_usd": 503177,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xdff1ac1d31c06815cb7afd2379f76349f4ac9c55",
+     "etherscan": "https://etherscan.io/token/0x491604c0fdf08347dd1fa4ee062a822a5dd06b5d?a=0xdff1ac1d31c06815cb7afd2379f76349f4ac9c55",
+     "NQ_usd": 503177,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 11,
+   "base": "COTI",
+   "date_c": "2024-07-11",
+   "variant": "P_W30_S_M2_X1",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1411004,
+   "sumNQ_pct_supply": 0.55,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x4f85f730dcfef719a013912df12103e85122f9cb",
+     "etherscan": "https://etherscan.io/token/0xddb3422497e61e13543bea06989c0789117555c5?a=0x4f85f730dcfef719a013912df12103e85122f9cb",
+     "NQ_usd": 299876,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x5f224ea780b0d5b4ca928c286bedd3db912f7b05",
+     "etherscan": "https://etherscan.io/token/0xddb3422497e61e13543bea06989c0789117555c5?a=0x5f224ea780b0d5b4ca928c286bedd3db912f7b05",
+     "NQ_usd": 472179,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xaaed840d5af7c9ebf26eec8e2efed8408605980d",
+     "etherscan": "https://etherscan.io/token/0xddb3422497e61e13543bea06989c0789117555c5?a=0xaaed840d5af7c9ebf26eec8e2efed8408605980d",
+     "NQ_usd": 638949,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 12,
+   "base": "TURBO",
+   "date_c": "2024-09-04",
+   "variant": "P_W60_S_M2_X1",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1060035,
+   "sumNQ_pct_supply": 0.45,
+   "verdict": "TRADERS",
+   "note": "MEXC / Gate withdrawals to active wallets (168-515 transactions) that forwarded the coins to other wallets",
+   "rule_based_majority": "G_other",
+   "wallets_list": [
+    {
+     "address": "0x26c51965f4b5f172f98c7d3f68a55d00076e8653",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0x26c51965f4b5f172f98c7d3f68a55d00076e8653",
+     "NQ_usd": 242575,
+     "top_sender": "MEXC 1",
+     "top_destination_after_entry": "0x33e60fe42d9f8ca405aa1da68af3d41043510d21",
+     "nonce_now": 515,
+     "token_balance_now_over_NQ": 0,
+     "who": "G_other(moved to private wallets / mixed)"
+    },
+    {
+     "address": "0xa692b66234a6e8f43c5a33901dae781f2c887f61",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0xa692b66234a6e8f43c5a33901dae781f2c887f61",
+     "NQ_usd": 243415,
+     "top_sender": "Gate Deposit: 0x0d0707963952f2fba59dd06f2b425ace40b492fe",
+     "top_destination_after_entry": "0xd2c97022946ce3a97a12c01021220c6da90da50c",
+     "nonce_now": 209,
+     "token_balance_now_over_NQ": 0,
+     "who": "G_other(moved to private wallets / mixed)"
+    },
+    {
+     "address": "0xd53baaad77bf0262efc9303a4f1fe6967cd1275a",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0xd53baaad77bf0262efc9303a4f1fe6967cd1275a",
+     "NQ_usd": 574045,
+     "top_sender": "MEXC 1",
+     "top_destination_after_entry": "0xcddd78e53376027d2da04dc90f7615c5b36c8421",
+     "nonce_now": 168,
+     "token_balance_now_over_NQ": 0,
+     "who": "G_other(moved to private wallets / mixed)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 13,
+   "base": "RAD",
+   "date_c": "2025-01-15",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1537047,
+   "sumNQ_pct_supply": 1.01,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x8acb46de3c58e1741883aade363788e772677ba1",
+     "etherscan": "https://etherscan.io/token/0x31c8eacbffdd875c74b94b077895bd78cf1e64a3?a=0x8acb46de3c58e1741883aade363788e772677ba1",
+     "NQ_usd": 535800,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xbaf79659b448039de965475dad6305a763d4e8d7",
+     "etherscan": "https://etherscan.io/token/0x31c8eacbffdd875c74b94b077895bd78cf1e64a3?a=0xbaf79659b448039de965475dad6305a763d4e8d7",
+     "NQ_usd": 507423,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xf3c8ba1879057e0709c04f7a52bc52b26a5ae1ee",
+     "etherscan": "https://etherscan.io/token/0x31c8eacbffdd875c74b94b077895bd78cf1e64a3?a=0xf3c8ba1879057e0709c04f7a52bc52b26a5ae1ee",
+     "NQ_usd": 493824,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 14,
+   "base": "CELR",
+   "date_c": "2025-02-12",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1370001,
+   "sumNQ_pct_supply": 0.86,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x1bbd86ed9e6328daad93d7afaa80ae07394243fe",
+     "etherscan": "https://etherscan.io/token/0x4f9254c83eb525f9fcf346490bbb3ed28a81c667?a=0x1bbd86ed9e6328daad93d7afaa80ae07394243fe",
+     "NQ_usd": 483761,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x79eb89462881e71fbfd478c6cd720a702b65d09d",
+     "etherscan": "https://etherscan.io/token/0x4f9254c83eb525f9fcf346490bbb3ed28a81c667?a=0x79eb89462881e71fbfd478c6cd720a702b65d09d",
+     "NQ_usd": 476228,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd922fc309511d02473cfb13d80ff7ccddcc5fdac",
+     "etherscan": "https://etherscan.io/token/0x4f9254c83eb525f9fcf346490bbb3ed28a81c667?a=0xd922fc309511d02473cfb13d80ff7ccddcc5fdac",
+     "NQ_usd": 410012,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 15,
+   "base": "METIS",
+   "date_c": "2025-02-16",
+   "variant": "P_W60_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 2641486,
+   "sumNQ_pct_supply": 0.62,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x83d1050e58b7badbcd859f1140a8cecf0f5f2458",
+     "etherscan": "https://etherscan.io/token/0x9e32b13ce7f2e80a01932b42553652e053d6ed8e?a=0x83d1050e58b7badbcd859f1140a8cecf0f5f2458",
+     "NQ_usd": 536210,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xb14a99728381b03894357716b6998eaa35bde18b",
+     "etherscan": "https://etherscan.io/token/0x9e32b13ce7f2e80a01932b42553652e053d6ed8e?a=0xb14a99728381b03894357716b6998eaa35bde18b",
+     "NQ_usd": 620124,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xec4b9b7b45f2dda57617f1fbf7581c31ae8ad52b",
+     "etherscan": "https://etherscan.io/token/0x9e32b13ce7f2e80a01932b42553652e053d6ed8e?a=0xec4b9b7b45f2dda57617f1fbf7581c31ae8ad52b",
+     "NQ_usd": 1485152,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 16,
+   "base": "ACX",
+   "date_c": "2025-03-13",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 1854401,
+   "sumNQ_pct_supply": 0.56,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x860a47f53f4517d038feb0d715b0fe90c64970f4",
+     "etherscan": "https://etherscan.io/token/0x44108f0223a3c3028f5fe7aec7f9bb2e66bef82f?a=0x860a47f53f4517d038feb0d715b0fe90c64970f4",
+     "NQ_usd": 1385204,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xbe6fc4d1a2f4e8f8b133d474be7d0267c26f99e8",
+     "etherscan": "https://etherscan.io/token/0x44108f0223a3c3028f5fe7aec7f9bb2e66bef82f?a=0xbe6fc4d1a2f4e8f8b133d474be7d0267c26f99e8",
+     "NQ_usd": 469196,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 17,
+   "base": "NKN",
+   "date_c": "2025-07-13",
+   "variant": "P_W30_S_M2_X0",
+   "owners": 6,
+   "wallets": 6,
+   "sumNQ_usd": 2200553,
+   "sumNQ_pct_supply": 12.43,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x2fa3aaab13caeae457a134a3bf180b8c095fc30f",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0x2fa3aaab13caeae457a134a3bf180b8c095fc30f",
+     "NQ_usd": 169584,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x4c69e27c5b8fd9fca29d9b80416e13b2a813b007",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0x4c69e27c5b8fd9fca29d9b80416e13b2a813b007",
+     "NQ_usd": 439659,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xbce0761314b1b250ec87817460035fd40d08837f",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0xbce0761314b1b250ec87817460035fd40d08837f",
+     "NQ_usd": 474719,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xbe649c32ba01e32d0118e5b448faf90454a8b165",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0xbe649c32ba01e32d0118e5b448faf90454a8b165",
+     "NQ_usd": 474719,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xca1ed90eca4cae0ff375b12f75b57d6d176b74c2",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0xca1ed90eca4cae0ff375b12f75b57d6d176b74c2",
+     "NQ_usd": 167153,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xd4d164bd79e909823a79a08cbcd0f8d5cb6f5d14",
+     "etherscan": "https://etherscan.io/token/0x5cf04716ba20127f1e2297addcf4b5035000c9eb?a=0xd4d164bd79e909823a79a08cbcd0f8d5cb6f5d14",
+     "NQ_usd": 474719,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 18,
+   "base": "TURBO",
+   "date_c": "2025-09-24",
+   "variant": "P_W60_S_M3_X0",
+   "owners": 3,
+   "wallets": 3,
+   "sumNQ_usd": 1428086,
+   "sumNQ_pct_supply": 0.53,
+   "verdict": "CB_LOOP",
+   "note": "every wallet: filled only from Coinbase 10 over weeks, single token, 1-2 outgoing transactions ever, later swept back to Coinbase 10",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x0a2223fa76896347af9fce8b20db7853902f12b8",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0x0a2223fa76896347af9fce8b20db7853902f12b8",
+     "NQ_usd": 473285,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 2,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xa66dc484e5f8c281cd973c56b6ac4d3fb110949f",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0xa66dc484e5f8c281cd973c56b6ac4d3fb110949f",
+     "NQ_usd": 473285,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0xeca2b98923d50a41e697e3473bc1228e810939c3",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0xeca2b98923d50a41e697e3473bc1228e810939c3",
+     "NQ_usd": 481516,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 0,
+     "who": "A_exchange_only_loop(Coinbase)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 19,
+   "base": "TURBO",
+   "date_c": "2026-01-11",
+   "variant": "P_W30_S_M2_X1",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 3183261,
+   "sumNQ_pct_supply": 2.35,
+   "verdict": "CB_LOOP",
+   "note": "two wallets filled only from Coinbase 10, still holding on 2026-12-11, 0-1 outgoing transactions ever (same pattern as the loops, not swept yet)",
+   "rule_based_majority": "A_exchange_only_loop",
+   "wallets_list": [
+    {
+     "address": "0x0d443749eaa7bc594512682c7afd19a2144c2631",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0x0d443749eaa7bc594512682c7afd19a2144c2631",
+     "NQ_usd": 1935306,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": null,
+     "nonce_now": 0,
+     "token_balance_now_over_NQ": 1,
+     "who": "A_exchange_only_loop(Coinbase)"
+    },
+    {
+     "address": "0x76f2662eddb7b45121d5f4070a91839bd838fcde",
+     "etherscan": "https://etherscan.io/token/0xa35923162c49cf95e6bf26623385eb431ad920d3?a=0x76f2662eddb7b45121d5f4070a91839bd838fcde",
+     "NQ_usd": 1247954,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": null,
+     "nonce_now": 1,
+     "token_balance_now_over_NQ": 1.68,
+     "who": "F_still_holding_at_end(possible real holder)"
+    }
+   ]
+  },
+  {
+   "set": "random20",
+   "n": 20,
+   "base": "AUCTION",
+   "date_c": "2026-01-12",
+   "variant": "P_W60_S_M2_X0",
+   "owners": 2,
+   "wallets": 2,
+   "sumNQ_usd": 2193026,
+   "sumNQ_pct_supply": 5.28,
+   "verdict": "MIXED",
+   "note": "Coinbase 10 -> wallet that sent 115% of the amount back to Coinbase 10; second wallet (sink-funded, 29 transactions) still holds",
+   "rule_based_majority": "B_exchange_to_exchange_transit",
+   "wallets_list": [
+    {
+     "address": "0x4845eab96cf8ec10cf431b9be98b14326523e684",
+     "etherscan": "https://etherscan.io/token/0xa9b1eb5908cfc3cdf91f9b8b3a74108598009096?a=0x4845eab96cf8ec10cf431b9be98b14326523e684",
+     "NQ_usd": 2004405,
+     "top_sender": "Coinbase 10",
+     "top_destination_after_entry": "Coinbase 10",
+     "nonce_now": 16,
+     "token_balance_now_over_NQ": 0.38,
+     "who": "B_exchange_to_exchange_transit"
+    },
+    {
+     "address": "0x78807fd6848329b681ae9ae9fb2135d3ce1e7cb6",
+     "etherscan": "https://etherscan.io/token/0xa9b1eb5908cfc3cdf91f9b8b3a74108598009096?a=0x78807fd6848329b681ae9ae9fb2135d3ce1e7cb6",
+     "NQ_usd": 188621,
+     "top_sender": "0x7c876bdaa5c038e19f633714f622f6def949b102",
+     "top_destination_after_entry": "0x7c876bdaa5c038e19f633714f622f6def949b102",
+     "nonce_now": 29,
+     "token_balance_now_over_NQ": 2.06,
+     "who": "F_still_holding_at_end(possible real holder)"
+    }
+   ]
+  }
+ ]
+}

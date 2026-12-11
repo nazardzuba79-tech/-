@@ -605,5 +605,24 @@
     "bh_significant": 0,
     "attempt": 100,
     "verdict": "FAIL"
+  },
+  "whale_accum2": {
+    "date": "2026-12-11",
+    "plan": "PREREGISTRATION_WHALE_ACCUM_2.md",
+    "plan_commit": "39fe682",
+    "report": "RESULTS_WHALE_ACCUM_2_UA.md",
+    "tokens": 255,
+    "tokens_new": 150,
+    "transfers": 122521712,
+    "events": 684,
+    "variants": 16,
+    "null_replicates": 100,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "new_token_confirmation": 0,
+    "purity_gate_passed": false,
+    "purity_returned90_share": 0.442,
+    "attempt": 101,
+    "verdict": "FAIL"
   }
 }
