@@ -195,7 +195,7 @@ function validateHistoricalWindowControls(program: ScenarioControlsProgram, init
     throw new RangeError('Историческое окно выходит за точность актива');
 }
 
-export function validateScenarioControls(program: ScenarioControlsProgram, initialPrice: string): void {
+export function validateScenarioControls(program: ScenarioControlsProgram, initialPrice: string, publishedLegacyRecovery = false): void {
   if (program.terminalPeak && (program.afterGrowth !== 'range' || program.growth || program.historical ||
       !['WAVES', 'DEEP_RECOVERY', 'COMPRESSION_BREAKOUT'].includes(program.scenario) ||
       !['growth', 'recovery'].includes(program.stages[program.stages.length - 1]?.type ?? '') ||
@@ -219,7 +219,7 @@ export function validateScenarioControls(program: ScenarioControlsProgram, initi
   for (const [index, stage] of program.stages.entries()) {
     elapsed += stage.durationHours;
     const target = units(stage.targetPrice);
-    const terminal = program.terminalPeak === 'bounded-v1' && index === program.stages.length - 1 && target === cap;
+    const terminal = (program.terminalPeak === 'bounded-v1' || (publishedLegacyRecovery && program.scenario === 'DEEP_RECOVERY' && program.afterGrowth === 'range' && stage.type === 'recovery')) && index === program.stages.length - 1 && target === cap;
     if (!terminal && (target <= 0n || target > cap * 97n / 100n || target + 2n >= cap)) throw new RangeError('Цель этапа должна оставлять не менее 3% до максимальной цены для колебаний и теней');
     if ((stage.type === 'growth' || stage.type === 'recovery') && target <= previous) throw new RangeError('Цена в конце роста или восстановления должна быть выше цены в начале этапа');
     if (stage.type === 'range' && target !== previous) throw new RangeError('Для боковика цена в начале и конце этапа должна совпадать');

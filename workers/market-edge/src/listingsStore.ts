@@ -35,6 +35,8 @@ interface DurableState { storage: QueueStorage & { sql: SqlStorage; transactionS
 interface Namespace { idFromName(name: string): unknown; get(id: unknown): { fetch(request: Request): Promise<Response> } }
 export interface ListingsEnv extends QueueEnv {
   LISTINGS?: Namespace;
+  LISTING_DISPLAY?: Namespace;
+  LISTING_CATALOGUE_ARCHIVE?: string;
   LISTINGS_STORE_TOKEN?: string;
   /** Test environments only: a shorter minimum lead before a first listing (floor 5 s). Unset in production = 60 s. */
   LISTINGS_MIN_LEAD_MS?: string;
@@ -547,7 +549,7 @@ export async function publishedListings(env: ListingsEnv, now = Date.now()): Pro
         if (!response.ok) throw new Error(`store ${response.status}`);
         const body = await response.json() as { revision: string; listings: PublishedListing[] };
         // Validate before serving: a malformed row is dropped, never shown.
-        const listings = body.listings.filter((item) => { try { parseListingConfig(item.config); return true; } catch { return false; } });
+        const listings = body.listings.filter((item) => { try { parseListingConfig(item.config, item.id === 'eclv-7a4cc6fe' && item.version === 1); return true; } catch { return false; } });
         cache = { at: Date.now(), revision: String(body.revision), listings };
         return cache;
       })

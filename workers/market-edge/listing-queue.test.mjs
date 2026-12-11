@@ -203,8 +203,8 @@ test('pause preserves opened training data, rechecks at dispatch and rejects rea
 test('offline replay: 20 complete episodes, 120 deterministic streams, six timeframes agree with minute OHLCV', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'lq-bars-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const a = await replay(join(dir, 'a')),
-    b = await replay(join(dir, 'b'));
+  const a = await replay(join(dir, 'a'), null),
+    b = await replay(join(dir, 'b'), null);
   assert.deepEqual(a, b);
   const expected = JSON.parse(
     readFileSync(new URL('../../docs/qa/listing-queue/replay-manifest.json', import.meta.url), 'utf8'),

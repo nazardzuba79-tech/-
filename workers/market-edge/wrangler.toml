@@ -1,5 +1,5 @@
 # VOLTEX public market data edge (Cloudflare Workers Free).
-# Isolated from Pages (frontend/), Render and Neon. One Durable Object: managed listings.
+# Isolated from Pages (frontend/), Render and Neon. Separate Durable Object namespaces for managed listings and public display.
 name = "voltex-market-edge"
 main = "src/worker.ts"
 compatibility_date = "2026-09-01"
@@ -22,3 +22,12 @@ class_name = "ManagedListingsDO"
 [[migrations]]
 tag = "listings-v1"
 new_sqlite_classes = ["ManagedListingsDO"]
+
+# Per-market display computation has no financial or publication write path.
+[[durable_objects.bindings]]
+name = "LISTING_DISPLAY"
+class_name = "ListingDisplayDO"
+
+[[migrations]]
+tag = "listing-display-v1"
+new_sqlite_classes = ["ListingDisplayDO"]

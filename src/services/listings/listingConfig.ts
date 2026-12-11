@@ -206,7 +206,7 @@ export function logoBytes(logo: string | null): number {
  * logo size. Uniqueness is checked by the store (atomically) and dates by
  * `checkPublishable` (they depend on `now`).
  */
-export function parseListingConfig(input: unknown): ListingConfig {
+export function parseListingConfig(input: unknown, publishedLegacyRecovery = false): ListingConfig {
   const parsed = listingConfigSchema.safeParse(input);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
@@ -237,7 +237,7 @@ export function parseListingConfig(input: unknown): ListingConfig {
     try {
       // The window's stored logs must match their checksum before any simulation reads them.
       if (config.simulationProgram.historicalGrowth) validateHistoricalGrowthProgram(config.simulationProgram.historicalGrowth);
-      validateScenarioControls(config.simulationProgram, config.initialPrice);
+      validateScenarioControls(config.simulationProgram, config.initialPrice, publishedLegacyRecovery && config.symbol === 'ECLV');
     }
     catch (error) { throw new ListingValidationError('INVALID_SCENARIO', error instanceof Error ? error.message : 'Проверьте настройки движения цены'); }
   }
