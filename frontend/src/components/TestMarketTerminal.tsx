@@ -6,7 +6,7 @@ import { TerminalChart } from './TerminalChart';
 import { refreshTestMarket } from '../lib/testMarketStore';
 import { nrxListingTime } from '../lib/nrxMarket';
 import { testMarketCandleLoader } from '../lib/testMarketCandles';
-import { countdownParts, formatListingMoment, formatTestAxisPrice, formatTestPrice, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
+import { countdownParts, formatListingMoment, formatTestAxisPrice, formatTestPrice, isLaunchedModelPair, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import './TestMarketTerminal.css';
 
 /**
@@ -39,7 +39,8 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
   const now = useServerNow(clockOffsetMs, counting);
   const presentation = asset ? testMarketPresentation(asset, now) : null;
   // Private History20 provenance only; public managed listing presentation stays unchanged.
-  const privateModelLabel = asset?.provenance?.origin === 'ORIGINAL_GENERATIVE' ? undefined : asset?.provenanceLabel;
+  const privateModelLabel = asset?.managed && isLaunchedModelPair(pair) && !asset.isTradable
+    ? (asset.provenanceLabel || 'SIMULATION') : asset?.provenance?.origin === 'ORIGINAL_GENERATIVE' ? undefined : asset?.provenanceLabel;
   const reachedRef = useRef(false);
   const left = counting ? listingAt - now : NaN;
 

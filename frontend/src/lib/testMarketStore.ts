@@ -1,8 +1,8 @@
-import { isBrowserInactive, addBrowserActivityListener, removeBrowserActivityListener, browserFetch as fetch, browserFallbackFetch, trackBrowserRead } from './browserActivity';
+import { isBrowserInactive, watchListingRecovery, addBrowserActivityListener, removeBrowserActivityListener, browserFetch as fetch, browserFallbackFetch, trackBrowserRead } from './browserActivity';
 import { useEffect, useMemo, useState } from 'react';
 import { API_BASE, getToken, onSessionChange } from './api';
 import { fetchNrxPublic, isEdgeMarketUrl, isNrxPair, NRX_EDGE_BASE } from './nrxMarket';
-import { isManagedListingPair, isPrivateTestPair, parseTestMarkets, registerManagedListings, registerPrivateTestMarkets, SIMULATION_PREVIEW_PARAM, withSimulationPreview, type TestAsset } from './testMarkets';
+import { isLaunchedModelPair, isManagedListingPair, managedListingVersion, isPrivateTestPair, parseTestMarkets, registerManagedListings, registerPrivateTestMarkets, SIMULATION_PREVIEW_PARAM, withSimulationPreview, type TestAsset } from './testMarkets';
 import { aithLeaseDeadline, aithReadClock, isAith } from '../../../src/shared/aithPublication';
 
 /**
@@ -83,7 +83,7 @@ export interface TestMarketsState {
 type Listener = (state: TestMarketsState) => void;
 
 export class TestMarketStore {
-  constructor(private readonly endpoint = `${API_BASE}/market/test-assets`, private readonly catalogue = false, private readonly privateSource = false) {}
+  constructor(private readonly endpoint = `${API_BASE}/market/test-assets`, private readonly catalogue = false, private readonly privateSource = false, private readonly launchedPair?: string) {}
   private state: TestMarketsState = { loaded: false, error: false, assets: [], clockOffsetMs: 0 };
   private subscribers = new Map<symbol, { listener: Listener; intervalMs: number }>();
   /** Follow the state without asking for it (see watch). */
@@ -178,8 +178,17 @@ export class TestMarketStore {
     this.inFlight = trackBrowserRead(read
       .then((body) => {
         if (controller.signal.aborted || this.refreshAfterFlight) return;
-        const snapshot = parseTestMarkets(body, this.privateSource ? 'private' : 'public');
+        const row = body as Partial<TestAsset> | null;
+        if (this.launchedPair && (row?.pair !== this.launchedPair || !row.managed || row.isTradable !== false))
+          throw new Error('listing_snapshot_identity');
+        const payload = this.launchedPair ? { serverTime: row?.state?.serverTime, assets: [row] } : body;
+        const snapshot = parseTestMarkets(payload, this.privateSource ? 'private' : 'public');
         if (!snapshot) throw new Error('test_market_shape');
+        if (this.launchedPair) {
+          const asset = snapshot.assets[0];
+          const current = managedListingVersion(this.launchedPair);
+          if (!asset?.version || (current !== undefined && asset.version < current)) throw new Error('listing_version_changed');
+        }
         snapshot.assets = snapshot.assets.filter(asset => {
           if (!isAith(asset.pair)) return true;
           if (!asset.readLease || !asset.version || asset.version < this.highestAithVersion) return false;
@@ -202,8 +211,8 @@ export class TestMarketStore {
           this.state = { ...this.state, loaded: true, error: false, assets: [] };
           return;
         }
-        // AITH must fail closed; other markets retain their existing last-good policy.
-        this.state = { ...this.state, loaded: true, error: true, assets: this.state.assets.filter(asset => !isAith(asset.pair)) };
+        // A direct listing read authorizes only its own current snapshot.
+        this.state = { ...this.state, loaded: true, error: true, assets: this.launchedPair ? [] : this.state.assets.filter(asset => !isAith(asset.pair)) };
         this.scheduleLease();
       })
       .finally(() => {
@@ -277,7 +286,17 @@ onSessionChange(() => privateTestMarketStore.reset());
 /** A deep link to a pair the tab has never seen learns whether it is a listing; re-read rarely, and at each listing moment. */
 export const MANAGED_LISTING_DISCOVERY_INTERVAL_MS = 15 * 60_000;
 
-const storeForPair = (pair: string) => (isNrxPair(pair) ? nrxMarketStore : isPrivateTestPair(pair) ? privateTestMarketStore
+const launchedStores = new Map<string, TestMarketStore>();
+function launchedStore(pair: string) {
+  const key = pair.toUpperCase();
+  let store = launchedStores.get(key);
+  if (!store) {
+    store = new TestMarketStore(`${NRX_EDGE_BASE}/market/test-assets/${key.replace('/', '-')}`, true, false, key);
+    launchedStores.set(key, store);
+  }
+  return store;
+}
+const storeForPair = (pair: string) => (isLaunchedModelPair(pair) ? launchedStore(pair) : isNrxPair(pair) ? nrxMarketStore : isPrivateTestPair(pair) ? privateTestMarketStore
   : isManagedListingPair(pair) ? managedListingStore : testMarketStore);
 
 /** The listing instant of a test market the tab has already read (epoch ms), or null: the chart's derived first bucket may open there. */
@@ -317,7 +336,7 @@ function useWatchedStore(store: TestMarketStore, enabled: boolean): TestMarketsS
 export function useTestMarkets(intervalMs = TEST_MARKET_LIST_INTERVAL_MS, enabled = true, pair?: string): TestMarketsState {
   const kind = pair ? (isNrxPair(pair) ? 'nrx' : isPrivateTestPair(pair) ? 'private' : isManagedListingPair(pair) ? 'managed' : 'vta') : null;
   const vta = useStore(testMarketStore, intervalMs, enabled && (!kind || kind === 'vta'));
-  const managed = useStore(managedListingStore, intervalMs, enabled && (!kind || kind === 'managed'));
+  const managed = useStore(pair && isLaunchedModelPair(pair) ? launchedStore(pair) : managedListingStore, intervalMs, enabled && (!kind || kind === 'managed'));
   // Only a private pair's own terminal asks (a participant's link; the server answers participants and nobody
   // else). Every list just shows what this session already found, so an ordinary page never sends the request.
   const privateAsked = useStore(privateTestMarketStore, intervalMs, enabled && kind === 'private' && sessionToken() !== null);
@@ -344,6 +363,8 @@ export function usePrivateTestMarketDiscovery(enabled: boolean): TestMarketsStat
 
 /** One test market, or nothing for an ordinary pair (which then costs no request). */
 export function useTestMarket(pair: string | null, intervalMs = TEST_MARKET_TERMINAL_INTERVAL_MS) {
+  const launched = isLaunchedModelPair(pair);
+  useEffect(() => launched ? watchListingRecovery() : undefined, [launched]);
   const state = useTestMarkets(intervalMs, pair !== null, pair ?? undefined);
   return {
     asset: pair ? state.assets.find((asset) => asset.pair === pair.toUpperCase()) ?? null : null,

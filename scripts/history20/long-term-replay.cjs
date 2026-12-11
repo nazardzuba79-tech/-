@@ -219,6 +219,19 @@ function importNryia(file, seed, snapshotFile, forkFile, pack) {
     },
   );
 }
+// NRYIA already owns a verified private ledger. Its import/advance path retains those closed minutes.
+function importLaunched(file, symbol, seed, snapshotFile, pack) {
+  if (!['AITH', 'ECLV', 'AELRI'].includes(symbol)) throw Error('Expected an existing listing without a private fork');
+  const raw = fs.readFileSync(snapshotFile);
+  const snapshot = JSON.parse(raw);
+  const bar = lastClosedMinute(snapshot, symbol + '/USDT');
+  const record = catalog.records[parseInt(digest(seed).slice(0, 8), 16) % catalog.records.length];
+  if (pack.get(record.id)?.minutes !== record.rows) throw Error('Missing pinned source');
+  init(file, { symbol, seed, start: bar.time + 60, price: bar.close }, {
+    record, candles: [], anchor: JSON.stringify({ pair: snapshot.pair, source: snapshot.source, interval: '1m',
+      serverTime: snapshot.serverTime, time: bar.time, close: bar.close, candle: bar, snapshotSha256: digest(raw) }),
+  });
+}
 function nextRecord(db, seed, id, previous) {
   // Prefer least-used episodes; hash ties by seed and ordinal. Never repeat across a rotation boundary.
   const usage = new Map(
@@ -329,6 +342,7 @@ function* candles(db, frame, from, end) {
 module.exports = {
   initNew: (file, config) => init(file, config),
   importNryia,
+  importLaunched,
   open,
   advance,
   candles,

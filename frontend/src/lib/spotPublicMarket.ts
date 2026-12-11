@@ -1,7 +1,7 @@
 import { browserFallbackFetch as fetch, trackBrowserRead } from './browserActivity';
 import type { Candle } from './indicators';
 import type { FuturesDepthSnapshot } from './futuresDepth';
-import { isPrivateTestPair, isTestMarketPair } from './testMarkets';
+import { isLaunchedModelPair, managedListingVersion, isPrivateTestPair, isTestMarketPair } from './testMarkets';
 import { fetchNrxPublic, isEdgeMarketPair } from './nrxMarket';
 
 const APP_API_BASE = '/api/v1';
@@ -114,7 +114,12 @@ async function loadReadSpotPublicBook(pair: string, signal?: AbortSignal): Promi
   // Canonical local market only: never try an external venue or its fallback.
   if (isTestMarketPair(pair)) {
     const [{ fetchTestMarketJson }, { API_BASE }] = await Promise.all([import('./testMarketStore'), import('./api')]);
-    const body: any = await fetchTestMarketJson(`${API_BASE}/market/display/spot-book/${pairSlug(pair)}`, signal);
+    const version = isLaunchedModelPair(pair) ? managedListingVersion(pair) : undefined;
+    if (isLaunchedModelPair(pair) && version === undefined) throw new Error('listing_authority_unavailable');
+    const query = version === undefined ? '' : `?listingVersion=${version}`;
+    const body: any = await fetchTestMarketJson(`${API_BASE}/market/display/spot-book/${pairSlug(pair)}${query}`, signal);
+    if (version !== undefined && (body?.source !== 'simulation' || body.pair !== pair || managedListingVersion(pair) !== version ||
+        (body.version !== undefined && body.version !== version))) throw new Error('listing_version_changed');
     if (body?.pair === pair && body.available === false && body.bids?.length === 0 && body.asks?.length === 0) {
       return { pair, bids: [], asks: [], asOf: body.timestamp, source: 'rest', status: 'unavailable' };
     }

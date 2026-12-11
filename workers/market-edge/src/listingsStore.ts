@@ -544,17 +544,25 @@ export async function publishedListings(env: ListingsEnv, now = Date.now()): Pro
   const stub = listingsStub(env);
   if (!stub) return usablePublished(cache, now);
   if (!inFlight) {
-    inFlight = stub.fetch(new Request('https://listings.internal/published'))
-      .then(async (response) => {
+    // Bound the whole authority read, including its response body. A stuck
+    // request must release the single-flight slot for the next reader.
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => { controller.abort(); reject(new Error('listing authority timeout')); }, 4000);
+    });
+    const read = Promise.resolve().then(async () => {
+        const response = await stub.fetch(new Request('https://listings.internal/published', { signal: controller.signal }));
         if (!response.ok) throw new Error(`store ${response.status}`);
         const body = await response.json() as { revision: string; listings: PublishedListing[] };
         // Validate before serving: a malformed row is dropped, never shown.
         const listings = body.listings.filter((item) => { try { parseListingConfig(item.config, item.id === 'eclv-7a4cc6fe' && item.version === 1); return true; } catch { return false; } });
-        cache = { at: Date.now(), revision: String(body.revision), listings };
-        return cache;
-      })
+        return { at: Date.now(), revision: String(body.revision), listings };
+    });
+    inFlight = Promise.race([read, deadline])
+      .then(snapshot => { cache = snapshot; return snapshot; })
       .catch(() => cache)
-      .finally(() => { inFlight = null; });
+      .finally(() => { clearTimeout(timer); inFlight = null; });
   }
   return usablePublished(await inFlight, Date.now());
 }

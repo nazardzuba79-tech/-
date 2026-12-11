@@ -179,7 +179,8 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
     expect(page).toContain("const demoPair = demoMode !== 'off' && isDemoSpotPair(pair);");
     expect(page).not.toMatch(/TestMarketTickerBar|TestMarketBook|TestMarketOrderPanel/);
     expect(page).toContain("marketType !== 'spot' || isBrowserInactive()) return;");
-    expect(page).toContain("const bookLive = !testPair || testMarket.asset?.state.phase === 'live';");
+    expect(page).toContain("const bookLive = modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');");
+    expect(page).toContain("!testMarket.error && testMarket.asset?.state.phase === 'live'");
     // A deep link to an unresolved pair also waits (managed listings never read venue depth).
     expect(page).toContain("if (marketType !== 'spot' || !bookLive || pairResolving) return;");
     expect(page).toContain('testPair ? 10_000 : 60_000');

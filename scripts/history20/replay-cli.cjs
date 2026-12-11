@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const { setTimeout: delay } = require('node:timers/promises');
 const { once } = require('node:events');
-const { initNew, importNryia, open, advance, candles, loadPack } = require('./long-term-replay.cjs');
+const { initNew, importNryia, importLaunched, open, advance, candles, loadPack } = require('./long-term-replay.cjs');
 
 function timestamp(value) {
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:00)?Z$/.test(value ?? '')) throw Error('Expected UTC ISO minute');
@@ -31,6 +31,7 @@ async function main([command, file, ...args]) {
   const arity = {
     init: 6,
     'import-nryia': 4,
+    'import-launched': 4,
     advance: 2,
     follow: 1,
     stop: 0,
@@ -50,6 +51,11 @@ async function main([command, file, ...args]) {
       days: Number(days),
       growth: Number(growth),
     });
+    return;
+  }
+  if (command === 'import-launched') {
+    const [symbol, seed, snapshot, dir] = args;
+    importLaunched(file, symbol, seed, snapshot, loadPack(dir));
     return;
   }
   if (command === 'import-nryia') {

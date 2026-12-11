@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { marketDataStore, type MarketState } from './marketDataStore';
 import type { MarketTicker } from './api';
 import { TEST_MARKET_TERMINAL_INTERVAL_MS, useTestMarkets } from './testMarketStore';
-import { isTestMarketPair, testAssetTicker, withTestMarketTickers } from './testMarkets';
+import { isLaunchedModelPair, isTestMarketPair, testAssetTicker, withTestMarketTickers } from './testMarkets';
 
 /**
  * React bindings over the shared market-data store.
@@ -56,7 +56,7 @@ export function useMarketTicker(pair: string, intervalMs?: number): TickerView {
   // until the source asset changes, just like ordinary venue tickers.
   const testTicker = useMemo(() => asset ? testAssetTicker(asset) : null, [asset]);
   if (testPair) {
-    return { ticker: testTicker && testTicker.lastPrice !== '' ? testTicker : null, loading: !test.loaded, error: test.error, stale: false };
+    return { ticker: !(test.error && isLaunchedModelPair(pair)) && testTicker && testTicker.lastPrice !== '' ? testTicker : null, loading: !test.loaded, error: test.error, stale: false };
   }
   return {
     ticker: state.tickers.get(pair.toUpperCase()) ?? null,

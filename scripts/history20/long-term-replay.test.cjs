@@ -9,6 +9,7 @@ const {
   open,
   loadPack,
   importNryia,
+  importLaunched,
   advance,
   candles,
   HIST,
@@ -57,6 +58,29 @@ function runCli(...args) {
   assert.equal(child.status, 0, child.stderr);
   return child.stdout;
 }
+test('launched forks begin after the closed minute and restart without stress or replacement', t => {
+  for (const symbol of ['AITH','ECLV','AELRI']) {
+    const file = temp(t), snapshot = file + '.json';
+    const last = { time: start, open: 9, high: 11, low: 8, close: 10, volume: 6 };
+    fs.writeFileSync(snapshot, JSON.stringify({ source: 'simulation', pair: symbol+'/USDT', interval: '1m',
+      serverTime: (start+63)*1000, candles: [last, {...last,time:start+60,close:9}] }));
+    assert.throws(() => importLaunched(file, 'NRYIA', 'seed', snapshot, fixture));
+    importLaunched(file, symbol, 'seed', snapshot, fixture);
+    let db = open(file);
+    advance(db, fixture, start+120);
+    const first = db.prepare('SELECT * FROM minutes').get();
+    assert.equal(first.time, start+60);
+    assert.equal(first.open, last.close);
+    assert.equal(db.prepare('SELECT source FROM episodes').get().source, HIST);
+    db.close();
+    assert.throws(() => importLaunched(file, symbol, 'seed', snapshot, fixture), /EEXIST/);
+    db = open(file);
+    advance(db, fixture, start+180);
+    assert.deepEqual(db.prepare('SELECT * FROM minutes ORDER BY time LIMIT 1').get(), first);
+    db.close();
+  }
+});
+
 test('stress endpoints, isolation, immutable closes, rollback and terminal states', (t) => {
   for (const [days, growth] of [
     [5, 7285],

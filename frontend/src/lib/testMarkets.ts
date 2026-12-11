@@ -101,6 +101,10 @@ const managedListings = new Map<string, { symbol: string; logo: string | null; t
 
 export function registerManagedListings(assets: readonly TestAsset[]): void {
   for (const asset of assets) {
+    const previous = managedListings.get(asset.pair);
+    if (isLaunchedModelPair(asset.pair) && previous?.version !== undefined && asset.version !== undefined &&
+        (asset.version < previous.version || (asset.version === previous.version && isAith(asset.pair) &&
+          (asset.leaseDeadline ?? 0) < (previous.leaseDeadline ?? 0)))) continue;
     if (asset.managed) managedListings.set(asset.pair, { symbol: asset.symbol, logo: asset.logo ?? null, tradable: asset.isTradable, version: asset.version, leaseDeadline: asset.leaseDeadline });
   }
 }
@@ -129,8 +133,12 @@ export function isKnownPrivateTestMarket(pair: string | null | undefined): boole
   return typeof pair === 'string' && privateTestMarkets.has(pair.toUpperCase());
 }
 
+/** Launched display-only listings keep their identity during catalogue outages and cold navigation. */
+export const isLaunchedModelPair = (pair: unknown): boolean =>
+  typeof pair === 'string' && /^(AITH|ECLV|NRYIA|AELRI)\/USDT$/i.test(pair);
+
 export function isManagedListingPair(pair: string | null | undefined): boolean {
-  return isAith(pair) || (typeof pair === 'string' && managedListings.has(pair.toUpperCase()));
+  return isLaunchedModelPair(pair) || (typeof pair === 'string' && managedListings.has(pair.toUpperCase()));
 }
 
 /** A managed listing that trades on ordinary Spot once listed (the server enforces the time). */
