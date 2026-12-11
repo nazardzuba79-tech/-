@@ -73,7 +73,8 @@ async function startEdge(port, persist) {
   });
   const mf = new Miniflare({ ...convertV4MiniflareOptions({ durableObjectsPersist: persist, workers: [{ name: 'market-edge', modules: true, script: bundle.outputFiles[0].text, compatibilityDate: '2026-09-01',
     bindings: { LISTINGS_STORE_TOKEN: STORE_TOKEN, LISTINGS_PUBLIC_CACHE_MS: '0' },
-    durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true } },
+    durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true },
+      ...(bundle.outputFiles[0].text.includes('ListingDisplayDO') ? { LISTING_DISPLAY: { className: 'ListingDisplayDO', useSQLite: true } } : {}) },
     outboundService: () => { report.outbound++; throw new Error('QA: the Worker may not call out'); },
   }] }), isolatedResourcePersistencePath: persist, resourcePersistencePath: persist, telemetry: { enabled: false }, host: '127.0.0.1', port });
   await mf.ready;

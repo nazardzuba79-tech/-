@@ -21,7 +21,7 @@ function visit(node: ts.Node) {
 }
 visit(parsed);
 if (!declaration) throw new Error('Actual parent book provenance selection not found');
-const selectVisible = new Function('book', 'pair', `${compile(declaration)}; return visibleBook;`);
+const selectVisible = new Function('book', 'pair', 'modelReadable = true', `${compile(declaration)}; return visibleBook;`);
 const book = (pair: string, bid: string, ask: string) => ({ pair, bids: [{ price: bid, quantity: '20' }], asks: [{ price: ask, quantity: '30' }] });
 const walk = (node: any, result: any[] = []): any[] => {
   if (!node || typeof node !== 'object') return result;
@@ -32,6 +32,7 @@ const walk = (node: any, result: any[] = []): any[] => {
 test('actual parent synchronously withholds mismatched depth before any new-pair effect', () => {
   const btc = book('BTC/USDT', '80000', '80010'), mog = book('MOG/USDT', '0.0000001090', '0.0000001091');
   expect(selectVisible(btc, 'BTC/USDT')).toBe(btc);
+  expect(selectVisible(book('AITH/USDT', '171', '172'), 'AITH/USDT', false)).toEqual({ bids: [], asks: [] });
   expect(selectVisible(btc, 'MOG/USDT')).toEqual({ bids: [], asks: [] });
   expect(selectVisible(mog, 'BTC/USDT')).toEqual({ bids: [], asks: [] });
   // The current public display response also carries its observation time.
