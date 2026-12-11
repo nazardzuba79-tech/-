@@ -1,0 +1,573 @@
+/*
+ * Modern stage of the Quant Marketplace (owner, 11 Dec 2026: «серо, как из 90-х — сделать современно и стильно»).
+ * Loaded last inside the same shadow root, after approved.css, light-stage.css and thomas-profile.css.
+ * Presentation only: a cool canvas with a colour aurora instead of the beige one, pill buttons with a soft glow,
+ * larger radii and real shadows, dark pill states for tabs, a dark VIP banner. No data, handler or route changes.
+ * Plain CSS, no build step. Unlayered and later than the other sheets, so equal selectors win here.
+ */
+
+/* ── Palette ──────────────────────────────────────────────────────────────── */
+.quant-skin.light {
+  --bg-canvas: #f4f6fd;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f1f3fb;
+  --bg-muted: #dde2f2;
+  --bg-footer: transparent;
+
+  --border-subtle: rgba(22, 28, 62, 0.09);
+  --border-strong: rgba(22, 28, 62, 0.2);
+
+  /* On white: primary 18.4:1, secondary 10.6:1, muted 6.4:1, indigo 6.9:1. */
+  --text-primary: #0b1020;
+  --text-secondary: #323c56;
+  --text-muted: #56617a;
+
+  --qx-ink: #0b1020;
+  --qx-indigo: #4a3df0;
+  --qx-violet: #8b5cf6;
+  --qx-cyan: #0ea5c9;
+  --qx-grad: linear-gradient(100deg, #4a3df0 0%, #8b5cf6 52%, #22b8f0 100%);
+  --qx-gold-grad: linear-gradient(135deg, #ffe07a 0%, #ffc233 46%, #ff9d1f 100%);
+  --qx-radius: 24px;
+  --qx-shadow: 0 1px 2px rgba(16, 24, 64, 0.04), 0 14px 34px -14px rgba(34, 44, 130, 0.22);
+  --qx-shadow-lift: 0 2px 4px rgba(16, 24, 64, 0.05), 0 26px 48px -18px rgba(54, 48, 190, 0.34);
+
+  background:
+    radial-gradient(900px 520px at 8% -6%, rgba(124, 92, 255, 0.2), transparent 62%),
+    radial-gradient(820px 520px at 96% -2%, rgba(34, 184, 240, 0.2), transparent 60%),
+    radial-gradient(700px 420px at 52% 28%, rgba(255, 194, 51, 0.1), transparent 64%),
+    radial-gradient(900px 600px at 100% 62%, rgba(139, 92, 246, 0.08), transparent 62%),
+    var(--bg-canvas);
+  background-repeat: no-repeat;
+}
+
+/* ── Buttons: pills with depth instead of flat boxes ──────────────────────── */
+.quant-skin.light .qx-btn,
+.quant-skin.light .qx-cta > button,
+.quant-skin.light .qx-copy-preview,
+.quant-skin.light .qx-flag-foot .qx-copy-preview,
+.quant-skin.light .qx-flag-foot .qx-flag-detail,
+.quant-skin.light .qx-btn-mini {
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.quant-skin.light .qx-btn-primary,
+.quant-skin.light .qx-cta > button:first-child,
+.quant-skin.light .qx-copy-preview,
+.quant-skin.light .qx-flag-foot .qx-copy-preview {
+  background: var(--qx-gold-grad);
+  color: #1d1303;
+  border: 0;
+  font-weight: 750;
+  letter-spacing: 0.005em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 12px 26px -12px rgba(255, 150, 20, 0.85);
+}
+.quant-skin.light .qx-btn-primary:hover,
+.quant-skin.light .qx-cta > button:first-child:hover,
+.quant-skin.light .qx-copy-preview:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08) brightness(1.02);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 18px 34px -14px rgba(255, 140, 10, 0.95);
+}
+.quant-skin.light .qx-btn-primary:active,
+.quant-skin.light .qx-cta > button:first-child:active,
+.quant-skin.light .qx-copy-preview:active { transform: translateY(0); }
+
+.quant-skin.light .qx-btn-ghost,
+.quant-skin.light .qx-cta > button:last-child,
+.quant-skin.light .qx-flag-foot .qx-flag-detail {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(22, 28, 62, 0.12);
+  color: var(--text-primary);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05), 0 8px 20px -14px rgba(34, 44, 130, 0.35);
+}
+.quant-skin.light .qx-btn-ghost:hover,
+.quant-skin.light .qx-cta > button:last-child:hover,
+.quant-skin.light .qx-flag-foot .qx-flag-detail:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: rgba(74, 61, 240, 0.45);
+  color: var(--qx-indigo);
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05), 0 16px 30px -16px rgba(74, 61, 240, 0.5);
+}
+.quant-skin.light .qx-btn-ghost svg,
+.quant-skin.light .qx-cta > button:last-child svg { color: var(--qx-indigo); }
+
+.quant-skin.light .qx-btn:focus-visible,
+.quant-skin.light .qx-btn-mini:focus-visible,
+.quant-skin.light .qx-copy-preview:focus-visible,
+.quant-skin.light .qx-tab:focus-visible,
+.quant-skin.light .qx-seg-btn:focus-visible,
+.quant-skin.light .qx-flag-foot .qx-flag-detail:focus-visible {
+  outline: 2px solid var(--qx-indigo);
+  outline-offset: 3px;
+}
+
+/* Small actions (the table, «Сбросить»). */
+.quant-skin.light .qx-btn-mini {
+  min-height: 34px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 28, 62, 0.12);
+  color: var(--text-primary);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05);
+}
+.quant-skin.light .qx-btn-mini:hover {
+  border-color: rgba(74, 61, 240, 0.45);
+  color: var(--qx-indigo);
+  background: #ffffff;
+  box-shadow: 0 10px 20px -14px rgba(74, 61, 240, 0.55);
+}
+
+/* ── Tabs and segmented switches: one visual language ─────────────────────── */
+.quant-skin.light .qx-tabs {
+  gap: 6px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  scrollbar-width: none;
+}
+.quant-skin.light .qx-tabs::-webkit-scrollbar { display: none; }
+.quant-skin.light .qx-tab {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(22, 28, 62, 0.045);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.quant-skin.light .qx-tab:hover { background: rgba(74, 61, 240, 0.1); color: var(--qx-indigo); }
+.quant-skin.light .qx-tab[aria-pressed="true"] {
+  background: var(--qx-ink);
+  color: #ffffff;
+  border-color: var(--qx-ink);
+  box-shadow: 0 10px 20px -12px rgba(11, 16, 32, 0.7);
+}
+
+.quant-skin.light .qx-flag-tabs { width: fit-content; max-width: 100%; }
+.quant-skin.light .qx-seg,
+.quant-skin.light .qx-flag-tabs {
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(22, 28, 62, 0.06);
+}
+.quant-skin.light .qx-seg-btn,
+.quant-skin.light .qx-flag-tabs button {
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.quant-skin.light .qx-seg-btn:hover,
+.quant-skin.light .qx-flag-tabs button:hover { color: var(--text-primary); }
+.quant-skin.light .qx-seg-btn[aria-pressed="true"],
+.quant-skin.light .qx-flag-tabs button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--qx-indigo);
+  border: 0;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.1), 0 6px 14px -8px rgba(34, 44, 130, 0.4);
+}
+
+/* ── Fields ───────────────────────────────────────────────────────────────── */
+.quant-skin.light .qx-input {
+  min-height: 42px;
+  padding-left: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 28, 62, 0.12);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.quant-skin.light .qx-input:focus {
+  border-color: rgba(74, 61, 240, 0.6);
+  box-shadow: 0 0 0 4px rgba(74, 61, 240, 0.14);
+}
+.quant-skin.light .qx-select,
+.quant-skin.light .quant-filter select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 38px;
+  padding: 0 36px 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 28, 62, 0.12);
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2356617a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.quant-skin.light .qx-select:hover,
+.quant-skin.light .quant-filter select:hover { border-color: rgba(74, 61, 240, 0.45); }
+.quant-skin.light .qx-select:focus,
+.quant-skin.light .quant-filter select:focus {
+  outline: none;
+  border-color: rgba(74, 61, 240, 0.6);
+  box-shadow: 0 0 0 4px rgba(74, 61, 240, 0.14);
+}
+.quant-skin.light .quant-filter { align-items: center; gap: 10px 18px; margin-top: 0; margin-bottom: 14px; font-weight: 600; }
+.quant-skin.light .quant-filter label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.quant-skin.light .qx-hero { border-bottom: 0; }
+.quant-skin.light .qx-hero > .relative { padding-block: clamp(30px, 4vw, 60px) clamp(22px, 2.6vw, 38px); }
+.quant-skin.light .qx-hero-copy { gap: 22px; }
+.quant-skin.light .qx-eyebrow {
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(74, 61, 240, 0.16);
+  color: var(--qx-indigo);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -14px rgba(74, 61, 240, 0.6);
+}
+.quant-skin.light .qx-eyebrow::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--qx-grad);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
+}
+.quant-skin.light .qx-h1 {
+  font-size: clamp(36px, 4.3vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  font-weight: 800;
+  padding-bottom: 0.08em;            /* descenders stay inside the clipped gradient */
+  background: linear-gradient(96deg, #0b1020 0%, #1b1a6b 38%, #4a3df0 66%, #8b5cf6 86%, #22b8f0 108%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.quant-skin.light .qx-lead { font-size: clamp(16px, 1.3vw, 20px); color: var(--text-secondary); }
+.quant-skin.light .qx-cta { gap: 12px; }
+.quant-skin.light .qx-cta > button { min-height: 52px; padding: 0 26px; font-size: 15.5px; border-radius: 999px; }
+.quant-skin.light .qx-facts {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quant-skin.light .qx-facts > span:not([aria-hidden]) {
+  display: inline-block;
+  padding: 7px 15px;
+  line-height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(22, 28, 62, 0.08);
+  color: var(--text-secondary);
+}
+.quant-skin.light .qx-facts b {
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--qx-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── The featured strategy ────────────────────────────────────────────────── */
+.quant-skin.light .qx-flag {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  background:
+    radial-gradient(420px 260px at 100% 0%, rgba(34, 184, 240, 0.13), transparent 70%),
+    radial-gradient(380px 260px at 0% 100%, rgba(139, 92, 246, 0.11), transparent 70%),
+    rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 2px 4px rgba(16, 24, 64, 0.04), 0 34px 70px -30px rgba(54, 48, 190, 0.5), 0 0 0 1px rgba(74, 61, 240, 0.08);
+}
+.quant-skin.light .qx-flag::before {
+  display: block;
+  inset: 0 28px auto;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #4a3df0, #22b8f0 48%, #ffc233);
+  opacity: 1;
+}
+.quant-skin.light .qx-flag-rank {
+  min-height: 30px;
+  background: rgba(255, 194, 51, 0.16);
+  border: 0;
+  color: #7a4d00;
+  font-weight: 750;
+}
+.quant-skin.light .qx-flag-market b {
+  border-radius: 999px;
+  background: rgba(74, 61, 240, 0.08);
+  border: 0;
+  color: var(--qx-indigo);
+}
+.quant-skin.light .qx-flag-logo { border-radius: 18px; box-shadow: 0 10px 22px -12px rgba(11, 16, 32, 0.6); }
+.quant-skin.light .qx-flag-return b { letter-spacing: -0.03em; }
+.quant-skin.light .qx-flag-chart { border-top-color: rgba(22, 28, 62, 0.08); }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:first-child { stop-color: #4a3df0; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:nth-child(2) { stop-color: #22b8f0; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #10b981; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop { stop-opacity: 0.18; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-opacity: 0.02; }
+.quant-skin.light .qx-flag-foot { border-top-color: rgba(22, 28, 62, 0.08); }
+.quant-skin.light .qx-flag-foot button { min-height: 48px; padding-inline: 24px; }
+.quant-skin.light .qx-flag-foot .qx-copy-preview { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 12px 26px -12px rgba(255, 150, 20, 0.85); }
+
+/* ── VIP programme: a dark banner between two light blocks ────────────────── */
+.quant-skin.light .qx-vip { margin-top: 8px; }
+.quant-skin.light .qx-vip-card {
+  --bg-surface: rgba(255, 255, 255, 0.08);
+  --bg-subtle: rgba(255, 255, 255, 0.07);
+  --bg-muted: rgba(255, 255, 255, 0.16);
+  --text-primary: #ffffff;
+  --text-secondary: #cfd6f2;
+  --text-muted: #a3aed6;
+  --text-gold: #ffd166;
+  --text-teal: #67e8f9;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --border-gold: rgba(255, 209, 102, 0.55);
+  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 34px);
+  border: 0;
+  border-radius: var(--qx-radius);
+  color: #ffffff;
+  background:
+    radial-gradient(520px 260px at 92% -20%, rgba(34, 184, 240, 0.38), transparent 68%),
+    radial-gradient(520px 300px at 6% 130%, rgba(139, 92, 246, 0.5), transparent 68%),
+    linear-gradient(112deg, #0b1020 0%, #14184a 52%, #1f1763 100%);
+  box-shadow: 0 30px 60px -30px rgba(27, 26, 107, 0.75);
+}
+.quant-skin.light .qx-vip-card > .absolute { height: 0; }
+.quant-skin.light .qx-vip-card h2 { font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -0.02em; }
+.quant-skin.light .qx-vip-card .qx-btn { min-height: 42px; padding: 0 20px; }
+.quant-skin.light .qx-vip-card .qx-btn-ghost,
+.quant-skin.light .qx-vip-card .qx-btn-locked {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: none;
+}
+.quant-skin.light .qx-vip-card .qx-btn-ghost:hover,
+.quant-skin.light .qx-vip-card .qx-btn-locked:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.quant-skin.light .qx-vip-card .qx-btn-locked { color: #c7cff0; }
+.quant-skin.light .qx-vip-card .qx-btn-locked svg { color: #ffd166; }
+
+/* ── Strategy selection ───────────────────────────────────────────────────── */
+.quant-skin.light .qx-intel { margin-top: 26px; }
+.quant-skin.light .qx-intel-aurora {
+  padding: clamp(18px, 2.2vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  background:
+    radial-gradient(560px 300px at 100% 0%, rgba(139, 92, 246, 0.16), transparent 66%),
+    radial-gradient(520px 300px at 0% 100%, rgba(34, 184, 240, 0.13), transparent 66%),
+    rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--qx-shadow), 0 0 0 1px rgba(74, 61, 240, 0.07);
+}
+.quant-skin.light .qx-intel-head { margin-bottom: 18px; }
+.quant-skin.light .qx-intel-title { font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.025em; }
+/* The product name is the accent: gradient ink instead of a highlighted box. */
+.quant-skin.light .qx-intel-accent > span {
+  padding: 0;
+  background: var(--qx-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.quant-skin.light .qx-intel-stars { color: #8b5cf6; }
+/* The category tabs and the chart-horizon switch share one row: no stranded control in an empty corner. */
+.quant-skin.light .qx-intel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.quant-skin.light .qx-intel-bar .qx-tabs { flex: 1 1 320px; min-width: 0; margin-bottom: 0; }
+.quant-skin.light .qx-horizon { flex: none; align-self: center; font-weight: 600; }
+.quant-skin.light .qx-intel-card {
+  border: 1px solid rgba(22, 28, 62, 0.07);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: var(--qx-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.quant-skin.light .qx-intel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(74, 61, 240, 0.32);
+  box-shadow: var(--qx-shadow-lift);
+}
+.quant-skin.light .qx-intel-card:focus-visible { outline: 2px solid var(--qx-indigo); outline-offset: 3px; }
+.quant-skin.light .qx-intel-card h3 { font-size: 17px; }
+.quant-skin.light .qx-mini-chart {
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f6f7ff 0%, #f1f8fb 100%);
+}
+.quant-skin.light .qx-link { color: var(--qx-indigo); font-weight: 700; }
+.quant-skin.light .qx-note { border-top-color: rgba(22, 28, 62, 0.07); }
+
+/* ── Ranking ──────────────────────────────────────────────────────────────── */
+.quant-skin.light .qx-rank { margin-top: 44px; }
+.quant-skin.light .qx-rank-head h2,
+.quant-skin.light .qx-academy h2 { font-size: clamp(23px, 2.2vw, 32px); letter-spacing: -0.025em; }
+.quant-skin.light .qx-rank .qx-tabs { margin-bottom: 16px; }
+.quant-skin.light .qx-rank-table {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--qx-radius);
+  background: #ffffff;
+  box-shadow: var(--qx-shadow), 0 0 0 1px rgba(74, 61, 240, 0.06);
+}
+.quant-skin.light .qx-rank-table thead tr {
+  background: linear-gradient(180deg, #f7f8ff, #f3f5fc);
+  border-bottom-color: rgba(22, 28, 62, 0.07);
+  color: var(--text-muted);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.quant-skin.light .qx-rank-table th { padding-block: 14px; }
+.quant-skin.light .qx-rank-table tbody > tr + tr { border-top: 1px solid rgba(22, 28, 62, 0.06); }
+.quant-skin.light .qx-rank-row { transition: background-color 0.18s ease, box-shadow 0.18s ease; }
+.quant-skin.light .qx-rank-row:hover { background: rgba(74, 61, 240, 0.045); box-shadow: inset 3px 0 0 var(--qx-indigo); }
+.quant-skin.light .qx-rank-row[data-bot="range"] { background: linear-gradient(90deg, rgba(255, 194, 51, 0.16), rgba(255, 194, 51, 0.03) 46%, transparent 78%); }
+.quant-skin.light .qx-rank-row[data-bot="range"]:hover { background: linear-gradient(90deg, rgba(255, 194, 51, 0.24), rgba(255, 194, 51, 0.06) 46%, rgba(74, 61, 240, 0.04) 78%); box-shadow: inset 3px 0 0 #ffb627; }
+.quant-skin.light .qx-rank-row td { padding-block: 16px; }
+.quant-skin.light .qx-rank-table th:not(:first-child):not(:last-child),
+.quant-skin.light .qx-rank-row td:not(:first-child):not(:last-child) { padding-inline: 9px; }
+/* The actions stay in sight when the table is wider than the window. */
+.quant-skin.light .qx-rank-table th:last-child,
+.quant-skin.light .qx-rank-row td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: #ffffff;
+  box-shadow: -14px 0 16px -14px rgba(22, 28, 62, 0.22);
+}
+.quant-skin.light .qx-rank-table th:last-child { background: #f5f6fd; }
+.quant-skin.light .qx-rank-row[data-bot="range"] td:last-child { background: #fffefb; }
+.quant-skin.light .qx-rank-row td:last-child { display: table-cell; }
+.quant-skin.light .qx-rank-row td:last-child > * { vertical-align: middle; }
+.quant-skin.light .qx-copy-table { display: inline-block; margin: 0 0 0 8px; }
+.quant-skin.light .qx-copy-table .qx-copy-preview { min-height: 34px; padding: 0 14px; font-size: 12.5px; gap: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(255, 150, 20, 0.8); }
+.quant-skin.light .qx-copy-table .qx-copy-preview svg { width: 14px; height: 14px; }
+.quant-skin.light .qx-rank-open { font-size: 12.5px; }
+/* The featured row's own «Подробнее» keeps its accent, as a dark pill. */
+.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open {
+  background: var(--qx-ink);
+  border-color: var(--qx-ink);
+  color: #ffffff;
+}
+.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open:hover { background: #1b1a6b; border-color: #1b1a6b; color: #ffffff; }
+.quant-skin.light .qx-medal {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 14px -8px rgba(11, 16, 32, 0.55);
+}
+.quant-skin.light .qx-medal-1 { background: linear-gradient(140deg, #fff0a8, #ffc233 55%, #f08a00); }
+.quant-skin.light .qx-medal-2 { background: linear-gradient(140deg, #ffffff, #cfd8e8 55%, #8a97b4); }
+.quant-skin.light .qx-medal-3 { background: linear-gradient(140deg, #ffd9b0, #f29a4a 55%, #b85c14); }
+.quant-skin.light .qx-rank-card {
+  border-radius: 20px;
+  border-color: rgba(22, 28, 62, 0.07);
+  box-shadow: var(--qx-shadow);
+}
+
+/* ── Academy ──────────────────────────────────────────────────────────────── */
+.quant-skin.light .qx-academy { margin-top: 56px; }
+.quant-skin.light .qx-academy-card {
+  border: 1px solid rgba(22, 28, 62, 0.07);
+  border-radius: var(--qx-radius);
+  background: #ffffff;
+  box-shadow: var(--qx-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.quant-skin.light .qx-academy-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(74, 61, 240, 0.32);
+  box-shadow: var(--qx-shadow-lift);
+}
+.quant-skin.light .qx-academy-art { border-bottom: 0; }
+.quant-skin.light .qx-academy-art > * { transition: transform 0.5s ease; }
+.quant-skin.light .qx-academy-card:hover .qx-academy-art > * { transform: scale(1.04); }
+.quant-skin.light .qx-academy-card h3 { letter-spacing: -0.015em; }
+.quant-skin.light .qx-academy-card:hover h3 { color: var(--qx-indigo); }
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.quant-skin.light .qx-footer { border-top-color: rgba(22, 28, 62, 0.08); }
+
+/* ── Narrow screens ───────────────────────────────────────────────────────── */
+/* The whole table fits the window: long descriptions and markets may wrap, and on a laptop the two actions stack. */
+.quant-skin.light .qx-rank-row .quant-rank-description { white-space: normal; max-width: 270px; }
+.quant-skin.light .qx-rank-row .quant-rank-market { white-space: normal; max-width: 170px; }
+@media (max-width: 1679px) {
+  .quant-skin.light .qx-copy-table { display: block; margin: 6px 0 0; }
+  .quant-skin.light .qx-rank-row .quant-rank-description { max-width: 210px; }
+  .quant-skin.light .qx-rank-row .quant-rank-market { max-width: 150px; }
+}
+@media (max-width: 639px) {
+  .quant-skin.light .qx-h1 { font-size: clamp(32px, 9.4vw, 40px); }
+  .quant-skin.light .qx-flag { border-radius: 22px; }
+  .quant-skin.light .qx-flag::before { inset-inline: 22px; }
+  .quant-skin.light .qx-flag-foot button { padding-inline: 16px; }
+  .quant-skin.light .qx-intel-aurora { border-radius: 22px; padding: 16px 14px; }
+  .quant-skin.light .qx-intel-bar { align-items: stretch; flex-direction: column; }
+  .quant-skin.light .qx-intel-bar .qx-tabs { flex: none; }
+  .quant-skin.light .qx-horizon { align-self: flex-start; }
+  .quant-skin.light .qx-vip-card { border-radius: 20px; }
+  .quant-skin.light .qx-cta > button { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quant-skin.light .qx-btn,
+  .quant-skin.light .qx-btn-mini,
+  .quant-skin.light .qx-copy-preview,
+  .quant-skin.light .qx-intel-card,
+  .quant-skin.light .qx-academy-card,
+  .quant-skin.light .qx-academy-art > *,
+  .quant-skin.light .qx-tab { transition: none; }
+  .quant-skin.light .qx-btn:hover,
+  .quant-skin.light .qx-copy-preview:hover,
+  .quant-skin.light .qx-intel-card:hover,
+  .quant-skin.light .qx-academy-card:hover,
+  .quant-skin.light .qx-academy-card:hover .qx-academy-art > * { transform: none; }
+}

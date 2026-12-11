@@ -14,8 +14,8 @@ export const VipProgramSection: React.FC<VipProgramSectionProps> = ({
   const [showBenefits, setShowBenefits] = useState(false);
 
   return (
-    <section className="max-w-[1600px] mx-auto px-3 sm:px-6 mt-5">
-      <div className="relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-gold)] shadow-xs px-4 py-4 sm:px-6 sm:py-5 transition-colors">
+    <section className="qx-vip max-w-[1600px] mx-auto px-3 sm:px-6 mt-5">
+      <div className="qx-vip-card relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-gold)] shadow-xs px-4 py-4 sm:px-6 sm:py-5 transition-colors">
         <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#F59E0B] via-[#22D3EE] to-[#A855F7] opacity-85" />
         <NeuralWebOverlay variant="gold" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -52,7 +52,7 @@ export const VipProgramSection: React.FC<VipProgramSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowBenefits((v) => !v)}
-                className="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--border-gold)] hover:bg-[var(--bg-subtle)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="qx-btn qx-btn-ghost px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--border-gold)] hover:bg-[var(--bg-subtle)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Преимущества VIP
               </button>
@@ -61,7 +61,7 @@ export const VipProgramSection: React.FC<VipProgramSectionProps> = ({
                 <button
                   type="button"
                   onClick={onOpenBotStudio}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#FDE68A] text-[#080C1D] hover:brightness-105 shadow-[0_4px_16px_rgba(251,191,36,0.24)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="qx-btn qx-btn-primary flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#FDE68A] text-[#080C1D] hover:brightness-105 shadow-[0_4px_16px_rgba(251,191,36,0.24)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Sliders className="w-3.5 h-3.5" />
                   <span>Bot Studio</span>
@@ -71,7 +71,7 @@ export const VipProgramSection: React.FC<VipProgramSectionProps> = ({
                   type="button"
                   onClick={() => setShowBenefits(true)}
                   title="Bot Studio доступен только в VIP-интерфейсе"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="qx-btn qx-btn-locked flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Bot Studio (VIP)</span>

@@ -18,7 +18,7 @@ export const AcademySection: React.FC<AcademySectionProps> = ({
   return (
     <section
       id="quant-academy"
-      className="max-w-[1600px] mx-auto px-3 sm:px-6 mt-12 pb-12"
+      className="qx-academy max-w-[1600px] mx-auto px-3 sm:px-6 mt-12 pb-12"
     >
       {/* Educational Cards */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -50,10 +50,10 @@ export const AcademySection: React.FC<AcademySectionProps> = ({
                 setSelectedArticle(article);
               }
             }}
-            className="group relative rounded-xl overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-gold)] shadow-xs transition-colors flex flex-col cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A]"
+            className="qx-academy-card group relative rounded-xl overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-gold)] shadow-xs transition-colors flex flex-col cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A]"
           >
             <NeuralWebOverlay variant="subtle" />
-            <div className="relative z-10 aspect-[360/170] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0D1018]">
+            <div className="qx-academy-art relative z-10 aspect-[360/170] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0D1018]">
               <AcademyIllustration type={article.illustrationType} />
             </div>
             <div className="relative z-10 p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
@@ -72,7 +72,7 @@ export const AcademySection: React.FC<AcademySectionProps> = ({
                   {article.summary}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-gold)] group-hover:translate-x-0.5 transition-transform">
+              <div className="qx-link inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-gold)] group-hover:translate-x-0.5 transition-transform">
                 <span>Читать материал</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>

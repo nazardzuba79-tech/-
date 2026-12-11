@@ -198,7 +198,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                               block: "start",
                             });
                           }}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-[#D4AF6A] to-[#E5C98B] text-[#08090C] hover:brightness-105 shadow-xs transition-all whitespace-nowrap cursor-pointer"
+                          className="qx-btn qx-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-[#D4AF6A] to-[#E5C98B] text-[#08090C] hover:brightness-105 shadow-xs transition-all whitespace-nowrap cursor-pointer"
                         >
                           <span>Исследовать стратегии</span>
                           <ArrowDownRight className="w-4 h-4" />
@@ -207,7 +207,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                         <button
                           type="button"
                           onClick={() => setHowItWorksOpen(true)}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--border-gold)] hover:bg-[var(--bg-subtle)] transition-colors whitespace-nowrap cursor-pointer"
+                          className="qx-btn qx-btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--border-gold)] hover:bg-[var(--bg-subtle)] transition-colors whitespace-nowrap cursor-pointer"
                         >
                           <HelpCircle className="w-4 h-4 text-[var(--text-gold)]" />
                           <span>Как это работает</span>
@@ -293,7 +293,7 @@ export default function App({presentation}: {presentation?: import("../../../../
         </main>
 
         {/* Institutional Minimal Footer */}
-        <footer className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-footer)] px-3 sm:px-6 py-6 transition-colors">
+        <footer className="qx-footer relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-footer)] px-3 sm:px-6 py-6 transition-colors">
           <NeuralWebOverlay variant="subtle" />
           <div className="relative z-10 max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
             <div className="flex flex-wrap items-center gap-4">
@@ -383,7 +383,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                   <button
                     type="button"
                     onClick={() => setHowItWorksOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#D4AF6A] to-[#E5C98B] text-[#08090C] cursor-pointer"
+                    className="qx-btn qx-btn-primary px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#D4AF6A] to-[#E5C98B] text-[#08090C] cursor-pointer"
                   >
                     Понятно
                   </button>

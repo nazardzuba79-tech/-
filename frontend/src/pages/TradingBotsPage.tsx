@@ -8,6 +8,7 @@ import { Nav } from "../components/Nav";
 import styles from "./quant-marketplace/approved.css?raw";
 import thomasProfile from "./quant-marketplace/thomas-profile.css?raw";
 import lightStage from "./quant-marketplace/light-stage.css?raw";
+import modernStage from "./quant-marketplace/modern-stage.css?raw";
 const Marketplace = lazy(() => import("./quant-marketplace/App"));
 function ClosedPresentation() {
   const [data, setData] = useState<QuantPresentation | null>(null);
@@ -47,6 +48,7 @@ export function TradingBotsPage() {
               <style>{styles}</style>
               <style>{lightStage}</style>
               <style>{thomasProfile}</style>
+              <style>{modernStage}</style>
               <Suspense fallback={<p>Загрузка маркетплейса…</p>}>
                 {privateView ? <ClosedPresentation key={session} /> : <Marketplace key={session} />}
               </Suspense>

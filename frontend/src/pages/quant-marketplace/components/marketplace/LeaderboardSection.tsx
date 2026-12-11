@@ -163,7 +163,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (rank === 1) {
       return (
         <span
-          className="inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#F5DFB0] via-[#D4AF6A] to-[#8C6B2D] text-[#08090C] shadow-xs"
+          className="qx-medal qx-medal-1 inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#F5DFB0] via-[#D4AF6A] to-[#8C6B2D] text-[#08090C] shadow-xs"
           title="1 место"
         >
           1
@@ -173,7 +173,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (rank === 2) {
       return (
         <span
-          className="inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#F1F5F9] via-[#CBD5E1] to-[#64748B] text-[#08090C]"
+          className="qx-medal qx-medal-2 inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#F1F5F9] via-[#CBD5E1] to-[#64748B] text-[#08090C]"
           title="2 место"
         >
           2
@@ -183,7 +183,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (rank === 3) {
       return (
         <span
-          className="inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#FDBA74] via-[#CD7F32] to-[#7C4415] text-[#08090C]"
+          className="qx-medal qx-medal-3 inline-flex items-center justify-center w-7 h-7 rounded-md font-mono text-xs font-bold bg-gradient-to-br from-[#FDBA74] via-[#CD7F32] to-[#7C4415] text-[#08090C]"
           title="3 место"
         >
           3
@@ -210,10 +210,10 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
   return (
     <section
       id="strategy-leaderboard"
-      className="max-w-[1600px] mx-auto px-3 sm:px-6 mt-10"
+      className="qx-rank max-w-[1600px] mx-auto px-3 sm:px-6 mt-10"
     >
       {/* Section Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
+      <div className="qx-rank-head flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
         <div>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
             Рейтинг торговых стратегий
@@ -228,7 +228,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
           <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
             Фокус периода:
           </span>
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
+          <div className="qx-seg flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
             {(
               [
                 { key: "30D", label: "30Д" },
@@ -241,7 +241,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                 type="button"
                 aria-pressed={periodFocus === p.key}
                 onClick={() => handlePeriodChange(p.key)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`qx-seg-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   periodFocus === p.key
                     ? "bg-[var(--bg-surface)] text-[var(--text-gold)] border border-[var(--border-gold)] shadow-xs"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -283,7 +283,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
         </label>
       </div>
       {/* Category Filter Strip */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[var(--border-subtle)]">
+      <div className="qx-tabs flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[var(--border-subtle)]">
         {CATEGORIES.map((cat) => {
           const active = categoryFilter === cat;
           return (
@@ -292,7 +292,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
               type="button"
               aria-pressed={active}
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              className={`qx-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 active
                   ? "bg-[var(--bg-surface)] text-[var(--text-gold)] border border-[var(--border-gold)] shadow-xs"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent"
@@ -315,18 +315,18 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Поиск по стратегии, паре или автору..."
               aria-label="Поиск стратегии"
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-gold)]"
+              className="qx-input w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-gold)]"
             />
           </div>
 
-          <div className="quant-risk-filter flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] self-start">
+          <div className="quant-risk-filter qx-seg flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] self-start">
             {RISKS.map((r) => (
               <button
                 key={r}
                 type="button"
                 aria-pressed={riskFilter === r}
                 onClick={() => setRiskFilter(r)}
-                className={`px-2.5 py-1 rounded text-xs transition-colors whitespace-nowrap cursor-pointer ${
+                className={`qx-seg-btn px-2.5 py-1 rounded text-xs transition-colors whitespace-nowrap cursor-pointer ${
                   riskFilter === r
                     ? "bg-[var(--bg-surface)] text-[var(--text-primary)] font-medium shadow-xs"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -350,7 +350,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   f === "rank" || f === "minInvestmentUsdt" ? "asc" : "desc",
                 );
               }}
-              className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-gold)]"
+              className="qx-select bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-gold)]"
             >
               <option value="rank">По рейтингу</option>
               <option value="return30d">Доходность 30Д</option>
@@ -365,7 +365,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            className="qx-btn-mini inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Сбросить</span>
@@ -374,7 +374,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
       </div>
 
       {/* Desktop / Tablet Institutional Table (>= 1024px) */}
-      <div className="hidden lg:block relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xs">
+      <div className="qx-rank-table hidden lg:block relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xs">
         <NeuralWebOverlay variant="teal" />
         <div className="relative z-10 overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -484,7 +484,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                         Number.isFinite(s.return30d) ? s.return30d : undefined
                       }
                       onClick={() => onOpenProfile(s.id)}
-                      className={`transition-colors cursor-pointer ${
+                      className={`qx-rank-row transition-colors cursor-pointer ${
                         isThomas
                           ? "bg-[#D4AF6A]/[0.08] dark:bg-gradient-to-r dark:from-[#F59E0B]/[0.14] dark:via-[#1E2B58]/85 dark:to-[#22D3EE]/[0.10] hover:bg-[#D4AF6A]/[0.14]"
                           : "hover:bg-[var(--bg-subtle)]"
@@ -579,7 +579,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                             e.stopPropagation();
                             onOpenProfile(s.id);
                           }}
-                          className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                          className={`qx-btn-mini qx-rank-open px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                             isThomas
                               ? "bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#FDE68A] text-[#080C1D] font-semibold hover:brightness-105"
                               : "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)]"
@@ -622,7 +622,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   Number.isFinite(s.return30d) ? s.return30d : undefined
                 }
                 onClick={() => onOpenProfile(s.id)}
-                className={`relative overflow-hidden rounded-xl p-3.5 border transition-colors cursor-pointer ${
+                className={`qx-rank-card relative overflow-hidden rounded-xl p-3.5 border transition-colors cursor-pointer ${
                   isThomas
                     ? "bg-[#FFFDF7] dark:bg-gradient-to-br dark:from-[#F59E0B]/15 dark:via-[#1E2B58]/85 dark:to-[#22D3EE]/12 border-[var(--border-gold)]"
                     : "bg-[var(--bg-surface)] border-[var(--border-subtle)]"
