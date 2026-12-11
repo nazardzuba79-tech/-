@@ -731,6 +731,7 @@ export const ZH: Record<Key, string> = {
   'trade.sortSymbolAsc': '交易对 A–Z',
   'trade.high24h': '24小时最高',
   'trade.favorites': '自选',
+  'trade.modelPrice': '模拟价格',
   'trade.lastPrice': '最新价',
   'trade.fullscreen': '全屏',
   'trade.sum': '累计',

@@ -729,6 +729,7 @@ export const JA: Record<Key, string> = {
   'trade.sortSymbolAsc': 'シンボル A–Z',
   'trade.high24h': '24時間高値',
   'trade.favorites': 'お気に入り',
+  'trade.modelPrice': 'シミュレーション価格',
   'trade.lastPrice': '最終価格',
   'trade.fullscreen': '全画面',
   'trade.sum': '累計',

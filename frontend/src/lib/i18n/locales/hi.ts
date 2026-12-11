@@ -729,6 +729,7 @@ export const HI: Record<Key, string> = {
   'trade.sortSymbolAsc': 'सिंबल A–Z',
   'trade.high24h': '24घं उच्चतम',
   'trade.favorites': 'पसंदीदा',
+  'trade.modelPrice': 'सिम्युलेटेड कीमत',
   'trade.lastPrice': 'अंतिम मूल्य',
   'trade.fullscreen': 'पूर्ण स्क्रीन',
   'trade.sum': 'योग',

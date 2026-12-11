@@ -31,10 +31,6 @@ edit(markets,'  managed?: boolean;','  provenanceLabel?: string;\n  managed?: bo
 edit(markets,'        managed: true,',`        managed: true,
         ...(raw.isTradable === false && raw.provenance?.mode === 'DEMO_MODEL' && raw.provenance?.withdrawable === false
           ? { provenanceLabel: 'DEMO · SIMULATED · NO REAL TRADING' } : {}),`);
-const terminal='frontend/src/components/TestMarketTerminal.tsx';
-edit(terminal,'      {chart}','      {asset.provenanceLabel && <p role="status" data-demo-provenance>{asset.provenanceLabel}</p>}\n      {chart}');
-edit(terminal,'<div className="vta-prelisting-card">','<div className="vta-prelisting-card">\n        {asset?.provenanceLabel && <p role="status" data-demo-provenance>{asset.provenanceLabel}</p>}');
-edit('frontend/src/pages/markets-bolt/TestMarketsStrip.tsx','<small>{asset.name}</small>','<small>{asset.name}</small>\n                  {asset.provenanceLabel && <small data-demo-provenance>{asset.provenanceLabel}</small>}');
 // Retain the already-published ECLV terminal exception in this older UI.
 edit('frontend/src/pages/admin/listingMovementModel.ts',"export interface ListingMovement {","export interface ListingMovement {\n  terminalPeak?: 'bounded-v1';");
 edit('frontend/src/pages/admin/listingMovementModel.ts',"const terminalPeak = program.scenario === 'DEEP_RECOVERY'", "const terminalPeak = (program.terminalPeak === 'bounded-v1' && stage === program.stages[program.stages.length - 1] && decimal(stage.targetPrice).isEqualTo(decimal(program.maxPrice))) || program.scenario === 'DEEP_RECOVERY'");

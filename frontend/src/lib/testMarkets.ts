@@ -137,6 +137,10 @@ export function isKnownPrivateTestMarket(pair: string | null | undefined): boole
 export const isLaunchedModelPair = (pair: unknown): boolean =>
   typeof pair === 'string' && /^(AITH|ECLV|NRYIA|AELRI)\/USDT$/i.test(pair);
 
+export function usesModelPrice(pair: string, asset?: TestAsset | null): boolean {
+  return isLaunchedModelPair(pair) || (asset?.pair === pair && !!(asset.privateTest || asset.provenanceLabel));
+}
+
 export function isManagedListingPair(pair: string | null | undefined): boolean {
   return isLaunchedModelPair(pair) || (typeof pair === 'string' && managedListings.has(pair.toUpperCase()));
 }

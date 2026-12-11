@@ -274,7 +274,7 @@ const edgeJson = async (base, p) => { const r = await fetch(`${base}${p}`, { cac
         const page=await newPage(A.origin,width,'user');await page.goto(A.origin+'/trade?pair='+encodeURIComponent(pair));
         if(width<600)await page.locator('#mobile-trade-chart').click({timeout:20000});
         const card=page.locator('.vta-prelisting[data-countdown="running"]');await card.waitFor({timeout:20000});
-        assert.equal(await card.locator('[data-demo-provenance]').innerText(),'DEMO · SIMULATED · NO REAL TRADING');
+        assert.equal(await card.locator('[data-demo-provenance], [data-private-provenance]').count(),0);
         assert.ok((await card.innerText()).includes(file.name));assert.equal(await card.locator('.vta-prelisting-mark img').getAttribute('src'),file.logo);
         const second=await card.locator('.vta-countdown-cell strong').nth(3).innerText();await page.waitForTimeout(2100);
         assert.notEqual(await card.locator('.vta-countdown-cell strong').nth(3).innerText(),second);
