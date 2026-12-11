@@ -7949,3 +7949,7 @@ The read-only production check found revision 2 approved and enabled, with 20 fu
 - Code commit `284f493a3524f011ae67f4373d3b5225e66834e2`. Added the offline exporter and its regression under `scripts/history20/` and usage in `docs/HISTORY20_REGIMES.md`.
 - Verified the export against all 10,080 normalized BTCUSDT source minutes. The fork begins at the first minute after the last completed published bar. The saved output captures its anchor and source digests.
 - Scope is local bot training. The calendar, public listing, trading routes and financial records remain on their existing paths. This follow-up awaits separate approval.
+
+## 2026-12-11 — Codex — private History20 long-term replay
+
+Implementation commit f39e205030b95518c0952bd4dbe2bb6f89564c44. Added the local SQLite replay, bot read/clock CLI, regression suite, screenshot renderer, review archive and usage guide. Builds on the merged #747 and #748, using current main because the integration branch is absent from the remote. Existing exchange modules and the archived NRYIA fork are preserved. Seven offline tests passed, including 365 days of minute verification against the pinned pack, all 13 UTC frames, restart and continued operation after day 90. Screenshots and an encrypted copy were verified locally. Pending owner approval.
