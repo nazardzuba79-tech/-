@@ -7935,3 +7935,10 @@ Commit 80fd836e0c6e66c28860385fb16e546e6bbe563d brings the already deployed UTC/
 Implementation commit b3cc0904a7589ae42607dd2d443ebbecf90fd53b. The owner's production Markets page returned 20 private listings, while the Spot terminal's Markets panel omitted every private pair. The panel now reads the existing authorized queue, shows its tickers, logos and UTC/MSK times alongside older listings, and opens each slot's private chart. Markets shows the listings at the top on desktop and mobile. The admin queue keeps its scheduling actions and omits the three requested presentation labels.
 
 The read-only production check found revision 2 approved and enabled, with 20 future starts from 2026-12-20 13:00 UTC through 2028-01-04 13:00 UTC at 480-hour intervals. The candidate was built against Pages source aec5b11ea79709c32c49253a75f7f0cf9f73a6f4 and reviewed at 1440 and 390 pixels using the recorded queue. The change is awaiting owner review before publication.
+
+## 2026-12-11 — Codex — Spot chart reads, private History20 episodes and upcoming rows
+
+- Implementation commit `bcc7d6e07c6cf998ce1390c73409975ecb093289`. Review branch based on current remote main. The remote did not advertise integration/claude-codex.
+- Worker listing reads, published ECLV compatibility and catalogue partitioning preserve the existing simulation output. PairListSidebar and its stylesheet change the private upcoming row. The offline replay exporter consumes pinned historical minutes.
+- Local browser verification covered four active pairs across 13 chart periods, plus the sidebar at desktop and mobile widths. The independent source comparison covered 20 private episodes. See [review evidence](qa/spot-history20-20261211/README.md).
+- Existing trading restrictions, calendar, and published episodes were retained. Production quota behavior of the new display binding can only be measured after release approval.
