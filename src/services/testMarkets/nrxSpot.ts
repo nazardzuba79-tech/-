@@ -5,6 +5,7 @@ import { isSimulationSettled, isTestAssetPairOrSymbol, SIMULATION_QUOTE, testAss
 import { managedListingAssets } from '../listings/managedSnapshot';
 import { managedListingRegistry, type ManagedListingRegistry } from '../listings/registry';
 import { HISTORICAL_DEMO_MESSAGE, isHistoricalDemoAsset } from '../listings/simulationContour';
+import { isLaunchedSpotAlias } from '../../shared/launchedModelListing';
 import { isAith } from '../../shared/aithPublication';
 
 export const managedListingForPair = (pair: string) => {
@@ -26,6 +27,7 @@ export const managedListingForPair = (pair: string) => {
 export function assertSpotListing(pair: string, now = Date.now(), privateAdmitted = false): void {
   if (isRetiredNrx(pair)) throw new Error(NRX_RETIRED_MESSAGE);
   if (isAith(pair.replace(/[_-]/g, '/').replace(/^AITHUSDT$/i, 'AITH/USDT'))) throw new Error('Aitheron AI is not available for trading.');
+  if (isLaunchedSpotAlias(pair)) throw new Error(TEST_ASSET_NOT_TRADABLE_MESSAGE);
   const managed = managedListingForPair(pair);
   if (managed) {
     if (isHistoricalDemoAsset(managed)) throw new Error(HISTORICAL_DEMO_MESSAGE);
@@ -68,9 +70,8 @@ export async function assertSpotListingReady(pair: string, venue: PriceSource, n
 /** Same canonical price as Cloudflare, used for conditional Spot validation/triggering. */
 export function spotPriceSource(source: PriceSource, clock = Date.now): PriceSource {
   return { getTicker: async (pair) => {
-    if (isRetiredNrx(pair)) return null;
+    if (isRetiredNrx(pair) || isLaunchedSpotAlias(pair)) return null;
     const managed = managedListingForPair(pair);
-    if (isAith(pair) && !managed) return null;
     // A private-test pair the registry does not know (cold, stale) has no price: never the venue's.
     if (!managed) return isSimulationSettled(pair) ? null : source.getTicker(pair);
     // A historical model price never triggers a real conditional order.

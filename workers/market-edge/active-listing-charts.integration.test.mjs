@@ -12,11 +12,13 @@ test('a stalled authority read releases its slot and a late revision cannot repl
   const module = { exports: {} };
   new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exports);
   const { publishedListings } = module.exports;
+  const config = JSON.parse(readFileSync(root + 'config/test-markets/nryia-20261115.draft.json'));
+  const row = { id: 'nryia-fixture', version: 3, publishedAt: config.listingAt, config };
   let finish, calls = 0;
   const env = { LISTINGS: { idFromName: name => name, get: () => ({ fetch: async () => {
     calls++;
     if (calls === 1) return { ok: true, json: () => new Promise(resolve => { finish = resolve; }) };
-    return Response.json({ revision: 'fresh', listings: [] });
+    return Response.json({ revision: 'fresh', listings: [row] });
   } }) } };
   assert.deepEqual(await Promise.all([publishedListings(env), publishedListings(env)]), [null, null]);
   assert.equal(calls, 1);
@@ -25,6 +27,9 @@ test('a stalled authority read releases its slot and a late revision cannot repl
   await new Promise(resolve => setImmediate(resolve));
   assert.equal((await publishedListings(env)).revision, 'fresh');
   assert.equal(calls, 2);
+  assert.equal((await publishedListings(env)).listings[0].config.symbol, 'NRYIA');
+  // An expired cache with no authority binding cannot continue authorizing this pair.
+  assert.deepEqual((await publishedListings({}, Date.now() + 60_000)).listings, []);
 });
 
 // Recorded launch coordinates. Only this isolated authority issues leases.

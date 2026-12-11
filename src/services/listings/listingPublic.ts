@@ -15,7 +15,7 @@ import { isAith, validAithLease } from '../../shared/aithPublication';
 import { cataloguePartition } from '../../shared/catalogueArchive';
 import { ORIGINAL_PROVENANCE } from '../../shared/originalSimulationRegimes';
 
-const launchedModels = new Set(['AITH', 'ECLV', 'NRYIA', 'AELRI']);
+import { isLaunchedModelSymbol } from '../../shared/launchedModelListing';
 
 const headers = {
   'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store',
@@ -28,7 +28,7 @@ export function publicListingAsset(listing: PublishedListing, now: number) {
   return {
     ...publicTestAsset(asset, now),
     managed: true as const,
-    ...(launchedModels.has(asset.symbol) ? { source: 'simulation' as const } : {}),
+    ...(isLaunchedModelSymbol(asset.symbol) ? { source: 'simulation' as const } : {}),
     listingId: listing.id,
     version: listing.version,
     ...(listing.readLease ? { readLease: listing.readLease } : {}),
@@ -68,7 +68,7 @@ export function managedListingResponse(request: Request, listings: readonly Publ
   if (!isCatalogue && !listing) return null;
   const respond = (body: object, status = 200) => new Response(
     request.method === 'HEAD' ? null : JSON.stringify({ ...body,
-      ...(listing && launchedModels.has(listing.config.symbol) ? { version: listing.version } : {}),
+      ...(listing && isLaunchedModelSymbol(listing.config.symbol) ? { version: listing.version } : {}),
       ...(listing?.config.originalRegime ? { provenance: ORIGINAL_PROVENANCE } : {}),
     }), { status, headers },
   );
@@ -78,7 +78,7 @@ export function managedListingResponse(request: Request, listings: readonly Publ
     return respond({ serverTime: now, revision, ...cataloguePartition(listings.map((item) => publicListingAsset(item, now)), archive) });
   }
   const current = listing as PublishedListing;
-  if (launchedModels.has(current.config.symbol) && url.searchParams.has('listingVersion') && url.searchParams.get('listingVersion') !== String(current.version)) {
+  if (isLaunchedModelSymbol(current.config.symbol) && url.searchParams.has('listingVersion') && url.searchParams.get('listingVersion') !== String(current.version)) {
     return respond({ error: 'listing_version_changed', version: current.version }, 409);
   }
   const asset = publishedListingAsset(current);

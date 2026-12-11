@@ -227,6 +227,25 @@ describe('a paused browser has no Continue UI and retains known account values',
     expect(futuresAccountStore.getState().positions.data).toEqual(OLD_POSITIONS);
   });
 
+  test.each([1, 3])('listing wake revalidates after transient errors and stops after two retries (%i failures)', async failures => {
+    await mount();
+    let syncs = 0;
+    const unwatch = activity.watchListingRecovery();
+    const offPhase = activity.onBrowserPhase(() => {
+      if (activity.getBrowserPhase() !== 'syncing' || ++syncs > failures) return;
+      void activity.trackBrowserRead(Promise.reject(new Error('market_http_503')), true, 'GET listing').catch(() => {});
+    });
+    try {
+      await React.act(async () => { activity.sleepBrowser(); void activity.resumeBrowser(); await flush(); });
+      await tick(200);
+      expect(activity.getBrowserPhase()).toBe('error');
+      await tick(10_000);
+      expect(activity.getBrowserPhase()).toBe(failures === 1 ? 'active' : 'error');
+      expect(syncs).toBe(failures === 1 ? 2 : 3);
+      expect(validate).toHaveBeenCalledTimes(syncs);
+    } finally { offPhase(); unwatch(); }
+  });
+
   test('a failing auxiliary Futures mark quote does not block the entire terminal after wake', async () => {
     await mount();
     const quoteUrl = 'https://api.fixture.invalid/api/v1/futures/mark-price/ARIA-USDT';
