@@ -23,6 +23,7 @@ import { LeaderboardSection } from "./components/marketplace/LeaderboardSection"
 import { QuantIntelligenceSection } from "./components/marketplace/QuantIntelligenceSection";
 import { VipProgramSection } from "./components/marketplace/VipProgramSection";
 import { StrategyProfileView } from "./components/profile/StrategyProfileView";
+import { ThomasCalculator } from "./components/profile/ThomasCalculator";
 import { BotStudioView } from "./components/studio/BotStudioView";
 import { StrategyLogo } from "./components/logos/StrategyLogos";
 
@@ -250,6 +251,15 @@ export default function App({presentation}: {presentation?: import("../../../../
                     </div>
                   </div>
                 </div>
+              </section>
+
+              {/* The featured strategy's calculator, on the marketplace itself (owner, 11 Dec 2026):
+                  the same component and model as on the strategy profile. */}
+              <section className="qx-calc max-w-[1600px] mx-auto px-3 sm:px-6">
+                <ThomasCalculator
+                  strategy={shownThomas}
+                  title={"Калькулятор доходности — " + shownThomas.name}
+                />
               </section>
 
               {/* VIP Creator Program (Compact, exclusive VIP creation model) */}

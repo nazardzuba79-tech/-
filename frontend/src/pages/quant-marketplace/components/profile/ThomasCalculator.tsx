@@ -37,7 +37,7 @@ const terms = [
   [24, "2 года"],
 ] as const;
 const windows: TimeframeKey[] = ["7D", "30D", "90D", "1Y", "ALL"];
-export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
+export function ThomasCalculator({ strategy, title = "Инвестиционный калькулятор" }: { strategy: Strategy; title?: string }) {
   const [principal, setPrincipal] = useState("5000");
   const [months, setMonths] = useState(24);
   const [mode, setMode] = useState<"scenario" | "history">("scenario"),
@@ -81,7 +81,7 @@ export function ThomasCalculator({ strategy }: { strategy: Strategy }) {
       aria-label="Инвестиционный калькулятор"
     >
       <header>
-        <h2>Инвестиционный калькулятор</h2>
+        <h2>{title}</h2>
       </header>
       {strategy.verified && (
         <div className="th-options">

@@ -428,6 +428,61 @@
 .quant-skin.light .qx-flag-foot button { min-height: 50px; padding-inline: 26px; }
 .quant-skin.light .qx-flag-foot .qx-copy-preview { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 16px 30px -14px rgba(90, 47, 212, 0.9); }
 
+/* ── The calculator: on the marketplace under the featured card, and on the profile ─ */
+.quant-skin.light .qx-calc { margin-top: 6px; }
+.quant-skin.light .th-calculator {
+  --text-teal: #0a7d5c;
+  padding: clamp(18px, 2.2vw, 34px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse 46% 70% at 100% 0%, #e1dcf5 0%, rgba(225, 220, 245, 0) 100%),
+    radial-gradient(ellipse 40% 60% at 0% 100%, #f0dfe6 0%, rgba(240, 223, 230, 0) 100%),
+    rgba(255, 255, 255, 0.78);
+  box-shadow: var(--qx-shadow);
+  color: var(--text-primary);
+}
+.quant-skin.light .th-calculator h2 { font-size: clamp(22px, 2.2vw, 34px); font-weight: 800; letter-spacing: -0.035em; }
+.quant-skin.light .th-calculator .th-controls input[type="number"] {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(38, 22, 92, 0.16);
+  font-size: 20px;
+  font-weight: 700;
+}
+.quant-skin.light .th-calculator .th-controls input[type="number"]:focus {
+  outline: none;
+  border-color: rgba(106, 61, 245, 0.65);
+  box-shadow: 0 0 0 4px rgba(106, 61, 245, 0.16);
+}
+@media (min-width: 761px) {
+  .quant-skin.light .th-calculator .th-calc-grid { grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.6fr); }
+}
+.quant-skin.light .th-calculator .th-options { gap: 8px; }
+.quant-skin.light .th-calculator .th-options button { min-height: 40px; padding: 0 16px; font: 600 13.5px var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
+.quant-skin.light .th-calculator .th-options button:not([aria-pressed="true"]) {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  border-color: rgba(38, 22, 92, 0.12);
+}
+.quant-skin.light .th-calculator .th-options button:not([aria-pressed="true"]):hover {
+  background: #ffffff;
+  border-color: rgba(106, 61, 245, 0.5);
+  color: var(--qx-violet-deep);
+}
+.quant-skin.light .th-calculator .th-options button[aria-pressed="true"] {
+  background: var(--qx-ink);
+  border-color: var(--qx-ink);
+  color: #ffffff;
+  box-shadow: 0 12px 22px -14px rgba(23, 18, 46, 0.85);
+}
+.quant-skin.light .th-calculator .th-options button:focus-visible { outline: 2px solid var(--qx-violet); outline-offset: 3px; }
+.quant-skin.light .th-calculator .th-output { padding: clamp(14px, 1.6vw, 24px); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 24px; background: #ffffff; }
+.quant-skin.light .th-calculator .th-values strong { font-size: clamp(20px, 2vw, 30px); color: #087355; letter-spacing: -0.02em; }
+.quant-skin.light .th-calculator .th-controls input[type="number"] { color: var(--qx-ink); font-family: var(--font-mono); }
+.quant-skin.light .th-calculator .th-values > div:first-child strong { color: var(--qx-ink); }
+.quant-skin.light .th-calculator .th-values strong[data-negative="true"] { color: var(--text-crimson); }
+
 /* ── VIP programme: the one dark band of the page ─────────────────────────── */
 .quant-skin.light .qx-vip { margin-top: 10px; }
 .quant-skin.light .qx-vip-card {
@@ -753,6 +808,10 @@
   .quant-skin.light .qx-rank-tools .quant-risk-filter { max-width: 100%; overflow-x: auto; }
   .quant-skin.light .qx-modal { border-radius: 22px; }
   .quant-skin.light .qx-facts > [aria-hidden="true"] { display: none; }
+  .quant-skin.light .th-calculator { border-radius: 24px; padding: 18px 14px; }
+  .quant-skin.light .th-calculator .th-output { border-radius: 18px; }
+  /* The animated mark stays large, but leaves the name its room on a phone. */
+  .quant-skin.light .qx-flag-logo { width: 76px; height: 76px; }
   .quant-skin.light .qx-vip-card .qx-btn { flex: 1 1 0; justify-content: center; padding: 0 12px; white-space: nowrap; }
   /* The card's name gets the full line; the risk badge and the horizon move under it. */
   .quant-skin.light .qx-intel-card-head { flex-wrap: wrap; }
