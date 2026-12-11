@@ -7953,3 +7953,7 @@ The read-only production check found revision 2 approved and enabled, with 20 fu
 ## 2026-12-11 — Codex — private History20 long-term replay
 
 Implementation commit f39e205030b95518c0952bd4dbe2bb6f89564c44. Added the local SQLite replay, bot read/clock CLI, regression suite, screenshot renderer, review archive and usage guide. Builds on the merged #747 and #748, using current main because the integration branch is absent from the remote. Existing exchange modules and the archived NRYIA fork are preserved. Seven offline tests passed, including 365 days of minute verification against the pinned pack, all 13 UTC frames, restart and continued operation after day 90. Screenshots and an encrypted copy were verified locally. Pending owner approval.
+
+## 2026-12-11 — Codex — isolated scheduled History20 replay
+
+Implementation 567cfdd982da3a15e6e89b1dac937c483456859e. The private training reader follows the existing queue receipts, runs #749 per permanent slot, and serves its local closed candles. New integration coverage runs in the existing listing test job. Verified all 20 actual scheduler dispatches offline with the pinned History20 archive, including restart, 90 days plus one minute for the final slot, and retirement. Original Spot presentation, submission behavior and the queue calendar are untouched. Integration branch absent on origin; based on main at merge #749. Awaiting owner review.
