@@ -13,6 +13,16 @@ The last three arguments are the initial model price, duration in whole days (5�
 
 At the next minute the engine switches to the first historical source. It selects the least-used eligible episode, prefers a different source pair on ties and breaks further ties by a hash of the seed, episode ordinal and regime ID. It excludes the immediately preceding regime. A new episode opens at the preceding close. One scale factor applies to all four prices throughout that episode, preserving archived gaps, wicks and moves. Volume retains its multiple of the source window's mean. Subsequent prices and final returns follow the observed records, with no ceiling or return target.
 
+## Scheduled training listings LQ-01 through LQ-20
+
+The private bot reader can follow the existing queue automatically. Run the isolated, non-production API on Node 24 with the verified pack and a persistent local directory. Use its existing private queue store and reader credentials. Set `LISTING_QUEUE_TRAINING=isolated`, `HISTORY20_PRIVATE_REGIME_DIR` to the pack and `HISTORY20_QUEUE_REPLAY_DIR` to an absolute, owner-only directory on that machine. Restart the private reader to select this mode. No per-asset initialization commands are needed.
+
+The reader observes the authoritative queue on startup and once per minute. Only an ACTIVE receipt with a committed start can initialize its permanent slot file (for example, `LQ-01.sqlite`). MRVE is scheduled for 2026-12-20 13:00 UTC. Model time follows the queue, including any subsequently approved whole-minute reschedule. The assigned opening price and seed come from the existing listing. A versioned hash of the seed selects the stress duration (5–7 days) and growth (+7285–12756%). After that the slot uses the same rotating History20 engine as a single training asset. Queue completion stops future dispatches but continues replay for previously activated assets.
+
+Bots use the same authenticated GET endpoint, `/api/v1/private/training/listings/:slot/market-data`. It reads committed minutes in SIMUSDT and returns source metadata, closed bars, the latest closed-minute quote, and a backward pagination cursor. A pending slot has no candles or quote. A reader catching up returns the existing unavailable response until it reaches the requested minute. A stopped or retired slot keeps its history. Use `replay-cli.cjs stop` or `remove` on its slot file for persistent manual stop or archival; retain that file alongside the other slot ledgers. Back up active databases using SQLite's backup facilities. Neither the clock nor bot reads submit queue commands. Public Spot and order submission use their original paths.
+
+Run the queue integration test with `node --test workers/market-edge/history20-queue.integration.test.cjs`. Set `HISTORY20_PRIVATE_REGIME_DIR` for the verified archive run. Public CI uses the same scheduler, HTTP router and SQLite writer with a small in-memory archive fixture. The integration checks all 20 dispatches, stress exits, post-day-90 reads, restart, retries and archival.
+
 ## Resume the existing NRYIA fork
 
 ```sh

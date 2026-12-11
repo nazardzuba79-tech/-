@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { Router } from 'express';
+import { resolve } from 'node:path';
 import { z } from 'zod';
 import { trainingCandles } from '../../services/listings/trainingCandles';
 import { slotId } from '../../shared/listingQueue';
@@ -17,9 +18,17 @@ const queueState = z.object({
 });
 const digest = (key: string) => createHash('sha256').update(key).digest();
 
-/** This router receives only a queue reader. It has neither a user session nor a command transport. */
-export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: () => number): Router {
+type ReplayReader = { read(queue: unknown, slot: string, interval: string, limit: number, asOf: number): unknown };
+type StartReplay = (queue: () => Promise<unknown>, clock: () => number) => ReplayReader;
+
+/** Only the private reader can opt in to a local replay. No queue command transport. */
+export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: () => number,
+  startReplay: StartReplay = (queue, now) => require(resolve(__dirname, '../../../scripts/history20/queue-replay.cjs')).startQueueReplay(queue, now),
+): Router {
   const router = Router();
+  const requested = Boolean(process.env.HISTORY20_QUEUE_REPLAY_DIR);
+  const replay = requested && process.env.NODE_ENV !== 'production' && process.env.LISTING_QUEUE_TRAINING === 'isolated'
+    ? startReplay(readQueue, clock) : null;
   router.get('/:slot/market-data', async (req, res) => {
     res.set('Cache-Control', 'private, no-store');
     const key = process.env.LISTING_TRAINING_READER_TOKEN;
@@ -37,7 +46,10 @@ export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: ()
       return res.status(400).json({ error: 'INVALID_TRAINING_QUERY' });
 
     try {
-      const slot = queueState.parse(await readQueue()).slots.find(item => item.id === listing.slot);
+      if (requested && !replay) return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
+      const receipt = await readQueue();
+      if (replay) return res.json(replay.read(receipt, listing.slot, params.data.interval, params.data.limit, params.data.beforeMs ?? now));
+      const slot = queueState.parse(receipt).slots.find(item => item.id === listing.slot);
       if (!slot || (slot.status === 'ACTIVE') !== (slot.startedAt !== null))
         return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
       const { interval, limit, beforeMs } = params.data;

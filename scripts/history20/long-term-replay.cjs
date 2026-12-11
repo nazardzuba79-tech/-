@@ -45,10 +45,10 @@ function transaction(db, fn) {
     throw error;
   }
 }
-function open(file) {
+function open(file, { readOnly = false } = {}) {
   offline();
   const uri = require('node:url').pathToFileURL(path.resolve(file));
-  uri.searchParams.set('mode', 'rw');
+  uri.searchParams.set('mode', readOnly ? 'ro' : 'rw');
   const db = new DatabaseSync(uri.href);
   try {
     if (
@@ -56,7 +56,8 @@ function open(file) {
       db.prepare('SELECT pin FROM asset').get()?.pin !== seriesPin
     )
       throw Error('Incompatible replay database or catalog');
-    db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
+    db.exec('PRAGMA busy_timeout=5000');
+    if (!readOnly) db.exec('PRAGMA journal_mode=WAL');
     return db;
   } catch (error) {
     db.close();
