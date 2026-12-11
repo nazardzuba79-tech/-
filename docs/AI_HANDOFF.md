@@ -7943,3 +7943,9 @@ The read-only production check found revision 2 approved and enabled, with 20 fu
 - Local browser verification covered four active pairs across 13 chart periods, plus the sidebar at desktop and mobile widths. The independent source comparison covered 20 private episodes. See [review evidence](qa/spot-history20-20261211/README.md).
 - Existing trading restrictions, calendar, and published episodes were retained. Production quota behavior of the new display binding can only be measured after release approval.
 - Review follow-up: retained the exact NRX schedule dispatch used by the installed release fingerprint and recognized the stored ECLV controls inside the v2 validator. The 52 legacy identity/projection tests and the active-pair matrix passed locally.
+
+## 2026-12-11 — Codex — Private NRYIA training continuation
+
+- Code commit `284f493a3524f011ae67f4373d3b5225e66834e2`. Added the offline exporter and its regression under `scripts/history20/` and usage in `docs/HISTORY20_REGIMES.md`.
+- Verified the export against all 10,080 normalized BTCUSDT source minutes. The fork begins at the first minute after the last completed published bar. The saved output captures its anchor and source digests.
+- Scope is local bot training. The calendar, public listing, trading routes and financial records remain on their existing paths. This follow-up awaits separate approval.
