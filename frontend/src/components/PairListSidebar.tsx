@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState }
 import { Link } from 'react-router-dom';
 import type { ListingQueueView } from '../pages/admin/adminListingsApi';
 import { useMarketTickers } from '../lib/useMarketData';
-import { localeOf, useLanguage } from '../lib/i18n';
+import { useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
 import { useFavorites } from '../lib/useFavorites';
 import { parseChangePercentOrNull } from '../lib/priceChange';
@@ -12,7 +12,7 @@ import { ChevronDown, ChevronUp, GripVertical, PanelLeftClose, Star } from 'luci
 import './SpotMarketControls.css';
 import { MarketColumnSort, nextMarketColumnSort } from '../lib/marketColumnSort';
 import { useTestMarkets } from '../lib/testMarketStore';
-import { formatListingMoment, listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
+import { listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import { orderListings } from '../lib/listingsOrder';
 import { ListingReminder } from './ListingReminder';
 
@@ -77,7 +77,7 @@ export const PairListSidebar = forwardRef<
   }
 >(
   function PairListSidebar({ pair, training, onChange, onCollapse, onResizeStart, onResizeBy, marketWidth }, ref) {
-    const { t, lang } = useLanguage();
+    const { t } = useLanguage();
     const [tickers, setTickers] = useState<TickerRow[]>([]);
     const [loadError, setLoadError] = useState(false);
     const [search, setSearch] = useState('');
@@ -123,9 +123,7 @@ export const PairListSidebar = forwardRef<
     // are used only when the trader explicitly asks for «Новые».
     const { assets: listedAssets, clockOffsetMs } = useTestMarkets();
     const now = Date.now() + (clockOffsetMs ?? 0);
-    const trainingSlots = useMemo(() => (training?.slots ?? []).map(slot => ({
-      ...slot, launchTime: formatListingMoment(slot.at, localeOf(lang)),
-    })), [training?.slots, lang]);
+    const trainingSlots = training?.slots ?? [];
     // Listings that have not opened yet are not tickers, so the feed never
     // lists them; they come from the same listings store as the dates.
     const upcoming = useMemo(() => listedAssets.filter(asset => asset.state?.phase === 'pre-listing' && !(asset as { privateTest?: boolean }).privateTest), [listedAssets]);
@@ -377,14 +375,12 @@ export const PairListSidebar = forwardRef<
           })}
           {marketRows.map((tk) => {
             if ('training' in tk) {
-              const timeLeft = training?.enabled && tk.startedAt === null ? listingTimeLeft(tk.at, now, t) : null;
               return (
                 <div className="pair-row private-listing-row" key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
                   <Link className="private-listing-link" to={'/markets?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair}>
                     <img src={tk.training.logo} alt="" width="20" height="20" />
-                    <span className="private-listing-identity"><b>{tk.market}</b><small>/{tk.pair.split('/')[1]}</small></span>
-                    {timeLeft && <span className="private-listing-eta" data-listing-eta>{timeLeft}</span>}
-                    <time dateTime={new Date(tk.at).toISOString()}>{tk.launchTime}</time>
+                    <b>{tk.market}</b>
+                    <small className="private-listing-badge" lang="en">New Listing</small>
                   </Link>
                 </div>
               );

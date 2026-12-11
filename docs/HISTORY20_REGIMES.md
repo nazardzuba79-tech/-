@@ -54,3 +54,7 @@ The archive oracle verified 519,840 minute observations and 669,655 total closed
 On Windows, the 50+2 trial produced 36,000 measured crypto requests per build. The pinned baseline p95 was 10.117 ms, its independent A/A control 10.038 ms, and the candidate 6.903 ms (−31.77%). A/A deviation was 0.77%. Each process completed 1,584 isolated matching fills including warmup. Candidate RSS at completion was 114.3 MiB. This measures the loopback router and simulation workload.
 
 Short synchronized pulses initially failed the performance target. The final replay uses verified compact rollups for closed groups. Long sequential benchmark trials also saw substantial A/A host drift. The final harness interleaves six-request-round epochs across the two baselines and candidate after warmup, retaining all samples and all orders. The Windows run used the same four performance cores (logical CPUs 10–13) for all three processes. Neither public data distribution nor production capacity is established by this benchmark.
+
+## Offline bot episodes
+
+Run `node scripts/replay-training-listings.cjs --out NEW_DIRECTORY --history20 VERIFIED_PACK_DIRECTORY` in the private training environment. The exporter checks each pinned digest before replaying the 20 episodes on the local scheduler. Each manifest records the original pair and date range. Volume is relative to the source mean. The replay stops at the final recorded minute. Use `--original` only to reproduce the original synthetic fixture.

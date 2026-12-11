@@ -52,7 +52,7 @@ before(async () => {
     script: bundle.outputFiles[0].text, compatibilityDate: '2026-09-01',
     // The timer tests below watch a listing date pass: the lead is lowered to the 5 s floor (production keeps 60 s).
     bindings: { LISTINGS_STORE_TOKEN: token, LISTINGS_PUBLIC_CACHE_MS: '0', LISTINGS_MIN_LEAD_MS: '5000' },
-    durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true } },
+    durableObjects: { LISTINGS: { className: 'ManagedListingsDO', useSQLite: true }, LISTING_DISPLAY: { className: 'ListingDisplayDO', useSQLite: true } },
     outboundService: () => { outbound++; throw new Error('Unexpected external request'); },
   }] }), isolatedResourcePersistencePath: path, resourcePersistencePath: path, telemetry: { enabled: false } };
   mf = new Miniflare(options);

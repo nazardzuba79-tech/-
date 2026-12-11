@@ -12,6 +12,7 @@ import { testMarketDepth } from '../testMarkets/testMarketDepth';
 import { effectiveTestMarketNow, publicTestAsset, testMarketCandles, UnsupportedTestIntervalError } from '../testMarkets/testMarketService';
 import { listingPair, listingSlug, publishedListingAsset, type PublishedListing } from './listingConfig';
 import { isAith, validAithLease } from '../../shared/aithPublication';
+import { cataloguePartition } from '../../shared/catalogueArchive';
 import { ORIGINAL_PROVENANCE } from '../../shared/originalSimulationRegimes';
 
 const headers = {
@@ -54,7 +55,7 @@ export function listingForPath(pathname: string, listings: readonly PublishedLis
  * Answer a public request about managed listings, or `null` when the path is
  * not about one (the caller then continues with its other handlers).
  */
-export function managedListingResponse(request: Request, listings: readonly PublishedListing[], now: number, revision: string): Response | null {
+export function managedListingResponse(request: Request, listings: readonly PublishedListing[], now: number, revision: string, archive?: string): Response | null {
   // A History20 private test is never public data, whoever passes it in.
   listings = listings.filter(item => !item.config.privateTest && (!isAith(item.config.symbol) || validAithLease(item.readLease, item.version, now)));
   const url = new URL(request.url);
@@ -70,7 +71,7 @@ export function managedListingResponse(request: Request, listings: readonly Publ
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (!['GET', 'HEAD'].includes(request.method)) return respond({ error: 'method_not_allowed' }, 405);
   if (isCatalogue) {
-    return respond({ serverTime: now, revision, assets: listings.map((item) => publicListingAsset(item, now)) });
+    return respond({ serverTime: now, revision, ...cataloguePartition(listings.map((item) => publicListingAsset(item, now)), archive) });
   }
   const current = listing as PublishedListing;
   if (isAith(current.config.symbol) && url.searchParams.has('listingVersion') && url.searchParams.get('listingVersion') !== String(current.version)) {

@@ -1,9 +1,26 @@
+import type { PublishedListing } from '../../../src/services/listings/listingConfig';
 import existingWorker from './index.js';
 import { nrxPublicResponse } from '../../../src/services/testMarkets/nrxPublic';
 import { managedListingResponse, PUBLIC_CATALOGUE_PATH, listingForPath } from '../../../src/services/listings/listingPublic';
 import { authorizeListingsAdmin, listingsStub, publishedListings, ManagedListingsDO, type ListingsEnv } from './listingsStore';
 
 export { ManagedListingsDO };
+
+// A separate read-only object per market keeps historical tick reconstruction
+// away from both the request Worker's CPU budget and the admin/scheduling object.
+export class ListingDisplayDO {
+  constructor(_state: unknown, private readonly env: ListingsEnv) {}
+
+  async fetch(request: Request): Promise<Response> {
+    // Only the outer Worker can address this binding. Use its exact authority
+    // snapshot, and check the lease again when this request leaves the queue.
+    const { listings, revision, method } = await request.json() as {
+      listings: PublishedListing[]; revision: string; method: 'GET' | 'HEAD';
+    };
+    return managedListingResponse(new Request(request.url, { method }), listings, Date.now(), revision,
+      this.env.LISTING_CATALOGUE_ARCHIVE) ?? unavailable();
+  }
+}
 
 const unavailable = () => new Response(JSON.stringify({ error: 'listings_unavailable' }), {
   status: 503, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' },
@@ -40,8 +57,17 @@ export default {
       const published = await publishedListings(env);
       if (!published) {
         if (isCatalogue || isAithPath) return unavailable();
-      } else if (isCatalogue || listingForPath(url.pathname, published.listings)) {
-        const response = managedListingResponse(request, published.listings, Date.now(), published.revision);
+      } else {
+        const listing = listingForPath(url.pathname, published.listings);
+        if (!isCatalogue && !listing) return isAithPath ? unavailable() : existingWorker.fetch(request);
+        if (env.LISTING_DISPLAY && (request.method === 'GET' || request.method === 'HEAD')) {
+          const market = listing?.config.symbol ?? 'catalogue';
+          const object = env.LISTING_DISPLAY.get(env.LISTING_DISPLAY.idFromName(market));
+          return object.fetch(new Request(request.url, { method: 'POST', body: JSON.stringify({
+            method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision,
+          }) }));
+        }
+        const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE);
         if (response) return response;
       }
       if (isAithPath) return unavailable();

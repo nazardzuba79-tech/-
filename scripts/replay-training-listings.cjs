@@ -10,7 +10,7 @@ function loadRuntime() {
   const bundle = buildSync({
     stdin: {
       contents:
-        "export * from './workers/market-edge/src/listingQueue';export * from './src/shared/listingQueue';export * from './src/shared/trainingListings';export * from './src/services/listings/trainingCandles'",
+        "export * from './workers/market-edge/src/listingQueue';export * from './src/shared/listingQueue';export * from './src/shared/trainingListings';export * from './src/services/listings/trainingCandles';export {loadRegimePack,regimeOptions} from './src/services/listings/history20RegimePack'",
       resolveDir: root,
     },
     bundle: true,
@@ -19,7 +19,7 @@ function loadRuntime() {
     platform: 'node',
   });
   const mod = { exports: {} };
-  new Function('module', 'exports', bundle.outputFiles[0].text)(mod, mod.exports);
+  new Function('module', 'exports', 'require', bundle.outputFiles[0].text)(mod, mod.exports, require);
   return mod.exports;
 }
 
@@ -60,11 +60,13 @@ function localStorage(db) {
   };
 }
 
-async function replay(out) {
+async function replay(out, historyDirectory = process.env.HISTORY20_PRIVATE_REGIME_DIR || path.join(root, 'output/history20-v2')) {
+  if (historyDirectory && process.env.NODE_ENV === 'production') throw Error('History20 replay is offline only');
   if (fs.existsSync(out)) throw Error('Choose a new output directory');
   const r = loadRuntime(),
     db = new DatabaseSync(':memory:'),
     store = localStorage(db);
+  const pack = historyDirectory ? r.loadRegimePack(historyDirectory) : null;
   let clock = r.QUEUE_ANCHOR;
   const queue = new r.ListingQueueController(
     store,
@@ -84,15 +86,21 @@ async function replay(out) {
       const slot = (await queue.view()).slots.find((v) => v.id === definition.slot);
       if (slot.status !== 'ACTIVE' || slot.startedAt !== clock)
         throw Error('Scheduler did not open ' + slot.id);
-      const end = clock + definition.hours * 3600000;
+      const record = pack && r.regimeOptions.find(item => item.id === definition.regime.replace(/^G/, 'R'));
+      const history = record && pack.get(record.id);
+      if (pack && !history) throw Error('Missing verified episode for ' + definition.slot);
+      const duration = history ? history.minutes * 60000 : definition.hours * 3600000;
+      const end = clock + duration;
       const entry = {
         slot: slot.id,
         name: definition.name,
         pair: slot.pair,
         seed: definition.seed,
-        regime: definition.regime,
+        regime: record ? record.id : definition.regime,
+        ...(record ? { historicalPair: record.pair, sourceStart: record.start, sourceEndExclusive: record.endExclusive,
+          normalizedSha256: record.sha256, volumeUnit: 'relative_to_source_mean' } : {}),
         start: new Date(clock).toISOString(),
-        hours: definition.hours,
+        hours: duration / 3600000,
         series: {},
       };
       for (const [interval, size] of Object.entries({
@@ -111,9 +119,13 @@ async function replay(out) {
           const first = Math.floor(clock / size) * size;
           for (let at = first; at < end; at += 500 * size) {
             const until = Math.min(at + 500 * size, end);
-            const rows = r.trainingCandles(slot.id, clock, until, interval, 500);
+            // The right edge may include the opening of the next bucket. Emit
+            // only closed source buckets, including the final partial UTC bucket.
+            const rows = history
+              ? history.candles(clock, Number(definition.initialPrice), definition.seed, interval, until, 501)
+              : r.trainingCandles(slot.id, clock, until, interval, 500);
             for (const bar of rows) {
-              if (bar.time * 1000 < at) continue;
+              if (bar.time * 1000 < at || bar.time * 1000 >= until) continue;
               const text = JSON.stringify(bar) + '\n';
               fs.writeSync(fd, text);
               hash.update(text);
@@ -133,9 +145,9 @@ async function replay(out) {
       path.join(stage, 'manifest.json'),
       JSON.stringify(
         {
-          source: 'SYNTHETIC_BOT_TRAINING',
+          source: pack ? 'HISTORICAL_OHLCV_REPLAY' : 'SYNTHETIC_BOT_TRAINING',
           tradable: false,
-          version: r.trainingListings[0].version,
+          version: pack ? 'history20-minute-v2' : r.trainingListings[0].version,
           episodes,
         },
         null,
@@ -153,11 +165,13 @@ async function replay(out) {
 }
 module.exports = { loadRuntime, localStorage, replay };
 if (require.main === module) {
-  if (process.argv.length !== 4 || process.argv[2] !== '--out') {
-    console.error('Usage: node scripts/replay-training-listings.cjs --out NEW_DIRECTORY');
+  const historical = process.argv.length === 6 && process.argv[4] === '--history20';
+  const original = process.argv.length === 5 && process.argv[4] === '--original';
+  if ((!historical && !original && process.argv.length !== 4) || process.argv[2] !== '--out') {
+    console.error('Usage: node scripts/replay-training-listings.cjs --out NEW_DIRECTORY [--history20 VERIFIED_PACK_DIRECTORY | --original]');
     process.exitCode = 2;
   } else
-    replay(path.resolve(process.argv[3]))
+    replay(path.resolve(process.argv[3]), historical ? path.resolve(process.argv[5]) : original ? null : undefined)
       .then((e) => console.log(e.length + ' episodes, ' + e.length * 6 + ' OHLCV series'))
       .catch((e) => {
         console.error(e);
