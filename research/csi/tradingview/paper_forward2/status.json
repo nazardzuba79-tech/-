@@ -1,32 +1,32 @@
 {
- "updated_utc": "2026-12-07T10:10:32Z",
+ "updated_utc": "2026-12-11T10:14:49Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-07T09:00Z",
- "days_since_start": 4.4,
+ "last_closed_hour": "2026-12-11T09:00Z",
+ "days_since_start": 8.4,
  "started": true,
  "F1": {
-  "equity_usd": 9085.72,
-  "result_pct": -9.14,
+  "equity_usd": 8853.6,
+  "result_pct": -11.46,
   "maxdd_pct": -17.9,
   "positions_closed": 2,
-  "signals_after_start": 4,
+  "signals_after_start": 11,
   "mean_net_pct": -5.902,
-  "btc_price": 48060.4,
+  "btc_price": 46840.4,
   "last_settlement": {
-   "t": "2026-12-07T08:00Z",
-   "rate": -0.00009068,
-   "percentile_pct": 0,
-   "signal": true
+   "t": "2026-12-11T08:00Z",
+   "rate": 0.00002755,
+   "percentile_pct": 26.7,
+   "signal": false
   },
   "open": {
    "first_signal": "2026-12-06T16:00Z",
    "entry": "2026-12-06T17:00Z",
-   "planned_exit": "2026-12-08T09:00Z",
-   "signals": 2,
+   "planned_exit": "2026-12-11T17:00Z",
+   "signals": 9,
    "entry_px": 46661,
-   "last_px": 48060.4,
-   "unrealised_pct_if_closed_now": 2.707
+   "last_px": 46840.4,
+   "unrealised_pct_if_closed_now": 0.083
   },
   "pending_entry": null,
   "last_positions": [
@@ -87,6 +87,26 @@
     "symbol": "ASEUSDT",
     "onboard": "2026-12-03T02:45Z",
     "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "DAMDUSDT",
+    "onboard": "2026-12-08T09:30Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "NVDUSDT",
+    "onboard": "2026-12-08T09:35Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "ANDDUSDT",
+    "onboard": "2026-12-08T09:40Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
+   },
+   {
+    "symbol": "ANUUUSDT",
+    "onboard": "2026-12-08T09:45Z",
+    "reason": "не безстроковий USDT-M (TRADIFI_PERPETUAL)"
    }
   ],
   "missing_data": [],
@@ -99,9 +119,9 @@
   "verdict": "too early"
  },
  "F3": {
-  "equity_usd": 9998.52,
-  "result_pct": -0.01,
-  "maxdd_pct": -0.2,
+  "equity_usd": 10028.06,
+  "result_pct": 0.28,
+  "maxdd_pct": -0.3,
   "events_closed": 0,
   "liquidations": 0,
   "skipped_10_open": 0,
@@ -117,10 +137,22 @@
     "planned_exit": "2026-12-13T00:00Z",
     "entry_px": 0.0951,
     "liq_price": 0.189725,
-    "last_px": 0.0957,
+    "last_px": 0.0863,
     "margin_usd": 200,
-    "unrealised_pct": -0.89,
-    "funding_pct": 0.04
+    "unrealised_pct": 8.83,
+    "funding_pct": -0.14
+   },
+   {
+    "symbol": "STRNUSDT",
+    "onboard": "2026-12-09T12:20Z",
+    "entry_time": "2026-12-11T00:00Z",
+    "planned_exit": "2026-12-18T00:00Z",
+    "entry_px": 0.0892,
+    "liq_price": 0.177954,
+    "last_px": 0.0841,
+    "margin_usd": 200.36,
+    "unrealised_pct": 4.91,
+    "funding_pct": -0.51
    }
   ],
   "waiting_for_entry": [],
@@ -165,6 +197,66 @@
     "symbol": "XRPUSDT-29JAN27",
     "onboard": "2026-12-04T08:00Z",
     "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "ANUUUSDT",
+    "onboard": "2026-12-08T09:29Z",
+    "reason": "не токен (ETF)"
+   },
+   {
+    "symbol": "QBTSUSDT",
+    "onboard": "2026-12-08T09:31Z",
+    "reason": "не токен (stock)"
+   },
+   {
+    "symbol": "DAMDUSDT",
+    "onboard": "2026-12-08T09:32Z",
+    "reason": "не токен (ETF)"
+   },
+   {
+    "symbol": "RBLXUSDT",
+    "onboard": "2026-12-08T09:34Z",
+    "reason": "не токен (stock)"
+   },
+   {
+    "symbol": "BTCUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "DOGEUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "ETHUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "HYPEUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "MNTUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "SOLUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "XAUTUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
+   },
+   {
+    "symbol": "XRPUSDT-01JAN27",
+    "onboard": "2026-12-11T08:00Z",
+    "reason": "не безстроковий лінійний (LinearFutures)"
    }
   ],
   "missing_data": [],
@@ -179,6 +271,14 @@
     "price": 0.0951,
     "liq_price": 0.189725,
     "margin_usd": 200
+   },
+   {
+    "t": "2026-12-11T00:00Z",
+    "what": "entry",
+    "symbol": "STRNUSDT",
+    "price": 0.0892,
+    "liq_price": 0.177954,
+    "margin_usd": 200.36
    }
   ],
   "closed": [],
