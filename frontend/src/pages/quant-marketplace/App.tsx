@@ -18,14 +18,13 @@ import { useStudio, type Draft } from "../trading-bots/QuantStudio";
 import { useBotHistory } from "../trading-bots/BotHistoryPanel";
 import { catalogue } from "./data/catalogue";
 import { THOMAS_SHOWCASE, updateLegacyThomasShowcase } from "./data/thomasShowcase";
-import { AcademySection } from "./components/marketplace/AcademySection";
 import { FlagshipThomasSection } from "./components/marketplace/FlagshipThomasSection";
 import { LeaderboardSection } from "./components/marketplace/LeaderboardSection";
 import { QuantIntelligenceSection } from "./components/marketplace/QuantIntelligenceSection";
 import { VipProgramSection } from "./components/marketplace/VipProgramSection";
 import { StrategyProfileView } from "./components/profile/StrategyProfileView";
 import { BotStudioView } from "./components/studio/BotStudioView";
-import { ACADEMY_ARTICLES } from "./data/learning";
+import { StrategyLogo } from "./components/logos/StrategyLogos";
 
 // The marketplace is shown on its light stage only (owner, 25 Nov 2026). The dark values stay in the
 // stylesheet, so a second theme can return by making this a state again.
@@ -135,9 +134,7 @@ export default function App({presentation}: {presentation?: import("../../../../
   const handleNavigateMarketplace = (id?: string) =>
     navigate(base + (id ? "#" + id : ""));
   useEffect(() => {
-    if (location.hash === "#quant-academy")
-      root.current?.querySelector("#quant-academy")?.scrollIntoView();
-    else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
 
   return (
@@ -178,7 +175,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                       </div>
 
                       <h1 className="qx-h1 font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[var(--text-primary)] dark:bg-gradient-to-r dark:from-[#F8FAFC] dark:via-[#BAE6FD] dark:to-[#FCD34D] dark:bg-clip-text dark:text-transparent leading-[1.12] text-balance">
-                        VOLTEX Quant Marketplace
+                        VOLTEX <span className="qx-h1-accent">Quant Marketplace</span>
                       </h1>
 
                       <p className="qx-lead text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
@@ -216,12 +213,26 @@ export default function App({presentation}: {presentation?: import("../../../../
 
                       {/* Concise model disclosure inline */}
                       <div className="qx-facts pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
-                        <span>
-                          <b>7</b> стратегий
+                        <span className="qx-fact">
+                          <span className="qx-fact-logos" aria-hidden="true">
+                            {strategies.slice(0, 5).map((s) => (
+                              <StrategyLogo
+                                key={s.id}
+                                strategyId={s.logoId ?? s.id}
+                                customLogo={s.logoUrl}
+                                size={30}
+                              />
+                            ))}
+                          </span>
+                          <span>
+                            <b>7</b> стратегий
+                          </span>
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>
-                          <b>24</b>-месячная аналитика
+                        <span className="qx-fact">
+                          <span>
+                            <b>24</b>-месячная аналитика
+                          </span>
                         </span>
 
                       </div>
@@ -258,9 +269,6 @@ export default function App({presentation}: {presentation?: import("../../../../
                 strategies={strategies}
                 onOpenProfile={handleOpenProfile}
               />
-
-              {/* VOLTEX Quant Academy */}
-              <AcademySection articles={ACADEMY_ARTICLES} />
             </>
           )}
 
@@ -303,7 +311,7 @@ export default function App({presentation}: {presentation?: import("../../../../
               <span>© 2026 VOLTEX Exchange</span>
               <button
                 type="button"
-                onClick={() => handleNavigateMarketplace("quant-academy")}
+                onClick={() => navigate("/academy")}
                 className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 Академия и методология
@@ -327,7 +335,7 @@ export default function App({presentation}: {presentation?: import("../../../../
             onClick={() => setHowItWorksOpen(false)}
           >
             <div
-              className="w-full max-w-xl rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
+              className="qx-modal w-full max-w-xl rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
@@ -345,7 +353,7 @@ export default function App({presentation}: {presentation?: import("../../../../
               </div>
 
               <div className="p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-[var(--text-secondary)]">
-                <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
+                <div className="qx-modal-step p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
                   <div className="font-semibold text-[var(--text-gold)] mb-1">
                     01. Институциональная витрина стратегий
                   </div>
@@ -356,7 +364,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
+                <div className="qx-modal-step p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
                   <div className="font-semibold text-[var(--text-teal)] mb-1">
                     02. Профессиональный терминал аналитики
                   </div>
@@ -368,7 +376,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
+                <div className="qx-modal-step p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
                   <div className="font-semibold text-[var(--text-primary)] mb-1">
                     03. Эксклюзивный VIP Bot Studio
                   </div>

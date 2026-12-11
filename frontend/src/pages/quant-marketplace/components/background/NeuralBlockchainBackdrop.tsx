@@ -310,12 +310,12 @@ export const NeuralBlockchainBackdrop: React.FC<{ theme: ThemeMode }> = ({
                 ].join(", ")
               : [
                   // Light stage, 11 Dec 2026: a cool canvas with a colour aurora instead of the beige one.
-                  "radial-gradient(ellipse 58% 52% at 6% 0%, rgba(124, 92, 255, 0.26) 0%, transparent 64%)",
-                  "radial-gradient(ellipse 54% 50% at 98% 4%, rgba(34, 184, 240, 0.26) 0%, transparent 62%)",
-                  "radial-gradient(ellipse 42% 40% at 52% 36%, rgba(255, 194, 51, 0.12) 0%, transparent 66%)",
-                  "radial-gradient(ellipse 56% 50% at 96% 96%, rgba(139, 92, 246, 0.16) 0%, transparent 64%)",
-                  "radial-gradient(ellipse 52% 46% at 2% 98%, rgba(34, 184, 240, 0.14) 0%, transparent 64%)",
-                  "linear-gradient(165deg, #F7F8FF 0%, #F2F5FD 100%)",
+                  "radial-gradient(ellipse 58% 52% at 4% 0%, rgba(214, 200, 245, 0.85) 0%, transparent 64%)",
+                  "radial-gradient(ellipse 54% 50% at 98% 2%, rgba(240, 203, 223, 0.6) 0%, transparent 62%)",
+                  "radial-gradient(ellipse 42% 40% at 50% 34%, rgba(205, 214, 250, 0.5) 0%, transparent 66%)",
+                  "radial-gradient(ellipse 56% 50% at 96% 96%, rgba(220, 209, 240, 0.7) 0%, transparent 64%)",
+                  "radial-gradient(ellipse 52% 46% at 2% 98%, rgba(240, 223, 230, 0.7) 0%, transparent 64%)",
+                  "linear-gradient(165deg, #F8F6FD 0%, #F4F2FB 100%)",
                 ].join(", "),
         }}
       />
@@ -327,7 +327,7 @@ export const NeuralBlockchainBackdrop: React.FC<{ theme: ThemeMode }> = ({
           backgroundImage:
             theme === "dark"
               ? "radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px), linear-gradient(to right, rgba(45, 212, 191, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(45, 212, 191, 0.05) 1px, transparent 1px)"
-              : "linear-gradient(to right, rgba(74, 61, 240, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(74, 61, 240, 0.045) 1px, transparent 1px)",
+              : "linear-gradient(to right, rgba(106, 61, 245, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(106, 61, 245, 0.035) 1px, transparent 1px)",
           backgroundSize:
             theme === "dark" ? "32px 32px, 96px 96px, 96px 96px" : "64px 64px",
         }}

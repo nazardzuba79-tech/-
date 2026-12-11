@@ -191,7 +191,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
       );
     }
     return (
-      <span className="inline-flex items-center justify-center w-7 h-7 font-mono text-xs font-medium text-[var(--text-muted)] tabular-nums">
+      <span className="qx-place inline-flex items-center justify-center w-7 h-7 font-mono text-xs font-medium text-[var(--text-muted)] tabular-nums">
         {rank}
       </span>
     );
@@ -254,60 +254,10 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
         </div>
       </div>
 
-      <div className="quant-filter">
-        <label>
-          Данные{" "}
-          <select
-            aria-label="Данные рейтинга"
-            value={source}
-            onChange={(e) => setSource(e.target.value as Strategy["source"])}
-          >
-            <option value="model">Модельные</option>
-            <option value="verified">Подтверждённые</option>
-            <option value="unavailable">Без истории</option>
-          </select>
-        </label>
-        <label>
-          Пара{" "}
-          <select
-            aria-label="Пара"
-            value={market}
-            onChange={(e) => setMarket(e.target.value)}
-          >
-            {["Все", ...new Set(strategies.map((s) => s.market))].map(
-              (pair) => (
-                <option key={pair}>{pair}</option>
-              ),
-            )}
-          </select>
-        </label>
-      </div>
-      {/* Category Filter Strip */}
-      <div className="qx-tabs flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[var(--border-subtle)]">
-        {CATEGORIES.map((cat) => {
-          const active = categoryFilter === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setCategoryFilter(cat)}
-              className={`qx-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                active
-                  ? "bg-[var(--bg-surface)] text-[var(--text-gold)] border border-[var(--border-gold)] shadow-xs"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent"
-              }`}
-            >
-              {cat === "Все" ? "Все категории" : cat}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Search, Risk & Sort Controls */}
-      <div className="quant-rank-toolbar flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
-          <div className="relative flex-1 max-w-sm">
+      {/* Filters: one toolbar. Row 1 — search, data, pair, sorting, reset; row 2 — categories and risk. */}
+      <div className="qx-rank-tools">
+        <div className="qx-rank-tools-row quant-rank-toolbar">
+          <div className="qx-search relative flex-1 max-w-sm">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -318,7 +268,89 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
               className="qx-input w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-gold)]"
             />
           </div>
+          <div className="quant-filter">
+            <label>
+              Данные{" "}
+              <select
+                aria-label="Данные рейтинга"
+                value={source}
+                onChange={(e) => setSource(e.target.value as Strategy["source"])}
+              >
+                <option value="model">Модельные</option>
+                <option value="verified">Подтверждённые</option>
+                <option value="unavailable">Без истории</option>
+              </select>
+            </label>
+            <label>
+              Пара{" "}
+              <select
+                aria-label="Пара"
+                value={market}
+                onChange={(e) => setMarket(e.target.value)}
+              >
+                {["Все", ...new Set(strategies.map((s) => s.market))].map(
+                  (pair) => (
+                    <option key={pair}>{pair}</option>
+                  ),
+                )}
+              </select>
+            </label>
+          </div>
+          <div className="quant-sort-controls flex items-center gap-2.5 self-start md:self-auto">
+            <label className="text-xs text-[var(--text-muted)] flex items-center gap-2">
+              <span>Сортировка:</span>
+              <select
+                value={sortField}
+                onChange={(e) => {
+                  const f = e.target.value as SortField;
+                  setSortField(f);
+                  setSortDir(
+                    f === "rank" || f === "minInvestmentUsdt" ? "asc" : "desc",
+                  );
+                }}
+                className="qx-select bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-gold)]"
+              >
+                <option value="rank">По рейтингу</option>
+                <option value="return30d">Доходность 30Д</option>
+                <option value="return1yArithmetic">Результат за год</option>
+                <option value="returnAllArithmetic">За весь период</option>
+                <option value="maxDrawdown">Макс. просадка</option>
+                <option value="winRate">Прибыльные сделки</option>
+                <option value="minInvestmentUsdt">Мин. инвестиция</option>
+              </select>
+            </label>
 
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="qx-btn-mini inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Сбросить</span>
+            </button>
+          </div>
+        </div>
+        <div className="qx-rank-tools-row">
+          <div className="qx-tabs flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[var(--border-subtle)]">
+            {CATEGORIES.map((cat) => {
+              const active = categoryFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setCategoryFilter(cat)}
+                  className={`qx-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[var(--bg-surface)] text-[var(--text-gold)] border border-[var(--border-gold)] shadow-xs"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent"
+                  }`}
+                >
+                  {cat === "Все" ? "Все категории" : cat}
+                </button>
+              );
+            })}
+          </div>
           <div className="quant-risk-filter qx-seg flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] self-start">
             {RISKS.map((r) => (
               <button
@@ -337,47 +369,13 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
             ))}
           </div>
         </div>
-
-        <div className="quant-sort-controls flex items-center gap-2.5 self-start md:self-auto">
-          <label className="text-xs text-[var(--text-muted)] flex items-center gap-2">
-            <span>Сортировка:</span>
-            <select
-              value={sortField}
-              onChange={(e) => {
-                const f = e.target.value as SortField;
-                setSortField(f);
-                setSortDir(
-                  f === "rank" || f === "minInvestmentUsdt" ? "asc" : "desc",
-                );
-              }}
-              className="qx-select bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-gold)]"
-            >
-              <option value="rank">По рейтингу</option>
-              <option value="return30d">Доходность 30Д</option>
-              <option value="return1yArithmetic">Результат за год</option>
-              <option value="returnAllArithmetic">За весь период</option>
-              <option value="maxDrawdown">Макс. просадка</option>
-              <option value="winRate">Прибыльные сделки</option>
-              <option value="minInvestmentUsdt">Мин. инвестиция</option>
-            </select>
-          </label>
-
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="qx-btn-mini inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3 h-3" />
-            <span>Сбросить</span>
-          </button>
-        </div>
       </div>
 
       {/* Desktop / Tablet Institutional Table (>= 1024px) */}
       <div className="qx-rank-table hidden lg:block relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xs">
         <NeuralWebOverlay variant="teal" />
         <div className="relative z-10 overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="qx-table w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[11px] font-medium text-[var(--text-muted)]">
                 <th className="py-3 pl-4 pr-2 w-14">
@@ -543,7 +541,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                             : "text-[var(--text-emerald)]"
                         }`}
                       >
-                        {percent(s.return30d, true)}
+                        <span className="qx-roi" data-focus={periodFocus === "30D" ? "" : undefined}>{percent(s.return30d, true)}</span>
                       </td>
                       <td
                         className={`py-3.5 px-3 text-right font-mono font-medium tabular-nums whitespace-nowrap ${
@@ -662,7 +660,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     <div className="text-[10px] text-[var(--text-muted)]">
                       30Д
                     </div>
-                    <div className="font-mono text-sm font-bold text-[var(--text-teal)] tabular-nums">
+                    <div className="qx-roi-mobile font-mono text-sm font-bold text-[var(--text-teal)] tabular-nums">
                       {percent(s.return30d, true)}
                     </div>
                   </div>

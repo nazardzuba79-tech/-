@@ -1,48 +1,59 @@
 /*
- * Modern stage of the Quant Marketplace (owner, 11 Dec 2026: «серо, как из 90-х — сделать современно и стильно»).
+ * Modern stage of the Quant Marketplace (owner, 11 Dec 2026: «весь дизайн страницы должен быть обновлён, логика та же;
+ * главный бот — в сиреневом оттенке, как подсветка надписи VOLTEX Quant Intelligence»).
  * Loaded last inside the same shadow root, after approved.css, light-stage.css and thomas-profile.css.
- * Presentation only: a cool canvas with a colour aurora instead of the beige one, pill buttons with a soft glow,
- * larger radii and real shadows, dark pill states for tabs, a dark VIP banner. No data, handler or route changes.
+ * Presentation only. One palette for the whole page, taken from the lilac the owner pointed at:
+ * lavender #e1dcf5, lilac #dcd1f0, rose-lilac #f0cbdf, ink #17122e, violet #6a3df5 for actions.
  * Plain CSS, no build step. Unlayered and later than the other sheets, so equal selectors win here.
  */
 
 /* ── Palette ──────────────────────────────────────────────────────────────── */
 .quant-skin.light {
-  --bg-canvas: #f4f6fd;
+  --bg-canvas: #f6f4fb;
   --bg-surface: #ffffff;
   --bg-surface-elevated: #ffffff;
-  --bg-subtle: #f1f3fb;
-  --bg-muted: #dde2f2;
+  --bg-subtle: #f5f2fc;
+  --bg-muted: #e6e0f6;
   --bg-footer: transparent;
 
-  --border-subtle: rgba(22, 28, 62, 0.09);
-  --border-strong: rgba(22, 28, 62, 0.2);
+  --border-subtle: rgba(38, 22, 92, 0.1);
+  --border-strong: rgba(38, 22, 92, 0.22);
+  /* The former gold accent is the page's violet now: every accent edge and label follows. */
+  --border-gold: rgba(106, 61, 245, 0.42);
 
-  /* On white: primary 18.4:1, secondary 10.6:1, muted 6.4:1, indigo 6.9:1. */
-  --text-primary: #0b1020;
-  --text-secondary: #323c56;
-  --text-muted: #56617a;
+  /* On white: primary 17.6:1, secondary 10.4:1, muted 6.4:1, accent 7.6:1, up 5.3:1, down 5.9:1. */
+  --text-primary: #17122e;
+  --text-secondary: #3f3a5c;
+  --text-muted: #625c80;
+  --text-gold: #5a2fd4;
+  --text-teal: #0a7d5c;
+  --text-emerald: #0a7d5c;
+  --text-crimson: #c2255c;
 
-  --qx-ink: #0b1020;
-  --qx-indigo: #4a3df0;
-  --qx-violet: #8b5cf6;
-  --qx-cyan: #0ea5c9;
-  --qx-grad: linear-gradient(100deg, #4a3df0 0%, #8b5cf6 52%, #22b8f0 100%);
-  --qx-gold-grad: linear-gradient(135deg, #ffe07a 0%, #ffc233 46%, #ff9d1f 100%);
-  --qx-radius: 24px;
-  --qx-shadow: 0 1px 2px rgba(16, 24, 64, 0.04), 0 14px 34px -14px rgba(34, 44, 130, 0.22);
-  --qx-shadow-lift: 0 2px 4px rgba(16, 24, 64, 0.05), 0 26px 48px -18px rgba(54, 48, 190, 0.34);
+  --chart-grid: rgba(38, 22, 92, 0.08);
+  --chart-axis: #625c80;
+  --chart-ref: rgba(38, 22, 92, 0.24);
+  --chart-tooltip-border: rgba(38, 22, 92, 0.18);
 
-  background:
-    radial-gradient(900px 520px at 8% -6%, rgba(124, 92, 255, 0.2), transparent 62%),
-    radial-gradient(820px 520px at 96% -2%, rgba(34, 184, 240, 0.2), transparent 60%),
-    radial-gradient(700px 420px at 52% 28%, rgba(255, 194, 51, 0.1), transparent 64%),
-    radial-gradient(900px 600px at 100% 62%, rgba(139, 92, 246, 0.08), transparent 62%),
-    var(--bg-canvas);
-  background-repeat: no-repeat;
+  --qx-ink: #17122e;
+  --qx-violet: #6a3df5;
+  --qx-violet-deep: #4f2bd0;
+  --qx-lavender: #e1dcf5;
+  --qx-lilac: #dcd1f0;
+  --qx-rose: #f0cbdf;
+  --qx-action: linear-gradient(135deg, #7c4dff 0%, #6a3df5 48%, #4c35e6 100%);
+  --qx-accent-text: linear-gradient(96deg, #5a2fd4 0%, #8b5cf6 46%, #c26fd6 100%);
+  --qx-radius: 26px;
+  --qx-radius-sm: 18px;
+  --qx-shadow: 0 1px 2px rgba(38, 22, 92, 0.05), 0 16px 36px -18px rgba(66, 40, 160, 0.28);
+  --qx-shadow-lift: 0 2px 4px rgba(38, 22, 92, 0.06), 0 30px 54px -22px rgba(90, 47, 212, 0.42);
+
+  background: var(--bg-canvas);
 }
+/* The decorative line webs inside the blocks read as scratches on the pastel surfaces. */
+.quant-skin.light .pointer-events-none.absolute.inset-0.z-0.overflow-hidden { display: none; }
 
-/* ── Buttons: pills with depth instead of flat boxes ──────────────────────── */
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
 .quant-skin.light .qx-btn,
 .quant-skin.light .qx-cta > button,
 .quant-skin.light .qx-copy-preview,
@@ -56,98 +67,105 @@
 .quant-skin.light .qx-cta > button:first-child,
 .quant-skin.light .qx-copy-preview,
 .quant-skin.light .qx-flag-foot .qx-copy-preview {
-  background: var(--qx-gold-grad);
-  color: #1d1303;
+  background: var(--qx-action);
+  color: #ffffff;
   border: 0;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0.005em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 12px 26px -12px rgba(255, 150, 20, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 28px -14px rgba(90, 47, 212, 0.85);
 }
+.quant-skin.light .qx-btn-primary svg,
+.quant-skin.light .qx-copy-preview svg { color: #ffffff; }
 .quant-skin.light .qx-btn-primary:hover,
 .quant-skin.light .qx-cta > button:first-child:hover,
 .quant-skin.light .qx-copy-preview:hover {
   transform: translateY(-2px);
-  filter: saturate(1.08) brightness(1.02);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 18px 34px -14px rgba(255, 140, 10, 0.95);
+  filter: brightness(1.07) saturate(1.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 20px 36px -16px rgba(90, 47, 212, 0.95);
 }
 .quant-skin.light .qx-btn-primary:active,
 .quant-skin.light .qx-cta > button:first-child:active,
-.quant-skin.light .qx-copy-preview:active { transform: translateY(0); }
+.quant-skin.light .qx-copy-preview:active { transform: translateY(0); filter: brightness(0.97); }
 
 .quant-skin.light .qx-btn-ghost,
 .quant-skin.light .qx-cta > button:last-child,
 .quant-skin.light .qx-flag-foot .qx-flag-detail {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(22, 28, 62, 0.12);
+  border: 1px solid rgba(38, 22, 92, 0.14);
   color: var(--text-primary);
   font-weight: 650;
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05), 0 8px 20px -14px rgba(34, 44, 130, 0.35);
+  box-shadow: 0 1px 2px rgba(38, 22, 92, 0.05);
 }
 .quant-skin.light .qx-btn-ghost:hover,
 .quant-skin.light .qx-cta > button:last-child:hover,
 .quant-skin.light .qx-flag-foot .qx-flag-detail:hover {
   transform: translateY(-2px);
   background: #ffffff;
-  border-color: rgba(74, 61, 240, 0.45);
-  color: var(--qx-indigo);
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05), 0 16px 30px -16px rgba(74, 61, 240, 0.5);
+  border-color: rgba(106, 61, 245, 0.5);
+  color: var(--qx-violet-deep);
+  filter: none;
+  box-shadow: 0 16px 30px -18px rgba(90, 47, 212, 0.6);
 }
 .quant-skin.light .qx-btn-ghost svg,
-.quant-skin.light .qx-cta > button:last-child svg { color: var(--qx-indigo); }
+.quant-skin.light .qx-cta > button:last-child svg { color: var(--qx-violet); }
 
 .quant-skin.light .qx-btn:focus-visible,
 .quant-skin.light .qx-btn-mini:focus-visible,
 .quant-skin.light .qx-copy-preview:focus-visible,
 .quant-skin.light .qx-tab:focus-visible,
 .quant-skin.light .qx-seg-btn:focus-visible,
+.quant-skin.light .qx-flag-tabs button:focus-visible,
 .quant-skin.light .qx-flag-foot .qx-flag-detail:focus-visible {
-  outline: 2px solid var(--qx-indigo);
+  outline: 2px solid var(--qx-violet);
   outline-offset: 3px;
 }
 
-/* Small actions (the table, «Сбросить»). */
+/* Small actions (the ranking, «Сбросить»). */
 .quant-skin.light .qx-btn-mini {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 36px;
+  padding: 0 15px;
   background: #ffffff;
-  border: 1px solid rgba(22, 28, 62, 0.12);
+  border: 1px solid rgba(38, 22, 92, 0.14);
   color: var(--text-primary);
   font-weight: 650;
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.05);
+  box-shadow: none;
 }
 .quant-skin.light .qx-btn-mini:hover {
-  border-color: rgba(74, 61, 240, 0.45);
-  color: var(--qx-indigo);
+  border-color: rgba(106, 61, 245, 0.5);
+  color: var(--qx-violet-deep);
   background: #ffffff;
-  box-shadow: 0 10px 20px -14px rgba(74, 61, 240, 0.55);
 }
 
-/* ── Tabs and segmented switches: one visual language ─────────────────────── */
+/* ── Tabs and segmented switches ──────────────────────────────────────────── */
 .quant-skin.light .qx-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
   gap: 6px;
+  margin-bottom: 0;
   padding-bottom: 0;
   border-bottom: 0;
   scrollbar-width: none;
 }
 .quant-skin.light .qx-tabs::-webkit-scrollbar { display: none; }
 .quant-skin.light .qx-tab {
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 38px;
+  padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid transparent;
-  background: rgba(22, 28, 62, 0.045);
+  border: 1px solid rgba(38, 22, 92, 0.1);
+  background: rgba(255, 255, 255, 0.7);
   color: var(--text-secondary);
+  font-size: 13px;
   font-weight: 600;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.quant-skin.light .qx-tab:hover { background: rgba(74, 61, 240, 0.1); color: var(--qx-indigo); }
+.quant-skin.light .qx-tab:hover { background: #ffffff; border-color: rgba(106, 61, 245, 0.42); color: var(--qx-violet-deep); }
 .quant-skin.light .qx-tab[aria-pressed="true"] {
   background: var(--qx-ink);
   color: #ffffff;
   border-color: var(--qx-ink);
-  box-shadow: 0 10px 20px -12px rgba(11, 16, 32, 0.7);
+  box-shadow: 0 12px 22px -14px rgba(23, 18, 46, 0.85);
 }
 
 .quant-skin.light .qx-flag-tabs { width: fit-content; max-width: 100%; }
@@ -157,16 +175,17 @@
   padding: 4px;
   border: 0;
   border-radius: 999px;
-  background: rgba(22, 28, 62, 0.06);
+  background: rgba(38, 22, 92, 0.07);
 }
 .quant-skin.light .qx-seg-btn,
 .quant-skin.light .qx-flag-tabs button {
-  min-height: 30px;
-  padding: 0 13px;
+  min-height: 32px;
+  padding: 0 14px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
+  font-size: 13px;
   font-weight: 600;
   box-shadow: none;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
@@ -176,244 +195,309 @@
 .quant-skin.light .qx-seg-btn[aria-pressed="true"],
 .quant-skin.light .qx-flag-tabs button[aria-pressed="true"] {
   background: #ffffff;
-  color: var(--qx-indigo);
+  color: var(--qx-violet-deep);
   border: 0;
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.1), 0 6px 14px -8px rgba(34, 44, 130, 0.4);
+  box-shadow: 0 1px 2px rgba(38, 22, 92, 0.12), 0 8px 16px -10px rgba(66, 40, 160, 0.5);
 }
 
 /* ── Fields ───────────────────────────────────────────────────────────────── */
 .quant-skin.light .qx-input {
-  min-height: 42px;
-  padding-left: 40px;
+  min-height: 44px;
+  padding-left: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(22, 28, 62, 0.12);
+  border: 1px solid rgba(38, 22, 92, 0.14);
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.04);
+  font-size: 14px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
+.quant-skin.light .qx-search svg { left: 16px; color: var(--qx-violet); }
 .quant-skin.light .qx-input:focus {
-  border-color: rgba(74, 61, 240, 0.6);
-  box-shadow: 0 0 0 4px rgba(74, 61, 240, 0.14);
+  border-color: rgba(106, 61, 245, 0.65);
+  box-shadow: 0 0 0 4px rgba(106, 61, 245, 0.16);
 }
 .quant-skin.light .qx-select,
 .quant-skin.light .quant-filter select {
   -webkit-appearance: none;
   appearance: none;
-  min-height: 38px;
-  padding: 0 36px 0 14px;
+  min-height: 44px;
+  padding: 0 38px 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(22, 28, 62, 0.12);
+  border: 1px solid rgba(38, 22, 92, 0.14);
   background-color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2356617a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a3df5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 13px center;
+  background-position: right 15px center;
   color: var(--text-primary);
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(16, 24, 64, 0.04);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .quant-skin.light .qx-select:hover,
-.quant-skin.light .quant-filter select:hover { border-color: rgba(74, 61, 240, 0.45); }
+.quant-skin.light .quant-filter select:hover { border-color: rgba(106, 61, 245, 0.5); }
 .quant-skin.light .qx-select:focus,
 .quant-skin.light .quant-filter select:focus {
   outline: none;
-  border-color: rgba(74, 61, 240, 0.6);
-  box-shadow: 0 0 0 4px rgba(74, 61, 240, 0.14);
+  border-color: rgba(106, 61, 245, 0.65);
+  box-shadow: 0 0 0 4px rgba(106, 61, 245, 0.16);
 }
-.quant-skin.light .quant-filter { align-items: center; gap: 10px 18px; margin-top: 0; margin-bottom: 14px; font-weight: 600; }
-.quant-skin.light .quant-filter label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
-.quant-skin.light .qx-hero { border-bottom: 0; }
-.quant-skin.light .qx-hero > .relative { padding-block: clamp(30px, 4vw, 60px) clamp(22px, 2.6vw, 38px); }
-.quant-skin.light .qx-hero-copy { gap: 22px; }
+.quant-skin.light .qx-hero { border-bottom: 0; overflow: visible; overflow-x: clip; }
+.quant-skin.light .qx-hero > .relative { padding-block: clamp(28px, 3.8vw, 64px) clamp(20px, 2.4vw, 36px); }
+.quant-skin.light .qx-hero-copy { gap: 24px; }
 .quant-skin.light .qx-eyebrow {
   gap: 10px;
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 16px 0 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(74, 61, 240, 0.16);
-  color: var(--qx-indigo);
+  border: 1px solid rgba(106, 61, 245, 0.2);
+  color: var(--qx-violet-deep);
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 20px -14px rgba(74, 61, 240, 0.6);
 }
 .quant-skin.light .qx-eyebrow::before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--qx-grad);
-  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
+  background: var(--qx-violet);
+  box-shadow: 0 0 0 4px rgba(106, 61, 245, 0.2);
 }
 .quant-skin.light .qx-h1 {
-  font-size: clamp(36px, 4.3vw, 66px);
-  line-height: 1.02;
-  letter-spacing: -0.038em;
+  font-size: clamp(38px, 4.7vw, 74px);
+  line-height: 1;
+  letter-spacing: -0.042em;
   font-weight: 800;
-  padding-bottom: 0.08em;            /* descenders stay inside the clipped gradient */
-  background: linear-gradient(96deg, #0b1020 0%, #1b1a6b 38%, #4a3df0 66%, #8b5cf6 86%, #22b8f0 108%);
+  color: var(--qx-ink);
+}
+.quant-skin.light .qx-h1-accent {
+  display: block;
+  padding-bottom: 0.1em;            /* descenders stay inside the clipped gradient */
+  background: var(--qx-accent-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.quant-skin.light .qx-lead { font-size: clamp(16px, 1.3vw, 20px); color: var(--text-secondary); }
-.quant-skin.light .qx-cta { gap: 12px; }
-.quant-skin.light .qx-cta > button { min-height: 52px; padding: 0 26px; font-size: 15.5px; border-radius: 999px; }
+.quant-skin.light .qx-lead { font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: var(--text-secondary); }
+.quant-skin.light .qx-cta { gap: 12px; padding-top: 0; }
+.quant-skin.light .qx-cta > button { min-height: 54px; padding: 0 28px; font-size: 15.5px; border-radius: 999px; }
+.quant-skin.light .qx-cta > button:first-child svg { color: #ffffff; }
+
+/* Facts: figures first, with the strategies' own marks beside the count. */
 .quant-skin.light .qx-facts {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 2px;
+  align-self: flex-start;
+  gap: 14px 22px;
+  margin-top: 6px;
   padding-top: 0;
   border-top: 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
-}
-.quant-skin.light .qx-facts > span:not([aria-hidden]) {
-  display: inline-block;
-  padding: 7px 15px;
-  line-height: 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(22, 28, 62, 0.08);
   color: var(--text-secondary);
 }
-.quant-skin.light .qx-facts b {
-  font-size: 15px;
+.quant-skin.light .qx-fact { display: inline-flex; align-items: center; gap: 12px; }
+.quant-skin.light .qx-fact b {
+  margin-right: 1px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
   font-weight: 800;
-  background: var(--qx-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  color: var(--qx-ink);
+  vertical-align: -3px;
 }
-
-/* ── The featured strategy ────────────────────────────────────────────────── */
-.quant-skin.light .qx-flag {
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 28px;
-  background:
-    radial-gradient(420px 260px at 100% 0%, rgba(34, 184, 240, 0.13), transparent 70%),
-    radial-gradient(380px 260px at 0% 100%, rgba(139, 92, 246, 0.11), transparent 70%),
-    rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 2px 4px rgba(16, 24, 64, 0.04), 0 34px 70px -30px rgba(54, 48, 190, 0.5), 0 0 0 1px rgba(74, 61, 240, 0.08);
+.quant-skin.light .qx-fact-logos { display: inline-flex; padding-left: 8px; }
+.quant-skin.light .qx-fact-logos > * {
+  margin-left: -8px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--bg-canvas);
 }
-.quant-skin.light .qx-flag::before {
+.quant-skin.light .qx-facts > [aria-hidden="true"] {
   display: block;
-  inset: 0 28px auto;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, #4a3df0, #22b8f0 48%, #ffc233);
-  opacity: 1;
+  width: 1px;
+  height: 30px;
+  background: rgba(38, 22, 92, 0.16);
+  font-size: 0;
 }
-.quant-skin.light .qx-flag-rank {
-  min-height: 30px;
-  background: rgba(255, 194, 51, 0.16);
-  border: 0;
-  color: #7a4d00;
-  font-weight: 750;
-}
-.quant-skin.light .qx-flag-market b {
-  border-radius: 999px;
-  background: rgba(74, 61, 240, 0.08);
-  border: 0;
-  color: var(--qx-indigo);
-}
-.quant-skin.light .qx-flag-logo { border-radius: 18px; box-shadow: 0 10px 22px -12px rgba(11, 16, 32, 0.6); }
-.quant-skin.light .qx-flag-return b { letter-spacing: -0.03em; }
-.quant-skin.light .qx-flag-chart { border-top-color: rgba(22, 28, 62, 0.08); }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:first-child { stop-color: #4a3df0; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:nth-child(2) { stop-color: #22b8f0; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #10b981; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop { stop-opacity: 0.18; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-opacity: 0.02; }
-.quant-skin.light .qx-flag-foot { border-top-color: rgba(22, 28, 62, 0.08); }
-.quant-skin.light .qx-flag-foot button { min-height: 48px; padding-inline: 24px; }
-.quant-skin.light .qx-flag-foot .qx-copy-preview { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(160, 88, 0, 0.18), 0 12px 26px -12px rgba(255, 150, 20, 0.85); }
 
-/* ── VIP programme: a dark banner between two light blocks ────────────────── */
-.quant-skin.light .qx-vip { margin-top: 8px; }
+/* ── The featured strategy: the lilac the owner chose ─────────────────────── */
+.quant-skin.light .qx-hero-visual { position: relative; }
+.quant-skin.light .qx-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -6% -8% -8% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(196, 160, 255, 0.5), transparent 72%),
+    radial-gradient(closest-side at 80% 80%, rgba(240, 180, 220, 0.45), transparent 70%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+.quant-skin.light .qx-flag {
+  gap: 18px;
+  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 32px;
+  background:
+    radial-gradient(74% 60% at 0% 0%, #efe9fb 0%, rgba(239, 233, 251, 0) 70%),
+    radial-gradient(70% 64% at 100% 100%, #f0cbdf 0%, rgba(240, 203, 223, 0) 68%),
+    radial-gradient(60% 56% at 100% 0%, #d6dcf8 0%, rgba(214, 220, 248, 0) 70%),
+    linear-gradient(150deg, #e4def6 0%, #dcd1f0 52%, #e3d2ee 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(38, 22, 92, 0.05),
+    0 44px 80px -38px rgba(90, 47, 212, 0.6);
+}
+.quant-skin.light .qx-flag::before { display: none; }
+.quant-skin.light .qx-flag-rank {
+  min-height: 32px;
+  background: var(--qx-ink);
+  border: 0;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 10px 20px -12px rgba(23, 18, 46, 0.8);
+}
+.quant-skin.light .qx-flag-rank svg { color: #ffd166; }
+.quant-skin.light .qx-flag-market { color: var(--text-secondary); }
+.quant-skin.light .qx-flag-market b {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 0;
+  color: var(--qx-violet-deep);
+}
+.quant-skin.light .qx-flag-logo {
+  border-radius: 20px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75), 0 16px 28px -14px rgba(23, 18, 46, 0.7);
+}
+.quant-skin.light .qx-flag-name h2 { font-size: clamp(26px, 2.5vw, 38px); letter-spacing: -0.03em; font-weight: 800; }
+.quant-skin.light .qx-flag-avatar { background: #ffffff; box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(106, 61, 245, 0.5); }
+.quant-skin.light .qx-flag[data-vip] .qx-flag-role {
+  border: 0;
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--qx-violet-deep);
+}
+.quant-skin.light .qx-flag-return span { color: var(--text-secondary); }
+.quant-skin.light .qx-flag-return b {
+  font-size: clamp(34px, 3.5vw, 54px);
+  letter-spacing: -0.04em;
+  color: #087355;
+}
+.quant-skin.light .qx-flag-lead { color: var(--text-secondary); }
+/* The chart sits on its own light pane, so the curve reads against white, not against the tint. */
+.quant-skin.light .qx-flag-chart {
+  padding: 14px 14px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:first-child { stop-color: #6a3df5; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:nth-child(2) { stop-color: #a855f7; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #e05fb4; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:first-child { stop-color: #8b5cf6; stop-opacity: 0.3; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:nth-child(2) { stop-color: #c084fc; stop-opacity: 0.14; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-color: #f0abfc; stop-opacity: 0.02; }
+/* Figures as tiles: each one a separate reading. */
+.quant-skin.light .qx-flag-stats { gap: 8px; }
+/* Eight figures make two full rows of four; six make two rows of three. No orphan tile. */
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) > div { padding: 10px 11px; }
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) dd { font-size: 15px; }
+.quant-skin.light .qx-flag-stats > div {
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.quant-skin.light .qx-flag-stats dt { color: var(--text-secondary); }
+.quant-skin.light .qx-flag-stats dd[data-tone="up"],
+.quant-skin.light .qx-flag-stats dd[data-tone="gold"] { color: #087355; }
+.quant-skin.light .qx-flag-ratios { color: var(--qx-violet-deep); font-weight: 600; }
+.quant-skin.light .qx-flag-foot { border-top: 0; padding-top: 0; }
+.quant-skin.light .qx-flag-foot button { min-height: 50px; padding-inline: 26px; }
+.quant-skin.light .qx-flag-foot .qx-copy-preview { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 16px 30px -14px rgba(90, 47, 212, 0.9); }
+
+/* ── VIP programme: the one dark band of the page ─────────────────────────── */
+.quant-skin.light .qx-vip { margin-top: 10px; }
 .quant-skin.light .qx-vip-card {
   --bg-surface: rgba(255, 255, 255, 0.08);
   --bg-subtle: rgba(255, 255, 255, 0.07);
   --bg-muted: rgba(255, 255, 255, 0.16);
   --text-primary: #ffffff;
-  --text-secondary: #cfd6f2;
-  --text-muted: #a3aed6;
+  --text-secondary: #d9d2f5;
+  --text-muted: #b3a9dc;
   --text-gold: #ffd166;
-  --text-teal: #67e8f9;
+  --text-teal: #c4b5fd;
   --border-subtle: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.3);
   --border-gold: rgba(255, 209, 102, 0.55);
-  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 34px);
+  padding: clamp(20px, 2.2vw, 32px) clamp(20px, 2.6vw, 38px);
   border: 0;
   border-radius: var(--qx-radius);
   color: #ffffff;
   background:
-    radial-gradient(520px 260px at 92% -20%, rgba(34, 184, 240, 0.38), transparent 68%),
-    radial-gradient(520px 300px at 6% 130%, rgba(139, 92, 246, 0.5), transparent 68%),
-    linear-gradient(112deg, #0b1020 0%, #14184a 52%, #1f1763 100%);
-  box-shadow: 0 30px 60px -30px rgba(27, 26, 107, 0.75);
+    radial-gradient(520px 280px at 94% -30%, rgba(224, 95, 180, 0.42), transparent 68%),
+    radial-gradient(560px 320px at 4% 140%, rgba(124, 77, 255, 0.6), transparent 68%),
+    linear-gradient(112deg, #17122e 0%, #23155c 54%, #34188a 100%);
+  box-shadow: 0 34px 60px -34px rgba(52, 24, 138, 0.85);
 }
 .quant-skin.light .qx-vip-card > .absolute { height: 0; }
-.quant-skin.light .qx-vip-card h2 { font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -0.02em; }
-.quant-skin.light .qx-vip-card .qx-btn { min-height: 42px; padding: 0 20px; }
+.quant-skin.light .qx-vip-card h2 { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -0.025em; font-weight: 700; }
+.quant-skin.light .qx-vip-card .qx-btn { min-height: 44px; padding: 0 22px; }
+.quant-skin.light .qx-vip-card .qx-btn-primary { background: #ffffff; color: var(--qx-ink); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6); }
+.quant-skin.light .qx-vip-card .qx-btn-primary svg { color: var(--qx-violet); }
 .quant-skin.light .qx-vip-card .qx-btn-ghost,
 .quant-skin.light .qx-vip-card .qx-btn-locked {
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   box-shadow: none;
 }
 .quant-skin.light .qx-vip-card .qx-btn-ghost:hover,
 .quant-skin.light .qx-vip-card .qx-btn-locked:hover {
   background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.46);
   color: #ffffff;
   transform: translateY(-2px);
 }
-.quant-skin.light .qx-vip-card .qx-btn-locked { color: #c7cff0; }
+.quant-skin.light .qx-vip-card .qx-btn-locked { color: #d9d2f5; }
 .quant-skin.light .qx-vip-card .qx-btn-locked svg { color: #ffd166; }
 
-/* ── Strategy selection ───────────────────────────────────────────────────── */
-.quant-skin.light .qx-intel { margin-top: 26px; }
+/* ── Strategy selection: the lavender haze stays, the controls and cards are new ─ */
+.quant-skin.light .qx-intel { margin-top: 28px; }
 .quant-skin.light .qx-intel-aurora {
-  padding: clamp(18px, 2.2vw, 32px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 28px;
+  --text-primary: #17122e;
+  --text-secondary: #3f3a5c;
+  --text-muted: #625c80;
+  --text-teal: #0a7d5c;
+  --border-subtle: rgba(38, 22, 92, 0.1);
+  padding: clamp(20px, 2.4vw, 36px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 32px;
   background:
-    radial-gradient(560px 300px at 100% 0%, rgba(139, 92, 246, 0.16), transparent 66%),
-    radial-gradient(520px 300px at 0% 100%, rgba(34, 184, 240, 0.13), transparent 66%),
-    rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: var(--qx-shadow), 0 0 0 1px rgba(74, 61, 240, 0.07);
+    radial-gradient(ellipse 48% 57% at 96% 0%, #e1dcf5 0%, rgba(225, 220, 245, 0.7) 36%, rgba(225, 220, 245, 0) 100%),
+    radial-gradient(ellipse 43% 70% at 3% 78%, #f0dfe6 0%, rgba(240, 223, 230, 0.65) 39%, rgba(240, 223, 230, 0) 100%),
+    radial-gradient(ellipse 42% 40% at 38% 106%, #e2dff6 0%, rgba(226, 223, 246, 0) 100%),
+    rgba(255, 255, 255, 0.66);
+  box-shadow: var(--qx-shadow);
 }
-.quant-skin.light .qx-intel-head { margin-bottom: 18px; }
-.quant-skin.light .qx-intel-title { font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.025em; }
-/* The product name is the accent: gradient ink instead of a highlighted box. */
-.quant-skin.light .qx-intel-accent > span {
-  padding: 0;
-  background: var(--qx-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  box-shadow: none;
-  border-radius: 0;
-}
-.quant-skin.light .qx-intel-stars { color: #8b5cf6; }
+.quant-skin.light .qx-intel-head { margin-bottom: 20px; }
+.quant-skin.light .qx-intel-head .text-\[var\(--text-teal\)\] { color: var(--qx-violet-deep); font-weight: 700; }
+.quant-skin.light .qx-intel-title { font-size: clamp(24px, 2.5vw, 38px); letter-spacing: -0.035em; font-weight: 800; }
+/* The highlighted product name is kept as it was approved: a lilac marker under ink text. */
+.quant-skin.light .qx-intel-accent > span { padding: 0 10px; border-radius: 10px; color: var(--qx-ink); }
+.quant-skin.light .qx-intel-stars { color: var(--qx-violet); }
 /* The category tabs and the chart-horizon switch share one row: no stranded control in an empty corner. */
 .quant-skin.light .qx-intel-bar {
   display: flex;
@@ -421,120 +505,212 @@
   justify-content: space-between;
   gap: 12px 20px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
-.quant-skin.light .qx-intel-bar .qx-tabs { flex: 1 1 320px; min-width: 0; margin-bottom: 0; }
+.quant-skin.light .qx-intel-bar .qx-tabs { flex: 1 1 320px; min-width: 0; }
 .quant-skin.light .qx-horizon { flex: none; align-self: center; font-weight: 600; }
 .quant-skin.light .qx-intel-card {
-  border: 1px solid rgba(22, 28, 62, 0.07);
-  border-radius: 22px;
+  gap: 16px;
+  padding: clamp(16px, 1.6vw, 24px);
+  border: 1px solid rgba(38, 22, 92, 0.08);
+  border-radius: var(--qx-radius);
   background: #ffffff;
   box-shadow: var(--qx-shadow);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .quant-skin.light .qx-intel-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(74, 61, 240, 0.32);
+  border-color: rgba(106, 61, 245, 0.36);
   box-shadow: var(--qx-shadow-lift);
 }
-.quant-skin.light .qx-intel-card:focus-visible { outline: 2px solid var(--qx-indigo); outline-offset: 3px; }
-.quant-skin.light .qx-intel-card h3 { font-size: 17px; }
-.quant-skin.light .qx-mini-chart {
-  border: 0;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #f6f7ff 0%, #f1f8fb 100%);
+.quant-skin.light .qx-intel-card:focus-visible { outline: 2px solid var(--qx-violet); outline-offset: 3px; }
+.quant-skin.light .qx-intel-card[data-featured] {
+  border-color: rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(70% 70% at 100% 0%, #e7defa 0%, rgba(231, 222, 250, 0) 70%),
+    linear-gradient(160deg, #f4f0fd 0%, #ece4fa 100%);
 }
-.quant-skin.light .qx-link { color: var(--qx-indigo); font-weight: 700; }
-.quant-skin.light .qx-note { border-top-color: rgba(22, 28, 62, 0.07); }
+.quant-skin.light .qx-intel-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.quant-skin.light .qx-intel-card:hover h3 { color: var(--qx-violet-deep); }
+/* Two lines are reserved for the description, so the charts of neighbouring cards start level. */
+.quant-skin.light .qx-intel-card p { min-height: 3.25em; }
+.quant-skin.light .qx-intel-card-head > div:first-child > :first-child { border-radius: 14px; overflow: hidden; }
+/* Risk as a badge: the level is read from its colour before its word. */
+.quant-skin.light .qx-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fdf1dc;
+  color: #7a4a05;
+  font-size: 12px;
+  font-weight: 600;
+}
+.quant-skin.light .qx-risk > span { color: inherit; font-weight: 700; }
+.quant-skin.light .qx-risk[data-risk="Низкий"] { background: #dcf5ea; color: #075c43; }
+.quant-skin.light .qx-risk[data-risk="Повышенный"] { background: #fde3ea; color: #9b1c47; }
+.quant-skin.light .qx-intel-horizon { margin-top: 6px; }
+.quant-skin.light .qx-mini-chart {
+  padding: 12px 12px 4px;
+  border: 0;
+  border-radius: 18px;
+  background: #f7f5fd;
+}
+.quant-skin.light .qx-intel-card[data-featured] .qx-mini-chart { background: rgba(255, 255, 255, 0.72); }
+.quant-skin.light .qx-intel-return { font-size: 20px; letter-spacing: -0.02em; }
+.quant-skin.light .qx-card-foot { padding-top: 14px; border-top-color: rgba(38, 22, 92, 0.08); }
+.quant-skin.light .qx-link {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(106, 61, 245, 0.1);
+  color: var(--qx-violet-deep);
+  font-weight: 700;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.quant-skin.light .qx-intel-card:hover .qx-link { background: var(--qx-violet); color: #ffffff; transform: none; }
+.quant-skin.light .qx-note { border-top: 0; padding-top: 4px; }
 
 /* ── Ranking ──────────────────────────────────────────────────────────────── */
-.quant-skin.light .qx-rank { margin-top: 44px; }
-.quant-skin.light .qx-rank-head h2,
-.quant-skin.light .qx-academy h2 { font-size: clamp(23px, 2.2vw, 32px); letter-spacing: -0.025em; }
-.quant-skin.light .qx-rank .qx-tabs { margin-bottom: 16px; }
-.quant-skin.light .qx-rank-table {
+.quant-skin.light .qx-rank { margin-top: 56px; }
+.quant-skin.light .qx-rank-head { margin-bottom: 18px; }
+.quant-skin.light .qx-rank-head h2 { font-size: clamp(24px, 2.5vw, 38px); letter-spacing: -0.035em; font-weight: 800; }
+/* One toolbar instead of three stray rows of controls. */
+.quant-skin.light .qx-rank-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--qx-radius);
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--qx-shadow);
+}
+.quant-skin.light .qx-rank-tools-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px 12px;
+  min-width: 0;
+  margin: 0;
+}
+.quant-skin.light .qx-rank-tools .qx-search { flex: 1 1 260px; max-width: none; }
+.quant-skin.light .qx-rank-tools .quant-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0; font-weight: 600; }
+.quant-skin.light .qx-rank-tools label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+.quant-skin.light .qx-rank-tools .quant-sort-controls { align-self: center; gap: 10px; }
+.quant-skin.light .qx-rank-tools .qx-btn-mini { min-height: 44px; padding: 0 18px; color: var(--text-secondary); }
+.quant-skin.light .qx-rank-tools .qx-tabs { flex: 1 1 420px; min-width: 0; }
+.quant-skin.light .qx-rank-tools .quant-risk-filter { flex: none; align-self: center; }
+
+/* Rows as separate cards: each strategy is one object, not a line in a grid. */
+.quant-skin.light .qx-rank-table {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.quant-skin.light .qx-rank-table > .relative { padding: 0 2px 12px; }
+.quant-skin.light .qx-table { border-collapse: separate; border-spacing: 0 10px; }
+.quant-skin.light .qx-table thead tr { background: transparent; border: 0; color: var(--text-muted); font-size: 12.5px; font-weight: 650; }
+.quant-skin.light .qx-table th { padding-block: 4px; }
+.quant-skin.light .qx-table tbody { border: 0; }
+.quant-skin.light .qx-table tbody > tr { border: 0; }
+.quant-skin.light .qx-rank-row { background: transparent; }
+.quant-skin.light .qx-rank-row td {
+  padding-block: 16px;
   background: #ffffff;
-  box-shadow: var(--qx-shadow), 0 0 0 1px rgba(74, 61, 240, 0.06);
+  border-block: 1px solid rgba(38, 22, 92, 0.08);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
-.quant-skin.light .qx-rank-table thead tr {
-  background: linear-gradient(180deg, #f7f8ff, #f3f5fc);
-  border-bottom-color: rgba(22, 28, 62, 0.07);
-  color: var(--text-muted);
-  font-weight: 650;
-  letter-spacing: 0.01em;
-}
-.quant-skin.light .qx-rank-table th { padding-block: 14px; }
-.quant-skin.light .qx-rank-table tbody > tr + tr { border-top: 1px solid rgba(22, 28, 62, 0.06); }
-.quant-skin.light .qx-rank-row { transition: background-color 0.18s ease, box-shadow 0.18s ease; }
-.quant-skin.light .qx-rank-row:hover { background: rgba(74, 61, 240, 0.045); box-shadow: inset 3px 0 0 var(--qx-indigo); }
-.quant-skin.light .qx-rank-row[data-bot="range"] { background: linear-gradient(90deg, rgba(255, 194, 51, 0.16), rgba(255, 194, 51, 0.03) 46%, transparent 78%); }
-.quant-skin.light .qx-rank-row[data-bot="range"]:hover { background: linear-gradient(90deg, rgba(255, 194, 51, 0.24), rgba(255, 194, 51, 0.06) 46%, rgba(74, 61, 240, 0.04) 78%); box-shadow: inset 3px 0 0 #ffb627; }
-.quant-skin.light .qx-rank-row td { padding-block: 16px; }
-.quant-skin.light .qx-rank-table th:not(:first-child):not(:last-child),
+.quant-skin.light .qx-rank-row td:first-child { border-left: 1px solid rgba(38, 22, 92, 0.08); border-radius: 20px 0 0 20px; padding-left: 18px; }
+.quant-skin.light .qx-rank-row td:last-child { border-right: 1px solid rgba(38, 22, 92, 0.08); border-radius: 0 20px 20px 0; padding-right: 16px; }
+.quant-skin.light .qx-rank-row:hover td { background: #faf8ff; border-color: rgba(106, 61, 245, 0.4); }
+.quant-skin.light .qx-rank-row[data-bot="range"] td { background: #ece5fb; border-color: rgba(106, 61, 245, 0.22); }
+.quant-skin.light .qx-rank-row[data-bot="range"]:hover td { background: #e6dcfa; border-color: rgba(106, 61, 245, 0.5); }
+.quant-skin.light .qx-table th:not(:first-child):not(:last-child),
 .quant-skin.light .qx-rank-row td:not(:first-child):not(:last-child) { padding-inline: 9px; }
-/* The actions stay in sight when the table is wider than the window. */
-.quant-skin.light .qx-rank-table th:last-child,
-.quant-skin.light .qx-rank-row td:last-child {
-  position: sticky;
-  right: 0;
-  z-index: 1;
-  background: #ffffff;
-  box-shadow: -14px 0 16px -14px rgba(22, 28, 62, 0.22);
+.quant-skin.light .qx-rank-row td:nth-child(2) > div > :first-child { border-radius: 12px; overflow: hidden; }
+.quant-skin.light .qx-rank-row td:nth-child(2) .font-semibold { font-size: 14.5px; font-weight: 700; }
+/* The 30-day figure is the row's headline: a tinted badge. */
+.quant-skin.light .qx-roi {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #dcf5ea;
+  color: #075c43;
+  font-weight: 700;
 }
-.quant-skin.light .qx-rank-table th:last-child { background: #f5f6fd; }
-.quant-skin.light .qx-rank-row[data-bot="range"] td:last-child { background: #fffefb; }
+/* The actions stay in sight when the table is wider than the window. */
+.quant-skin.light .qx-table th:last-child,
+.quant-skin.light .qx-rank-row td:last-child { position: sticky; right: 0; z-index: 1; }
 .quant-skin.light .qx-rank-row td:last-child { display: table-cell; }
 .quant-skin.light .qx-rank-row td:last-child > * { vertical-align: middle; }
 .quant-skin.light .qx-copy-table { display: inline-block; margin: 0 0 0 8px; }
-.quant-skin.light .qx-copy-table .qx-copy-preview { min-height: 34px; padding: 0 14px; font-size: 12.5px; gap: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(255, 150, 20, 0.8); }
+.quant-skin.light .qx-copy-table .qx-copy-preview { min-height: 36px; padding: 0 15px; font-size: 12.5px; gap: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 10px 20px -12px rgba(90, 47, 212, 0.85); }
 .quant-skin.light .qx-copy-table .qx-copy-preview svg { width: 14px; height: 14px; }
 .quant-skin.light .qx-rank-open { font-size: 12.5px; }
-/* The featured row's own «Подробнее» keeps its accent, as a dark pill. */
-.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open {
-  background: var(--qx-ink);
-  border-color: var(--qx-ink);
-  color: #ffffff;
-}
-.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open:hover { background: #1b1a6b; border-color: #1b1a6b; color: #ffffff; }
-.quant-skin.light .qx-medal {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 14px -8px rgba(11, 16, 32, 0.55);
-}
+.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open { background: var(--qx-ink); border-color: var(--qx-ink); color: #ffffff; }
+.quant-skin.light .qx-rank-row[data-bot="range"] .qx-rank-open:hover { background: #2a1f5c; border-color: #2a1f5c; color: #ffffff; }
+.quant-skin.light .qx-medal,
+.quant-skin.light .qx-place { width: 32px; height: 32px; border-radius: 50%; }
+.quant-skin.light .qx-medal { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 14px -8px rgba(23, 18, 46, 0.55); }
 .quant-skin.light .qx-medal-1 { background: linear-gradient(140deg, #fff0a8, #ffc233 55%, #f08a00); }
-.quant-skin.light .qx-medal-2 { background: linear-gradient(140deg, #ffffff, #cfd8e8 55%, #8a97b4); }
+.quant-skin.light .qx-medal-2 { background: linear-gradient(140deg, #ffffff, #d5d3e6 55%, #8e8ab0); }
 .quant-skin.light .qx-medal-3 { background: linear-gradient(140deg, #ffd9b0, #f29a4a 55%, #b85c14); }
+.quant-skin.light .qx-place { background: #f1edfb; color: var(--text-secondary); font-weight: 700; }
+.quant-skin.light .qx-medal,
+.quant-skin.light .qx-place { flex: none; }
+.quant-skin.light .qx-rank-card .grid-cols-4 { grid-template-columns: 1fr 1fr 1fr auto; }
+.quant-skin.light .qx-rank-card .grid-cols-4 > div { white-space: nowrap; }
 .quant-skin.light .qx-rank-card {
-  border-radius: 20px;
-  border-color: rgba(22, 28, 62, 0.07);
-  box-shadow: var(--qx-shadow);
-}
-
-/* ── Academy ──────────────────────────────────────────────────────────────── */
-.quant-skin.light .qx-academy { margin-top: 56px; }
-.quant-skin.light .qx-academy-card {
-  border: 1px solid rgba(22, 28, 62, 0.07);
-  border-radius: var(--qx-radius);
+  padding: 16px;
+  border-radius: 22px;
+  border-color: rgba(38, 22, 92, 0.08);
   background: #ffffff;
   box-shadow: var(--qx-shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
-.quant-skin.light .qx-academy-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(74, 61, 240, 0.32);
-  box-shadow: var(--qx-shadow-lift);
+.quant-skin.light .qx-rank-card[data-bot="range"] { background: linear-gradient(160deg, #f1ebfc 0%, #e6dcfa 100%); border-color: rgba(106, 61, 245, 0.22); }
+.quant-skin.light .qx-rank-card > .relative > div:first-child > :nth-child(2) { border-radius: 12px; overflow: hidden; }
+.quant-skin.light .qx-roi-mobile { font-size: 16px; color: #075c43; }
+
+/* ── «Как это работает» ───────────────────────────────────────────────────── */
+.quant-skin.light .qx-modal { border: 0; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(23, 18, 46, 0.7); }
+.quant-skin.light .qx-modal-step { padding: 16px 18px; border: 0; border-radius: 18px; background: #f5f2fc; }
+.quant-skin.light .qx-modal-step:nth-child(2) { background: #eef6f3; }
+.quant-skin.light .qx-modal-step:nth-child(3) { background: #fbf0f5; }
+
+/* ── The strategy profile and Bot Studio: the same palette, no markup changes ─ */
+.quant-skin.light {
+  --bg-thomas-from: #f2edfb;
+  --bg-thomas-via: #e6dff6;
+  --bg-thomas-to: #eddaee;
 }
-.quant-skin.light .qx-academy-art { border-bottom: 0; }
-.quant-skin.light .qx-academy-art > * { transition: transform 0.5s ease; }
-.quant-skin.light .qx-academy-card:hover .qx-academy-art > * { transform: scale(1.04); }
-.quant-skin.light .qx-academy-card h3 { letter-spacing: -0.015em; }
-.quant-skin.light .qx-academy-card:hover h3 { color: var(--qx-indigo); }
+/* What is left of the former gold fills follows the page's violet. */
+.quant-skin.light [class*="bg-[#D4AF6A]/"] { background-color: rgba(106, 61, 245, 0.1); }
+.quant-skin.light [class*="border-[#B88933]"] { border-color: rgba(106, 61, 245, 0.42); }
+.quant-skin.light [class*="text-[#7A5614]"] { color: var(--qx-violet-deep); }
+.quant-skin.light [class*="from-[#D4AF6A]/"] { background: linear-gradient(135deg, #e1dcf5, #f0cbdf); }
+.quant-skin.light [class*="to-[#E5C98B]"]:not(.qx-btn) {
+  border-radius: 999px;
+  background: var(--qx-action);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 12px 24px -14px rgba(90, 47, 212, 0.85);
+}
+.quant-skin.light .thomas-terminal-metric strong[data-tone="gold"] { color: var(--text-emerald); }
 
 /* ── Footer ───────────────────────────────────────────────────────────────── */
-.quant-skin.light .qx-footer { border-top-color: rgba(22, 28, 62, 0.08); }
+.quant-skin.light .qx-footer { margin-top: 56px; border-top-color: rgba(38, 22, 92, 0.1); }
+/* The exchange's bottom bar (shown up to 860px) used to cover the footer's two buttons on a phone. */
+@media (max-width: 860px) {
+  .quant-skin.light .qx-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ── Narrow screens ───────────────────────────────────────────────────────── */
 /* The whole table fits the window: long descriptions and markets may wrap, and on a laptop the two actions stack. */
@@ -545,29 +721,64 @@
   .quant-skin.light .qx-rank-row .quant-rank-description { max-width: 210px; }
   .quant-skin.light .qx-rank-row .quant-rank-market { max-width: 150px; }
 }
+@media (max-width: 1279px) {
+  /* The table scrolls sideways here: the pinned action column gets a solid header, so labels do not overlap. */
+  .quant-skin.light .qx-table th:last-child { background: var(--bg-canvas); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Half of a small laptop screen is too narrow for four tiles in a row. */
+  .quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .quant-skin.light .qx-h1-accent { display: inline; }
+  .quant-skin.light .qx-hero-visual::before { display: none; }
+}
 @media (max-width: 639px) {
-  .quant-skin.light .qx-h1 { font-size: clamp(32px, 9.4vw, 40px); }
-  .quant-skin.light .qx-flag { border-radius: 22px; }
-  .quant-skin.light .qx-flag::before { inset-inline: 22px; }
+  .quant-skin.light .qx-h1 { font-size: clamp(34px, 10vw, 44px); line-height: 1.04; }
+  .quant-skin.light .qx-cta > button { min-height: 52px; }
+  .quant-skin.light .qx-fact b { font-size: 26px; }
+  .quant-skin.light .qx-flag { border-radius: 24px; padding: 16px 14px; }
+  .quant-skin.light .qx-flag-chart { padding: 10px 8px 4px; border-radius: 18px; }
   .quant-skin.light .qx-flag-foot button { padding-inline: 16px; }
-  .quant-skin.light .qx-intel-aurora { border-radius: 22px; padding: 16px 14px; }
+  .quant-skin.light .qx-intel-aurora { border-radius: 24px; padding: 18px 14px; }
   .quant-skin.light .qx-intel-bar { align-items: stretch; flex-direction: column; }
-  .quant-skin.light .qx-intel-bar .qx-tabs { flex: none; }
+  .quant-skin.light .qx-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .quant-skin.light .qx-intel-bar .qx-tabs,
+  .quant-skin.light .qx-rank-tools .qx-tabs { flex: none; max-width: 100%; }
+  .quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quant-skin.light .qx-horizon { align-self: flex-start; }
-  .quant-skin.light .qx-vip-card { border-radius: 20px; }
-  .quant-skin.light .qx-cta > button { min-height: 50px; }
+  .quant-skin.light .qx-vip-card { border-radius: 22px; }
+  .quant-skin.light .qx-rank-tools { padding: 12px; border-radius: 22px; }
+  .quant-skin.light .qx-rank-tools .qx-search { flex-basis: 100%; }
+  .quant-skin.light .qx-rank-tools .quant-risk-filter { max-width: 100%; overflow-x: auto; }
+  .quant-skin.light .qx-modal { border-radius: 22px; }
+  .quant-skin.light .qx-facts > [aria-hidden="true"] { display: none; }
+  .quant-skin.light .qx-vip-card .qx-btn { flex: 1 1 0; justify-content: center; padding: 0 12px; white-space: nowrap; }
+  /* The card's name gets the full line; the risk badge and the horizon move under it. */
+  .quant-skin.light .qx-intel-card-head { flex-wrap: wrap; }
+  .quant-skin.light .qx-intel-card-head > div:first-child { flex: 1 1 100%; }
+  .quant-skin.light .qx-intel-card-risk { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .quant-skin.light .qx-intel-horizon { margin-top: 0; }
+  /* Filters: search on its own line, the two selects side by side, sorting with the reset button. */
+  .quant-skin.light .qx-rank-tools-row.quant-rank-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .quant-skin.light .qx-rank-tools .qx-search { grid-column: 1 / -1; }
+  .quant-skin.light .qx-rank-tools .quant-filter { display: contents; }
+  .quant-skin.light .qx-rank-tools label { flex-direction: column; align-items: stretch; gap: 5px; min-width: 0; }
+  .quant-skin.light .qx-rank-tools select { width: 100%; min-width: 0; }
+  .quant-skin.light .qx-rank-tools .quant-sort-controls { grid-column: 1 / -1; align-items: flex-end; }
+  .quant-skin.light .qx-rank-tools .quant-sort-controls label { flex: 1 1 auto; }
+  .quant-skin.light .qx-rank-tools .quant-risk-filter { flex-wrap: nowrap; }
+  .quant-skin.light .qx-rank-tools .quant-risk-filter .qx-seg-btn { padding: 0 10px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .quant-skin.light .qx-btn,
   .quant-skin.light .qx-btn-mini,
   .quant-skin.light .qx-copy-preview,
   .quant-skin.light .qx-intel-card,
-  .quant-skin.light .qx-academy-card,
-  .quant-skin.light .qx-academy-art > *,
+  .quant-skin.light .qx-link,
   .quant-skin.light .qx-tab { transition: none; }
   .quant-skin.light .qx-btn:hover,
   .quant-skin.light .qx-copy-preview:hover,
   .quant-skin.light .qx-intel-card:hover,
-  .quant-skin.light .qx-academy-card:hover,
-  .quant-skin.light .qx-academy-card:hover .qx-academy-art > * { transform: none; }
+  .quant-skin.light .qx-flag-foot .qx-flag-detail:hover { transform: none; }
 }

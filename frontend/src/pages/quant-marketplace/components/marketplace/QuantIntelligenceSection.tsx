@@ -142,6 +142,7 @@ export const QuantIntelligenceSection: React.FC<
             return (
               <div
                 key={strategy.id}
+                data-featured={strategy.isFeatured ? "" : undefined}
                 onClick={() => onOpenProfile(strategy.id)}
                 role="button"
                 tabIndex={0}
@@ -192,7 +193,7 @@ export const QuantIntelligenceSection: React.FC<
                     </div>
 
                     <div className="qx-intel-card-risk text-right shrink-0">
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="qx-risk text-[11px] text-[var(--text-muted)]" data-risk={strategy.risk}>
                         Риск:{" "}
                         <span
                           className={
@@ -206,7 +207,7 @@ export const QuantIntelligenceSection: React.FC<
                           {strategy.risk}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <div className="qx-intel-horizon text-[11px] text-[var(--text-muted)] mt-0.5">
                         {strategy.horizonLabel}
                       </div>
                     </div>
@@ -235,7 +236,7 @@ export const QuantIntelligenceSection: React.FC<
                           : "1Г"}
                       )
                     </span>
-                    <span className="font-mono text-base font-bold tabular-nums text-[var(--text-teal)]">
+                    <span className="qx-intel-return font-mono text-base font-bold tabular-nums text-[var(--text-teal)]">
                       {percent(windowReturn, true)}
                     </span>
                   </div>
