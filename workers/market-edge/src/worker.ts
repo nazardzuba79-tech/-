@@ -63,10 +63,23 @@ export default {
         if (env.LISTING_DISPLAY && (request.method === 'GET' || request.method === 'HEAD')) {
           const market = listing?.config.symbol ?? 'catalogue';
           const object = env.LISTING_DISPLAY.get(env.LISTING_DISPLAY.idFromName(market));
-          return object.fetch(new Request(request.url, { method: 'POST', body: JSON.stringify({
-            method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision,
-          }) }));
+          const protectedRead = isLaunchedPath || isCatalogue;
+          const displayRequest = new Request(request.url, {
+            method: 'POST',
+            signal: protectedRead ? AbortSignal.timeout(4500) : undefined,
+            body: JSON.stringify({ method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision }),
+          });
+          if (!protectedRead) return object.fetch(displayRequest);
+          try {
+            return await object.fetch(displayRequest);
+          } catch (error) {
+            // A failed display RPC must remain a visible, recoverable read failure.
+            console.warn('listing_display_unavailable', market, published.revision, error instanceof Error ? error.name : 'transport');
+            return unavailable();
+          }
         }
+        // Reconstructing these mature charts inline previously exhausted the public Worker's CPU budget.
+        if (isLaunchedPath && !env.LISTING_DISPLAY) return unavailable();
         const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE);
         if (response) return response;
       }

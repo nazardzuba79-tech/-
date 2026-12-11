@@ -32,6 +32,24 @@ test('a stalled authority read releases its slot and a late revision cannot repl
   assert.deepEqual((await publishedListings({}, Date.now() + 60_000)).listings, []);
 });
 
+test('a failed display RPC or missing binding returns a visible 503 without an inline reconstruction', async () => {
+  const bundle = await build({ entryPoints: [fileURLToPath(new URL('./src/worker.ts', import.meta.url))],
+    bundle: true, platform: 'node', format: 'cjs', write: false });
+  const module = { exports: {} };
+  new Function('module', 'exports', bundle.outputFiles[0].text)(module, module.exports);
+  const config = JSON.parse(readFileSync(root + 'config/test-markets/nryia-20261115.draft.json'));
+  const env = { LISTINGS: { idFromName: name => name, get: () => ({ fetch: async () => Response.json({
+    revision: 'test', listings: [{ id: 'nryia-fixture', version: 3, publishedAt: config.listingAt, config }],
+  }) }) } };
+  const request = new Request('https://market.local/market/test-assets/NRYIA-USDT/candles?interval=4h');
+  for (const display of [undefined, { idFromName: name => name, get: () => ({ fetch: () => Promise.reject(Error('disconnected')) }) }]) {
+    const response = await module.exports.default.fetch(request, { ...env, LISTING_DISPLAY: display });
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal((await response.json()).error, 'listings_unavailable');
+  }
+});
+
 // Recorded launch coordinates. Only this isolated authority issues leases.
 const at = Date.parse('2026-12-11T12:17:09Z');
 const root = fileURLToPath(new URL('../../', import.meta.url));
