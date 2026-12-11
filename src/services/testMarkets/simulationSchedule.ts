@@ -67,11 +67,7 @@ interface Context { phases: Phase[]; terminal: number }
 export function validateScheduledScenario(c: ScheduledScenarioConfig, listingAt: number): void {
   if (c.mode === 'scenario-controls-v2') {
     if (c.version !== 2 || c.from !== listingAt || !Number.isSafeInteger(listingAt) || listingAt % TICK !== 0) throw new RangeError('Неверное время начала сценария');
-    // Reconstruct the already-published ECLV v1 program. Draft admission
-    // still requires its own validation before a schedule reaches this path.
-    const publishedLegacyRecovery = listingAt === Date.UTC(2026, 10, 6, 13) &&
-      Number(c.initialPrice) === 0.014 && c.controls.maxPrice === '1.01472';
-    validateScenarioControls(c.controls, c.initialPrice, publishedLegacyRecovery);
+    validateScenarioControls(c.controls, c.initialPrice);
     return;
   }
   const commonInvalid = !Number.isSafeInteger(c.version) || c.version < 1 || !Number.isFinite(listingAt)
