@@ -729,7 +729,6 @@ export const ES: Record<Key, string> = {
   'trade.sortSymbolAsc': 'Símbolo A–Z',
   'trade.high24h': 'Máximo 24h',
   'trade.favorites': 'Favoritos',
-  'trade.modelPrice': 'Precio simulado',
   'trade.lastPrice': 'Último precio',
   'trade.fullscreen': 'Pantalla completa',
   'trade.sum': 'Suma',

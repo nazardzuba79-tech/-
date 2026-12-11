@@ -734,7 +734,6 @@ export const RU = {
   'trade.sortSymbolAsc': 'Символ A–Z',
   'trade.high24h': 'Максимум 24ч',
   'trade.favorites': 'Избранное',
-  'trade.modelPrice': 'Модельная цена',
   'trade.lastPrice': 'Последняя цена',
   'trade.fullscreen': 'Во весь экран',
   'trade.sum': 'Сумма',

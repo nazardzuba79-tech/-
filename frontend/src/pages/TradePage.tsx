@@ -70,7 +70,7 @@ import './trade-terminal/TerminalMobileHeader.css';
 // Spot and CFD on a phone in the Futures phone layout (owner, 2026-11-19).
 import './trade-terminal/SpotMobileReference.css';
 import { BOOK_REFRESH_MS } from '../lib/bookFreshness';
-import { isKnownPrivateTestMarket, isLaunchedModelPair, usesModelPrice, isManagedListingPair, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
+import { isKnownPrivateTestMarket, isLaunchedModelPair, isManagedListingPair, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
 import { isEdgeMarketPair } from '../lib/nrxMarket';
 import { useManagedListingDiscovery, usePrivateTestMarketDiscovery, useTestMarket, TEST_MARKET_TERMINAL_INTERVAL_MS } from '../lib/testMarketStore';
 import { useMarketData } from '../lib/useMarketData';
@@ -484,7 +484,7 @@ export function TradePage() {
       <ConnectionBanner key={pair} connected={testPair ? testMarket.loaded && !testMarket.error && !!testMarket.asset : bookFeed.pair === pair && bookFeed.healthy} />
 
       <div className="terminal" ref={terminalSwipeRef} data-mobile-tab={mobileTab} data-mobile-pane={mobilePane} data-mobile-market="spot">
-        <TickerBar key={pair} pair={pair} modelPrice={usesModelPrice(pair, testMarket.asset)} spotPrecision onSelectPair={openPairSearch} />
+        <TickerBar key={pair} pair={pair} spotPrecision onSelectPair={openPairSearch} />
         {mobileTabs}
         <div className="terminal-mobile-chart-tabs" role="group" aria-label={t('futures.chart')}>
           <button type="button" aria-pressed={mobilePane === 'chart'} onClick={() => setMobilePane('chart')}>{t('futures.chart')}</button>
