@@ -340,9 +340,9 @@ async function run() {
         assert.equal(await row.getAttribute('data-pair'), slot.ticker + '/SIMUSDT');
         assert.equal(await row.locator('a').getAttribute('href'), '/markets?listing=' + slot.slot);
         assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
-        assert.equal(await row.locator('[data-listing-eta]').count(), 0, 'unapproved queue has no active countdown');
-        const time = row.locator('time');
-        assert.equal(await time.innerText(), displayTime(await time.getAttribute('datetime')));
+        assert.equal(await row.locator('time, [data-listing-eta]').count(), 0);
+        assert.equal(await row.locator('[lang="en"]').innerText(), 'New Listing');
+        assert.equal((await row.innerText()).trim().split(/\s+/).join(' '), slot.ticker + ' New Listing');
       }
       await rail.getByRole('textbox').fill('Vordalis');
       assert.equal(await privateRows.count(), 1);
