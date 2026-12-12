@@ -8152,3 +8152,8 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - Decoration only: reads no data, `pointer-events: none`, `aria-hidden`. It stops while the hero is off screen or the tab is hidden, draws at most ~30 frames a second, and is a still picture under `prefers-reduced-motion`. On the stacked layout (<1024px) it keeps to the headline block at 0.8 opacity.
 - Checks on the dev build: at 1920, 1440, 1024, 768, 390, 320 the canvas is drawn and moving, the hero button under it takes the click, no sideways scroll, no page errors; frozen off screen and resumed on return; not moving under reduced motion. Both page checks pass; `tsc -b`; `jest frontend/src` 17 suites failed, the known set.
 - Not measured: battery or CPU cost on a low-end phone.
+
+### 2026-12-12 · Claude · Published: the hero's gold network
+- Production deployment `237f3786` (metadata commit and source 0a00b4b1f). The canonical deployment was read immediately before the upload and was still `cb78d6ea`. The build differed from it only in the `TradingBotsPage` and quant `App` chunks.
+- After publication: the live entry equals the local one, all 158 assets on voltextech.net equal the local build, seven main routes answer 200. On the live domain with the API mocked in the browser, at 1920, 1440, 1024, 768, 390 and 320 the network is drawn and moving and the hero button under it takes the click; it freezes off screen, resumes on return, and does not move under reduced motion.
+- The live source is this branch at 0a00b4b1f. Whoever publishes next must re-read the canonical deployment first.
