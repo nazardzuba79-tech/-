@@ -1149,3 +1149,11 @@
       #f6f4fb;
   }
 }
+
+/* ── Hero: the slowly turning gold network behind the headline (components/background/HeroNetwork) ── */
+.quant-skin .qx-hero-net { position: absolute; left: 0; top: 0; width: 56%; height: 100%; z-index: 0; pointer-events: none; }
+.quant-skin .qx-hero-net canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 1023px) {
+  /* The hero stacks: the drawing keeps to the headline block and is quieter. */
+  .quant-skin .qx-hero-net { width: 100%; height: min(600px, 62%); opacity: 0.8; }
+}

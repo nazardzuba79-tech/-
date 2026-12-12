@@ -4,6 +4,7 @@ import "@fontsource-variable/outfit/index.css";
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { ArrowDownRight, HelpCircle, X } from "lucide-react";
 import { NeuralBlockchainBackdrop } from "./components/background/NeuralBlockchainBackdrop";
+import { HeroNetwork } from "./components/background/HeroNetwork";
 import { NeuralWebOverlay } from "./components/background/NeuralWebOverlay";
 import type { ThemeMode } from "./types/theme";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -169,6 +170,7 @@ export default function App({presentation}: {presentation?: import("../../../../
                 }}
               >
                 <NeuralWebOverlay variant="hero" />
+                <HeroNetwork />
                 <div className="relative z-10 max-w-[1600px] mx-auto px-3 sm:px-6 py-6 sm:py-8 lg:py-9">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                     {/* Left Headline & Actions */}
