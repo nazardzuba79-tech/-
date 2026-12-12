@@ -128,7 +128,7 @@ test('actual balance reader keeps Retry busy through failure and recovery withou
   let poll!: () => void;
   let cleanup!: () => void;
   // Demo Spot (Issue #592) off: the ordinary ledger's api.getBalances.
-  const bindings = { privateVta: false, demoLedger: false, demo: 'off', api: { getBalances }, useEffect: (fn: () => () => void) => { cleanup = fn(); },
+  const bindings = { isolated: false, privateVta: false, demoLedger: false, demo: 'off', api: { getBalances }, useEffect: (fn: () => () => void) => { cleanup = fn(); },
     browserSetInterval: (fn: () => void) => { poll = fn; return 1; }, browserClearInterval: jest.fn(),
     baseAsset: 'BTC', quoteAsset: 'USDT', side: 'BUY', refreshKey: 0, balanceVersion: 0,
     setBalanceLoading: jest.fn(), setBalanceError: jest.fn(), setBalanceReady: jest.fn(), setAvailable: jest.fn() };

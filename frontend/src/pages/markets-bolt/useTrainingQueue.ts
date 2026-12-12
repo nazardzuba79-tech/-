@@ -1,10 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { getToken, onSessionChange } from '../../lib/api';
-import { AdminReadError, getAdminGateMe } from '../../lib/adminReadApi';
 import { browserClearInterval, browserSetInterval } from '../../lib/browserActivity';
-import { adminListingsApi, ListingApiError, type ListingQueueView } from '../admin/adminListingsApi';
+import { readTrainingQueue, TrainingReadError, type TrainingQueue } from './trainingSession';
 
-type Snapshot = { token: string; queue?: ListingQueueView; unavailable?: boolean };
+type Snapshot = { token: string; queue?: TrainingQueue; offset?: number; unavailable?: boolean };
 
 export function useTrainingQueue(enabled = true) {
   const session = useSyncExternalStore(onSessionChange, getToken, () => null);
@@ -13,12 +12,11 @@ export function useTrainingQueue(enabled = true) {
   useEffect(() => {
     setSnapshot(undefined);
     if (!token) return;
-    const ownerToken = token;
+    const sessionToken = token;
     const controller = new AbortController();
     const signal = controller.signal;
     let timer: number | undefined;
     let loading = false;
-    let admitted = false;
     let denied = false;
     let retry = false;
     const current = () => !signal.aborted && getToken() === token;
@@ -26,27 +24,17 @@ export function useTrainingQueue(enabled = true) {
       if (loading || denied || !current()) return;
       loading = true;
       try {
-        if (!admitted) {
-          const me = await getAdminGateMe(signal);
-          if (!current()) return;
-          if (!me.isAdmin) {
-            denied = true;
-            setSnapshot({ token: ownerToken, unavailable: true });
-            return;
-          }
-          admitted = true;
-        }
-        const queue = await adminListingsApi.queue(signal);
-        if (current()) setSnapshot({ token: ownerToken, queue });
+        const queue = await readTrainingQueue(signal);
+        if (current()) setSnapshot({ token: sessionToken, queue, offset: queue.serverTime - Date.now() });
         retry = false;
       } catch (error) {
         if (!current()) return;
-        const status = error instanceof AdminReadError || error instanceof ListingApiError ? error.status : 0;
-        denied = status === 401 || status === 403;
+        const status = error instanceof TrainingReadError ? error.status : 0;
+        denied = status === 204 || status === 401 || status === 403 || status === 404;
         retry = !denied;
         setSnapshot(previous => ({
-          token: ownerToken, unavailable: true,
-          queue: !denied && previous?.token === token ? previous?.queue : undefined,
+          token: sessionToken, unavailable: true,
+          offset: previous?.offset, queue: !denied && previous?.token === token ? previous?.queue : undefined,
         }));
       } finally {
         loading = false;
@@ -67,5 +55,5 @@ export function useTrainingQueue(enabled = true) {
       document.removeEventListener('visibilitychange', resume);
     };
   }, [token]);
-  return snapshot?.token === token ? snapshot : undefined;
+  return !token ? { unavailable: true, queue: undefined, offset: undefined } : snapshot?.token === token ? snapshot : undefined;
 }

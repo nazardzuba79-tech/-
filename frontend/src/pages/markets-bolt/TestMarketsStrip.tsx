@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { ListingQueueView } from '../admin/adminListingsApi';
+import type { TrainingQueue } from './trainingSession';
 import { Star } from 'lucide-react';
 import { CryptoIcon } from '../../components/CryptoIcon';
 import { localeOf, useLanguage } from '../../lib/i18n';
@@ -25,7 +25,7 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
   onToggleFavorite: (pair: string) => void;
   onOpen: (pair: string) => void;
   heading?: boolean;
-  training?: ListingQueueView;
+  training?: TrainingQueue;
   /** Placed at the top of the page (phone). */
   top?: boolean;
 }) {

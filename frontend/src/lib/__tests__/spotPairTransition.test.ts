@@ -133,7 +133,7 @@ test('default and Spot ticker formatters retain real nonzero tiny prices', () =>
   const html = renderTicker(false);
   for (const price of ['0.0000001091', '0.0000001191', '0.0000000991']) expect(html).toContain(price);
   expect(html).not.toContain('>0</span>');
-  expect(pageSource).toContain('<TickerBar key={pair} pair={pair} spotPrecision');
+  expect(pageSource).toContain('<TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} spotPrecision');
   const source = readFileSync(resolve(frontend, 'src/components/OrderForm.tsx'), 'utf8');
   expect(source).toContain('formatSpotBookNumber(marketPrice)');
   expect(source).toContain('formatSpotBookNumber(marketStats.high24h)');

@@ -79,13 +79,15 @@ async function startEdge() {
 const edgeJson = async (p) => { const r = await fetch(`${EDGE}${p}`, { cache: 'no-store' }); return { status: r.status, body: await r.json().catch(() => null), headers: r.headers }; };
 
 /* ---- Render: the real admin router against the Worker. Fixture accounts only. ---- */
-const accounts = { 'qa-admin': { role: 'ADMIN', email: 'listing.admin@example.invalid' }, 'qa-user': { role: 'USER', email: 'listing.user@example.invalid' } };
+const testerId = '12345678-1234-1234-1234-123456789abc';
+process.env.PRIVATE_TRADING_TEST_USER_IDS = testerId;
+const accounts = { [testerId]: { role: 'USER', email: 'tester@example.invalid' }, 'qa-admin': { role: 'ADMIN', email: 'listing.admin@example.invalid' }, 'qa-user': { role: 'USER', email: 'listing.user@example.invalid' } };
 const prisma = {
   user: { findUnique: async ({ where: { id } }) => (accounts[id] ? { id, role: accounts[id].role } : null) },
   session: { findUnique: async () => null, update: async () => null },
   ...Object.fromEntries(['order', 'trade', 'futuresOrder', 'futuresPosition', 'balance'].map(name => [name, { count: async () => 0 }])),
 };
-const tokens = { admin: jwt.sign({ sub: 'qa-admin' }, process.env.JWT_SECRET), user: jwt.sign({ sub: 'qa-user' }, process.env.JWT_SECRET) };
+const tokens = { tester: jwt.sign({ sub: testerId }, process.env.JWT_SECRET), admin: jwt.sign({ sub: 'qa-admin' }, process.env.JWT_SECRET), user: jwt.sign({ sub: 'qa-user' }, process.env.JWT_SECRET) };
 const connected = new CloudflareListingStore(EDGE, STORE_TOKEN);
 // The rollout states Render can be in: settings missing, a token the Worker refuses, or connected.
 const stores = {
@@ -107,7 +109,17 @@ app.get('/api/v1/me', (req, res) => {
     res.json({ id: sub, email: account.email, displayName: sub, role: account.role, isAdmin: account.role === 'ADMIN', kycStatus: 'APPROVED', createdAt: '2026-09-01T00:00:00.000Z' });
   } catch { res.status(401).json({ error: 'Invalid or expired token' }); }
 });
-app.use('/api/v1', adminListingsRouter(prisma, store, { hasSpotPair: (pair) => pair === 'BTC/USDT' }, registry));
+// Local clock and receipts only. Exercise actual auth, projection and candle reads.
+let sessionFixture;
+const sessions = { queue: async (...args) => {
+  const queue = await store.queue(...args);
+  if (!sessionFixture || args.length > 1) return queue;
+  Object.assign(queue.slots[0], sessionFixture.receipt);
+  sessionFixture.schedule = queue.slots;
+  return { ...queue, enabled: true, approved: true };
+} };
+app.use('/api/v1', adminListingsRouter(prisma, store, { hasSpotPair: (pair) => pair === 'BTC/USDT' }, registry,
+  () => sessionFixture?.clock ?? Date.now(), sessions));
 // Exchange-page reads: the same synthetic shapes scripts/qa-nrx-market.cjs uses. No managed data comes from Render.
 const btc = { pair: 'BTC/USDT', lastPrice: '65000', bidPrice: '64999', askPrice: '65001', high24h: '66000', low24h: '64000', volume24h: '100', quoteVolume24h: '6500000', changePercent24h: '1.2' };
 const fixtures = {
@@ -295,23 +307,14 @@ async function run() {
     await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
     await phone.context().close();
     for (const width of [1440, 390]) {
-      const marketsPage = await newPage('admin', width, 'integrated-training');
+      const marketsPage = await newPage(width === 1440 ? 'admin' : 'tester', width, 'integrated-training');
       // A fixed server clock keeps the ten-day window independent of the CI date.
       const launch = Date.parse('2026-12-20T13:00:00Z');
       let clock = launch - 9 * 86400_000;
-      let running = false;
+      let receipt = { status: 'READY', startedAt: null };
       let sessionReads = 0;
-      await marketsPage.route('**/admin/listings/queue', async route => {
-        const response = await route.fetch();
-        const queue = await response.json();
-        if (running) queue.slots[0].startedAt = launch;
-        await route.fulfill({ response, json: { ...queue, enabled: true, approved: true } });
-      });
-      await marketsPage.route('**/market/listings', async route => {
-        const response = await route.fetch();
-        await route.fulfill({ response, json: { ...await response.json(), serverTime: clock } });
-      });
-      marketsPage.on('request', req => { if (req.url().includes('/queue/LQ-01/candles')) sessionReads++; });
+      sessionFixture = { get clock() { return clock; }, get receipt() { return receipt; } };
+      marketsPage.on('request', req => { if (/\/training\/listings\/LQ-\d+\/candles/.test(req.url())) sessionReads++; });
       await marketsPage.goto(origin + '/markets');
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
@@ -333,13 +336,82 @@ async function run() {
       await privateLinks.first().click();
       await marketsPage.getByRole('timer').waitFor();
       assert.equal(await marketsPage.locator('.vta-prelisting').getByText('Miravelle', {exact:true}).count(), 1);
-      const headerTime = marketsPage.locator('main .vta-prelisting time');
+      const headerTime = marketsPage.locator('.chart-area .vta-prelisting time');
       assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
       assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'same-site private listing ' + width);
+      const financial = [];
+      const observe = req => {
+        if (/\/api\/v1\/(orders|balances|trades|wallet|demo-spot)\b/.test(req.url()) || req.method() !== 'GET')
+          financial.push(req.method() + ' ' + req.url());
+      };
+      marketsPage.on('request', observe);
+      const verifyQuietTicket = async phase => {
+        if (width === 390) await marketsPage.locator('[data-quick-side="BUY"]').click();
+        const form = marketsPage.locator('form.order-form-content');
+        const submit = form.locator('button[type=submit]');
+        const draft = () => form.locator('input').evaluateAll(els => els.map(el => el.value));
+        await form.evaluate(el => {
+          el.dataset.qaSubmits = '0';
+          el.addEventListener('submit', () => { el.dataset.qaSubmits = String(Number(el.dataset.qaSubmits) + 1); });
+        });
+        let events = 0;
+        for (const side of ['buy', 'sell']) {
+          await marketsPage.locator('.order-form-tab.' + side).click();
+          for (const family of ['LIMIT', 'MARKET']) {
+            if (width === 390) await marketsPage.locator('.order-type-select select').selectOption(family);
+            else await marketsPage.locator('.order-type-tab').nth(family === 'LIMIT' ? 0 : 1).click();
+            const fields = form.locator('input[required]:not([readonly])');
+            if (family === 'LIMIT') await fields.first().fill('0.48');
+            await fields.last().fill('2.5');
+            const before = await draft();
+            assert.ok(before.includes('2.5'));
+            assert.equal(await submit.isEnabled(), true);
+            assert.equal(await submit.evaluate(el => el.classList.contains('buy')), side === 'buy');
+            await submit.click();
+            await fields.last().press('Enter');
+            events += 2;
+            assert.equal(await form.getAttribute('data-qa-submits'), String(events));
+            assert.deepEqual(await draft(), before);
+            assert.equal(await marketsPage.locator('.toast-item, .order-form-content [role=alert], .order-form-content [role=status]').count(), 0);
+          }
+        }
+        marketsPage.off('request', observe);
+        assert.deepEqual(financial, []);
+        check(phase + ' at ' + width + ': Buy/Sell, Limit/Market, click and Enter preserved drafts without orders or feedback');
+      };
+      const verifyCountdown = async () => {
+        const timer = marketsPage.getByRole('timer');
+        await timer.waitFor({ timeout: 6000 });
+        const terminal = marketsPage.locator('.spot-terminal .terminal');
+        for (const selector of ['.ticker-bar', '.left-panel', '.orderbook-area', 'form.order-form-content', '.bottom-panel'])
+          assert.equal(await terminal.locator(selector).count(), 1);
+        const digit = timer.locator('strong').first();
+        assert.equal(await digit.evaluate(el => getComputedStyle(el).fontSize), width === 390 ? '24px' : '32px');
+        assert.equal(await terminal.locator('form button[type="submit"]').isEnabled(), true);
+        const card = marketsPage.locator('.chart-area .vta-prelisting');
+        assert.equal(await card.locator('img').getAttribute('src'), catalogue[0].logo);
+        assert.equal(await card.locator('.vta-prelisting-name').innerText(), 'Miravelle');
+        assert.equal(await card.locator('.vta-prelisting-pair').innerText(), 'MRVE/SIMUSDT');
+        assert.equal(await card.locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
+        assert.equal(await card.locator('dd').last().innerText(), '0.48 SIMUSDT');
+        assert.equal(await timer.locator('strong').count(), 4);
+        assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
+        assert.equal(sessionReads, 0);
+      };
+      await verifyCountdown();
+      const firstTick = await marketsPage.getByRole('timer').innerText();
+      await marketsPage.waitForFunction(t => document.querySelector('[role=timer]')?.innerText !== t, firstTick);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
+      await verifyQuietTicket('countdown');
+      // A numeric placeholder or a future receipt cannot open an empty session chart.
+      receipt = { status: 'READY', startedAt: 0 };
       await marketsPage.reload();
-      await marketsPage.getByRole('timer').waitFor();
+      await verifyCountdown();
+      receipt = { status: 'ACTIVE', startedAt: launch };
+      await marketsPage.reload();
+      await verifyCountdown();
+      receipt = { status: 'READY', startedAt: null };
       await marketsPage.goBack();
       await privateLinks.nth(19).waitFor();
       await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
@@ -357,13 +429,26 @@ async function run() {
         assert.equal(await row.locator('a').getAttribute('href'), '/trade?listing=' + slot.slot);
         assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
         const date = new Date(launch + i * 480 * 3600_000);
-        assert.equal(await row.locator('time').getAttribute('datetime'), date.toISOString());
-        assert.equal(await row.locator('time').innerText(), date.toLocaleDateString('uk-UA',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}));
+        assert.equal(await row.locator('time').count(), 0);
+        assert.equal(await row.locator('a').getAttribute('title'), date.toLocaleDateString('uk-UA',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}));
         assert.equal(await row.locator('[data-listing-eta]').count(), 0);
         assert.equal(await row.locator('[lang="en"]').innerText(), 'New Listing');
         assert.equal(await row.locator('b').innerText(), slot.ticker);
       }
-      await shot(marketsPage, 'spot-dates-' + width + '.png');
+      await rail.locator('[data-pair="BTC/USDT"]').waitFor({ state: 'visible' });
+      for (const field of ['price', 'change']) {
+        const sort = rail.locator('[data-sort-field="' + field + '"]');
+        for (const direction of ['-1', '1']) {
+          await sort.click();
+          assert.equal(await sort.getAttribute('data-sort-dir'), direction);
+          assert.equal(await rail.locator('.pairs-list .pair-row').first().getAttribute('data-pair'), 'BTC/USDT');
+          assert.equal(await privateRows.count(), 0);
+        }
+        await sort.click();
+        assert.equal(await privateRows.count(), 20);
+        assert.equal(await privateRows.first().getAttribute('data-pair'), 'MRVE/SIMUSDT');
+      }
+      await shot(marketsPage, 'spot-owner-listings-' + width + '.png');
       await privateRows.first().getByRole('link').click();
       await marketsPage.getByRole('timer').waitFor();
       await marketsPage.waitForFunction(() => ['08','09'].includes(document.querySelector('[role=timer] strong')?.textContent));
@@ -371,6 +456,7 @@ async function run() {
       await marketsPage.waitForFunction(value => document.querySelector('[role=timer]')?.innerText !== value, initial);
       assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'spot countdown ' + width);
+      await verifyCountdown();
       await shot(marketsPage, 'spot-timer-' + width + '.png');
       await marketsPage.goBack();
       if (width === 390) {
@@ -378,32 +464,78 @@ async function run() {
         await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
       }
       await rail.getByRole('textbox').fill('Vordalis');
+      await privateRows.filter({ hasText: 'VDLS' }).waitFor();
       assert.equal(await privateRows.count(), 1);
       assert.equal(await rail.locator('.empty-state').count(), 0);
       await privateRows.getByRole('link').click();
       await marketsPage.getByRole('region', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
       assert.equal(await marketsPage.getByRole('timer').count(), 0);
-      assert.equal(await marketsPage.locator('.training-chart').count(), 0);
-      clock = launch + 1;
+      assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
+      // Exercise every queue slot in its own countdown window. Only the local
+      // server clock changes. Both entry points are checked for MRVE above.
+      for (const slot of sessionFixture.schedule) {
+        clock = slot.at - 2 * 86400_000;
+        const path = width === 390 ? '/trade' : '/markets';
+        await marketsPage.goto(origin + path + '?listing=' + slot.id);
+        const region = marketsPage.getByRole('region', { name: slot.pair, exact: true });
+        await region.getByRole('timer').waitFor();
+        assert.equal(await region.locator('time').getAttribute('datetime'), new Date(slot.at).toISOString());
+        assert.equal(await region.locator('time').innerText(), displayTime(new Date(slot.at).toISOString()));
+        assert.equal(await region.locator('img').getAttribute('src'), slot.training.logo);
+        assert.equal(await region.locator('dd').last().innerText(), slot.training.initialPrice + ' SIMUSDT');
+        assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
+      }
+      clock = launch + 6 * 3600_000;
+      receipt = { status: 'READY', startedAt: launch };
+      await marketsPage.clock.install();
       await marketsPage.goto(origin + '/trade?listing=LQ-01');
       await marketsPage.getByText('Ожидаем подтверждения запуска рынка').waitFor();
       assert.equal(sessionReads, 0);
-      running = true;
-      await marketsPage.reload();
-      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      marketsPage.on('request', observe);
+      receipt = { status: 'ACTIVE', startedAt: launch };
+      const response = marketsPage.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
+      await marketsPage.clock.fastForward(61_000);
+      await marketsPage.locator('.managed-demo-chart canvas').first().waitFor();
+      const candles = await response;
+      assert.equal(candles.status(), 200, await candles.text());
+      assert.ok((await candles.json()).candles.length > 0);
       assert.ok(sessionReads > 0);
+      await shot(marketsPage, 'spot-running-' + width + '.png');
+      await verifyQuietTicket('live');
+      await marketsPage.goto(origin + destination);
+      await marketsPage.locator('.managed-demo-chart canvas').first().waitFor();
+      sessionFixture = undefined;
       check('Spot dates for 20 slots, countdown, delayed start and session chart at ' + width);
       await marketsPage.context().close();
     }
-    const deniedPage = await newPage('user', 390, 'private-training-denied');
-    await deniedPage.goto(origin + '/markets?listing=LQ-01');
-    await deniedPage.locator('main [role="alert"]').waitFor();
-    assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
-    await deniedPage.goto(origin + '/trade?pair=BTC%2FUSDT');
-    await deniedPage.locator('.pairs-section').waitFor({state:'attached'});
-    assert.equal(await deniedPage.locator('.private-listing-row').count(), 0);
-    await deniedPage.context().close();
-    check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
+    {
+      const page = await newPage('user', 390, 'ordinary-training');
+      const launch = Date.parse('2026-12-20T13:00:00Z');
+      sessionFixture = { clock: launch - 86400_000, receipt: { status: 'READY', startedAt: null } };
+      await page.goto(origin + '/markets');
+      const links = page.locator('.training-market-open');
+      await links.nth(19).waitFor();
+      assert.equal(await links.count(), 20);
+      await links.first().click();
+      await page.getByRole('timer').waitFor();
+      assert.equal(await page.getByText('Miravelle', {exact:true}).count(), 1);
+      await page.goto(origin + '/trade?pair=BTC%2FUSDT');
+      const rows = page.locator('.private-listing-row');
+      await rows.nth(19).waitFor({state:'attached'});
+      assert.equal(await rows.count(), 20);
+      sessionFixture = { clock: launch + 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
+      const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
+      await page.goto(origin + '/trade?listing=LQ-01');
+      await page.locator('.managed-demo-chart canvas').first().waitFor();
+      const body = await (await data).json();
+      assert.equal(body.tradable, false);
+      assert.equal(body.source, 'SYNTHETIC_BOT_TRAINING');
+      assert.ok(body.candles.length > 0);
+      await page.context().close();
+      sessionFixture = undefined;
+      check('Ordinary signed-in user sees 20 training listings in Markets and Spot, MRVE timer and confirmed chart');
+    }
+    check('Same-site Markets: 20 rows, chart deep link/reload/back and desktop/mobile');
 
     await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
     const nextDay = new Date(Math.max(Date.now(), Date.UTC(2026,11,20,13)) + 86400000);

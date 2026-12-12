@@ -78,7 +78,7 @@ it('Spot and CFD carry the final Futures instrument identity hierarchy', () => {
   const spot = read('src/components/TickerBar.tsx');
   expect(spot).toContain('className="pair-cluster"');
   expect(spot).toContain('className="pair-markets-btn"');
-  expect(spot).toContain('<CryptoIcon symbol={baseAsset} size={24} />');
+  expect(spot).toContain('<CryptoIcon symbol={baseAsset} size={24} imageUrl={training?.logo} metadataOnly={!!training} />');
   expect(spot).toContain('className="pair-identity"');
   expect(spot).toContain('className="pair-asset"');
 

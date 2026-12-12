@@ -140,7 +140,7 @@
 .trade-terminal .private-listing-row .private-listing-link {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
   gap: 2px 6px;
   align-items: center;
   padding-block: 4px;
@@ -148,6 +148,5 @@
   text-decoration: none;
 }
 .trade-terminal .private-listing-link img { border-radius: 50%; }
-.trade-terminal .private-listing-link time { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
 .trade-terminal .private-listing-badge { color: var(--accent-yellow, #f0b90b); font-size: 11px; white-space: nowrap; }
 .trade-terminal .private-listing-link:focus-visible { outline: 2px solid var(--accent-yellow, #f0b90b); }

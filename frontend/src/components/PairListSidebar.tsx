@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { ListingQueueView } from '../pages/admin/adminListingsApi';
+import type { TrainingQueue } from '../pages/markets-bolt/trainingSession';
 import { useMarketTickers } from '../lib/useMarketData';
 import { useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
@@ -69,7 +69,7 @@ export const PairListSidebar = forwardRef<
   PairListHandle,
   {
     pair: string;
-    training?: ListingQueueView;
+    training?: TrainingQueue;
     /** `upcoming`: a listing still counting down — the phone opens its countdown, not the ticket. */
     onChange: (pair: string, options?: { upcoming?: boolean }) => void;
     onCollapse?: () => void;
@@ -190,6 +190,7 @@ export const PairListSidebar = forwardRef<
     // Every header drives the same single sortId, so the visible arrow and
     // the stable snapshot order can never disagree.
     function toggleSort(field: ColumnField) {
+      setUpcomingOnly(false);
       setNewestFirst(false);
       setColumnSort(current => nextMarketColumnSort(current, field));
       if (listRef.current) listRef.current.scrollTop = 0;
@@ -243,7 +244,8 @@ export const PairListSidebar = forwardRef<
     // row mirrors that here so it never shows "USDT" highlighted while the
     // results on screen actually span every quote asset.
     const isSearching = search.trim().length > 0;
-    const effectiveQuoteFilter = isSearching ? null : quoteFilter;
+    // Soon has one count across all quotes. Keep the previous quote only for the return trip.
+    const effectiveQuoteFilter = isSearching || upcomingOnly ? null : quoteFilter;
     // Upcoming rows lead the list under «Скоро», «Новые» and any search; the
     // default volume ranking stays a list of markets that actually trade.
     const upcomingRows = (upcomingOnly || newestFirst || isSearching)
@@ -255,12 +257,12 @@ export const PairListSidebar = forwardRef<
     const upcomingPairs = new Set(upcoming.map(asset => asset.pair));
     const liveRows = upcomingOnly ? [] : filtered.filter(tk => !upcomingPairs.has(tk.pair));
     const scheduledCount = upcoming.length + trainingSlots.filter(slot => slot.startedAt === null).length;
-    // The normal USDT view also shows the administrator's isolated quote market.
+    // Training rows have no sortable market quote. Keep them discoverable by name.
     // Preserve the actual SIMUSDT pair and open its read-only chart, never a Spot ticket.
     const privateRows = favoritesOnly || (effectiveQuoteFilter && effectiveQuoteFilter !== 'USDT' && effectiveQuoteFilter !== 'SIMUSDT')
       ? [] : trainingSlots.filter(slot => (!upcomingOnly || slot.startedAt === null)
         && matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search));
-    const marketRows = !privateRows.length ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
+    const marketRows = !privateRows.length || (columnSort && !isSearching) ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
       ...liveRows.filter(row => listingAtByPair.has(row.pair)), ...privateRows,
       ...liveRows.filter(row => !listingAtByPair.has(row.pair)),
     ];
@@ -320,6 +322,7 @@ export const PairListSidebar = forwardRef<
                 setFavoritesOnly(false);
                 setUpcomingOnly(false);
                 setQuoteFilter(q);
+                if (listRef.current) listRef.current.scrollTop = 0;
               }}
             >
               {q}
@@ -331,7 +334,7 @@ export const PairListSidebar = forwardRef<
               className={`pairs-tab pairs-tab-soon ${upcomingOnly ? 'active' : ''}`}
               aria-pressed={upcomingOnly}
               data-pairs-tab="soon"
-              onClick={() => { setUpcomingOnly((v) => !v); setFavoritesOnly(false); if (listRef.current) listRef.current.scrollTop = 0; }}
+              onClick={() => { setUpcomingOnly((v) => !v); setColumnSort(null); setFavoritesOnly(false); if (listRef.current) listRef.current.scrollTop = 0; }}
             >
               {t('listings.sortSoon')} <span className="pairs-tab-count">{scheduledCount}</span>
             </button>
@@ -379,10 +382,10 @@ export const PairListSidebar = forwardRef<
             if ('training' in tk) {
               return (
                 <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
-                  <Link className="private-listing-link" to={'/trade?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
+                  <Link className="private-listing-link" to={'/trade?listing=' + tk.id}
+                    title={listingDate.format(tk.at)} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
                     <img src={tk.training.logo} alt="" width="20" height="20" />
                     <b>{tk.market}</b>
-                    <time dateTime={new Date(tk.at).toISOString()}>{listingDate.format(tk.at)}</time>
                     <small className="private-listing-badge" lang="en">New Listing</small>
                   </Link>
                 </div>

@@ -1,0 +1,22 @@
+[
+  {"slot":"LQ-01","regime":"G01","name":"Miravelle","ticker":"MRVE","initialPrice":"0.48","seed":"lq20-v1-miravelle-01","logo":"/listing-training/mrve.png"},
+  {"slot":"LQ-02","regime":"G02","name":"Velkora","ticker":"VELK","initialPrice":"1.75","seed":"lq20-v1-velkora-02","logo":"/listing-training/velk.png"},
+  {"slot":"LQ-03","regime":"G03","name":"Orbinth","ticker":"ORBT","initialPrice":"0.092","seed":"lq20-v1-orbinth-03","logo":"/listing-training/orbt.png"},
+  {"slot":"LQ-04","regime":"G04","name":"Tessavon","ticker":"TESV","initialPrice":"3.24","seed":"lq20-v1-tessavon-04","logo":"/listing-training/tesv.png"},
+  {"slot":"LQ-05","regime":"G05","name":"Caelvexa","ticker":"CLVX","initialPrice":"0.65","seed":"lq20-v1-caelvexa-05","logo":"/listing-training/clvx.png"},
+  {"slot":"LQ-06","regime":"G06","name":"Ravodel","ticker":"RAVD","initialPrice":"2.83","seed":"lq20-v1-ravodel-06","logo":"/listing-training/ravd.png"},
+  {"slot":"LQ-07","regime":"G07","name":"Marnyx","ticker":"MNYX","initialPrice":"5.16","seed":"lq20-v1-marnyx-07","logo":"/listing-training/mnyx.png"},
+  {"slot":"LQ-08","regime":"G08","name":"Orelune","ticker":"LUNE","initialPrice":"0.38","seed":"lq20-v1-orelune-08","logo":"/listing-training/lune.png"},
+  {"slot":"LQ-09","regime":"G09","name":"Solveth","ticker":"SLVH","initialPrice":"7.42","seed":"lq20-v1-solveth-09","logo":"/listing-training/slvh.png"},
+  {"slot":"LQ-10","regime":"G10","name":"Veyrith","ticker":"VYTH","initialPrice":"0.815","seed":"lq20-v1-veyrith-10","logo":"/listing-training/vyth.png"},
+  {"slot":"LQ-11","regime":"G11","name":"Ithravox","ticker":"IXVO","initialPrice":"1.36","seed":"lq20-v1-ithravox-11","logo":"/listing-training/ixvo.png"},
+  {"slot":"LQ-12","regime":"G12","name":"Esmoryn","ticker":"ESMY","initialPrice":"0.164","seed":"lq20-v1-esmoryn-12","logo":"/listing-training/esmy.png"},
+  {"slot":"LQ-13","regime":"G13","name":"Kinaltre","ticker":"KNTR","initialPrice":"4.28","seed":"lq20-v1-kinaltre-13","logo":"/listing-training/kntr.png"},
+  {"slot":"LQ-14","regime":"G14","name":"Drelphor","ticker":"DRPH","initialPrice":"9.35","seed":"lq20-v1-drelphor-14","logo":"/listing-training/drph.png"},
+  {"slot":"LQ-15","regime":"G15","name":"Nivessa","ticker":"NVSA","initialPrice":"0.725","seed":"lq20-v1-nivessa-15","logo":"/listing-training/nvsa.png"},
+  {"slot":"LQ-16","regime":"G16","name":"Auvrion","ticker":"AUVR","initialPrice":"2.18","seed":"lq20-v1-auvrion-16","logo":"/listing-training/auvr.png"},
+  {"slot":"LQ-17","regime":"G17","name":"Helythra","ticker":"HLYT","initialPrice":"0.057","seed":"lq20-v1-helythra-17","logo":"/listing-training/hlyt.png"},
+  {"slot":"LQ-18","regime":"G18","name":"Pelvaris","ticker":"PVAR","initialPrice":"6.48","seed":"lq20-v1-pelvaris-18","logo":"/listing-training/pvar.png"},
+  {"slot":"LQ-19","regime":"G19","name":"Skeloria","ticker":"SKLO","initialPrice":"1.925","seed":"lq20-v1-skeloria-19","logo":"/listing-training/sklo.png"},
+  {"slot":"LQ-20","regime":"G20","name":"Vordalis","ticker":"VDLS","initialPrice":"0.312","seed":"lq20-v1-vordalis-20","logo":"/listing-training/vdls.png"}
+]

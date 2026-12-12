@@ -16,8 +16,10 @@ function startsWithMarketListFolded(): boolean {
 import { readSpotPublicBook } from '../lib/spotPublicMarket';
 import { SampledDataNote } from '../components/SampledDataNote';
 import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useLanguage } from '../lib/i18n';
+import type { TrainingQueue, TrainingSlot } from './markets-bolt/trainingSession';
+import { SpotOrdersView } from '../components/SpotOrdersView';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { localeOf, useLanguage } from '../lib/i18n';
 import { Nav } from '../components/Nav';
 import { TickerBar } from '../components/TickerBar';
 import { PairListSidebar, PairListHandle } from '../components/PairListSidebar';
@@ -95,7 +97,7 @@ const BOTTOM_TABS: { id: BottomTab; labelKey: 'trade.tabOpenOrders' | 'trade.tab
   { id: 'assets', labelKey: 'trade.tabAssets' },
 ];
 
-const TrainingSpot = lazy(() => import('./markets-bolt/TrainingListingView').then(m => ({ default: m.TrainingSpot })));
+const TrainingSpot = lazy(() => import('./markets-bolt/TrainingListingView').then(m => ({ default: m.TrainingListingView })));
 
 /** Guard at the route boundary: no account/venue/market hooks run for retired NRX. */
 export function RetiredMarketTradeRoute() {
@@ -110,16 +112,21 @@ export function RetiredMarketTradeRoute() {
   return <TradePage />;
 }
 
-export function TradePage() {
-  const { t } = useLanguage();
+type TrainingTerminal = { slot: TrainingSlot; queue: TrainingQueue; live: boolean; price: number | null; content: React.ReactNode };
+
+export function TradePage({ training }: { training?: TrainingTerminal }) {
+  const { t, lang } = useLanguage();
+  const navigate = useNavigate();
+  const isolated = !!training;
   const demoMode = useDemoSpotMode();
   const [searchParams, setSearchParams] = useSearchParams();
   // Lets other pages (e.g. the Wallet page's "Buy" action on a zero-balance
   // asset) deep-link straight into a specific pair via ?pair=SOL/USDT —
   // validated so a malformed value just falls back to the default instead
   // of rendering a broken pair.
-  const requestedPair = searchParams.get('pair');
-  const [pair, setPair] = useState(requestedPair && PAIR_PATTERN.test(requestedPair) ? requestedPair : 'BTC/USDT');
+  const requestedPair = isolated ? null : searchParams.get('pair');
+  const [selectedPair, setPair] = useState(requestedPair && PAIR_PATTERN.test(requestedPair) ? requestedPair : 'BTC/USDT');
+  const pair = training?.slot.pair ?? selectedPair;
   // Same reason as marketType below: this page is not remounted when only
   // the query string changes, so the initializer alone would leave the
   // previously selected pair active on a second deep-link into /trade (and
@@ -141,7 +148,7 @@ export function TradePage() {
   const managedCatalogue = useManagedListingDiscovery(searchParams.get('market') !== 'cfd' && !isTestMarketPair(pair) && !isPrivateTestPair(pair));
   // A History20 private test pair (VHX…/SIMUSDT) is asked of the authenticated private list only.
   const privateCatalogue = usePrivateTestMarketDiscovery(searchParams.get('market') !== 'cfd' && isPrivateTestPair(pair) && !isTestMarketPair(pair));
-  const testPair = isTestMarketPair(pair) || (managedCatalogue.loaded && isManagedListingPair(pair)) || (privateCatalogue.loaded && isKnownPrivateTestMarket(pair));
+  const testPair = !isolated && (isTestMarketPair(pair) || (managedCatalogue.loaded && isManagedListingPair(pair)) || (privateCatalogue.loaded && isKnownPrivateTestMarket(pair)));
   // A deep link to a pair this tab cannot place yet (neither in the venue snapshot nor a built-in test
   // market) waits for whichever answers first — the shared venue snapshot (same store and cadence as the
   // ticker bar) or the listings catalogue — so a managed listing never fetches venue candles or depth.
@@ -205,8 +212,8 @@ export function TradePage() {
   // useState initializer alone only ever fires once; without this effect,
   // switching "CFD" -> "Спот" from the nav updates the URL but leaves
   // marketType — and the whole page — stuck on whatever it started as.
-  const requestedMarketType: MarketType = searchParams.get('market') === 'cfd' ? 'cfd' : 'spot';
-  const privateListings = useTrainingQueue(requestedMarketType === 'spot')?.queue;
+  const requestedMarketType: MarketType = !isolated && searchParams.get('market') === 'cfd' ? 'cfd' : 'spot';
+  const privateListings = useTrainingQueue(!isolated && requestedMarketType === 'spot')?.queue;
   const [marketType, setMarketType] = useState<MarketType>(requestedMarketType);
   useEffect(() => {
     setMarketType(requestedMarketType);
@@ -217,7 +224,7 @@ export function TradePage() {
   // 2026-10-04). The chart stays first for CFD, for a listing still counting
   // down, and for a display-only test market whose ticket only refuses.
   const prelisting = testPair && testMarket.asset?.state.phase !== 'live';
-  const displayOnly = isLaunchedModelPair(pair) || (testPair && testMarket.asset?.isTradable === false);
+  const displayOnly = isolated || isLaunchedModelPair(pair) || (testPair && testMarket.asset?.isTradable === false);
   const mobileTab = mobileTabChoice ?? (marketType === 'cfd' || prelisting || displayOnly ? 'chart' : 'trade');
   // A sideways swipe on the ticket or the account tab moves to the neighbouring tab (2026-11-04); the chart keeps its own gestures.
   const terminalSwipeRef = useRef<HTMLDivElement>(null);
@@ -259,7 +266,7 @@ export function TradePage() {
    * opens with a note. A perpetual-only contract never becomes an invented
    * Spot pair. See lib/terminalMarketSwitch.
    */
-  const switchedFromFutures = switchedFrom(searchParams.get('from'));
+  const switchedFromFutures = isolated ? null : switchedFrom(searchParams.get('from'));
   const [switchNote, setSwitchNote] = useState<string | null>(null);
   useEffect(() => { setSwitchNote(null); }, [pair]);
   useEffect(() => {
@@ -278,7 +285,7 @@ export function TradePage() {
   // look — actual order matching always happens on our own internal book
   // (see OrderForm), this is display only.
   const refreshBook = useCallback(() => {
-    if (bookPairRef.current !== pair || marketType !== 'spot' || isBrowserInactive()) return;
+    if (isolated || bookPairRef.current !== pair || marketType !== 'spot' || isBrowserInactive()) return;
     const generation = bookGenerationRef.current;
     // A slow fallback must finish instead of being invalidated by every 2s
     // poll. A new pair/generation can still start immediately while its old
@@ -312,10 +319,10 @@ export function TradePage() {
         clearTimeout(timeout);
         if (bookPendingRef.current === pending) bookPendingRef.current = null;
       });
-  }, [pair, marketType]);
+  }, [pair, marketType, isolated]);
 
   // Local VTA depth follows the canonical 10s tick; venue snapshots stay at 60s.
-  const bookLive = modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');
+  const bookLive = !isolated && modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');
   useEffect(() => {
     bookGenerationRef.current += 1;
     if (bookShownPairRef.current !== pair) {
@@ -384,6 +391,7 @@ export function TradePage() {
   useSwipeTabs(terminalSwipeRef, MOBILE_TAB_ORDER, mobileTab, selectMobileTab, SWIPE_SKIP_CHART);
 
   const selectSpotPair = useCallback((nextPair: string, options?: { upcoming?: boolean }) => {
+    if (isolated) { navigate('/trade?pair=' + encodeURIComponent(nextPair)); return; }
     setPair(nextPair);
     setSearchParams(current => {
       const params = new URLSearchParams(current);
@@ -400,7 +408,7 @@ export function TradePage() {
       setMobileTab(options?.upcoming || isLaunchedModelPair(nextPair) ? 'chart' : 'trade');
       window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
-  }, [setSearchParams]);
+  }, [setSearchParams, isolated, navigate]);
 
   function openPairSearch() {
     setMarketPanelCollapsed(false);
@@ -479,20 +487,21 @@ export function TradePage() {
 
   // Demo Spot (Issue #592): off unless both the build and the server switch it on.
   // 'spot' (an account trading its ordinary Balance) keeps the ordinary panels.
-  const demoPair = demoMode !== 'off' && isDemoSpotPair(pair);
+  const demoPair = !isolated && demoMode !== 'off' && isDemoSpotPair(pair);
   const demoLedger = demoPair && (demoMode === 'trader' || demoMode === 'silent') ? demoMode : null;
   const spotOrderForm = <OrderForm key={pair} pair={pair} onPlaced={handleOrderPlaced} pickedPrice={pickedPrice} refreshKey={ordersRefreshKey} demo={demoPair ? demoMode : 'off'}
     sideRequest={sideRequest}
     awaitingPair={!testPair && !venueSnapshot.tickers.has(pair.toUpperCase()) && (!managedCatalogue.loaded || managedCatalogue.error)}
-    presentationOnly={testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'} />;
+    isolated={isolated} trainingPrice={training?.price}
+    presentationOnly={training ? training.live : testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'} />;
   return (
     <div className="trade-terminal spot-terminal market-reference terminal-studio vx-terminal" data-premium-terminal-preview>
       <Nav active="/trade" onTickerSelect={selectSpotPair} staticTicker tickerFitToWidth terminalSwitch={<TerminalMarketSwitch current="spot" pair={pair} />} />
       {/* Each terminal reports its actual public feed, not an unused venue socket. */}
-      <ConnectionBanner key={pair} connected={testPair ? testMarket.loaded && !testMarket.error && !!testMarket.asset : bookFeed.pair === pair && bookFeed.healthy} />
+      <ConnectionBanner key={pair} connected={isolated || (testPair ? testMarket.loaded && !testMarket.error && !!testMarket.asset : bookFeed.pair === pair && bookFeed.healthy)} />
 
       <div className="terminal" ref={terminalSwipeRef} data-mobile-tab={mobileTab} data-mobile-pane={mobilePane} data-mobile-market="spot">
-        <TickerBar key={pair} pair={pair} spotPrecision onSelectPair={openPairSearch} />
+        <TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} spotPrecision onSelectPair={openPairSearch} />
         {mobileTabs}
         <div className="terminal-mobile-chart-tabs" role="group" aria-label={t('futures.chart')}>
           <button type="button" aria-pressed={mobilePane === 'chart'} onClick={() => setMobilePane('chart')}>{t('futures.chart')}</button>
@@ -518,7 +527,7 @@ export function TradePage() {
             <PairListSidebar
               ref={pairListRef}
               pair={pair}
-              training={privateListings}
+              training={training?.queue ?? privateListings}
               onChange={selectSpotPair}
               onCollapse={() => setMarketPanelCollapsed(true)}
               onResizeStart={handleMarketResizeStart}
@@ -527,8 +536,8 @@ export function TradePage() {
             />
           </div>
 
-          <div className="chart-area" data-test-market={testPair || undefined}>
-            {testPair
+          <div className="chart-area" data-test-market={isolated || testPair || undefined}>
+            {training ? training.content : testPair
               ? <TestMarketChart pair={pair} asset={testMarket.asset} loaded={testMarket.loaded} clockOffsetMs={testMarket.clockOffsetMs} error={testMarket.error} />
               : pairResolving
                 ? <div className="chart-resolving" style={{ width: "100%", height: "100%" }} aria-busy="true" data-pair-resolving />
@@ -537,11 +546,11 @@ export function TradePage() {
 
           <div className="orderbook-area" data-sampled-book="true">
             <SampledDataNote asOf={book.pair === pair ? book.asOf : null} />
-            <NrxBookTabs enabled={isEdgeMarketPair(pair)} pair={pair} live={bookLive}>
+            <NrxBookTabs enabled={!isolated && isEdgeMarketPair(pair)} pair={pair} live={bookLive}>
                 <OrderBookPanel
               bids={visibleBook.bids}
               asks={visibleBook.asks}
-              referenceLastPrice={modelPair ? (modelReadable ? testMarket.asset?.state.lastPrice ?? null : null) : undefined}
+              referenceLastPrice={training ? training.price : modelPair ? (modelReadable ? testMarket.asset?.state.lastPrice ?? null : null) : undefined}
               pair={pair}
               spotPrecision
               onPickPrice={(value) => setPickedPrice((prev) => ({ value, pair, seq: (prev?.seq ?? 0) + 1 }))}
@@ -579,11 +588,11 @@ export function TradePage() {
                 onClick={() => { setBottomTab(tab.id); accountPanel.reveal(); }}
               >
                 {t(tab.labelKey)}
-                {tab.id === 'open' && <span className="badge">{openOrderCount ?? '—'}</span>}
+                {tab.id === 'open' && <span className="badge">{isolated ? 0 : openOrderCount ?? '—'}</span>}
               </button>
             ))}
 
-            {bottomTab === 'open' && openOrderCount !== null && openOrderCount > 0 && (
+            {!isolated && bottomTab === 'open' && openOrderCount !== null && openOrderCount > 0 && (
               <div className="bottom-actions">
                 <button className="bottom-action-btn" onClick={() => openOrdersRef.current?.cancelAll()}>
                   {t('trade.cancelAll')}
@@ -598,15 +607,21 @@ export function TradePage() {
           </div>
 
           <div className="bottom-content" id="spot-bottom-content" role="tabpanel" aria-labelledby={`spot-tab-${bottomTab}`} hidden={accountPanel.compact}>
-            {/* Keep the reader mounted: a real incoming order or failed poll
-                must restore this panel without waiting for a tab click. */}
-            <div className="account-tab-content" hidden={bottomTab !== 'open'}>
-              {demoLedger
-                ? <DemoSpotOrders key={demoLedger} ref={openOrdersRef} mode={demoLedger} pair={pair} refreshKey={ordersRefreshKey} onCount={setOpenOrderCount} onAccountCount={setAccountOpenOrderCount} />
-                : <OpenOrdersPanel ref={openOrdersRef} pair={pair} refreshKey={ordersRefreshKey} onCount={setOpenOrderCount} onAccountCount={setAccountOpenOrderCount} />}
-            </div>
-            {bottomTab === 'orderHistory' && (pair === 'VTA/USDT' ? <VtaSpotPanels history refreshKey={ordersRefreshKey} /> : demoLedger ? <DemoSpotOrders key={demoLedger} history mode={demoLedger} pair={pair} refreshKey={ordersRefreshKey} /> : <OrderHistoryPanel pair={pair} refreshKey={ordersRefreshKey} />)}
-            {bottomTab === 'assets' && (pair === 'VTA/USDT' ? <VtaSpotPanels refreshKey={ordersRefreshKey} /> : demoLedger ? <DemoSpotAssets key={demoLedger} mode={demoLedger} refreshKey={ordersRefreshKey} /> : <AssetsPanel compact refreshKey={ordersRefreshKey} />)}
+            {isolated ? (
+              bottomTab === 'assets' ? <div className="empty-state">{t('trade.noAssets')}</div>
+                : <SpotOrdersView orders={[]} history={bottomTab === 'orderHistory'} loading={false}
+                    error={null} locale={localeOf(lang)} t={t} onRetry={() => {}} />
+            ) : <>
+              {/* Keep the reader mounted: a real incoming order or failed poll
+                  must restore this panel without waiting for a tab click. */}
+              <div className="account-tab-content" hidden={bottomTab !== 'open'}>
+                {demoLedger
+                  ? <DemoSpotOrders key={demoLedger} ref={openOrdersRef} mode={demoLedger} pair={pair} refreshKey={ordersRefreshKey} onCount={setOpenOrderCount} onAccountCount={setAccountOpenOrderCount} />
+                  : <OpenOrdersPanel ref={openOrdersRef} pair={pair} refreshKey={ordersRefreshKey} onCount={setOpenOrderCount} onAccountCount={setAccountOpenOrderCount} />}
+              </div>
+              {bottomTab === 'orderHistory' && (pair === 'VTA/USDT' ? <VtaSpotPanels history refreshKey={ordersRefreshKey} /> : demoLedger ? <DemoSpotOrders key={demoLedger} history mode={demoLedger} pair={pair} refreshKey={ordersRefreshKey} /> : <OrderHistoryPanel pair={pair} refreshKey={ordersRefreshKey} />)}
+              {bottomTab === 'assets' && (pair === 'VTA/USDT' ? <VtaSpotPanels refreshKey={ordersRefreshKey} /> : demoLedger ? <DemoSpotAssets key={demoLedger} mode={demoLedger} refreshKey={ordersRefreshKey} /> : <AssetsPanel compact refreshKey={ordersRefreshKey} />)}
+            </>}
           </div>
         </div>
         {/* Phone, chart screen: «Купить» and «Продать» under the chart open the ticket on that side. They submit nothing. */}

@@ -81,7 +81,7 @@ beforeEach(() => {
       // No touch input is dispatched by this synthetic feed harness. Swipe behaviour is browser-tested separately.
       if (name.endsWith('/useSwipeTabs')) return { useSwipeTabs: () => {} };
       if (name.endsWith('/krakenSocket')) return { krakenSocket: { getStatus: () => 'disconnected', subscribeStatus: krakenSubscribe } };
-      if (name === 'react-router-dom') return { useSearchParams: () => [query, () => {}] };
+      if (name === 'react-router-dom') return { useNavigate: () => jest.fn(), useSearchParams: () => [query, () => {}] };
       // Phone header switch (rendered through the stubbed Nav) and its pure helpers.
       if (name === '../components/TerminalMarketSwitch') return { TerminalMarketSwitch: () => null };
       if (name === '../lib/terminalMarketSwitch') return jest.requireActual('../terminalMarketSwitch');

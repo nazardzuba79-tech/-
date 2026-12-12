@@ -39,6 +39,8 @@ export function OrderForm({
   pickedPrice,
   refreshKey = 0,
   demo = 'off',
+  isolated = false,
+  trainingPrice,
   presentationOnly = false,
   awaitingPair = false,
   sideRequest = null,
@@ -51,6 +53,8 @@ export function OrderForm({
    * pair. TradePage passes 'off' for test markets, listings and VTA. */
   demo?: DemoSpotMode;
   /** A live original-regime ticket edits drafts only. Server execution guards are independent. */
+  isolated?: boolean;
+  trainingPrice?: number | null;
   presentationOnly?: boolean;
   awaitingPair?: boolean;
   /** Phone chart screen: «Купить» / «Продать» under the chart open the ticket on that side. A new `seq` is a new press. */
@@ -58,8 +62,8 @@ export function OrderForm({
 }) {
   const { t } = useLanguage();
   const toast = useToast();
-  const ticketAccess = useOrderTicketAccess();
-  const viewer = presentationOnly || !ticketAccess.allowed;
+  const ticketAccess = useOrderTicketAccess(!isolated);
+  const viewer = isolated || presentationOnly || !ticketAccess.allowed;
   // A phone gets the order families as one native select (see below).
   const compact = useMediaQuery(MOBILE_TERMINAL_QUERY);
   const [baseAsset, quoteAsset] = pair.split('/');
@@ -196,6 +200,7 @@ export function OrderForm({
 
   useEffect(() => {
     let cancelled = false;
+    if (isolated) { setBalanceLoading(false); return; }
     if (privateVta) return;
     let pending = false;
     async function load() {
@@ -217,7 +222,7 @@ export function OrderForm({
     void load();
     const timer = browserSetInterval(load, 4000);
     return () => { cancelled = true; browserClearInterval(timer); };
-  }, [baseAsset, quoteAsset, side, refreshKey, balanceVersion, privateVta, demoLedger, demo]);
+  }, [baseAsset, quoteAsset, side, refreshKey, balanceVersion, privateVta, demoLedger, demo, isolated]);
 
   const { ticker: referenceTicker } = useMarketTicker(pair, 5000);
 
@@ -234,6 +239,7 @@ export function OrderForm({
   // hint. Order placement, validation and execution are unchanged, and the
   // server re-validates every trigger direction against its own book.
   useEffect(() => {
+    if (isolated) { setMarketPrice(trainingPrice ?? null); setMarketStats(null); return; }
     if (!referenceTicker) { if (privateVta || isLaunchedModelPair(pair)) { setMarketPrice(null); setMarketStats(null); } return; }
     setMarketPrice(positiveOrderNumber(referenceTicker.lastPrice));
     setMarketStats({
@@ -244,7 +250,7 @@ export function OrderForm({
       quoteVolume24h: parseFloat(referenceTicker.quoteVolume24h),
     });
     return;
-  }, [pair, referenceTicker, privateVta]);
+  }, [pair, referenceTicker, privateVta, isolated, trainingPrice]);
 
   const effectivePrice =
     family === 'OCO' ? Math.max(positiveOrderNumber(orderDecimal(ocoTakeProfitPrice)) || 0, positiveOrderNumber(orderDecimal(ocoStopLimitPrice)) || 0) :
@@ -312,7 +318,7 @@ export function OrderForm({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (presentationOnly) return;
+    if (isolated || presentationOnly) return;
     if (isLaunchedModelPair(pair)) return;
     if (awaitingPair) return;
     if (!ticketAccess.canSubmit()) return;
@@ -590,7 +596,7 @@ export function OrderForm({
               <div className="form-group">
                 <div className="form-label"><span>{t('trade.price')}</span></div>
                 <div className="input-group">
-                  <input aria-label={t('trade.price')} readOnly value={marketPrice !== null ? `≈ ${marketPrice}` : notTradingYet ? '—' : t('trade.loading')} />
+                  <input aria-label={t('trade.price')} readOnly value={marketPrice !== null ? `≈ ${marketPrice}` : isolated || notTradingYet ? '—' : t('trade.loading')} />
                   <span className="input-suffix">{quoteAsset}</span>
                 </div>
               </div>
