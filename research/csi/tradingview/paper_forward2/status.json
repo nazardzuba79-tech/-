@@ -1,32 +1,32 @@
 {
- "updated_utc": "2026-12-11T10:14:49Z",
+ "updated_utc": "2026-12-12T08:50:01Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-11T09:00Z",
- "days_since_start": 8.4,
+ "last_closed_hour": "2026-12-12T07:00Z",
+ "days_since_start": 9.3,
  "started": true,
  "F1": {
-  "equity_usd": 8853.6,
-  "result_pct": -11.46,
+  "equity_usd": 8972.93,
+  "result_pct": -10.27,
   "maxdd_pct": -17.9,
   "positions_closed": 2,
-  "signals_after_start": 11,
+  "signals_after_start": 13,
   "mean_net_pct": -5.902,
-  "btc_price": 46840.4,
+  "btc_price": 47469.9,
   "last_settlement": {
-   "t": "2026-12-11T08:00Z",
-   "rate": 0.00002755,
-   "percentile_pct": 26.7,
+   "t": "2026-12-12T08:00Z",
+   "rate": 0.00002353,
+   "percentile_pct": 24.8,
    "signal": false
   },
   "open": {
    "first_signal": "2026-12-06T16:00Z",
    "entry": "2026-12-06T17:00Z",
-   "planned_exit": "2026-12-11T17:00Z",
-   "signals": 9,
+   "planned_exit": "2026-12-13T01:00Z",
+   "signals": 11,
    "entry_px": 46661,
-   "last_px": 46840.4,
-   "unrealised_pct_if_closed_now": 0.083
+   "last_px": 47469.9,
+   "unrealised_pct_if_closed_now": 1.432
   },
   "pending_entry": null,
   "last_positions": [
@@ -119,8 +119,8 @@
   "verdict": "too early"
  },
  "F3": {
-  "equity_usd": 10028.06,
-  "result_pct": 0.28,
+  "equity_usd": 10048.69,
+  "result_pct": 0.49,
   "maxdd_pct": -0.3,
   "events_closed": 0,
   "liquidations": 0,
@@ -137,10 +137,10 @@
     "planned_exit": "2026-12-13T00:00Z",
     "entry_px": 0.0951,
     "liq_price": 0.189725,
-    "last_px": 0.0863,
+    "last_px": 0.0847,
     "margin_usd": 200,
-    "unrealised_pct": 8.83,
-    "funding_pct": -0.14
+    "unrealised_pct": 10.54,
+    "funding_pct": -0.11
    },
    {
     "symbol": "STRNUSDT",
@@ -149,10 +149,10 @@
     "planned_exit": "2026-12-18T00:00Z",
     "entry_px": 0.0892,
     "liq_price": 0.177954,
-    "last_px": 0.0841,
+    "last_px": 0.0752,
     "margin_usd": 200.36,
-    "unrealised_pct": 4.91,
-    "funding_pct": -0.51
+    "unrealised_pct": 13.52,
+    "funding_pct": -1.9
    }
   ],
   "waiting_for_entry": [],
