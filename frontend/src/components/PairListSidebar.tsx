@@ -243,7 +243,8 @@ export const PairListSidebar = forwardRef<
     // row mirrors that here so it never shows "USDT" highlighted while the
     // results on screen actually span every quote asset.
     const isSearching = search.trim().length > 0;
-    const effectiveQuoteFilter = isSearching ? null : quoteFilter;
+    // Soon has one count across all quotes. Keep the previous quote only for the return trip.
+    const effectiveQuoteFilter = isSearching || upcomingOnly ? null : quoteFilter;
     // Upcoming rows lead the list under «Скоро», «Новые» and any search; the
     // default volume ranking stays a list of markets that actually trade.
     const upcomingRows = (upcomingOnly || newestFirst || isSearching)
@@ -260,7 +261,8 @@ export const PairListSidebar = forwardRef<
     const privateRows = favoritesOnly || (effectiveQuoteFilter && effectiveQuoteFilter !== 'USDT' && effectiveQuoteFilter !== 'SIMUSDT')
       ? [] : trainingSlots.filter(slot => (!upcomingOnly || slot.startedAt === null)
         && matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search));
-    const marketRows = !privateRows.length ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
+    // Scheduled slots have no price or 24h change. Sort only live markets below them.
+    const marketRows = !privateRows.length ? liveRows : columnSort ? [...privateRows, ...liveRows] : [
       ...liveRows.filter(row => listingAtByPair.has(row.pair)), ...privateRows,
       ...liveRows.filter(row => !listingAtByPair.has(row.pair)),
     ];
@@ -320,6 +322,7 @@ export const PairListSidebar = forwardRef<
                 setFavoritesOnly(false);
                 setUpcomingOnly(false);
                 setQuoteFilter(q);
+                if (listRef.current) listRef.current.scrollTop = 0;
               }}
             >
               {q}
@@ -379,10 +382,10 @@ export const PairListSidebar = forwardRef<
             if ('training' in tk) {
               return (
                 <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
-                  <Link className="private-listing-link" to={'/trade?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
+                  <Link className="private-listing-link" to={'/trade?listing=' + tk.id}
+                    title={listingDate.format(tk.at)} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
                     <img src={tk.training.logo} alt="" width="20" height="20" />
                     <b>{tk.market}</b>
-                    <time dateTime={new Date(tk.at).toISOString()}>{listingDate.format(tk.at)}</time>
                     <small className="private-listing-badge" lang="en">New Listing</small>
                   </Link>
                 </div>

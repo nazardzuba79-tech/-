@@ -52,6 +52,17 @@ const listedAssets = [
 describe('upcoming listings in the Spot market rail', () => {
   let dom: any, root: any, host: HTMLElement;
   const selected: unknown[][] = [];
+  let Sidebar: any;
+  const slots = (req('../src/shared/trainingListingDefinitions.json') as Array<{
+    slot: string; ticker: string; logo: string; name: string;
+  }>).map((training, i) => ({
+    id: training.slot, training, market: training.ticker, pair: training.ticker + '/SIMUSDT',
+    startedAt: null, at: Date.parse('2026-12-20T13:00:00Z') + i * 480 * 3600_000,
+  }));
+  const renderOwner = async () => {
+    await act(async () => root.render(React.createElement(req('react-router-dom').MemoryRouter, {},
+      React.createElement(Sidebar, { pair: 'BTC/USDT', training: { slots }, onChange: jest.fn() }))));
+  };
 
   beforeEach(async () => {
     jest.spyOn(Date, 'now').mockReturnValue(NOW);
@@ -77,6 +88,7 @@ describe('upcoming listings in the Spot market rail', () => {
       if (name === './ListingReminder') return { ListingReminder: ({ pair }: any) => React.createElement('button', { type: 'button', 'data-listing-reminder': pair }) };
       return req(name);
     });
+    Sidebar = output.PairListSidebar;
     selected.length = 0;
     await act(async () => root.render(React.createElement(output.PairListSidebar, { pair: 'BTC/USDT', onChange: (...args: unknown[]) => selected.push(args) })));
   });
@@ -85,6 +97,36 @@ describe('upcoming listings in the Spot market rail', () => {
 
   const rows = () => Array.from(host.querySelectorAll('.pairs-list .pair-row')).map(node => `${node.getAttribute('data-pair')}${node.getAttribute('data-phase') ? ':soon' : ''}`);
   const click = async (element: Element | null) => { expect(element).not.toBeNull(); await act(async () => (element as HTMLElement).click()); };
+
+  test('price and change sorts keep all owner listings together above the sorted market rows', async () => {
+    await renderOwner();
+    for (const field of ['price', 'price', 'change', 'change']) {
+      await click(host.querySelector('[data-sort-field="' + field + '"]'));
+      expect(rows().slice(0, 20)).toEqual(slots.map(slot => slot.pair));
+      expect(rows()).toHaveLength(23);
+    }
+    const row = host.querySelector('.private-listing-link')!;
+    expect(row.textContent).toBe('MRVENew Listing');
+    expect(row.getAttribute('href')).toBe('/trade?listing=LQ-01');
+    expect(row.querySelector('img')?.getAttribute('src')).toBe(slots[0].training.logo);
+  });
+
+  test('Soon is independent of the previous quote tab and restores it on exit', async () => {
+    const other = ticker('BTC/USDC', '84555', '0', '3000');
+    tickers.set(...other);
+    try {
+      await renderOwner();
+      await click(Array.from(host.querySelectorAll('.pairs-tab')).find(el => el.textContent === 'USDC') ?? null);
+      expect(rows()).toEqual(['BTC/USDC']);
+      await click(host.querySelector('[data-pairs-tab="soon"]'));
+      expect(rows().filter(pair => pair.endsWith('/SIMUSDT'))).toEqual(slots.map(slot => slot.pair));
+      expect(rows()).toHaveLength(23);
+      await click(host.querySelector('[data-pairs-tab="soon"]'));
+      expect(rows()).toEqual(['BTC/USDC']);
+    } finally {
+      tickers.delete(other[0]);
+    }
+  });
 
   test('finds a scheduled listing by its full name with spaces or separators as well as its ticker', () => {
     const item = { pair: 'NRYIA/USDT', symbol: 'NRYIA', name: 'Neuryvia AI' };
