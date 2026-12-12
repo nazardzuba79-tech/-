@@ -133,7 +133,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
 
       {/* Institutional Strategy Header */}
       <div
-        className={`relative rounded-2xl overflow-hidden border shadow-xs mb-6 ${
+        className={`qx-prof-head relative rounded-2xl overflow-hidden border shadow-xs mb-6 ${
           isThomas
             ? "border-[var(--border-subtle)]"
             : "bg-[var(--bg-surface)] border-[var(--border-subtle)]"
@@ -152,19 +152,19 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
           <div className="relative z-10 h-px w-full bg-gradient-to-r from-[#C59B47]/50 via-[#14B8A6]/35 to-transparent" />
         )}
 
-        <div className="relative z-10 p-4 sm:p-6 lg:p-7">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="flex items-start gap-4 min-w-0">
+        <div className="qx-prof-body relative z-10 p-4 sm:p-6 lg:p-7">
+          <div className="qx-prof-top flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="qx-prof-id flex items-start gap-4 min-w-0">
               <StrategyLogo
                 strategyId={strategy.logoId ?? strategy.id}
                 customLogo={strategy.logoUrl}
                 size={64}
-                className="shrink-0 shadow-sm"
+                className="qx-prof-logo shrink-0 shadow-sm"
               />
               <div className="min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="qx-prof-chips flex flex-wrap items-center gap-2 text-xs">
                   {strategy.isFeatured && (
-                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--text-gold)]">
+                    <span className="qx-prof-chip-featured inline-flex items-center gap-1 font-semibold text-[var(--text-gold)]">
                       <Award className="w-3.5 h-3.5" />
                       <span>Избранная стратегия</span>
                     </span>
@@ -198,11 +198,11 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                <h1 className="qx-prof-title font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                   {strategy.name}
                 </h1>
 
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+                <p className="qx-prof-lead text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl leading-relaxed">
                   {strategy.shortDescription}
                 </p>
                 {isThomas && <ThomasSocialLinks readOnly={readOnly} />}
@@ -210,8 +210,8 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
             </div>
 
             {/* Creator Profile Mini-Lockup + Min Investment */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 lg:gap-6 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-[var(--border-subtle)]">
-              <div className="flex items-center gap-3">
+            <div className="qx-prof-side flex flex-wrap sm:flex-nowrap items-center gap-4 lg:gap-6 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-[var(--border-subtle)]">
+              <div className="qx-prof-tile flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF6A]/30 to-[#14B8A6]/20 border border-[var(--border-gold)] flex items-center justify-center font-display font-bold text-sm text-[var(--text-gold)]">
                   {strategy.avatar ? (
                     <img
@@ -243,9 +243,9 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 </div>
               </div>
 
-              <div className="h-8 w-px bg-[var(--border-subtle)] hidden sm:block" />
+              <div className="qx-prof-rule h-8 w-px bg-[var(--border-subtle)] hidden sm:block" />
 
-              <div>
+              <div className="qx-prof-tile">
                 <div className="text-[11px] text-[var(--text-muted)]">
                   Мин. инвестиция
                 </div>
@@ -256,7 +256,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
             </div>
           </div>
 
-          {!readOnly && !showcase && <div className="text-xs text-[var(--text-secondary)]">
+          {!readOnly && !showcase && <div className="qx-prof-source text-xs text-[var(--text-secondary)]">
             {strategy.source === "verified"
               ? "Подтверждённая торговая история"
               : strategy.source === "model"
@@ -266,7 +266,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
           {!readOnly && <PlanActions strategy={strategy} />}
           <div className="qx-copy-profile"><PresentationCopyButton strategyName={strategy.name} /></div>
           {/* 5 Analytics Terminal Tabs */}
-          <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="qx-prof-tabs mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-1.5 overflow-x-auto pb-1">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -275,7 +275,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                   type="button"
                   aria-pressed={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`qx-prof-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
                       ? "bg-[#D4AF6A]/18 text-[var(--text-gold)] border border-[var(--border-gold)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent"

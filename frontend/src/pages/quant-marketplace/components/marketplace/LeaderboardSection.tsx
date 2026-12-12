@@ -52,6 +52,9 @@ const RISKS: ("Все" | RiskLevel)[] = [
   "Повышенный",
 ];
 
+/** The ranking's filter toolbar. Off: with seven strategies the owner wants the whole list and no filters. */
+const SHOW_RANK_FILTERS: boolean = false;
+
 export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
   strategies,
   onOpenProfile,
@@ -254,7 +257,10 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
         </div>
       </div>
 
-      {/* Filters: one toolbar. Row 1 — search, data, pair, sorting, reset; row 2 — categories and risk. */}
+      {/* Filters: one toolbar. Row 1 — search, data, pair, sorting, reset; row 2 — categories and risk.
+          Switched off by the owner on 12 Dec 2026: seven strategies are all shown, the list needs no filters.
+          State, defaults and filtering logic are untouched; set SHOW_RANK_FILTERS to true to bring the toolbar back. */}
+      {SHOW_RANK_FILTERS && (
       <div className="qx-rank-tools">
         <div className="qx-rank-tools-row quant-rank-toolbar">
           <div className="qx-search relative flex-1 max-w-sm">
@@ -369,7 +375,9 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
             ))}
           </div>
         </div>
+      
       </div>
+      )}
 
       {/* Desktop / Tablet Institutional Table (>= 1024px) */}
       <div className="qx-rank-table hidden lg:block relative overflow-hidden rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xs">

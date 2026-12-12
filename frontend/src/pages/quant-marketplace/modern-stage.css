@@ -3,7 +3,7 @@
  * главный бот — в сиреневом оттенке, как подсветка надписи VOLTEX Quant Intelligence»).
  * Loaded last inside the same shadow root, after approved.css, light-stage.css and thomas-profile.css.
  * Presentation only. One palette for the whole page, taken from the lilac the owner pointed at:
- * lavender #e1dcf5, lilac #dcd1f0, rose-lilac #f0cbdf, ink #17122e, violet #6a3df5 for actions.
+ * lavender #e1dcf5, lilac #dcd1f0, ink #17122e, violet #6a3df5 for actions. The rose tint was toned down on 12 Dec.
  * Plain CSS, no build step. Unlayered and later than the other sheets, so equal selectors win here.
  */
 
@@ -42,7 +42,7 @@
   --qx-lilac: #dcd1f0;
   --qx-rose: #f0cbdf;
   --qx-action: linear-gradient(135deg, #7c4dff 0%, #6a3df5 48%, #4c35e6 100%);
-  --qx-accent-text: linear-gradient(96deg, #5a2fd4 0%, #8b5cf6 46%, #c26fd6 100%);
+  --qx-accent-text: linear-gradient(96deg, #5a2fd4 0%, #7c5cf6 50%, #a58af5 100%);
   --qx-radius: 26px;
   --qx-radius-sm: 18px;
   --qx-shadow: 0 1px 2px rgba(38, 22, 92, 0.05), 0 16px 36px -18px rgba(66, 40, 160, 0.28);
@@ -338,7 +338,7 @@
   border-radius: 50%;
   background:
     radial-gradient(closest-side, rgba(196, 160, 255, 0.5), transparent 72%),
-    radial-gradient(closest-side at 80% 80%, rgba(240, 180, 220, 0.45), transparent 70%);
+    radial-gradient(closest-side at 80% 80%, rgba(190, 196, 250, 0.4), transparent 70%);
   filter: blur(34px);
   pointer-events: none;
 }
@@ -349,9 +349,9 @@
   border-radius: 32px;
   background:
     radial-gradient(74% 60% at 0% 0%, #efe9fb 0%, rgba(239, 233, 251, 0) 70%),
-    radial-gradient(70% 64% at 100% 100%, #f0cbdf 0%, rgba(240, 203, 223, 0) 68%),
+    radial-gradient(70% 64% at 100% 100%, #e7e0f4 0%, rgba(231, 224, 244, 0) 68%),
     radial-gradient(60% 56% at 100% 0%, #d6dcf8 0%, rgba(214, 220, 248, 0) 70%),
-    linear-gradient(150deg, #e4def6 0%, #dcd1f0 52%, #e3d2ee 100%);
+    linear-gradient(150deg, #e6e0f7 0%, #dcd3f1 52%, #dcd8f4 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     0 2px 4px rgba(38, 22, 92, 0.05),
@@ -404,10 +404,10 @@
 }
 .quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:first-child { stop-color: #6a3df5; }
 .quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:nth-child(2) { stop-color: #a855f7; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #e05fb4; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #b48cf7; }
 .quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:first-child { stop-color: #8b5cf6; stop-opacity: 0.3; }
 .quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:nth-child(2) { stop-color: #c084fc; stop-opacity: 0.14; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-color: #f0abfc; stop-opacity: 0.02; }
+.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-color: #d8c9fb; stop-opacity: 0.02; }
 /* Figures as tiles: each one a separate reading. */
 .quant-skin.light .qx-flag-stats { gap: 8px; }
 /* Eight figures make two full rows of four; six make two rows of three. No orphan tile. */
@@ -437,7 +437,7 @@
   border-radius: 32px;
   background:
     radial-gradient(ellipse 46% 70% at 100% 0%, #e1dcf5 0%, rgba(225, 220, 245, 0) 100%),
-    radial-gradient(ellipse 40% 60% at 0% 100%, #f0dfe6 0%, rgba(240, 223, 230, 0) 100%),
+    radial-gradient(ellipse 40% 60% at 0% 100%, #ebe7f6 0%, rgba(235, 231, 246, 0) 100%),
     rgba(255, 255, 255, 0.78);
   box-shadow: var(--qx-shadow);
   color: var(--text-primary);
@@ -502,7 +502,7 @@
   border-radius: var(--qx-radius);
   color: #ffffff;
   background:
-    radial-gradient(520px 280px at 94% -30%, rgba(224, 95, 180, 0.42), transparent 68%),
+    radial-gradient(520px 280px at 94% -30%, rgba(150, 120, 255, 0.34), transparent 68%),
     radial-gradient(560px 320px at 4% 140%, rgba(124, 77, 255, 0.6), transparent 68%),
     linear-gradient(112deg, #17122e 0%, #23155c 54%, #34188a 100%);
   box-shadow: 0 34px 60px -34px rgba(52, 24, 138, 0.85);
@@ -542,7 +542,7 @@
   border-radius: 32px;
   background:
     radial-gradient(ellipse 48% 57% at 96% 0%, #e1dcf5 0%, rgba(225, 220, 245, 0.7) 36%, rgba(225, 220, 245, 0) 100%),
-    radial-gradient(ellipse 43% 70% at 3% 78%, #f0dfe6 0%, rgba(240, 223, 230, 0.65) 39%, rgba(240, 223, 230, 0) 100%),
+    radial-gradient(ellipse 43% 70% at 3% 78%, #ebe7f6 0%, rgba(235, 231, 246, 0.65) 39%, rgba(235, 231, 246, 0) 100%),
     radial-gradient(ellipse 42% 40% at 38% 106%, #e2dff6 0%, rgba(226, 223, 246, 0) 100%),
     rgba(255, 255, 255, 0.66);
   box-shadow: var(--qx-shadow);
@@ -739,13 +739,13 @@
 .quant-skin.light .qx-modal { border: 0; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(23, 18, 46, 0.7); }
 .quant-skin.light .qx-modal-step { padding: 16px 18px; border: 0; border-radius: 18px; background: #f5f2fc; }
 .quant-skin.light .qx-modal-step:nth-child(2) { background: #eef6f3; }
-.quant-skin.light .qx-modal-step:nth-child(3) { background: #fbf0f5; }
+.quant-skin.light .qx-modal-step:nth-child(3) { background: #f0f1fb; }
 
 /* ── The strategy profile and Bot Studio: the same palette, no markup changes ─ */
 .quant-skin.light {
   --bg-thomas-from: #f2edfb;
   --bg-thomas-via: #e6dff6;
-  --bg-thomas-to: #eddaee;
+  --bg-thomas-to: #e2ddf5;
 }
 /* What is left of the former gold fills follows the page's violet. */
 .quant-skin.light [class*="bg-[#D4AF6A]/"] { background-color: rgba(106, 61, 245, 0.1); }
@@ -841,3 +841,196 @@
   .quant-skin.light .qx-intel-card:hover,
   .quant-skin.light .qx-flag-foot .qx-flag-detail:hover { transform: none; }
 }
+
+/* ── Type (owner, 12 Dec 2026: «шрифт более красивым, читаемым») ──────────── */
+/* Figures were set in a monospace face: wide gaps inside «5 000 USDT», thin strokes at small sizes.
+   They now use the page's own sans with tabular figures; the large figures use the display face. */
+.quant-skin.light {
+  --font-mono: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+.quant-skin.light .font-mono,
+.quant-skin.light .tabular-nums { font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
+.quant-skin.light .qx-flag-return b,
+.quant-skin.light .qx-intel-return,
+.quant-skin.light .th-calculator .th-values strong,
+.quant-skin.light .thomas-terminal-metric strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.quant-skin.light .qx-flag-return b { font-weight: 800; letter-spacing: -0.03em; }
+.quant-skin.light .qx-flag-return span { font-size: 13.5px; font-weight: 500; }
+.quant-skin.light .qx-flag-lead { font-size: 15.5px; color: var(--text-secondary); }
+/* The figure tiles of the featured card: a readable label, a figure that carries the tile. */
+.quant-skin.light .qx-flag-stats > div,
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) > div { padding: 13px 15px; background: rgba(255, 255, 255, 0.72); }
+.quant-skin.light .qx-flag-stats dt { font-size: 13px; line-height: 1.35; font-weight: 600; color: var(--text-secondary); }
+.quant-skin.light .qx-flag-stats dd,
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) dd {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* Four tiles in a row leave less room for a figure. */
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) dd { font-size: 18px; white-space: nowrap; }
+.quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) > div { padding: 12px 12px; }
+.quant-skin.light .qx-flag-ratios { font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; letter-spacing: 0; }
+.quant-skin.light .qx-intel-card p { font-size: 14px; }
+.quant-skin.light .qx-card-stats .font-mono { font-size: 14px; font-weight: 700; }
+.quant-skin.light .qx-rank-row td { font-size: 14px; }
+.quant-skin.light .qx-rank-row td.font-mono { font-weight: 600; }
+.quant-skin.light .qx-table thead tr { font-size: 13px; font-weight: 600; }
+.quant-skin.light .qx-rank-head p,
+.quant-skin.light .qx-intel-head p { font-size: 15px; }
+.quant-skin.light .th-calculator label,
+.quant-skin.light .th-calculator .th-label { font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+.quant-skin.light .th-calculator .th-values small { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+.quant-skin.light .th-calculator .th-controls input[type="number"] { font-family: var(--font-display); letter-spacing: -0.01em; }
+@media (max-width: 1279px) {
+  /* Two tiles in a row here: the figure has room again. */
+  .quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) dd { font-size: 20px; }
+  .quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) > div { padding: 13px 15px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .quant-skin.light .qx-flag-stats:has(> div:nth-child(8)) dd { font-size: 18px; }
+}
+
+/* ── The strategy page's header card (owner, 12 Dec 2026: design only, no logic) ─ */
+.quant-skin.light .qx-prof-head {
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 32px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 4px rgba(38, 22, 92, 0.05), 0 36px 70px -40px rgba(90, 47, 212, 0.5);
+}
+.quant-skin.light .qx-prof-head > .h-px { display: none; }
+.quant-skin.light .qx-prof-body { padding: clamp(18px, 2.4vw, 38px); }
+.quant-skin.light .qx-prof-id { gap: clamp(14px, 1.6vw, 24px); }
+.quant-skin.light .qx-prof-id > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.quant-skin.light .qx-prof-id > div > * { margin: 0; }
+.quant-skin.light .qx-prof-logo {
+  width: clamp(72px, 7vw, 108px);
+  height: clamp(72px, 7vw, 108px);
+  border-radius: 24px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 18px 30px -16px rgba(23, 18, 46, 0.7);
+}
+/* The facts above the name become separate chips; the dots between them are no longer needed. */
+.quant-skin.light .qx-prof-chips { gap: 8px; }
+.quant-skin.light .qx-prof-chips > .opacity-50 { display: none; }
+.quant-skin.light .qx-prof-chips > span:not(.opacity-50) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.quant-skin.light .qx-prof-chips > .qx-prof-chip-featured { background: var(--qx-ink); color: #ffffff; }
+.quant-skin.light .qx-prof-chips > .qx-prof-chip-featured svg { color: #ffd166; }
+.quant-skin.light .qx-prof-title { font-size: clamp(30px, 3.4vw, 56px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; }
+.quant-skin.light .qx-prof-lead { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; max-width: 44rem; }
+/* Author and minimum as two tiles. */
+.quant-skin.light .qx-prof-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 0; border: 0; }
+.quant-skin.light .qx-prof-rule { display: none; }
+.quant-skin.light .qx-prof-tile {
+  min-width: 0;
+  min-height: 76px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.quant-skin.light .qx-prof-tile .text-\[11px\] { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.quant-skin.light .qx-prof-tile .text-sm { font-size: 16px; font-weight: 700; }
+.quant-skin.light .qx-prof-tile .font-mono.text-base { margin-top: 4px; font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.quant-skin.light .qx-prof-tile > .w-10 { flex: none; width: 44px; height: 44px; overflow: hidden; background: #ffffff; }
+/* Actions: the copy button leads, favourites and the plan sit beside it. */
+.quant-skin.light .qx-prof-body > .qx-copy-profile { margin: 0; }
+.quant-skin.light .qx-prof-body > .qx-copy-profile .qx-copy-preview { width: 100%; min-height: 54px; justify-content: center; font-size: 15.5px; }
+.quant-skin.light .qx-prof-body > .quant-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.quant-skin.light .qx-prof-body > .quant-filter > button {
+  flex: 1 1 0;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(38, 22, 92, 0.14);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+.quant-skin.light .qx-prof-body > .quant-filter > button:hover { background: #ffffff; border-color: rgba(106, 61, 245, 0.5); color: var(--qx-violet-deep); }
+.quant-skin.light .qx-prof-body > .quant-filter > button[aria-pressed="true"] { background: #fff6dc; border-color: #f0c35a; color: #6b4a00; }
+.quant-skin.light .qx-prof-body > .quant-filter > button:focus-visible,
+.quant-skin.light .qx-prof-tab:focus-visible { outline: 2px solid var(--qx-violet); outline-offset: 3px; }
+.quant-skin.light .qx-prof-body > .quant-filter > div { flex: 1 1 100%; font-size: 14px; }
+.quant-skin.light .qx-prof-source { font-size: 13.5px; }
+/* Section tabs: the same pills as on the marketplace. */
+.quant-skin.light .qx-prof-tabs { gap: 6px; margin-top: 4px; padding-top: 18px; border-top-color: rgba(38, 22, 92, 0.1); scrollbar-width: none; }
+.quant-skin.light .qx-prof-tabs::-webkit-scrollbar { display: none; }
+.quant-skin.light .qx-prof-tab {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(38, 22, 92, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.quant-skin.light .qx-prof-tab:hover { background: #ffffff; border-color: rgba(106, 61, 245, 0.42); color: var(--qx-violet-deep); }
+.quant-skin.light .qx-prof-tab[aria-pressed="true"] { background: var(--qx-ink); border-color: var(--qx-ink); color: #ffffff; box-shadow: 0 12px 22px -14px rgba(23, 18, 46, 0.85); }
+@media (min-width: 1024px) {
+  /* Name and description on the left, a panel with the author, the minimum and the actions on the right:
+     the wide empty middle of the card is gone. Grid placement only; the markup order is unchanged. */
+  .quant-skin.light .qx-prof-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+    column-gap: clamp(24px, 3vw, 56px);
+    row-gap: 12px;
+    align-items: start;
+  }
+  .quant-skin.light .qx-prof-body::before {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: stretch;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 18px 40px -26px rgba(66, 40, 160, 0.45);
+  }
+  .quant-skin.light .qx-prof-top { display: contents; }
+  .quant-skin.light .qx-prof-id { grid-column: 1; grid-row: 1 / 4; align-self: center; }
+  .quant-skin.light .qx-prof-side { grid-column: 2; grid-row: 1; position: relative; padding: 16px 16px 0; }
+  .quant-skin.light .qx-prof-body > .qx-copy-profile { grid-column: 2; grid-row: 2; position: relative; padding: 0 16px; }
+  .quant-skin.light .qx-prof-body > .quant-filter { grid-column: 2; grid-row: 3; position: relative; padding: 0 16px 16px; }
+  .quant-skin.light .qx-prof-body:not(:has(> .quant-filter)) > .qx-copy-profile { padding-bottom: 16px; }
+  .quant-skin.light .qx-prof-source { grid-column: 1; grid-row: 4; }
+  .quant-skin.light .qx-prof-tabs { grid-column: 1 / -1; grid-row: 5; }
+}
+@media (max-width: 1023px) {
+  .quant-skin.light .qx-prof-body > * + * { margin-top: 12px; }
+  .quant-skin.light .qx-prof-top { gap: 16px; }
+  .quant-skin.light .qx-prof-tabs { margin-top: 16px; }
+}
+@media (max-width: 639px) {
+  /* The mark above the chips: beside it they stacked one per line. */
+  .quant-skin.light .qx-prof-head { border-radius: 24px; }
+  .quant-skin.light .qx-prof-id { flex-direction: column; }
+  .quant-skin.light .qx-prof-title { font-size: 34px; }
+}
+/* The figures under the header: the same tiles and type as on the marketplace. */
+.quant-skin.light .thomas-terminal-metric span { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.quant-skin.light .thomas-terminal-metric strong { font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -0.02em; }

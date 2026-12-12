@@ -311,10 +311,10 @@ export const NeuralBlockchainBackdrop: React.FC<{ theme: ThemeMode }> = ({
               : [
                   // Light stage, 11 Dec 2026: a cool canvas with a colour aurora instead of the beige one.
                   "radial-gradient(ellipse 58% 52% at 4% 0%, rgba(214, 200, 245, 0.85) 0%, transparent 64%)",
-                  "radial-gradient(ellipse 54% 50% at 98% 2%, rgba(240, 203, 223, 0.6) 0%, transparent 62%)",
+                  "radial-gradient(ellipse 54% 50% at 98% 2%, rgba(214, 220, 250, 0.6) 0%, transparent 62%)",
                   "radial-gradient(ellipse 42% 40% at 50% 34%, rgba(205, 214, 250, 0.5) 0%, transparent 66%)",
                   "radial-gradient(ellipse 56% 50% at 96% 96%, rgba(220, 209, 240, 0.7) 0%, transparent 64%)",
-                  "radial-gradient(ellipse 52% 46% at 2% 98%, rgba(240, 223, 230, 0.7) 0%, transparent 64%)",
+                  "radial-gradient(ellipse 52% 46% at 2% 98%, rgba(226, 222, 246, 0.7) 0%, transparent 64%)",
                   "linear-gradient(165deg, #F8F6FD 0%, #F4F2FB 100%)",
                 ].join(", "),
         }}
