@@ -1123,8 +1123,8 @@
 }
 /* The bar compares the month with the best month of the period. It was an inline element, so its track was
    invisible and the line looked unfinished; now the full track shows and the filled part is the level. */
-.quant-skin.light .th-month-meter { display: block; width: 100%; height: 8px; margin-top: 8px; border-radius: 999px; background: #ece8f7; overflow: hidden; }
-.quant-skin.light .th-month-meter i { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6a3df5, #a58af5); }
+.quant-skin.light .th-month-meter { display: block; width: 100%; height: 8px; margin-top: 8px; border-radius: 999px; background: #edf1f5; overflow: hidden; }
+.quant-skin.light .th-month-meter i { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3aa8f5, #2fc7a1); }
 @media (max-width: 639px) {
   .quant-skin.light .qx-bar-label { display: none; }
 }
@@ -1135,3 +1135,7 @@
 /* The calculator keeps its distance from the cards above it on the strategy page. */
 .quant-skin.light .th-calculator { margin-top: 20px; }
 .quant-skin.light .qx-calc .th-calculator { margin-top: 0; }
+/* Monthly bars in colour bands: the key says what a colour is — a level of the month's return, not an asset. */
+.quant-skin.light .qx-band-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; padding: 0 4px; list-style: none; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+.quant-skin.light .qx-band-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.quant-skin.light .qx-band-legend i { width: 12px; height: 12px; border-radius: 4px; }

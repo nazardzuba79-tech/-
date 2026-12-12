@@ -359,16 +359,42 @@ export const TerminalPerformanceChart: React.FC<{
   );
 };
 
+/** Band colours of the monthly bars, bottom to top, and the steps the band height is chosen from. */
+const BAND_COLOURS = ["#3aa8f5", "#2fc7a1", "#f7b538", "#f97366"];
+const BAND_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 500, 1000];
+
 export const MonthlyBarChart: React.FC<{
   entries: MonthlyReturnEntry[];
   height?: number;
   model?: boolean;
 }> = ({ entries, height = 270, model = false }) => {
+  // Colour bands (owner, 12 Dec 2026: multicoloured bars). Presentation of the same monthly figure:
+  // each band is one step of the value axis, so a taller month reaches more colours. The model has no
+  // per-asset data, and the bands do not stand for assets. Used only for an all-positive model period.
+  const peak = Math.max(0, ...entries.map((entry) => entry.returnPct));
+  const banded = model && entries.length > 0 && entries.every((entry) => Number.isFinite(entry.returnPct) && entry.returnPct >= 0) && peak > 0;
+  const bandStep = banded ? (BAND_STEPS.find((step) => step * BAND_COLOURS.length >= peak) ?? Math.ceil(peak / BAND_COLOURS.length)) : 0;
+  const rows = banded
+    ? entries.map((entry) => ({
+        ...entry,
+        ...Object.fromEntries(BAND_COLOURS.map((_, band) => [
+          "band" + band,
+          band === BAND_COLOURS.length - 1
+            ? Math.max(0, entry.returnPct - band * bandStep)
+            : Math.min(bandStep, Math.max(0, entry.returnPct - band * bandStep)),
+        ])),
+      }))
+    : entries;
+  const barLabel = (value: unknown) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? `${n > 0 ? "+" : ""}${numberText(n, Number.isInteger(n) ? 0 : 1)}%` : "";
+  };
   return (
-    <div style={{ width: "100%", height }} className="select-none">
+    <div className="qx-month-chart select-none">
+    <div style={{ width: "100%", height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={entries}
+          data={rows}
           margin={{ top: 26, right: 8, left: 0, bottom: 2 }}
         >
           <defs>
@@ -401,7 +427,7 @@ export const MonthlyBarChart: React.FC<{
           />
           <ReferenceLine y={0} stroke="var(--chart-ref)" />
           <Tooltip
-            cursor={{ fill: "rgba(106,61,245,0.07)", radius: 12 }}
+            cursor={{ fill: "rgba(23,18,46,0.05)", radius: 12 }}
             content={({ active, payload }) => {
               if (!active || !payload || !payload.length) return null;
               const item = payload[0]?.payload as MonthlyReturnEntry;
@@ -448,6 +474,41 @@ export const MonthlyBarChart: React.FC<{
               );
             }}
           />
+          {banded ? (
+            BAND_COLOURS.map((colour, band) => (
+              <Bar
+                key={band}
+                dataKey={"band" + band}
+                stackId="bands"
+                fill={colour}
+                stroke="#ffffff"
+                strokeWidth={2}
+                radius={6}
+                maxBarSize={52}
+                background={band === 0 ? { fill: "rgba(23,18,46,0.035)", radius: 12 } : undefined}
+                isAnimationActive={false}
+              >
+                {/* The month's figure above the whole stack. It hangs on the lowest band, which every month has;
+                    the top of the stack is found from that band's own scale. */}
+                {band === 0 && entries.length <= 12 && (
+                  <LabelList
+                    dataKey="band0"
+                    content={(props) => {
+                      const { x, y, width, height, value, index } = props as { x?: number; y?: number; width?: number; height?: number; value?: number; index?: number };
+                      const total = index === undefined ? NaN : entries[index]?.returnPct;
+                      if (x === undefined || y === undefined || !width || !height || !value || !Number.isFinite(total)) return null;
+                      const top = y + height - (height / value) * total;
+                      return (
+                        <text x={x + width / 2} y={top - 9} textAnchor="middle" className="qx-bar-label">
+                          {barLabel(total)}
+                        </text>
+                      );
+                    }}
+                  />
+                )}
+              </Bar>
+            ))
+          ) : (
           <Bar
             dataKey="returnPct"
             radius={[12, 12, 4, 4]}
@@ -461,10 +522,7 @@ export const MonthlyBarChart: React.FC<{
                 position="top"
                 offset={8}
                 className="qx-bar-label"
-                formatter={(value: unknown) => {
-                  const n = Number(value);
-                  return Number.isFinite(n) ? `${n > 0 ? "+" : ""}${numberText(n, Number.isInteger(n) ? 0 : 1)}%` : "";
-                }}
+                formatter={barLabel}
               />
             )}
             {entries.map((entry, idx) => (
@@ -474,8 +532,25 @@ export const MonthlyBarChart: React.FC<{
               />
             ))}
           </Bar>
+          )}
         </BarChart>
       </ResponsiveContainer>
+    </div>
+    {banded && (
+      <ul className="qx-band-legend" aria-label="Цвет — уровень месячной доходности">
+        {BAND_COLOURS.map((colour, band) => (
+          band > 0 && peak <= band * bandStep ? null :
+          <li key={band}>
+            <i style={{ background: colour }} aria-hidden="true" />
+            {band === BAND_COLOURS.length - 1
+              ? `выше ${numberText(band * bandStep, 0)}%`
+              : band === 0
+                ? `до ${numberText(bandStep, 0)}%`
+                : `${numberText(band * bandStep, 0)}–${numberText((band + 1) * bandStep, 0)}%`}
+          </li>
+        ))}
+      </ul>
+    )}
     </div>
   );
 };
