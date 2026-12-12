@@ -93,7 +93,7 @@ export function TickerBar({ training, trainingPrice, pair, onSelectPair, spotPre
             }
           }}
         >
-          {<CryptoIcon symbol={baseAsset} size={24} imageUrl={training?.logo} metadataOnly={!!training} />}
+          <CryptoIcon symbol={baseAsset} size={24} imageUrl={training?.logo} metadataOnly={!!training} />
           <span className="pair-identity">
             <span className="pair-name">{pair}</span>
             <span className="pair-asset">{assetName}</span>

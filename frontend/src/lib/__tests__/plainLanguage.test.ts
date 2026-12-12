@@ -334,7 +334,7 @@ test('the Spot and Futures order forms have no «not trading yet» / «Недо�
   const spot = readFileSync(resolve(root, 'frontend/src/components/OrderForm.tsx'), 'utf8');
   const futures = readFileSync(resolve(root, 'frontend/src/components/FuturesOrderForm.tsx'), 'utf8');
   expect(spot).not.toMatch(/assetNotTradingYet|assetPurchaseUnavailable|assetOrderTypeUnavailable/);
-  expect(spot).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
+  expect(spot).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
   expect(futures).not.toContain("t('analytics.unavailable')");
   expect(futures).toContain('disabled={!viewer && (!canSubmit || protectionBreachFor(\'BUY\') || !reducible(\'BUY\'))}');
 });

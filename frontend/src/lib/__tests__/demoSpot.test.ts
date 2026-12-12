@@ -55,7 +55,7 @@ test('an account without an admin credit: Buy/Sell stay clickable, nothing is se
   // Before any request, toast, error line or validation message.
   for (const later of ['setError(t(', 'toast.', 'api.', 'submittingRef.current = true']) expect(submit.indexOf(later)).toBeGreaterThan(silent);
   // The button is not disabled for it: only the existing orderBlocked rule disables it.
-  expect(form).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
+  expect(form).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
   // Its balance reads as zero without a request.
   expect(form).toContain("await (demoLedger ? (demo === 'trader' ? api.getDemoBalances() : Promise.resolve([])) : api.getBalances())");
 });

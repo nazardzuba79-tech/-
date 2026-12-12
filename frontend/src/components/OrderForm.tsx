@@ -63,7 +63,7 @@ export function OrderForm({
   const { t } = useLanguage();
   const toast = useToast();
   const ticketAccess = useOrderTicketAccess(!isolated);
-  const viewer = presentationOnly || !ticketAccess.allowed;
+  const viewer = isolated || presentationOnly || !ticketAccess.allowed;
   // A phone gets the order families as one native select (see below).
   const compact = useMediaQuery(MOBILE_TERMINAL_QUERY);
   const [baseAsset, quoteAsset] = pair.split('/');
@@ -596,7 +596,7 @@ export function OrderForm({
               <div className="form-group">
                 <div className="form-label"><span>{t('trade.price')}</span></div>
                 <div className="input-group">
-                  <input aria-label={t('trade.price')} readOnly value={marketPrice !== null ? `≈ ${marketPrice}` : notTradingYet ? '—' : t('trade.loading')} />
+                  <input aria-label={t('trade.price')} readOnly value={marketPrice !== null ? `≈ ${marketPrice}` : isolated || notTradingYet ? '—' : t('trade.loading')} />
                   <span className="input-suffix">{quoteAsset}</span>
                 </div>
               </div>
@@ -678,7 +678,7 @@ export function OrderForm({
           </div>
         )}
 
-        <button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))} className={`submit-btn ${sideClass}`}>
+        <button type="submit" disabled={!viewer && (submitting || orderBlocked)} className={`submit-btn ${sideClass}`}>
           {submitting ? t('auth.wait') : side === 'BUY' ? t('trade.buy') : t('trade.sell')}
         </button>
 

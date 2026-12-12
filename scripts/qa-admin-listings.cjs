@@ -314,10 +314,6 @@ async function run() {
       let receipt = { status: 'READY', startedAt: null };
       let sessionReads = 0;
       sessionFixture = { get clock() { return clock; }, get receipt() { return receipt; } };
-      await marketsPage.route('**/market/listings', async route => {
-        const response = await route.fetch();
-        await route.fulfill({ response, json: { ...await response.json(), serverTime: clock } });
-      });
       marketsPage.on('request', req => { if (/\/training\/listings\/LQ-\d+\/candles/.test(req.url())) sessionReads++; });
       await marketsPage.goto(origin + '/markets');
       const privateLinks = marketsPage.locator('.training-market-open');
@@ -344,6 +340,46 @@ async function run() {
       assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
       assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'same-site private listing ' + width);
+      const financial = [];
+      const observe = req => {
+        if (/\/api\/v1\/(orders|balances|trades|wallet|demo-spot)\b/.test(req.url()) || req.method() !== 'GET')
+          financial.push(req.method() + ' ' + req.url());
+      };
+      marketsPage.on('request', observe);
+      const verifyQuietTicket = async phase => {
+        if (width === 390) await marketsPage.locator('[data-quick-side="BUY"]').click();
+        const form = marketsPage.locator('form.order-form-content');
+        const submit = form.locator('button[type=submit]');
+        const draft = () => form.locator('input').evaluateAll(els => els.map(el => el.value));
+        await form.evaluate(el => {
+          el.dataset.qaSubmits = '0';
+          el.addEventListener('submit', () => { el.dataset.qaSubmits = String(Number(el.dataset.qaSubmits) + 1); });
+        });
+        let events = 0;
+        for (const side of ['buy', 'sell']) {
+          await marketsPage.locator('.order-form-tab.' + side).click();
+          for (const family of ['LIMIT', 'MARKET']) {
+            if (width === 390) await marketsPage.locator('.order-type-select select').selectOption(family);
+            else await marketsPage.locator('.order-type-tab').nth(family === 'LIMIT' ? 0 : 1).click();
+            const fields = form.locator('input[required]:not([readonly])');
+            if (family === 'LIMIT') await fields.first().fill('0.48');
+            await fields.last().fill('2.5');
+            const before = await draft();
+            assert.ok(before.includes('2.5'));
+            assert.equal(await submit.isEnabled(), true);
+            assert.equal(await submit.evaluate(el => el.classList.contains('buy')), side === 'buy');
+            await submit.click();
+            await fields.last().press('Enter');
+            events += 2;
+            assert.equal(await form.getAttribute('data-qa-submits'), String(events));
+            assert.deepEqual(await draft(), before);
+            assert.equal(await marketsPage.locator('.toast-item, .order-form-content [role=alert], .order-form-content [role=status]').count(), 0);
+          }
+        }
+        marketsPage.off('request', observe);
+        assert.deepEqual(financial, []);
+        check(phase + ' at ' + width + ': Buy/Sell, Limit/Market, click and Enter preserved drafts without orders or feedback');
+      };
       const verifyCountdown = async () => {
         const timer = marketsPage.getByRole('timer');
         await timer.waitFor({ timeout: 6000 });
@@ -352,7 +388,7 @@ async function run() {
           assert.equal(await terminal.locator(selector).count(), 1);
         const digit = timer.locator('strong').first();
         assert.equal(await digit.evaluate(el => getComputedStyle(el).fontSize), width === 390 ? '24px' : '32px');
-        assert.equal(await terminal.locator('form button[type="submit"]').isDisabled(), true);
+        assert.equal(await terminal.locator('form button[type="submit"]').isEnabled(), true);
         const card = marketsPage.locator('.chart-area .vta-prelisting');
         assert.equal(await card.locator('img').getAttribute('src'), catalogue[0].logo);
         assert.equal(await card.locator('.vta-prelisting-name').innerText(), 'Miravelle');
@@ -367,6 +403,7 @@ async function run() {
       const firstTick = await marketsPage.getByRole('timer').innerText();
       await marketsPage.waitForFunction(t => document.querySelector('[role=timer]')?.innerText !== t, firstTick);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
+      await verifyQuietTicket('countdown');
       // A numeric placeholder or a future receipt cannot open an empty session chart.
       receipt = { status: 'READY', startedAt: 0 };
       await marketsPage.reload();
@@ -451,12 +488,8 @@ async function run() {
       await marketsPage.goto(origin + '/trade?listing=LQ-01');
       await marketsPage.getByText('Ожидаем подтверждения запуска рынка').waitFor();
       assert.equal(sessionReads, 0);
+      marketsPage.on('request', observe);
       receipt = { status: 'ACTIVE', startedAt: launch };
-      const financial = [];
-      marketsPage.on('request', req => {
-        if (/\/api\/v1\/(orders|balances|trades|wallet|demo-spot)\b/.test(req.url()) || req.method() !== 'GET')
-          financial.push(req.method() + ' ' + req.url());
-      });
       const response = marketsPage.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
       await marketsPage.clock.fastForward(61_000);
       await marketsPage.locator('.managed-demo-chart canvas').first().waitFor();
@@ -464,14 +497,8 @@ async function run() {
       assert.equal(candles.status(), 200, await candles.text());
       assert.ok((await candles.json()).candles.length > 0);
       assert.ok(sessionReads > 0);
-      if (width === 1440) {
-        const form = marketsPage.locator('form.order-form-content');
-        await form.locator('input[type=text]').first().fill('0.48');
-        await form.locator('button[type=submit]').click();
-        assert.equal(await form.locator('input[type=text]').first().inputValue(), '0.48');
-      }
-      assert.deepEqual(financial, []);
       await shot(marketsPage, 'spot-running-' + width + '.png');
+      await verifyQuietTicket('live');
       await marketsPage.goto(origin + destination);
       await marketsPage.locator('.managed-demo-chart canvas').first().waitFor();
       sessionFixture = undefined;

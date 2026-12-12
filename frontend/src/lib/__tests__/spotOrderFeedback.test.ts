@@ -94,7 +94,7 @@ describe('actual OrderForm submit handler', () => {
     const f = fixture({ order: { status: 'FILLED' }, trades: [] }, true); await f.submit({ preventDefault() {} });
     expect(f.setError.mock.calls).toEqual([[null]]);
     expect(f.toast.error).not.toHaveBeenCalled();
-    expect(source).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
+    expect(source).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
     expect(f.api.placeOrder).not.toHaveBeenCalled();
     expect(f.onPlaced).not.toHaveBeenCalled();
     expect(f.submittingRef.current).toBe(false);

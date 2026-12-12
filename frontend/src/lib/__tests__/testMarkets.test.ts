@@ -192,7 +192,7 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
     // #691: admitted trades retain listing gates; viewers are active synchronous no-ops.
     expect(submit).toContain('if (!ticketAccess.canSubmit()) return;');
     expect(submit).toContain('if (orderBlocked) return;');
-    expect(form).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
+    expect(form).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
     expect(form).not.toMatch(/assetNotTradingYet|assetPurchaseUnavailable|assetOrderTypeUnavailable/);
     // VTA is still gated exactly as before; NRX and a TRADABLE managed listing
     // (Admin → Listings) use the ordinary Spot path, refused server-side before listing.
