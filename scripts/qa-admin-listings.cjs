@@ -357,13 +357,23 @@ async function run() {
         assert.equal(await row.locator('a').getAttribute('href'), '/trade?listing=' + slot.slot);
         assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
         const date = new Date(launch + i * 480 * 3600_000);
-        assert.equal(await row.locator('time').getAttribute('datetime'), date.toISOString());
-        assert.equal(await row.locator('time').innerText(), date.toLocaleDateString('uk-UA',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}));
+        assert.equal(await row.locator('time').count(), 0);
+        assert.equal(await row.locator('a').getAttribute('title'), date.toLocaleDateString('uk-UA',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}));
         assert.equal(await row.locator('[data-listing-eta]').count(), 0);
         assert.equal(await row.locator('[lang="en"]').innerText(), 'New Listing');
         assert.equal(await row.locator('b').innerText(), slot.ticker);
       }
-      await shot(marketsPage, 'spot-dates-' + width + '.png');
+      await rail.locator('[data-pair="BTC/USDT"]').waitFor({ state: 'visible' });
+      for (const field of ['price', 'change']) {
+        await rail.locator('[data-sort-field="' + field + '"]').click();
+        assert.equal(await rail.locator('.pairs-list .pair-row').first().getAttribute('data-pair'), 'MRVE/SIMUSDT');
+        assert.equal(await privateRows.count(), 20);
+        await privateRows.first().evaluate(row => {
+          const box = row.getBoundingClientRect(), list = row.closest('.pairs-list').getBoundingClientRect();
+          if (box.top < list.top - 1 || box.bottom > list.bottom + 1) throw new Error('MRVE is outside the visible list');
+        });
+      }
+      await shot(marketsPage, 'spot-owner-listings-' + width + '.png');
       await privateRows.first().getByRole('link').click();
       await marketsPage.getByRole('timer').waitFor();
       await marketsPage.waitForFunction(() => ['08','09'].includes(document.querySelector('[role=timer] strong')?.textContent));
