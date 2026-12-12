@@ -321,10 +321,6 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 <strong>24 месяца</strong>
               </div>
               <div className="thomas-terminal-metric">
-                <span>Охват анализа</span>
-                <strong>До 100 активов</strong>
-              </div>
-              <div className="thomas-terminal-metric">
                 <span>Начальный капитал</span>
                 <strong>5 000 USDT</strong>
               </div>
@@ -533,10 +529,10 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
               </h3>
               {illustrativeRisk && (
                 <p className="text-[11px] text-[var(--text-muted)]">
-                  Расчётный сценарий · 1 000 условных сделок
+                  Расчёт на 1 000 сделок
                 </p>
               )}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3">
+              <div className="qx-risk-ratios grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3">
                 <div className="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)]">
                   <div className="text-[11px] text-[var(--text-muted)]">
                     Sharpe Ratio

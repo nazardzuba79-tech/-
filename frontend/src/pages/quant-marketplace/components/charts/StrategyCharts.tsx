@@ -7,6 +7,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -368,8 +369,18 @@ export const MonthlyBarChart: React.FC<{
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={entries}
-          margin={{ top: 12, right: 8, left: 0, bottom: 2 }}
+          margin={{ top: 26, right: 8, left: 0, bottom: 2 }}
         >
+          <defs>
+            <linearGradient id="qxBarUp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#9b7bff" />
+              <stop offset="100%" stopColor="#6a3df5" />
+            </linearGradient>
+            <linearGradient id="qxBarDown" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f472a0" />
+              <stop offset="100%" stopColor="#c2255c" />
+            </linearGradient>
+          </defs>
           <CartesianGrid
             stroke="var(--chart-grid)"
             strokeDasharray="3 3"
@@ -377,7 +388,7 @@ export const MonthlyBarChart: React.FC<{
           />
           <XAxis
             dataKey="monthShort"
-            tick={{ fill: "var(--chart-axis)", fontSize: 11 }}
+            tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
             axisLine={{ stroke: "var(--chart-grid)" }}
             tickLine={false}
           />
@@ -390,7 +401,7 @@ export const MonthlyBarChart: React.FC<{
           />
           <ReferenceLine y={0} stroke="var(--chart-ref)" />
           <Tooltip
-            cursor={{ fill: "rgba(148,163,184,0.08)" }}
+            cursor={{ fill: "rgba(106,61,245,0.07)", radius: 12 }}
             content={({ active, payload }) => {
               if (!active || !payload || !payload.length) return null;
               const item = payload[0]?.payload as MonthlyReturnEntry;
@@ -439,21 +450,27 @@ export const MonthlyBarChart: React.FC<{
           />
           <Bar
             dataKey="returnPct"
-            radius={[4, 4, 0, 0]}
-            maxBarSize={32}
+            radius={[12, 12, 4, 4]}
+            maxBarSize={52}
+            background={{ fill: "rgba(106,61,245,0.05)", radius: 12 }}
             isAnimationActive={false}
           >
+            {entries.length <= 12 && (
+              <LabelList
+                dataKey="returnPct"
+                position="top"
+                offset={8}
+                className="qx-bar-label"
+                formatter={(value: unknown) => {
+                  const n = Number(value);
+                  return Number.isFinite(n) ? `${n > 0 ? "+" : ""}${numberText(n, Number.isInteger(n) ? 0 : 1)}%` : "";
+                }}
+              />
+            )}
             {entries.map((entry, idx) => (
               <Cell
                 key={`${entry.year}-${entry.monthIndex}-${idx}`}
-                fill={
-                  entry.returnPct >= 0
-                    ? entry.returnPct >= 8
-                      ? "#F59E0B"
-                      : "#22D3EE"
-                    : "#FB7185"
-                }
-                fillOpacity={entry.returnPct >= 0 ? 0.92 : 0.86}
+                fill={entry.returnPct >= 0 ? "url(#qxBarUp)" : "url(#qxBarDown)"}
               />
             ))}
           </Bar>

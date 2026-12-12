@@ -161,10 +161,6 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
             <dd>95,3–98,2%</dd>
           </div>
           <div>
-            <dt>Охват анализа</dt>
-            <dd>до 100 активов</dd>
-          </div>
-          <div>
             <dt>Начальный капитал</dt>
             <dd>5 000 USDT</dd>
           </div>

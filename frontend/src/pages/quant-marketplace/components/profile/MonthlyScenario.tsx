@@ -23,7 +23,6 @@ export function MonthlyScenario({ entries }: { entries: MonthlyReturnEntry[] }) 
     <section className="th-panel th-monthly" aria-label="Помесячная модель Quant AI">
       <header>
         <h2>Помесячная доходность модели</h2>
-        <p>Каждый месяц показывает результат на начальную сумму. Итог за период — сумма этих процентов без реинвестирования.</p>
       </header>
       <div className="th-month-periods" role="group" aria-label="Период графика">
         {windows.map((group, index) => (

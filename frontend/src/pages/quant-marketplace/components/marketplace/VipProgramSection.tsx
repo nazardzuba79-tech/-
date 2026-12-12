@@ -26,15 +26,6 @@ export const VipProgramSection: React.FC<VipProgramSectionProps> = ({
               <span className="font-medium tracking-wide">
                 VIP Creator Program
               </span>
-              <span
-                className="text-[var(--text-muted)] opacity-50"
-                aria-hidden="true"
-              >
-                ·
-              </span>
-              <span className="text-[var(--text-muted)]">
-                Публикация стратегий закрыта для публичного доступа
-              </span>
             </div>
             <h2 className="font-display text-lg sm:text-xl font-semibold text-[var(--text-primary)] text-balance">
               Эксклюзивные возможности для VIP-трейдеров
