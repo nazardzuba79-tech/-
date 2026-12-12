@@ -8005,3 +8005,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - Live source 4ea61d087e13ee2ce59d7cc8ee1fdab416afc10f on Claude's 6f8bdbad6. Pages fa73896c-ecd2-4668-a7b1-e94e535ad194, entry index-BIwMPiSI.js. Re-read the active deployment before publishing. The same isolated change on main is 2f41fd0f2.
 - Card Hero.tsx, crypto-card.css, cardCopy.ru.ts, heroFeatures.ts, voltex-watch-globe.png and focused tests. Original watch scene from the approved PNG, real HTML controls and four localized features. Kept Home, Spot, Quant, access, application, fees and every later Card section unchanged.
 - Production /card and PNG HTTP 200, 170 served assets equal to build. Local fixture browser tests across 12 widths and 7 locales. LF tests 84/84 on the main-based patch. On the live source two existing Copy Trading fingerprints differ identically before and after. No main merge.
+
+### 2026-12-12 · Codex · /card typography
+- Pages 6f8761f0-e9ce-4e9b-a60d-5daeeb85233d serves 09a0f7703f0a7f1d04096c2c5c55a8c56f3c5948 on 4ea61d087. Main-compatible change 45bb7e29e. Check the live baseline again before publishing.
+- Reduced the lead and four feature text sizes in crypto-card.css and refreshed two Card test expectations. Only the Card stylesheet changed after normalizing bundle filenames. Preserved art, heading, buttons, copy, other sections and Claude releases.
+- 84 local focused tests passed. Nine viewport widths checked in local fixtures. Live /card entry and stylesheet verified byte-for-byte. No open layout issues.
