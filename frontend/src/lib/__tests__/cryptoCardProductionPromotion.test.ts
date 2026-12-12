@@ -21,10 +21,12 @@ const source = (file: string) => readFileSync(resolve(repository, file), 'utf8')
 // Owner-requested fee clarification advances only FeesSection, its seven
 // dictionaries and the existing FAQ answer binding. All eligibility,
 // application, hero markup and unrelated-source fingerprints remain frozen.
+// Dec 12 /card layout: only Hero, its text, styling and the supplied watch/globe scene change.
 const approvedCardSources: Record<string, string> = {
+  "frontend/src/pages/crypto-card-final/data/heroFeatures.ts": "43d207573f3569b4c3a19e56a48ff69fcf531bad0f9381cba7961622b194171b",
   "frontend/src/pages/crypto-card-final/CardApplication.tsx": "3e7e7df0b2d344e05813f97c7f473fa127d833ed1c59e7cabebb9b72373e85f7",
   "frontend/src/pages/crypto-card-final/cardApplicationState.ts": "526e909eb7b161ee41bffdf474e1412082ce991d20a6b43e9cb54c8ed1913042",
-  "frontend/src/pages/crypto-card-final/crypto-card.css": "0d9ef53cf2c5886590c25c42a0463ed346adb9286bb69faeb18668b5fc8a344b",
+  "frontend/src/pages/crypto-card-final/crypto-card.css": "8903f0d268e08dc8e2ec3147457d1295cc707cf83034d7b09c24802a7d95c1e0",
   "frontend/src/pages/crypto-card-final/useCardCopy.ts": "15c6a83116b08528e6bbd471d655017fa91551bb6a47291269911050f612f015",
   "frontend/src/pages/crypto-card-final/components/AtmSection.tsx": "e0341badbe91a3e3098b845a05f3be5ac017c461ad487963d9b112fbd31e64b9",
   "frontend/src/pages/crypto-card-final/components/BrandMarks.tsx": "42c92d5892b537de7dd079a0ce857fd73362954e0b3e2d16bc2239b6f9849478",
@@ -38,14 +40,14 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/components/FinalCtaFooter.tsx": "64682b2e76f1251aae617614cb434979fbf501036f5765c8eb5826a575b22b12",
   "frontend/src/pages/crypto-card-final/components/GlobalUseSection.tsx": "4c525768116bd5300e2897665d70833625e4b050df2668d76f500888f83a18a6",
   "frontend/src/pages/crypto-card-final/components/Header.tsx": "6e3337f6e583b561937637baa54b0ee8b83134d5759a70e5ea0e3abec66eb2b0",
-  "frontend/src/pages/crypto-card-final/components/Hero.tsx": "d4fc71d9e430239d6270922a689f08d6279e8d3ea9518371c05d21772424d9f6",
+  "frontend/src/pages/crypto-card-final/components/Hero.tsx": "59a1c8ab4bfa55cff0a54f33a1cbf1f496a2e525f142b9d5f9947e91bac23abd",
   "frontend/src/pages/crypto-card-final/components/HowItWorksSection.tsx": "6fb8bd0b9fc6af6f40487987f485d0201afca1836daa44565918b2bd2963d11f",
   "frontend/src/pages/crypto-card-final/components/PaymentSection.tsx": "c239a84af63ca8de43bbf0dab9f1f95d1e26679e0651b05893b300e66d57405e",
   "frontend/src/pages/crypto-card-final/components/ServiceChip.tsx": "85a7c7c55734cced6406ff4e61c42ab6c78b5402f7e9618a5f9fe1f8095884ee",
   "frontend/src/pages/crypto-card-final/components/SubscriptionsSection.tsx": "7c04ff3acdd5711ab31e971b6fc2736551a3c17a4dd09da06ee32828175a670b",
   "frontend/src/pages/crypto-card-final/components/VoltexCard.tsx": "9ad5f670186e370e1a5d0bf2c0ff21650017a59387d5e746e89361933367b19f",
   // Preserve concurrent production f183f77: Russia and all-ATM wording only.
-  "frontend/src/pages/crypto-card-final/data/cardCopy.ru.ts": "9ce9ccbcc0597433456163ed1f96724ae0ebc0558f43f5e26639d59a8c4bfdc1",
+  "frontend/src/pages/crypto-card-final/data/cardCopy.ru.ts": "1f13d53ad311cd25c0c430fc9edbd127018d68f0b75828c56d69152d8dd64e78",
   "frontend/src/pages/crypto-card-final/data/cardCopy.ts": "10a568929e79f3819824c60b90edc7ca864d9897a2c64fe59c8e09570ee6a4fc",
   // Owner-requested 2026-10-10: remove external-provider caveat from Card marketing; keep VOLTEX 0% fees.
   // Preserve owner copy cleanup already on starting main bd41a81.
@@ -86,6 +88,7 @@ const preservedMainSources: Record<string, string> = {
   "frontend/src/lib/copyTradingMoney.ts": "1d29908f9517ed1f9de08965fc84cda4d39c29577dbba5dce62b50488d7da539"
 };
 const approvedAssets: Record<string, string> = {
+  "voltex-watch-globe.png": "8f987a8234d0be6b29c868733f5b9f8796bea065c50b5b49a6738fc8413ef605",
   "voltex-watch-wrist-original.png": "e853ff967008a4d1661ca029fbacb8b0a2531bc9fc4657b18922e760fea3f16b",
   "voltex-watch-wrist-ruby.png": "e4814c093ff27b9ad8d2f0a5a44ba7ea6fab5b1c67ddd539bbc373bac4a1b22e",
   "voltex-watch-wrist-final.png": "ac18b001ae9bb5f370efae95953c7d6deda508679882b4220b7b687e41b39013",
@@ -114,13 +117,13 @@ test('selective Card promotion preserves the exact approved page, composition, c
   }
 });
 
-test('all approved masters and the two new presentation assets are byte-exact and no superseded source compositions are published', () => {
+test('all approved masters and the product presentation assets are byte-exact and no superseded source compositions are published', () => {
   const directory = resolve(repository, 'frontend/public/cards/crypto-card-final');
   expect(readdirSync(directory).sort()).toEqual(Object.keys(approvedAssets).sort());
   for (const [file, expected] of Object.entries(approvedAssets)) {
     expect({ file, sha256: digest(readFileSync(resolve(directory, file))) }).toEqual({ file, sha256: expected });
   }
-  expect(Object.keys(approvedAssets)).toHaveLength(20);
+  expect(Object.keys(approvedAssets)).toHaveLength(21);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-hero-source.png'))).toBe(false);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-register-source.png'))).toBe(false);
 });

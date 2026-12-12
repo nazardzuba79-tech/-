@@ -73,6 +73,6 @@ export type CardCopy = { [K in keyof typeof cardCopyRu]: string };
 
 // /card hero only. The Homepage continues to use the approved shared slogan.
 export const cardHeroCopyRu = {
-  heroTitle: 'Криптоактивы и фиат в одном месте.',
-  heroLead: 'Платите где удобно и когда удобно — полная свобода действий.',
+  heroTitle: 'Карта для повседневных покупок по всему миру',
+  heroLead: 'Оплачивайте покупки, подписки и сервисы, снимайте наличные в банкоматах по всему миру и свободно используйте криптоактивы в реальной жизни.',
 } as const;

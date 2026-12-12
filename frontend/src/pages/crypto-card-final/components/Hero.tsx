@@ -1,26 +1,49 @@
-import { ArrowDownRightIcon, ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon, RefreshCw, ShoppingCart } from 'lucide-react';
+import { heroFeatures } from '../data/heroFeatures';
 import { useCardCopy } from '../useCardCopy';
-import { CinematicCardScene } from './CinematicCardScene';
+
+function SubscriptionIcon() {
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round">
+    <rect x="2" y="7" width="44" height="34" rx="4" /><path d="m19 16 12 8-12 8z" />
+  </svg>;
+}
+
+function CashIcon() {
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M7 23H3V7h42v16h-4M11 16h26M12 16l-2 26h28l-2-26" />
+    <path strokeWidth="2.6" d="M28 24c-1-3-8-3-8 1 0 4 8 2 8 6 0 4-7 4-9 1m5-12v2m0 12v2" />
+  </svg>;
+}
+
+const icons = [ShoppingCart, SubscriptionIcon, CashIcon, RefreshCw];
 
 export function Hero() {
-  const { c } = useCardCopy('hero');
-  const benefits = [[c.benefitCashback, c.benefitCashbackNote], [c.benefitFees, c.benefitFeesNote], [c.benefitLimit, c.benefitLimitNote]];
-  return <section id="top" className="vc-card-hero vc-relative vc-overflow-hidden vc-border-b vc-border-white/[0.08] vc-bg-voltex-black">
-    <div className="vc-card-hero-layout vc-relative vc-z-10 vc-mx-auto vc-grid vc-max-w-[1440px] vc-items-center vc-gap-12 vc-px-5 vc-py-12 sm:vc-px-8 lg:vc-min-h-[840px] lg:vc-grid-cols-[0.82fr_1.18fr] lg:vc-gap-8 lg:vc-px-12 lg:vc-pt-0 lg:vc-pb-14">
-      <div className="vc-min-w-0 vc-max-w-[620px]">
-        <p className="vc-mb-7 vc-flex vc-items-center vc-gap-3 vc-text-[12px] vc-font-semibold vc-uppercase vc-tracking-wide3 vc-text-voltex-muted"><span className="vc-h-1.5 vc-w-1.5 vc-rounded-full vc-bg-voltex-gold" />VOLTEX Crypto Card</p>
-        <h1 className="vc-text-[clamp(2.125rem,4.4vw,4rem)] vc-font-semibold vc-leading-[1.08] vc-tracking-[-0.045em] vc-text-white">{c.heroTitle}</h1>
-        <p className="vc-mt-8 vc-max-w-md vc-text-base vc-leading-7 vc-text-voltex-muted sm:vc-text-lg">{c.heroLead}</p>
-        <div className="vc-mt-9 vc-flex vc-flex-wrap vc-gap-3">
-          <a href="#apply" className="vc-inline-flex vc-items-center vc-gap-5 vc-rounded-full vc-bg-white vc-px-7 vc-py-3.5 vc-text-sm vc-font-semibold vc-text-black vc-transition-colors hover:vc-bg-voltex-goldLight">{c.getCard} <ArrowRightIcon size={16} /></a>
-          <a href="#possibilities" className="vc-inline-flex vc-items-center vc-gap-5 vc-rounded-full vc-border vc-border-white/20 vc-px-7 vc-py-3.5 vc-text-sm vc-font-medium vc-text-white vc-transition-colors hover:vc-border-white/45">{c.learnMore} <ArrowDownRightIcon size={16} /></a>
-        </div>
+  const { c, lang } = useCardCopy('hero');
+  const { highlight, items } = heroFeatures[lang];
+  const [start, end] = c.heroTitle.split(highlight);
+
+  return <section id="top" className="vc-card-hero">
+    <div className="vc-card-hero-layout">
+      <div className="vc-card-intro">
+        <p className="vc-card-kicker">VOLTEX CRYPTO CARD</p>
+        <h1>{end === undefined ? c.heroTitle : <>{start}<span>{highlight}</span>{end}</>}</h1>
+        <p className="vc-card-lead">{c.heroLead}</p>
       </div>
-      <div className="vc-card-hero-artwork vc-relative">
-        <CinematicCardScene kind="hero" label={c.heroAlt} />
-      </div>
-      <div className="vc-grid vc-gap-8 vc-border-t vc-border-white/20 vc-pt-8 sm:vc-grid-cols-3 lg:vc-col-span-2">
-        {benefits.map(([title, note], index) => <div key={title}><span className="vc-text-[11px] vc-tracking-wide3 vc-text-voltex-goldLight">0{index + 1}</span><p className="vc-mt-3 vc-text-2xl vc-font-medium vc-tracking-[-0.03em] vc-text-white">{title}</p><p className="vc-mt-2 vc-max-w-xs vc-text-sm vc-leading-6 vc-text-voltex-muted">{note}</p></div>)}
+      <img className="vc-card-hero-artwork" alt="" width="890" height="776"
+        src="/cards/crypto-card-final/voltex-watch-globe.png" />
+      <ul className="vc-card-features">
+        {items.map(([title, detail], index) => {
+          const Icon = icons[index];
+          return <li key={title}>
+            <span aria-hidden="true"><Icon /></span>
+            <h2>{title}</h2>
+            <p>{detail}</p>
+          </li>;
+        })}
+      </ul>
+      <div className="vc-card-actions">
+        <a href="#apply">{c.getCard}<ArrowRightIcon aria-hidden="true" /></a>
+        <a href="#possibilities">{c.learnMore}<ArrowRightIcon aria-hidden="true" /></a>
       </div>
     </div>
   </section>;

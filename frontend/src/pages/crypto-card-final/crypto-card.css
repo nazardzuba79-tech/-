@@ -53,24 +53,195 @@
 }
 .crypto-card-page .crypto-card-section-nav { position: relative; z-index: 5; }
 .crypto-card-page .crypto-card-art { width: 100%; height: auto; object-fit: contain; }
-/* /card hero only: clean backdrop, with the original hand continuing to the
-   page edge instead of fading into a dark rectangle. No filters over the photo. */
-.crypto-card-page .vc-card-hero { background: #0a0a0b; container-type: inline-size; }
-.crypto-card-page .vc-card-hero-artwork {
-  width: calc(100% + 20px);
-  justify-self: end;
-  margin-right: -20px;
+/* /card hero only. The approved desktop composition is 1655 × 776. */
+@font-face {
+  font-family: 'Card Inter';
+  src: url('/fonts/inter/latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-21FF;
 }
-@media (min-width: 640px) {
-  .crypto-card-page .vc-card-hero-artwork { width: calc(100% + 32px); margin-right: -32px; }
+@font-face {
+  font-family: 'Card Inter';
+  src: url('/fonts/inter/cyrillic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+.crypto-card-page .crypto-card-section-nav,
+.crypto-card-page .vc-card-hero { font-family: 'Card Inter', Inter, var(--font-ui); }
+.crypto-card-page .crypto-card-section-nav { background: #050505; }
+.crypto-card-section-nav > div > a:first-child { gap: .3em; }
+.crypto-card-section-nav > div > a:first-child span:last-child {
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: #ffd329;
 }
 @media (min-width: 1024px) {
+  .crypto-card-section-nav > div:first-child { height: 72px; max-width: 1320px; }
+  .crypto-card-section-nav nav { gap: clamp(18px, 2.2vw, 38px); }
+  .crypto-card-section-nav nav a { color: #f4f4f4; }
+}
+.crypto-card-page .vc-card-hero {
+  container-type: inline-size;
+  color: #fff;
+  background: #050505;
+  overflow: hidden;
+}
+.vc-card-hero-layout {
+  --u: min(.060423cqw, 1.25px);
+  position: relative;
+  isolation: isolate;
+  max-width: 2069px;
+  margin: auto;
+  padding: calc(78 * var(--u)) 0 calc(94 * var(--u)) calc(96 * var(--u));
+  background: radial-gradient(ellipse 12% 34% at 51% 32%, #43261280, transparent);
+}
+.crypto-card-page .vc-card-hero-artwork {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 53.7764%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  pointer-events: none;
+  --blend: linear-gradient(to right, transparent 4.5%, #000 10%),
+    radial-gradient(ellipse 13% 20% at 0 70%, transparent 70%, black 96%);
+  mask-image: var(--blend);
+  mask-composite: intersect;
+}
+.vc-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  font-size: calc(18 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .17em;
+}
+.vc-card-kicker::before {
+  content: '';
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: #ffc639;
+}
+.vc-card-intro h1 {
+  max-width: calc(730 * var(--u));
+  margin: calc(14 * var(--u)) 0 calc(23 * var(--u));
+  font-size: calc(56 * var(--u));
+  font-weight: 720;
+  line-height: 1.09;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+.vc-card-intro h1 span { color: #ffce52; }
+.vc-card-lead {
+  max-width: calc(594 * var(--u));
+  min-height: 4.35em;
+  font-size: calc(18.9 * var(--u));
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  color: #e6e7ea;
+}
+.vc-card-features {
+  display: grid;
+  width: calc(746 * var(--u));
+  grid-template-columns: 207fr 176fr 163fr 200fr;
+  margin: calc(30 * var(--u)) 0 calc(41 * var(--u));
+  padding-left: calc(4 * var(--u));
+}
+.vc-card-features li { padding-right: calc(12 * var(--u)); }
+.vc-card-features li:last-child { padding-right: 0; }
+.vc-card-features li > span {
+  display: grid;
+  place-items: center;
+  width: calc(81 * var(--u));
+  aspect-ratio: 1;
+  margin: 0 0 calc(9 * var(--u)) calc(8 * var(--u));
+  border: 1px solid #bc7d0c;
+  border-radius: 23%;
+  color: #ffbd15;
+  background: linear-gradient(135deg, #734506 0%, #160e02 47%, #070500);
+  box-shadow: inset 1px 1px 2px #ffe28d, inset 0 -8px 14px #ec940029, 0 0 15px #ffae0038;
+}
+.vc-card-features li:nth-child(2) > span { margin-left: 0; }
+.vc-card-features li:last-child > span { margin-left: calc(26 * var(--u)); }
+.vc-card-features svg { width: 61%; height: 61%; filter: drop-shadow(0 0 5px #ff9c0080); }
+.vc-card-features h2 {
+  min-height: 2.16em;
+  max-width: 7.9em;
+  font-size: max(16px, calc(21 * var(--u)));
+  font-weight: 720;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  margin-bottom: .3em;
+  text-wrap: balance;
+}
+.vc-card-features p {
+  font-size: max(12px, calc(16 * var(--u)));
+  letter-spacing: -.025em;
+  color: #e2e2e5;
+  line-height: 1.38;
+}
+.vc-card-actions { display: flex; gap: calc(23 * var(--u)); }
+.vc-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9em;
+  min-height: max(46px, calc(62 * var(--u)));
+  padding: .6em 2em;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: max(15px, calc(19 * var(--u)));
+  letter-spacing: -.025em;
+  color: #090909;
+  background: #fff;
+  text-decoration: none;
+}
+.vc-card-actions a + a { padding-inline: 2.35em; border: 2px solid #ffda57; background: transparent; color: white; }
+.vc-card-actions a:hover { background: #ffda57; color: #090909; }
+.vc-card-actions svg { width: 1.2em; height: 1.2em; flex: none; }
+
+@container (max-width: 1250px) {
+  .vc-card-hero-layout { --u: .8px; padding: 44px 4%; }
+  .vc-card-intro h1 { font-size: 3.5cqw; max-width: 46cqw; }
+  .vc-card-lead { max-width: 45cqw; min-height: 0; font-size: 16.2px; }
+  .crypto-card-page .vc-card-hero-artwork { height: auto; width: 53%; top: 50%; transform: translateY(-50%); }
+  .vc-card-features { grid-template-columns: 1fr 1fr; width: 46cqw; gap: 23px 12px; margin: 25px 0; padding: 0; }
+  .vc-card-features li > span, .vc-card-features li:last-child > span { width: 52px; margin-left: 0; }
+  .vc-card-features h2 { max-width: none; min-height: 0; font-size: 17px; line-height: 1.2; }
+  .vc-card-features p { font-size: 14px; }
+  .vc-card-actions { gap: 12px; }
+  .vc-card-actions a, .vc-card-actions a + a { padding: .65em 1.25em; gap: .55em; }
+}
+@container (max-width: 900px) {
+  .vc-card-hero-layout { padding: 32px 0 44px; background: none; }
+  .vc-card-intro, .vc-card-actions, .vc-card-features { width: min(90%, 560px); margin-inline: auto; }
+  .vc-card-kicker { font-size: 12px; }
+  .vc-card-intro h1 { max-width: none; font-size: clamp(22px, 6.98cqw, 44px); margin: 12px 0 16px; }
+  .vc-card-lead { max-width: none; font-size: clamp(14.4px, 3.9cqw, 16.2px); }
   .crypto-card-page .vc-card-hero-artwork {
-    --card-hero-bleed: calc(48px + max(0px, (100cqw - 1440px) / 2));
-    width: calc(100% + var(--card-hero-bleed));
-    max-width: 840px;
-    margin-right: calc(-1 * var(--card-hero-bleed));
+    position: relative;
+    top: auto;
+    transform: none;
+    width: min(100%, 600px);
+    margin: 16px auto 0;
+    mask-image: linear-gradient(transparent, black 8% 92%, transparent), var(--blend);
+    mask-composite: intersect;
   }
+  .vc-card-features { gap: 22px 16px; margin-block: 16px 28px; }
+  .vc-card-features li { padding: 0; }
+  .vc-card-features h2 { font-size: clamp(16px, 4cqw, 20px); text-wrap: balance; }
+  .vc-card-features li:nth-child(-n+2) h2 { min-height: 2.4em; max-width: 8em; }
+  .vc-card-features li:nth-child(2) h2 { max-width: 7em; }
+  .vc-card-actions a, .vc-card-actions a + a { flex: 1; padding: .65em .4em; }
+}
+@container (max-width: 459px) {
+  .vc-card-actions { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .crypto-card-page *, .crypto-card-page *::before, .crypto-card-page *::after {

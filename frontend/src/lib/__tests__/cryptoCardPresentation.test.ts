@@ -55,7 +55,7 @@ test('the landing preserves the approved archive section order inside the existi
 
 test('final approved marketing copy and monthly Black Signature limit are explicit HTML, not an old placeholder', () => {
   expect(cardCopyRu.heroTitle).toBe('Трать крипту по всему миру');
-  expect(component('Hero')).toContain('{c.heroTitle}');
+  expect(component('Hero')).toContain('c.heroTitle.split(highlight)');
   expect(component('Hero')).toContain('{c.heroLead}');
   expect([cardCopyRu.benefitCashback, cardCopyRu.benefitFees, cardCopyRu.benefitLimit])
     .toEqual(['До 20% кешбека.', '0% комиссии VOLTEX.', '$1 млн в месяц.']);
@@ -160,7 +160,8 @@ test('hero uses the reference wrist scene, other surfaces retain the exact physi
   expect(component('WatchCardVisual')).toContain('voltex-watch-wrist-original.png');
   expect(component('WatchCardVisual')).toContain('preserveAspectRatio="xMidYMid meet"');
   expect(scene).not.toMatch(/<mask|clipPath|preserveAspectRatio="none"|voltex-cards-phone/);
-  expect(elements(parse(component('Hero')), 'CinematicCardScene')).toHaveLength(1);
+  expect(elements(parse(component('Hero')), 'img').map(el => attributeText(el, 'src')))
+    .toEqual(['/cards/crypto-card-final/voltex-watch-globe.png']);
   expect(elements(parse(component('FinalCtaFooter')), 'CinematicCardScene')).toHaveLength(1);
   expect(scene).toContain("if (kind === 'final') return <VoltexCard");
   expect(component('CardScene')).toContain('CARD_MASTER.black');

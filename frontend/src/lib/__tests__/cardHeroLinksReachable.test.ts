@@ -1,22 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/**
- * 2026-10-13 audit: on /card at desktop widths the hero artwork's <image>
- * (an SVG with overflow: visible whose viewBox starts inside the photo)
- * covered the hero links, so «Узнать больше» could not be clicked. The
- * decorative scene must not take pointer events; the rule lives in
- * index.css because crypto-card.css and WatchCardVisual are frozen.
- */
-test('the /card hero artwork takes no pointer events, so the hero links stay clickable', () => {
-  const css = readFileSync(resolve(__dirname, '../../index.css'), 'utf8');
-  const rule = css.match(/\.crypto-card-page \.vc-card-hero-artwork svg \{([^}]*)\}/);
-  expect(rule).not.toBeNull();
-  expect(rule![1]).toMatch(/pointer-events:\s*none/);
-  // the hero still renders the artwork with overflow visible (the bleed is the design), so the rule is what keeps the links reachable
-  const watch = readFileSync(resolve(__dirname, '../../pages/crypto-card-final/components/WatchCardVisual.tsx'), 'utf8');
-  expect(watch).toContain("overflow: 'visible'");
-  const hero = readFileSync(resolve(__dirname, '../../pages/crypto-card-final/components/Hero.tsx'), 'utf8');
-  expect(hero).toContain('className="vc-card-hero-artwork vc-relative"');
+test('decorative /card artwork cannot intercept clicks on either hero action', () => {
+  const read = (name: string) => readFileSync(resolve(__dirname, '../../pages/crypto-card-final', name), 'utf8');
+  const rule = read('crypto-card.css').match(/\.crypto-card-page \.vc-card-hero-artwork \{([^}]*)\}/);
+  expect(rule?.[1]).toMatch(/pointer-events:\s*none/);
+  const hero = read('components/Hero.tsx');
+  expect(hero).toContain('<img className="vc-card-hero-artwork" alt=""');
   expect(hero).toContain('href="#possibilities"');
+  expect(hero).toContain('href="#apply"');
 });
