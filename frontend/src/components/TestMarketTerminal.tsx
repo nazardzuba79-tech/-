@@ -18,7 +18,7 @@ import './TestMarketTerminal.css';
  */
 
 /** Server "now", ticking once a second while there is a countdown to draw. */
-function useServerNow(clockOffsetMs: number, active: boolean): number {
+export function useServerNow(clockOffsetMs: number, active: boolean): number {
   const [now, setNow] = useState(() => Date.now() + clockOffsetMs);
   useEffect(() => {
     if (!active) return;
@@ -27,6 +27,27 @@ function useServerNow(clockOffsetMs: number, active: boolean): number {
     return () => browserClearInterval(timer);
   }, [clockOffsetMs, active]);
   return now;
+}
+
+export function ListingCountdown({ left }: { left: number }) {
+  const { t } = useLanguage();
+  const parts = countdownParts(Number.isFinite(left) ? left : 0);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const cells: [number, string][] = [
+    [parts.days, t('listing.days')], [parts.hours, t('listing.hours')], [parts.minutes, t('listing.minutes')], [parts.seconds, t('listing.seconds')],
+  ];
+  return <>
+    <p className="vta-prelisting-when">{t('listing.untilListing')}</p>
+    <div className="vta-countdown" role="timer"
+      aria-label={`${t('listing.untilListing')}: ${cells.map(([value, label]) => `${value} ${label}`).join(', ')}`}>
+      {cells.map(([value, label]) => (
+        <div className="vta-countdown-cell" key={label}>
+          <strong>{pad(value)}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  </>;
 }
 
 export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = false }: {
@@ -63,11 +84,6 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
     </div>;
   }
 
-  const parts = countdownParts(Number.isFinite(left) ? left : 0);
-  const pad = (value: number) => String(value).padStart(2, '0');
-  const cells: [number, string][] = [
-    [parts.days, t('listing.days')], [parts.hours, t('listing.hours')], [parts.minutes, t('listing.minutes')], [parts.seconds, t('listing.seconds')],
-  ];
   const startsAt = asset ? (asset.symbol === 'NRX' ? nrxListingTime(asset.listingAt)
     : asset.managed ? managedListingTime(asset.listingAt, asset.displayTimeZone ?? 'UTC', localeOf(lang))
     : formatListingMoment(asset.listingAt, localeOf(lang))) : '';
@@ -90,20 +106,7 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
         {error && asset && <p role="alert">{t('listing.dataStale')}</p>}
         {asset ? (
           <>
-            {presentation?.showCountdown && (
-              <>
-                <p className="vta-prelisting-when">{t('listing.untilListing')}</p>
-                <div className="vta-countdown" role="timer"
-                  aria-label={`${t('listing.untilListing')}: ${cells.map(([value, label]) => `${value} ${label}`).join(', ')}`}>
-                  {cells.map(([value, label]) => (
-                    <div className="vta-countdown-cell" key={label}>
-                      <strong>{pad(value)}</strong>
-                      <span>{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
+            {presentation?.showCountdown && <ListingCountdown left={left} />}
             {presentation?.scheduleKey && <p className="vta-prelisting-when">{t(presentation.scheduleKey)}</p>}
             <dl className="vta-prelisting-facts">
               {presentation?.showDate && <div><dt>{t('listing.scheduledAt')}</dt><dd>{startsAt}</dd></div>}

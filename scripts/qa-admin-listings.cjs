@@ -296,6 +296,22 @@ async function run() {
     await phone.context().close();
     for (const width of [1440, 390]) {
       const marketsPage = await newPage('admin', width, 'integrated-training');
+      // A fixed server clock keeps the ten-day window independent of the CI date.
+      const launch = Date.parse('2026-12-20T13:00:00Z');
+      let clock = launch - 9 * 86400_000;
+      let running = false;
+      let sessionReads = 0;
+      await marketsPage.route('**/admin/listings/queue', async route => {
+        const response = await route.fetch();
+        const queue = await response.json();
+        if (running) queue.slots[0].startedAt = launch;
+        await route.fulfill({ response, json: { ...queue, enabled: true, approved: true } });
+      });
+      await marketsPage.route('**/market/listings', async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, json: { ...await response.json(), serverTime: clock } });
+      });
+      marketsPage.on('request', req => { if (req.url().includes('/queue/LQ-01/candles')) sessionReads++; });
       await marketsPage.goto(origin + '/markets');
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
@@ -315,15 +331,15 @@ async function run() {
       const destination = await privateLinks.first().getAttribute('href');
       assert.equal(destination, '/markets?listing=LQ-01');
       await privateLinks.first().click();
-      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
-      assert.equal(await marketsPage.locator('.training-chart').getByText('Miravelle', {exact:true}).count(), 1);
-      const headerTime = marketsPage.locator('main .page-intro time');
+      await marketsPage.getByRole('timer').waitFor();
+      assert.equal(await marketsPage.locator('.vta-prelisting').getByText('Miravelle', {exact:true}).count(), 1);
+      const headerTime = marketsPage.locator('main .vta-prelisting time');
       assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
-      assert.ok(renderCalls.some(call => call === 'GET /admin/listings/queue/LQ-01/candles'));
+      assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'same-site private listing ' + width);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
       await marketsPage.reload();
-      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      await marketsPage.getByRole('timer').waitFor();
       await marketsPage.goBack();
       await privateLinks.nth(19).waitFor();
       await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
@@ -338,17 +354,45 @@ async function run() {
       for (const [i, slot] of catalogue.entries()) {
         const row = privateRows.nth(i);
         assert.equal(await row.getAttribute('data-pair'), slot.ticker + '/SIMUSDT');
-        assert.equal(await row.locator('a').getAttribute('href'), '/markets?listing=' + slot.slot);
+        assert.equal(await row.locator('a').getAttribute('href'), '/trade?listing=' + slot.slot);
         assert.equal(await row.locator('img').getAttribute('src'), slot.logo);
-        assert.equal(await row.locator('time, [data-listing-eta]').count(), 0);
+        const date = new Date(launch + i * 480 * 3600_000);
+        assert.equal(await row.locator('time').getAttribute('datetime'), date.toISOString());
+        assert.equal(await row.locator('time').innerText(), date.toLocaleDateString('uk-UA',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}));
+        assert.equal(await row.locator('[data-listing-eta]').count(), 0);
         assert.equal(await row.locator('[lang="en"]').innerText(), 'New Listing');
-        assert.equal((await row.innerText()).trim().split(/\s+/).join(' '), slot.ticker + ' New Listing');
+        assert.equal(await row.locator('b').innerText(), slot.ticker);
+      }
+      await shot(marketsPage, 'spot-dates-' + width + '.png');
+      await privateRows.first().getByRole('link').click();
+      await marketsPage.getByRole('timer').waitFor();
+      await marketsPage.waitForFunction(() => ['08','09'].includes(document.querySelector('[role=timer] strong')?.textContent));
+      const initial = await marketsPage.getByRole('timer').innerText();
+      await marketsPage.waitForFunction(value => document.querySelector('[role=timer]')?.innerText !== value, initial);
+      assert.equal(sessionReads, 0);
+      await noOverflow(marketsPage, 'spot countdown ' + width);
+      await shot(marketsPage, 'spot-timer-' + width + '.png');
+      await marketsPage.goBack();
+      if (width === 390) {
+        await marketsPage.getByRole('tab', { name: 'График', exact: true }).click();
+        await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
       }
       await rail.getByRole('textbox').fill('Vordalis');
       assert.equal(await privateRows.count(), 1);
       assert.equal(await rail.locator('.empty-state').count(), 0);
       await privateRows.getByRole('link').click();
-      await marketsPage.getByRole('heading', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
+      await marketsPage.getByRole('region', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
+      assert.equal(await marketsPage.getByRole('timer').count(), 0);
+      assert.equal(await marketsPage.locator('.training-chart').count(), 0);
+      clock = launch + 1;
+      await marketsPage.goto(origin + '/trade?listing=LQ-01');
+      await marketsPage.getByText('Ожидаем подтверждения запуска рынка').waitFor();
+      assert.equal(sessionReads, 0);
+      running = true;
+      await marketsPage.reload();
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
+      assert.ok(sessionReads > 0);
+      check('Spot dates for 20 slots, countdown, delayed start and session chart at ' + width);
       await marketsPage.context().close();
     }
     const deniedPage = await newPage('user', 390, 'private-training-denied');
