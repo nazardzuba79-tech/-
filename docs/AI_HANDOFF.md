@@ -8178,3 +8178,9 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - After, production build: desktop 60 fps, 15% busy; phone size at 4x 60 fps, 37% busy; at 6x 60 fps, 53% busy (the same page with the network scrolled away: 3%, 13%, 18%).
 - Checks on the production build served locally: network drawn and moving at six widths, hero button takes the click, frozen off screen and resumed; both page checks pass; `tsc -b`; `jest frontend/src` 17 suites failed, the known set.
 - Not measured: a real phone with a GPU, battery drain.
+
+### 2026-12-12 · Claude · Published: the lighter hero network
+- Production deployment `fd9a2994` (metadata commit and source 88217c9c8). The canonical deployment was read immediately before the upload and was still `85508666`. The build differed from it only in the `TradingBotsPage` and quant `App` chunks.
+- After publication: live entry equal to the local one, 158 of 158 assets equal, seven routes 200; on the live domain the network is drawn and moving at six widths and the bots-page check passes.
+- Load measured on the live page after publication (same method as before): desktop 60 fps, main thread 15% busy; phone size at 4x slowdown 60 fps, 39%; at 6x 59 fps, 56%. Before, on `85508666`: 45%, 12 fps at 96%, 7 fps at 97%.
+- The live source is this branch at 88217c9c8. Whoever publishes next must re-read the canonical deployment first.
