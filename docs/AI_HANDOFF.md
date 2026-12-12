@@ -8135,3 +8135,8 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - Y axis width 48/52 → 62 in the featured and the strategy-page chart: «+8000%» in the page's face was wider than the axis and was cut by the SVG edge.
 - Checks on the dev build with a mocked API: every Y label inside the SVG at 1920, 1440, 1024, 768, 390, 320 for all five periods of both charts; one halo on the last point; bots-page and strategy-page functional checks pass (six widths, no sideways scroll); `tsc -b`; `jest frontend/src` 299 passed / 17 failed, 42 tests, the known set.
 - Shown to the owner, not in the repository: four animated previews of moving 3D lines for the hero's left side (orbits, network of linked nodes with blocks, flowing lines, a double chain of blocks). The owner asked to approve a look before anything is added.
+
+### 2026-12-12 · Claude · Reconciled with production deployment `2d7e96ff` (PR #755–#758)
+- Codex published `0755ef18` (14:41 UTC) and `2d7e96ff` (15:27 UTC) on this branch at 26fd8e87e plus main's Spot work. The pre-upload comparison showed the changed live entry; nothing was uploaded over it.
+- Commit ab87e8797 carries main's diff from the #753 merge (e4185fdbf) to the #758 merge (979bc032a) for `frontend/`, `scripts/` and `AGENTS.md` (the new «Spot training listings» rules), `privateTestMarkets.test.ts` whole from main where the diff conflicted, and `src/shared/trainingListingDefinitions.json`, which `spotPairListUpcoming.test.ts` reads and this branch lacked.
+- Verified: 26fd8e87e plus that diff, built with the production variables, equals the live site file for file (158 of 158). `jest frontend/src` after the carry: 17 suites failed, the known set; `spotPairListUpcoming` passes 7 of 7.
