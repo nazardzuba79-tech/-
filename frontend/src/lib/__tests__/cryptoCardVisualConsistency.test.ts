@@ -74,9 +74,11 @@ test('product hero feathers only the backdrop and preserves skin/nail landmarks'
   const scoped = css.match(/\/\* \/card hero only[\s\S]*?(?=@media \(prefers-reduced-motion)/)![0];
   expect(scoped).toContain('.crypto-card-page .vc-card-hero');
   expect(scoped).toContain('object-fit: contain');
-  expect(scoped).toContain('calc(17.5 * var(--u))');
-  expect(scoped).toContain('calc(19.5 * var(--u))');
-  expect(scoped).toContain('calc(15 * var(--u))');
+  expect(scoped).toContain('calc(15.5 * var(--u))');
+  expect(scoped).toContain('calc(17 * var(--u))');
+  expect(scoped).toContain('calc(13.25 * var(--u))');
+  expect(scoped).toContain('calc(16 * var(--u))');
+  expect(scoped).toContain('calc(56 * var(--u)) 0 calc(116 * var(--u))');
 });
 
 test.each([228, 320])('shared Homepage card at %spx renders the real approved master with automatic height', width => {
