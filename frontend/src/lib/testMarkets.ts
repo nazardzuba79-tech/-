@@ -137,6 +137,11 @@ export function isKnownPrivateTestMarket(pair: string | null | undefined): boole
 export const isLaunchedModelPair = (pair: unknown): boolean =>
   typeof pair === 'string' && /^(AITH|ECLV|NRYIA|AELRI)\/USDT$/i.test(pair);
 
+/** Identifies generated prices displayed on the public terminal. */
+export function isPublicScenarioPrice(pair: string, asset?: TestAsset | null): boolean {
+  return isLaunchedModelPair(pair) || !!(asset?.pair === pair && asset.provenanceLabel && !asset.privateTest);
+}
+
 export function isManagedListingPair(pair: string | null | undefined): boolean {
   return isLaunchedModelPair(pair) || (typeof pair === 'string' && managedListings.has(pair.toUpperCase()));
 }

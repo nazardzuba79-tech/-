@@ -33,7 +33,7 @@ interface Stats {
  * Labels stay translated rather than hard-coded English, since the app ships
  * seven languages.
  */
-export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
+export function TickerBar({ pair, onSelectPair, spotPrecision = false, scenarioPrice = false }: { pair: string; onSelectPair?: () => void; spotPrecision?: boolean; scenarioPrice?: boolean }) {
   const { t } = useLanguage();
   const [baseAsset, quoteAsset] = pair.split('/');
   const displayPrice = spotPrecision ? formatSpotBookNumber : formatPrice;
@@ -102,7 +102,7 @@ export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair:
       </div>
 
       <div className="ticker-item">
-        <span className="label">{t('trade.lastPrice')}</span>
+        <span className="label">{t(scenarioPrice ? 'trade.scenarioPrice' : 'trade.lastPrice')}</span>
         <span className={`value price ${dir}`}>{stats ? displayPrice(stats.lastPrice) : '—'}</span>
       </div>
       <div className="ticker-item">

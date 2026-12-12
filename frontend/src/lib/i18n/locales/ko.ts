@@ -729,6 +729,7 @@ export const KO: Record<Key, string> = {
   'trade.sortSymbolAsc': '심볼 A–Z',
   'trade.high24h': '24시간 고가',
   'trade.favorites': '즐겨찾기',
+  'trade.scenarioPrice': '시나리오 가격',
   'trade.lastPrice': '최종 가격',
   'trade.fullscreen': '전체 화면',
   'trade.sum': '누계',

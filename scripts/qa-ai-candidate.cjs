@@ -30,6 +30,9 @@ const { assertSpotListing } = apiModule('services/testMarkets/nrxSpot');
 const { execFile } = require('node:child_process');
 
 const dist = path.resolve(process.env.QA_FRONTEND_DIST || 'frontend/dist');
+const artifactInfo = path.join(dist, 'ai-listings-release.json');
+const pinnedLegacyPages = process.env.QA_PRODUCTION_BUNDLE === 'true' && fs.existsSync(artifactInfo)
+  && JSON.parse(fs.readFileSync(artifactInfo, 'utf8')).source === '2467a86e907a8c22377b387921923a029eab6bc1';
 const output = path.resolve(process.env.QA_OUT || 'docs/qa/ai-candidate');
 const EDGE_PORT = 8787; // the bundle's VITE_MARKET_EDGE_URL
 const EDGE = `http://127.0.0.1:${EDGE_PORT}`;
@@ -274,7 +277,11 @@ const edgeJson = async (base, p) => { const r = await fetch(`${base}${p}`, { cac
         const page=await newPage(A.origin,width,'user');await page.goto(A.origin+'/trade?pair='+encodeURIComponent(pair));
         if(width<600)await page.locator('#mobile-trade-chart').click({timeout:20000});
         const card=page.locator('.vta-prelisting[data-countdown="running"]');await card.waitFor({timeout:20000});
-        assert.equal(await card.locator('[data-demo-provenance], [data-private-provenance]').count(),0);
+        if (pinnedLegacyPages) {
+          assert.equal(await card.locator('[data-demo-provenance]').innerText(), 'DEMO · SIMULATED · NO REAL TRADING');
+        } else {
+          assert.equal(await card.locator('[data-demo-provenance], [data-private-provenance]').count(), 0);
+        }
         assert.ok((await card.innerText()).includes(file.name));assert.equal(await card.locator('.vta-prelisting-mark img').getAttribute('src'),file.logo);
         const second=await card.locator('.vta-countdown-cell strong').nth(3).innerText();await page.waitForTimeout(2100);
         assert.notEqual(await card.locator('.vta-countdown-cell strong').nth(3).innerText(),second);

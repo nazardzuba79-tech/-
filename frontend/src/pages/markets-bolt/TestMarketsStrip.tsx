@@ -6,7 +6,7 @@ import { CryptoIcon } from '../../components/CryptoIcon';
 import { localeOf, useLanguage } from '../../lib/i18n';
 import { useTestMarkets } from '../../lib/testMarketStore';
 import { nrxListingTime } from '../../lib/nrxMarket';
-import { listingTimeLeft, formatListingMoment, formatTestCompact, formatTestPercent, formatTestPrice, managedListingTime, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../../lib/testMarkets';
+import { listingTimeLeft, formatListingMoment, formatTestCompact, formatTestPercent, formatTestPrice, managedListingTime, matchesTestAssetSearch, testMarketPresentation, isPublicScenarioPrice, type TestAsset } from '../../lib/testMarkets';
 import { orderListings, type ListingOrder } from '../../lib/listingsOrder';
 import { ListingReminder } from '../../components/ListingReminder';
 import './TestMarketsStrip.css';
@@ -100,7 +100,7 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
                 </span>
               </span>
               <span className="test-market-figure">
-                <small>{t('trade.price')}</small>
+                <small>{t(live && isPublicScenarioPrice(asset.pair, asset) ? 'trade.scenarioPrice' : 'trade.price')}</small>
                 <strong>{live ? formatTestPrice(state.lastPrice) : '—'}</strong>
               </span>
               <span className="test-market-figure">

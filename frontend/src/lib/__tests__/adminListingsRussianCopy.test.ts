@@ -44,8 +44,8 @@ describe('Listings: Russian presentation without changing stored values', () => 
     expect(page).toContain('Количество токенов для владельца,');
     expect(page).toContain('<legend>Код варианта</legend>');
     expect(page).toContain('Спотовая торговля после листинга');
-    expect(page).toContain('Сделки (симуляция)');
-    expect(page).toContain('Это симуляция, а не реальные рыночные данные.');
+    expect(page).not.toMatch(/(Стакан|Сделки) \(симуляция\)/);
+    expect(page).toContain('Цены, объёмы, стакан и сделки в этом предпросмотре сгенерированы.');
     expect(page).toContain('отображаемый стакан — не ликвидность.');
   });
 });

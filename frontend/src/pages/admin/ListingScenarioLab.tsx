@@ -30,7 +30,7 @@ function ScenarioChart({ bars, interval }: { bars: readonly LabBar[]; interval: 
   const step = (right - left) / bars.length;
   const maxVolume = Math.max(1, ...bars.map(b => b.volume));
   const intervalName = INTERVALS.find(row => row.value === interval)!.label;
-  return <div className="listing-lab-chart-scroll" tabIndex={0} aria-label="Прокрутка графика симуляции">
+  return <div className="listing-lab-chart-scroll" tabIndex={0} aria-label="Прокрутка графика">
     <svg width={width} height={370} viewBox={`0 0 ${width} 370`} role="img" aria-label={`Симуляция: свечи, ${intervalName}`} data-lab-chart>
       <rect width={width} height={370} fill="#fbfaf6" />
       {Array.from({ length: 5 }, (_, i) => {
@@ -39,12 +39,12 @@ function ScenarioChart({ bars, interval }: { bars: readonly LabBar[]; interval: 
           <text x={right + 8} y={level + 4} fill="#525861" fontSize="11">{price(n)}</text></g>;
       })}
       <text x={left + 10} y={22} fill="#6b570b" fontSize="13" fontWeight="600">СИМУЛЯЦИЯ · {intervalName} · UTC</text>
-      <text x={left + 10} y={277} fill="#525861" fontSize="11">Модельная активность · условные единицы</text>
+      <text x={left + 10} y={277} fill="#525861" fontSize="11">Активность · условные единицы</text>
       {bars.map((b, i) => {
         const x = left + (i + 0.5) * step, up = b.close >= b.open, color = up ? '#17725d' : '#b73e48';
         const body = Math.max(1, Math.abs(y(b.close) - y(b.open)));
         return <g key={b.time} data-lab-bar={b.time}>
-          <title>{`${utcTime(b.time)} UTC. Открытие ${price(b.open)}; максимум ${price(b.high)}; минимум ${price(b.low)}; закрытие ${price(b.close)}. Модельная активность ${b.volume.toFixed(0)}.`}</title>
+          <title>{`${utcTime(b.time)} UTC. Открытие ${price(b.open)}; максимум ${price(b.high)}; минимум ${price(b.low)}; закрытие ${price(b.close)}. Активность ${b.volume.toFixed(0)} усл. ед.`}</title>
           <line x1={x} x2={x} y1={y(b.high)} y2={y(b.low)} stroke={color} />
           <rect x={x - step * 0.33} y={Math.min(y(b.open), y(b.close))} width={Math.max(1, step * 0.66)} height={body} fill={color} />
           <rect x={x - step * 0.33} y={337 - b.volume / maxVolume * 48} width={Math.max(1, step * 0.66)} height={b.volume / maxVolume * 48} fill={color} opacity={0.4} />
@@ -130,7 +130,7 @@ function LabWorkspace() {
       </label>
       <p className="listing-lab-muted" data-lab-count>{bars.length} свечей. {minutes % interval !== 0 ? 'Последняя свеча неполная и содержит только показанный отрезок.' : 'Все показанные свечи завершены.'} Время на графике — UTC.</p>
       <ScenarioChart bars={bars} interval={interval} />
-      <p className="listing-lab-muted">Все три интервала собраны из одного минутного потока. Объёмы — условная модельная активность, не фактические сделки. Это не прогноз доходности.</p>
+      <p className="listing-lab-muted">Все три интервала построены по одним минутным свечам. Объёмы указаны в условных единицах.</p>
     </section>}
   </div>;
 }

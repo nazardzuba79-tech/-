@@ -111,7 +111,7 @@ export function ListingHistoricalEditor({ program, movement, listingAt = null, s
         <option value="720">30 дней</option>
         <option value="2160">90 дней — примерно 3 месяца</option>
         <option value="all">Весь файл до 100 дней</option>
-      </select><small>Каждый исходный час остаётся одним реальным часом симуляции.</small></label>
+      </select><small>Скорость воспроизведения — 1:1.</small></label>
       <label>Файл с историческими часовыми свечами<input type="file" accept=".csv,text/csv,text/plain" data-field="historicalCsv" disabled={busy} onChange={e=>{void upload(e);}} />
         <small>UTC: timestamp,open,high,low,close[,volume,trades]. До 3 МБ / 12 000 часов; сохранится только выбранный фрагмент.</small></label>
     </div>
@@ -130,8 +130,8 @@ export function ListingHistoricalEditor({ program, movement, listingAt = null, s
           </div>;
         })}
       </div>}
-    <p className="listing-hint">Всего {total} исторических часов; затем — нейтральный модельный диапазон без возврата к начальной цене. Добавление отрезка ETH после BTC продолжает движение с последней цены BTC без скачка.</p>
-    <p className="listing-hint">Почасовые High/Low известны, но их порядок внутри часа неизвестен. Десятисекундные тики и модельные объёмы достраиваются детерминированно, не выдаются за настоящие исторические сделки.</p>
+    <p className="listing-hint">Всего {total} исторических часов; затем — нейтральный диапазон без возврата к начальной цене. Добавление отрезка ETH после BTC продолжает движение с последней цены BTC без скачка.</p>
+    <p className="listing-hint">Почасовые High/Low известны, но их порядок внутри часа неизвестен. Десятисекундные тики и объёмы рассчитываются по фиксированному алгоритму.</p>
     {onReturn&&<div className="listing-buttons"><button type="button" onClick={onReturn} data-historical-return>Вернуться к обычному сценарию</button></div>}
   </div>;
 }
