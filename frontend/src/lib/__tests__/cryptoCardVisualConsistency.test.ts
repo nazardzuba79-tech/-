@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 import { createHash } from 'crypto';
 import ts from 'typescript';
 import { cardCopy } from '../../pages/crypto-card-final/data/cardCopy';
+import { heroFeatures } from '../../pages/crypto-card-final/data/heroFeatures';
 import { cardHeroCopyRu } from '../../pages/crypto-card-final/data/cardCopy.ru';
 
 const frontend = resolve(__dirname, '../../..');
@@ -33,8 +34,8 @@ test.each(Object.keys(cardCopy) as (keyof typeof cardCopy)[])('%s actual copy ho
   const hero = useCardCopy('hero').c;
   if (lang !== 'ru') expect(hero).toBe(cardCopy[lang]);
   else {
-    expect(hero.heroTitle).toBe('Криптоактивы и фиат в одном месте.');
-    expect(hero.heroLead).toBe('Платите где удобно и когда удобно — полная свобода действий.');
+    expect(hero.heroTitle).toBe('Карта для повседневных покупок по всему миру');
+    expect(hero.heroLead).toBe('Оплачивайте покупки, подписки и сервисы, снимайте наличные в банкоматах по всему миру и свободно используйте криптоактивы в реальной жизни.');
     const changed = Object.keys(hero).filter(key => hero[key] !== cardCopy.ru[key as keyof typeof cardCopy.ru]);
     expect(changed.sort()).toEqual(['heroLead', 'heroTitle']);
   }
@@ -67,13 +68,13 @@ test('product hero feathers only the backdrop and preserves skin/nail landmarks'
   expect(html).not.toMatch(/filter=|feGaussianBlur|clipPath|transform=|preserveAspectRatio="none"/);
   const hero = read('src/pages/crypto-card-final/components/Hero.tsx');
   expect(hero).not.toMatch(/voltex-grid|fine-noise|vc-blur/);
-  expect(hero).toContain('clamp(2.125rem,4.4vw,4rem)');
+  expect(hero).toContain('voltex-watch-globe.png');
   expect(hero).not.toContain('clamp(2.4rem,5.6vw,5.25rem)');
   const css = read('src/pages/crypto-card-final/crypto-card.css');
   const scoped = css.match(/\/\* \/card hero only[\s\S]*?(?=@media \(prefers-reduced-motion)/)![0];
   expect(scoped).toContain('.crypto-card-page .vc-card-hero');
-  expect(scoped).not.toMatch(/filter:|url\(|blur\(|opacity:/);
-  expect(scoped).toContain('--card-hero-bleed');
+  expect(scoped).toContain('object-fit: contain');
+  expect(scoped).toContain('calc(18.9 * var(--u))');
 });
 
 test.each([228, 320])('shared Homepage card at %spx renders the real approved master with automatic height', width => {
@@ -156,15 +157,25 @@ test.each(Object.keys(cardCopy) as (keyof typeof cardCopy)[])('%s hero keeps loc
     'react-router-dom': { Link: ({ children }: any) => React.createElement('a', null, children) },
   });
   const hero = evaluate('src/pages/crypto-card-final/components/Hero.tsx', {
-    './WatchCardVisual': watch, './CinematicCardScene': cinematic,
-    '../useCardCopy': { useCardCopy: (scope?: string) => ({ c: scope === 'hero' ? heroCopy : c }) },
+    '../data/heroFeatures': { heroFeatures },
+    '../useCardCopy': { useCardCopy: (scope?: string) => ({ c: scope === 'hero' ? heroCopy : c, lang }) },
   });
   for (const [Component, copy] of [[section.HomeCardSection, c], [hero.Hero, heroCopy]] as const) {
     const html = renderToStaticMarkup(React.createElement(Component));
     const heading = html.match(/<h[12][^>]*>(.*?)<\/h[12]>/)![1];
-    expect(heading).toBe(copy.heroTitle);
-    expect(html.match(/data-card-cinematic="wrist-watch"/g)).toHaveLength(1);
-    expect(html).toContain(watch.WATCH_CARD_IMAGE);
+    expect(heading.replace(/<\/?span>/g, '')).toBe(copy.heroTitle);
+    if (Component === hero.Hero) {
+      expect(heading).toContain('<span>' + heroFeatures[lang].highlight + '</span>');
+      expect(html).toContain('/cards/crypto-card-final/voltex-watch-globe.png');
+      expect(html.match(/<li>/g)).toHaveLength(4);
+      expect(html).toContain(copy.heroLead);
+      expect(html).toContain('ChatGPT');
+      expect(html).not.toMatch(/Spotify|YouTube/);
+      if (lang === 'ru') expect(html).toContain('Netflix, ChatGPT, App Store и другие сервисы.');
+    } else {
+      expect(html.match(/data-card-cinematic="wrist-watch"/g)).toHaveLength(1);
+      expect(html).toContain(watch.WATCH_CARD_IMAGE);
+    }
     expect(html).not.toMatch(/two-cards-phone|voltex-smartwatch-scene|Тратьте|как фиат|BNB|XRP/);
   }
   expect(read('src/pages/crypto-card-final/components/Hero.tsx')).not.toContain("['USD', 'EUR', 'GBP', 'BTC', 'ETH', 'USDT']");
