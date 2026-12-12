@@ -7970,3 +7970,7 @@ PR #752 follow-up to 46e50b3c85f511afd8632d1efb4244a607821178. The Spot price ca
 ## 2026-12-12 — Codex — PR #752 listing archive
 
 Added an admin archive action for published non-tradable listings. The listing Durable Object keeps the draft, versions, and actor/time for the archival operation. Public market reads use the archived state, including catalogue removal and HTTP 410 on retired pair routes. The screenshot banners are out of Spot, and the original price captions are restored. The three requested listing IDs are AELRI aelri-ai-20261101, ECLV eclv-7a4cc6fe, and AITH aith-b923339a. The archive action was exercised locally. Production changes require the Worker, admin API, and frontend release.
+
+## 2026-12-12 — Codex — Spot listing selection (80ac52dcb20b31fa65ce2805d052a4ae3b39b556)
+
+Restored Spot chart selection and dated queue links with a ten-day countdown and server-confirmed session switch. NRYIA retries a transient display outage via the same Worker's validated catalogue. Preserved Claude's unrelated frontend work, archive rules, access, execution restrictions, prices and schedule. Local checks passed (406 tests, type check, build, 26 listing and 13 History20 checks). Local Chrome with Worker reads reproduced the prior message under injected 503 and recovered on the new build. The production endpoint returned 200 when sampled, so the original incident's HTTP status remains unknown. No deployment.
