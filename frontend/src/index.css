@@ -2345,6 +2345,22 @@ a:hover > .nav-card-icon {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 -8px 30px -10px rgba(0, 0, 0, 0.6);
 }
 
+/* Light pages (owner, 12 Dec 2026): the glass above is tuned for the dark
+   site, so over a white page it turned mid-grey with grey icons on it.
+   BottomNav reads what is behind the bar and marks it; here the bar becomes
+   white glass with dark ink. The gold is darkened because #f0c964 cannot be
+   read on white. */
+.bottom-nav-liquid-glass {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.bottom-nav-liquid-glass[data-surface='light'] {
+  --text-tertiary: #566070;
+  --accent: #8f5f00;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.8) 100%), rgba(246, 247, 250, 0.78);
+  border-top: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 -8px 26px -14px rgba(17, 24, 39, 0.28);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;
@@ -2575,4 +2591,26 @@ a:hover > .nav-card-icon {
   .global-header { --exchange-header-height:56px; height:56px; }
   .global-header .nav-mobile-menu { top:56px; max-height:calc(100dvh - 56px); }
   .market-ticker { top:56px; }
+}
+
+/* ── Laptops keep the menu (owner, 12 Dec 2026) ─────────────────────────────
+   Below 1531px every page hid the whole navigation behind the drawer button, so on almost any
+   laptop a signed-in visitor saw no menu at all. From 1200px the links are shown again in a
+   compact row: smaller type, tighter spacing, no decorative glyphs; under 1366px the word
+   «Профиль» gives way to the avatar. Measured in all seven languages: at 1200px the links end at
+   least 30px before the account controls (Russian is the longest). The terminals keep their own header, which carries more
+   controls. Under 1200px the drawer is still the menu. */
+@media (min-width: 1200px) and (max-width: 1530px) {
+  .global-header:not(.trade-terminal .global-header) { padding-inline: 14px; }
+  .global-header:not(.trade-terminal .global-header) .main-nav { display: flex; gap: 0; min-width: 0; }
+  .global-header:not(.trade-terminal .global-header) .mobile-menu { display: none; }
+  .global-header:not(.trade-terminal .global-header) .nav-mobile-menu.open { display: none; }
+  .global-header:not(.trade-terminal .global-header) .brand-separator { display: block; margin-inline: 8px; }
+  .global-header:not(.trade-terminal .global-header) .main-nav .nav-item { padding-inline: 6px; font-size: 13px; white-space: nowrap; }
+  .global-header:not(.trade-terminal .global-header) .main-nav .nav-item > svg { display: none; }
+  .global-header:not(.trade-terminal .global-header) .main-nav .header-disclosure-toggle { width: 16px; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .global-header:not(.trade-terminal .global-header) .main-nav .nav-item { padding-inline: 5px; }
+  .global-header:not(.trade-terminal .global-header) .profile-control > span:not(.top-nav-profile-avatar) { display: none; }
 }

@@ -104,3 +104,28 @@
   .vx-home .vx-heatmap-trade > svg { transition: none; }
   .vx-home .vx-heatmap-trade:hover > svg { transform: none; }
 }
+
+/* ── Readable small print (owner, 12 Dec 2026) ─────────────────────────────
+   The figures inside the tiles and the labels beside the map were set at
+   8–10px and could not be read. They are raised here, after the rules above,
+   so the layout itself is untouched; the price sits closer to the percent so
+   a short tile holds no less than it did. */
+.vx-home .vx-heatmap-section .vx-section-eyebrow { font-size: 11px; }
+.vx-home .vx-heatmap-meta { font-size: 12px; }
+.vx-home .vx-heat-price { margin-top: 8px; font-size: 12.5px; }
+.vx-home .vx-heat-price > small { font-size: 10px; }
+.vx-home .vx-heat-small .vx-heat-percent { font-size: 12.5px; }
+.vx-home .vx-heatmap-detail-top span { font-size: 12px; }
+.vx-home .vx-heatmap-select-label { font-size: 11.5px; }
+.vx-home .vx-heatmap-detail dt { font-size: 12px; }
+.vx-home .vx-heatmap-hint { font-size: 11px; }
+.vx-home .vx-heatmap-legend { font-size: 12px; }
+.vx-home .vx-heatmap-legend-period { font-size: 11px; }
+@media (max-width: 767px) {
+  .vx-home .vx-heatmap-section .vx-section-eyebrow { font-size: 10.5px; }
+  .vx-home .vx-heat-percent { font-size: 12px; margin-top: 4px; }
+  .vx-home .vx-heat-price { font-size: 11px; margin-top: 6px; }
+  /* A phone tile can be 40px wide: the figure alone fits, «USDT» is named once above the map. */
+  .vx-home .vx-heat-price > small { display: none; }
+  .vx-home .vx-heatmap-detail dt { font-size: 11.5px; }
+}

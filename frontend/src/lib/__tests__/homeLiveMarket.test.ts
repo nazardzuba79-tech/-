@@ -422,7 +422,9 @@ const everyStatus = (m: any) => [m.tickersStatus, m.hero.bookStatus, m.hero.cand
 /** Every provider held open: nothing has answered yet. */
 const pending = () => Object.fromEntries(PROVIDERS.map(name => [name, jest.fn().mockReturnValue(new Promise(() => {}))]));
 
-test.each([...PROVIDERS, 'loadConfig'] as const)('a transient %s failure retries after one minute without reloading healthy sections', async failedProvider => {
+test.each([...PROVIDERS, 'loadConfig'] as const)('a transient %s failure asks again two seconds later without reloading healthy sections', async failedProvider => {
+  // Owner, 12 Dec 2026: a section that has no data yet keeps asking and says «loading», never «unavailable».
+  // The market edge was measured answering a new visitor's first requests with 503 for several seconds.
   const providers: Record<string, jest.Mock> = {
     getExternalTickers: jest.fn().mockResolvedValue(tickers()),
     getExternalOrderBook: jest.fn().mockResolvedValue(book),
@@ -437,10 +439,11 @@ test.each([...PROVIDERS, 'loadConfig'] as const)('a transient %s failure retries
   const h = mount(providers, { loadConfig: providers.loadConfig });
   await flush();
   expect(providerCalls(h)).toEqual(oneProviderCall);
-  expect(everyStatus(h.render())).toContain('error');
+  expect(everyStatus(h.render())).toContain('loading');
+  expect(everyStatus(h.render())).not.toContain('error');
   // Visibility events must not turn the failure into an immediate retry loop.
   h.visibility(true); h.visibility(false);
-  h.tick(59_999);
+  h.tick(1_999);
   await flush();
   expect(providerCalls(h)).toEqual(oneProviderCall);
   h.tick(1);

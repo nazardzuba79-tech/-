@@ -179,3 +179,37 @@
   .vx-home .vx-sessions .vx-session-map-node.is-active .vx-session-node-ring { animation: none; }
   .vx-home .vx-session-map-legend > button { transition: none; }
 }
+
+/* ── Readable small print (owner, 12 Dec 2026) ─────────────────────────────
+   The three session tiles and the panel beside the map carried 7–10px text
+   («ЗАКРЫТА» at 7px). Raised here, after the rules above; sizes only. */
+.vx-home .vx-sessions-eyebrow { font-size: 11px; }
+.vx-home .vx-sessions-crypto { font-size: 10.5px; }
+.vx-home .vx-session-kicker { font-size: 11px; }
+.vx-home .vx-current-region-name { font-size: 11px; }
+.vx-home .vx-session-countdown { font-size: 12px; }
+.vx-home .vx-session-countdown strong, .vx-home .vx-session-countdown b { font-size: 13px; }
+.vx-home .vx-session-next > div > span { font-size: 11px; }
+.vx-home .vx-session-overlap > small { font-size: 11.5px; }
+.vx-home .vx-session-map-legend > span { font-size: 11px; }
+.vx-home .vx-session-region h3 { font-size: 12.5px; }
+.vx-home .vx-session-status { font-size: 10px; }
+.vx-home .vx-session-region-clock > span { font-size: 11.5px; }
+.vx-home .vx-session-region-hubs { font-size: 11.5px; }
+.vx-home .vx-session-region-window { font-size: 11.5px; }
+.vx-home .vx-session-region-window > span { font-size: 10.5px; }
+.vx-home .vx-session-region > .vx-session-countdown { font-size: 11.5px; }
+.vx-home .vx-session-region > .vx-session-countdown > strong { font-size: 12.5px; }
+.vx-home .vx-sessions-note { font-size: 11.5px; }
+@media (max-width: 560px) {
+  .vx-home .vx-sessions-eyebrow { font-size: 10px; }
+  .vx-home .vx-sessions-intro > p { font-size: 12.5px; }
+  .vx-home .vx-sessions-crypto { font-size: 10px; }
+  .vx-home .vx-session-map-label { font-size: 9.5px; }
+  .vx-home .vx-session-map-legend > span { font-size: 10.5px; }
+  .vx-home .vx-session-region h3 { font-size: 12px; }
+  .vx-home .vx-session-region-clock > span { font-size: 10.5px; }
+  .vx-home .vx-session-region-hubs { font-size: 11px; }
+  .vx-home .vx-session-region-window > span { font-size: 10px; }
+  .vx-home .vx-sessions-note { font-size: 11px; }
+}

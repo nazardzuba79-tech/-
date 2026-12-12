@@ -17,14 +17,14 @@ import { useLanguage } from '../../lib/i18n';
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex h-full flex-col rounded-[8px] border border-white/6 bg-ink-850 p-4">
-      <h3 className="mb-3 text-[13px] font-semibold text-white">{title}</h3>
+      <h3 className="mb-3 text-[15px] font-semibold text-white">{title}</h3>
       <div className="flex flex-1 flex-col">{children}</div>
     </section>
   );
 }
 
 function Unavailable({ label }: { label: string }) {
-  return <div className="flex flex-1 items-center justify-center py-6 text-center text-[11.5px] text-faint">{label}</div>;
+  return <div className="flex flex-1 items-center justify-center py-6 text-center text-[13px] text-faint">{label}</div>;
 }
 
 function Skeleton({ rows = 4 }: { rows?: number }) {
@@ -120,7 +120,7 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
                 <Gauge value={fg.value} />
                 <div className="absolute inset-x-0 bottom-0 text-center">
                   <div className="text-[28px] font-bold leading-none tabular-nums text-white">{fg.value}</div>
-                  <div className="text-[11px] text-home-muted">{fg.classification}</div>
+                  <div className="text-[12.5px] text-home-muted">{fg.classification}</div>
                 </div>
               </div>
             </div>
@@ -137,14 +137,14 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
         ) : g ? (
           <div className="space-y-3">
             <div className="border-b border-white/6 pb-3">
-              <div className="text-[11px] text-faint">{t('home.overview.marketCap')}</div>
+              <div className="text-[12.5px] text-faint">{t('home.overview.marketCap')}</div>
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[17px] font-semibold tabular-nums text-white">
+                <span className="font-mono text-[19px] font-semibold tabular-nums text-white">
                   {formatCompactUsd(g.totalMarketCapUsd)}
                 </span>
                 {g.marketCapChangePercent24h !== null && (
                   <span
-                    className={`font-mono text-[11.5px] tabular-nums ${g.marketCapChangePercent24h >= 0 ? 'text-up' : 'text-down'}`}
+                    className={`font-mono text-[13px] tabular-nums ${g.marketCapChangePercent24h >= 0 ? 'text-up' : 'text-down'}`}
                   >
                     {g.marketCapChangePercent24h >= 0 ? '+' : ''}
                     {g.marketCapChangePercent24h.toFixed(2)}%
@@ -153,18 +153,18 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
               </div>
             </div>
             <div className="border-b border-white/6 pb-3">
-              <div className="text-[11px] text-faint">{t('markets.volume24h')}</div>
-              <div className="font-mono text-[17px] font-semibold tabular-nums text-white">
+              <div className="text-[12.5px] text-faint">{t('markets.volume24h')}</div>
+              <div className="font-mono text-[19px] font-semibold tabular-nums text-white">
                 {formatCompactUsd(g.totalVolume24hUsd)}
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11.5px]">
+            <div className="flex items-center justify-between text-[13px]">
               <span className="text-home-muted">BTC Dominance</span>
               <span className="font-mono tabular-nums text-white/85">
                 {g.btcDominancePercent !== null ? `${g.btcDominancePercent.toFixed(1)}%` : '—'}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[11.5px]">
+            <div className="flex items-center justify-between text-[13px]">
               <span className="text-home-muted">ETH Dominance</span>
               <span className="font-mono tabular-nums text-white/85">
                 {g.ethDominancePercent !== null ? `${g.ethDominancePercent.toFixed(1)}%` : '—'}
@@ -187,13 +187,13 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
             {sectors.map((s) => (
               <li key={s.key} className="flex items-center gap-2">
                 <span
-                  className="flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold text-ink-950"
+                  className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-ink-950"
                   style={{ backgroundColor: s.color }}
                 >
                   {s.glyph}
                 </span>
-                <span className="text-[12px] text-white/85">{s.label}</span>
-                <span className={`ml-auto font-mono text-[11.5px] tabular-nums ${s.change >= 0 ? 'text-up' : 'text-down'}`}>
+                <span className="text-[13.5px] text-white/85">{s.label}</span>
+                <span className={`ml-auto font-mono text-[13px] tabular-nums ${s.change >= 0 ? 'text-up' : 'text-down'}`}>
                   {s.change >= 0 ? '+' : ''}
                   {s.change.toFixed(2)}%
                 </span>
@@ -214,12 +214,12 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
             {trending.map((p) => (
               <li key={p.pair} className="flex items-center gap-2">
                 <CryptoIcon symbol={p.base} size={20} imageUrl={market.logoOf(p.base)} />
-                <span className="text-[12px] text-white/85">{p.base}</span>
-                <span className="ml-auto font-mono text-[11.5px] tabular-nums text-white/85">
+                <span className="text-[13.5px] text-white/85">{p.base}</span>
+                <span className="ml-auto font-mono text-[13px] tabular-nums text-white/85">
                   {formatPriceValue(p.price)}
                 </span>
                 <span
-                  className={`w-14 text-right font-mono text-[11.5px] tabular-nums ${p.change >= 0 ? 'text-up' : 'text-down'}`}
+                  className={`w-14 text-right font-mono text-[13px] tabular-nums ${p.change >= 0 ? 'text-up' : 'text-down'}`}
                 >
                   {p.change >= 0 ? '+' : ''}
                   {p.change.toFixed(2)}%
@@ -243,15 +243,15 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
                 const chg = parseFloat(a.changePercent24h ?? '');
                 return (
                   <li key={a.symbol} className="flex items-center gap-2">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2f6fd0]/30 text-[9px] font-bold text-[#9fc4ff]">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2f6fd0]/30 text-[11px] font-bold text-[#9fc4ff]">
                       {a.name.slice(0, 1)}
                     </span>
                     <div className="min-w-0 leading-tight">
-                      <div className="truncate text-[11.5px] text-white/85">{a.name}</div>
-                      <div className="font-mono text-[11px] tabular-nums text-faint">{a.price}</div>
+                      <div className="truncate text-[13px] text-white/85">{a.name}</div>
+                      <div className="font-mono text-[12.5px] tabular-nums text-faint">{a.price}</div>
                     </div>
                     <span
-                      className={`ml-auto font-mono text-[11.5px] tabular-nums ${Number.isFinite(chg) && chg >= 0 ? 'text-up' : 'text-down'}`}
+                      className={`ml-auto font-mono text-[13px] tabular-nums ${Number.isFinite(chg) && chg >= 0 ? 'text-up' : 'text-down'}`}
                     >
                       {Number.isFinite(chg) ? `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%` : '—'}
                     </span>
@@ -261,7 +261,7 @@ export function HomeMarketOverview({ market }: { market: HomeMarket }) {
             </ul>
             <Link
               to="/trade?market=cfd"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#2f6fd0]/60 bg-[#2f6fd0]/10 py-[9px] text-[12px] font-medium text-[#7fb0ff] transition-colors duration-150 hover:bg-[#2f6fd0]/20"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#2f6fd0]/60 bg-[#2f6fd0]/10 py-[9px] text-[13.5px] font-medium text-[#7fb0ff] transition-colors duration-150 hover:bg-[#2f6fd0]/20"
             >
               {t('home.overview.tradeCfd')}
               <ArrowRightIcon size={13} />

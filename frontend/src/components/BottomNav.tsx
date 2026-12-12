@@ -14,6 +14,7 @@ export function BottomNav() {
   const navRef = useRef<HTMLElement>(null);
   const tradeButton = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  const surface = useSurfaceTone(navRef, location.pathname);
   useEffect(() => setTradeOpen(false), [location.pathname, location.search]);
   useEffect(() => {
     if (!tradeOpen) return;
@@ -40,6 +41,7 @@ export function BottomNav() {
     <nav
       ref={navRef}
       className="bottom-nav bottom-nav-liquid-glass"
+      data-surface={surface}
       style={{ ...styles.nav, zIndex: tradeOpen ? 1001 : styles.nav.zIndex, gridTemplateColumns: `repeat(${ITEMS.length}, 1fr)` }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTradeOpen(false); }}
       onKeyDown={event => {
@@ -80,6 +82,121 @@ export function BottomNav() {
       })}
     </nav>
   );
+}
+
+type Tone = 'light' | 'dark';
+
+const COLOUR = /(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab|color)\([^()]*\)|#[0-9a-f]{3,8}\b/i;
+const seen = new Map<string, [number, number, number, number] | null>();
+let probe: CanvasRenderingContext2D | null | undefined;
+
+/** First colour of a CSS background as [r, g, b, alpha]; null when there is
+ * none. The browser does the conversion (a 1px canvas), so every notation a
+ * page may use — rgb, oklch, color() — is read the same way. */
+function firstColour(value: string): [number, number, number, number] | null {
+  const found = COLOUR.exec(value)?.[0];
+  if (!found) return null;
+  if (seen.has(found)) return seen.get(found)!;
+  if (probe === undefined) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    probe = canvas.getContext('2d', { willReadFrequently: true });
+  }
+  let colour: [number, number, number, number] | null = null;
+  if (probe) {
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = '#000';
+    probe.fillStyle = found;
+    probe.fillRect(0, 0, 1, 1);
+    const [r, g, b, alpha] = probe.getImageData(0, 0, 1, 1).data;
+    // The pixel holds the colour already multiplied by nothing (canvas stores
+    // straight alpha), so a fully clear pixel simply means «no colour».
+    colour = alpha ? [r, g, b, alpha / 255] : [0, 0, 0, 0];
+  }
+  seen.set(found, colour);
+  return colour;
+}
+
+/** Everything painted at a point, top first, looking inside shadow roots too
+ * (the bots page lives in one). */
+function paintedAt(x: number, y: number, root: Document | ShadowRoot = document): Element[] {
+  const out: Element[] = [];
+  for (const el of root.elementsFromPoint(x, y)) {
+    if (el.getRootNode() !== root) continue;
+    if (el.shadowRoot) out.push(...paintedAt(x, y, el.shadowRoot));
+    out.push(el);
+  }
+  return out;
+}
+
+/** Whether the page behind the bar is light or dark at one point. The bar is
+ * frosted glass, so what is under it decides whether its icons can be read:
+ * it was drawn for the dark pages only and went grey-on-grey on the light
+ * ones (owner, 12 Dec 2026). Colours are blended top-down until the stack is
+ * opaque; nothing painted means the site's dark base. */
+function toneAt(x: number, y: number, bar: Element, minWidth: number): Tone {
+  let r = 0, g = 0, b = 0, covered = 0;
+  for (const el of paintedAt(x, y)) {
+    if (bar.contains(el)) continue;
+    // A chip or a button passing behind the bar is not the page's surface.
+    if (el.getBoundingClientRect().width < minWidth) continue;
+    const style = getComputedStyle(el);
+    if (style.visibility === 'hidden' || Number(style.opacity) < 0.5) continue;
+    const colour = firstColour(style.backgroundColor);
+    const image = style.backgroundImage.includes('gradient') ? firstColour(style.backgroundImage) : null;
+    for (const layer of [image, colour]) {
+      if (!layer || layer[3] <= 0.02) continue;
+      const share = (1 - covered) * layer[3];
+      r += layer[0] * share; g += layer[1] * share; b += layer[2] * share; covered += share;
+    }
+    if (covered >= 0.9) break;
+  }
+  const rest = 1 - covered; // the site's own base, #12151b-like
+  const luminance = (0.2126 * (r + 18 * rest) + 0.7152 * (g + 21 * rest) + 0.0722 * (b + 27 * rest)) / 255;
+  return luminance > 0.6 ? 'light' : 'dark';
+}
+
+/** Light or dark for the whole bar: three points across it, majority wins.
+ * Read again when the page changes, when scrolling comes to rest (a page may
+ * mix dark and white sections) and after a tap (theme switches) — never on
+ * every scroll frame, so the bar does not flicker while content slides by. */
+function useSurfaceTone(ref: React.RefObject<HTMLElement>, pathname: string): Tone {
+  const [tone, setTone] = useState<Tone>('dark');
+  useEffect(() => {
+    if (typeof document.elementsFromPoint !== 'function' || typeof window.getComputedStyle !== 'function') return;
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const read = () => {
+      const bar = ref.current;
+      if (!bar) return;
+      const box = bar.getBoundingClientRect();
+      if (!box.width || !box.height) return; // not shown at this width
+      const y = Math.min(window.innerHeight - 2, box.top + box.height / 2);
+      const light = [0.18, 0.5, 0.82].filter(share => toneAt(box.left + box.width * share, y, bar, box.width * 0.5) === 'light').length;
+      setTone(light >= 2 ? 'light' : 'dark');
+    };
+    const later = (ms: number) => {
+      const timer = setTimeout(() => { timers.delete(timer); read(); }, ms);
+      timers.add(timer);
+    };
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const settled = (ms: number) => () => { if (settle) clearTimeout(settle); settle = setTimeout(read, ms); };
+    const onScroll = settled(140);
+    const onTap = settled(260);
+    read();
+    // Lazy pages and their data arrive after the route has changed.
+    [120, 500, 1500, 4000].forEach(later);
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('pointerup', onTap, { passive: true });
+    return () => {
+      timers.forEach(clearTimeout);
+      if (settle) clearTimeout(settle);
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('pointerup', onTap);
+    };
+  }, [ref, pathname]);
+  return tone;
 }
 
 const styles: Record<string, React.CSSProperties> = {

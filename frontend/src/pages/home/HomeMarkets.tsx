@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from 'lucide-react';
 import { CryptoIcon } from '../../components/CryptoIcon';
@@ -6,6 +6,7 @@ import { Sparkline } from '../../components/Sparkline';
 import { HomeMarket, HomeTicker, byVolume, formatPriceValue } from './useHomeMarket';
 import { useFavorites } from '../../lib/useFavorites';
 import { Key, useLanguage } from '../../lib/i18n';
+import { rowHistoryId, useRowHistory } from './useRowHistory';
 
 const TABS: { id: Tab; labelKey?: Key; label?: string }[] = [
   { id: 'favorites', labelKey: 'home.markets.tabFavorites' },
@@ -112,6 +113,20 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
     }
   }, [tab, spot, futures, cfd, favorites, t]);
 
+  // The small charts are asked for only once the table is on screen (see useRowHistory).
+  const section = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const node = section.current;
+    if (!node || seen || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) setSeen(true);
+    }, { rootMargin: '300px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [seen]);
+  const hourly = useRowHistory(rows.map(r => ({ kind: r.historyKind, key: r.historyKey })), seen);
+
   function emptyMessage(): string {
     if (tab === 'favorites') return t('home.markets.noFavorites');
     if (tab === 'cfd') {
@@ -126,7 +141,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
   }
 
   return (
-    <section className="mx-auto w-full max-w-[1460px] px-6">
+    <section ref={section} className="mx-auto w-full max-w-[1460px] px-6">
       <h2 className="mb-4 text-[21px] font-semibold tracking-[-0.01em] text-white">{t('home.markets.title')}</h2>
 
       <div className="overflow-hidden rounded-[8px] border border-white/6 bg-ink-850">
@@ -136,7 +151,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`rounded-md px-3 py-[6px] text-[12px] font-medium transition-colors duration-150 ${
+              className={`rounded-md px-3 py-[6px] text-[13.5px] font-medium transition-colors duration-150 ${
                 tab === item.id ? 'bg-white/[0.08] text-white' : 'text-home-muted hover:text-white'
               }`}
             >
@@ -148,7 +163,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
         <div className="overflow-x-auto">
           <table className="w-full sm:min-w-[560px]">
             <thead>
-              <tr className="border-b border-white/6 text-left text-[11px] text-faint">
+              <tr className="border-b border-white/6 text-left text-[11px] text-faint sm:text-[12.5px]">
                 <th scope="col" className="px-3 py-2 font-normal sm:px-4">{t('markets.pair')}</th>
                 <th scope="col" className="px-2 py-2 text-right font-normal">{t('markets.price')}</th>
                 <th scope="col" className="px-2 py-2 text-right font-normal">{t('trade.change24h')}</th>
@@ -160,7 +175,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-[12px] text-faint">
+                  <td colSpan={6} className="px-4 py-10 text-center text-[13.5px] text-faint">
                     {emptyMessage()}
                   </td>
                 </tr>
@@ -170,7 +185,9 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                   const history = r.historyKind === 'cfd'
                     ? market.cfdPriceHistory?.[r.historyKey]
                     : market.priceHistory[r.historyKey];
-                  const spark = history && history.length >= 2 ? history : null;
+                  // Hourly closes when they have arrived; until then, whatever this page has itself observed.
+                  const spark = hourly[rowHistoryId({ kind: r.historyKind, key: r.historyKey })]
+                    ?? (history && history.length >= 2 ? history : null);
                   return (
                     <tr
                       key={r.key}
@@ -180,25 +197,25 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                         <div className="flex items-center gap-2.5">
                           <CryptoIcon symbol={r.base} size={24} imageUrl={market.logoOf(r.base)} />
                           <span className="leading-tight">
-                            <span className="block text-[12.5px] font-medium text-white">{r.symbol}</span>
-                            <span className="block text-[10.5px] text-faint">{r.products.join(' · ')}</span>
+                            <span className="block text-[12.5px] font-medium text-white sm:text-[14px]">{r.symbol}</span>
+                            <span className="block text-[10.5px] text-faint sm:text-[12px]">{r.products.join(' · ')}</span>
                           </span>
                         </div>
                       </td>
-                      <td className="px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums text-white">
+                      <td className="px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums text-white sm:text-[14px]">
                         {formatPriceValue(r.price)}
                       </td>
-                      <td className={`px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums ${up ? 'text-up' : 'text-down'}`}>
+                      <td className={`px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums sm:text-[14px] ${up ? 'text-up' : 'text-down'}`}>
                         {up ? '+' : ''}{r.change.toFixed(2)}%
                       </td>
                       <td className="hidden px-2 py-[11px] sm:table-cell">
                         <div className="mx-auto w-[74px]">
                           {spark
-                            ? <Sparkline points={spark} width={74} height={24} />
-                            : <span className="block text-center text-[11px] text-faint">—</span>}
+                            ? <Sparkline points={spark} width={74} height={24} up={up} />
+                            : <span className="block text-center text-[12.5px] text-faint">—</span>}
                         </div>
                       </td>
-                      <td className="hidden px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums text-white/85 sm:table-cell">
+                      <td className="hidden px-2 py-[11px] text-right font-mono text-[14px] tabular-nums text-white/85 sm:table-cell">
                         {r.quoteVolume === null
                           ? '—'
                           : r.quoteVolume >= 1e9
@@ -210,7 +227,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                         <Link
                           to={r.to}
                           aria-label={`${t('home.markets.trade')} ${r.symbol}`}
-                          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[6px] border border-white/10 bg-white/[0.04] px-2 py-[6px] text-[11.5px] font-medium text-white transition-colors duration-150 ease-out hover:border-gold-500/50 hover:text-gold-400 active:translate-y-[1px] sm:min-h-0 sm:min-w-0 sm:px-3"
+                          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[6px] border border-white/10 bg-white/[0.04] px-2 py-[6px] text-[13px] font-medium text-white transition-colors duration-150 ease-out hover:border-gold-500/50 hover:text-gold-400 active:translate-y-[1px] sm:min-h-0 sm:min-w-0 sm:px-3"
                         >
                           <span className="hidden sm:inline">{t('home.markets.trade')}</span>
                           <span className="sm:hidden" aria-hidden="true">→</span>
@@ -227,7 +244,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
         <div className="border-t border-white/6 py-3 text-center">
           <Link
             to="/markets"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-400 transition-colors duration-150 hover:text-gold-500"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-gold-400 transition-colors duration-150 hover:text-gold-500"
           >
             {t('home.markets.viewAll')}
             <ArrowRightIcon size={13} />

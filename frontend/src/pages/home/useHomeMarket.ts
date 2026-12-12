@@ -88,11 +88,19 @@ export interface HomeMarket {
  */
 export const HOME_MARKET_REFRESH_MS = 6 * 60 * 60 * 1000;
 const HOME_MARKET_RETRY_MS = 60_000;
+/**
+ * A section that failed asks again soon at first, then settles at once a minute: 2 s, 4 s, 8 s, 16 s, 32 s,
+ * 60 s. Measured on the live site (12 Dec 2026): the market edge answers a visitor's first requests with
+ * 503 `market_data_unavailable` for several seconds while its cache in that data centre is cold, and with
+ * the single one-minute retry the page then said «Данные временно недоступны» for a whole minute.
+ */
+const retryIn = (failures: number) => Math.min(HOME_MARKET_RETRY_MS, 2_000 * 2 ** Math.min(failures, 5));
 const DEFAULT_HERO_PAIR = HOME_HERO_PAIR;
 const MARKET_EDGE_BASE='https://market.voltextech.net';
 const production=()=>typeof window!=='undefined'&&!!window.location&&(window.location.hostname==='voltextech.net'||window.location.hostname.endsWith('.voltextech.net'));
 async function edgeJson<T>(path:string):Promise<T>{const r=await fetch(`${MARKET_EDGE_BASE}${path}`,{credentials:'omit',headers:{Accept:'application/json'}});if(!r.ok)throw new Error('edge_market_unavailable');return r.json() as Promise<T>;}
-const getDisplayTickers=()=>production()?edgeJson<Awaited<ReturnType<typeof api.getExternalTickers>>>('/market/display/spot-tickers'):api.getExternalTickers();
+// The exchange's own API carries the same pairs; it is asked only when the edge refuses.
+const getDisplayTickers=()=>production()?edgeJson<Awaited<ReturnType<typeof api.getExternalTickers>>>('/market/display/spot-tickers').catch(()=>api.getExternalTickers()):api.getExternalTickers();
 const getDisplayCfdTickers=()=>production()?edgeJson<Awaited<ReturnType<typeof api.getCfdTickers>>>('/cfd/display/tickers'):api.getCfdTickers();
 const getDisplayBook=(pair:string,_limit:number)=>production()?edgeJson<Awaited<ReturnType<typeof api.getExternalOrderBook>>>(`/market/display/spot-book/${pair.replace('/','-')}`):api.getExternalOrderBook(pair,_limit);
 const getDisplayCandles=(pair:string,interval:string,limit:number)=>production()?edgeJson<Awaited<ReturnType<typeof api.getExternalCandles>>>(`/market/display/spot-candles/${pair.replace('/','-')}?interval=${interval}&limit=${limit}`):api.getExternalCandles(pair,interval,limit);
@@ -178,6 +186,12 @@ export function useHomeMarket(): HomeMarket {
     let heroVisible = true;
     const heroPair: string | null = DEFAULT_HERO_PAIR;
     let cfdInFlight = false;
+    // Failures in a row, per section: they set how soon it asks again (see retryIn).
+    const failed = { tickers: 0, cfd: 0, rankings: 0, global: 0, futures: 0, hero: 0 };
+    // A section that has never shown data stays «loading» while it keeps asking: it no longer turns to
+    // «unavailable» (owner, 12 Dec 2026) — the data is being fetched, not absent. A section that HAS data
+    // on screen behaves as before: the data stays and the failed refresh is recorded as 'error'.
+    const missed = (kept: unknown): Status => kept ? 'error' : 'loading';
     const storage = browserStorage();
 
     // Successful sections retain the six-hour budget. Failed sections retry
@@ -237,12 +251,13 @@ export function useHomeMarket(): HomeMarket {
         committed.cfd = { value: res, history, observedAt: Date.now() };
         setCfd(res);
         setCfdStatus('ok');
+        failed.cfd = 0;
         setCfdPriceHistory(history);
         persist();
       } catch {
         if (!cancelled) {
-          cfdNextAt = Date.now() + HOME_MARKET_RETRY_MS;
-          setCfdStatus('error');
+          cfdNextAt = Date.now() + retryIn(failed.cfd++);
+          setCfdStatus(missed(committed.cfd));
         }
       } finally {
         cfdInFlight = false;
@@ -269,7 +284,7 @@ export function useHomeMarket(): HomeMarket {
         const ok = !!validBook && validBook.bids.length > 0 && validBook.asks.length > 0;
         if (ok) { receivedBook = validBook; updateHero(pair, { book: validBook, bookStatus: 'ok' }); }
         else updateHero(pair, { bookStatus: 'error' });
-      }).catch(() => updateHero(pair, { bookStatus: 'error' }));
+      }).catch(() => updateHero(pair, { bookStatus: missed(committed.hero?.pair === pair) }));
 
       const candleTask = getDisplayCandles(pair, '15m', 48).then(value => {
         const validCandles = value.pair === pair
@@ -281,7 +296,7 @@ export function useHomeMarket(): HomeMarket {
           receivedCandles = validCandles;
           updateHero(pair, { candles: validCandles, candlesUpdatedAt: Date.now(), candlesStatus: 'ok' });
         } else updateHero(pair, { candlesStatus: 'error' });
-      }).catch(() => updateHero(pair, { candlesStatus: 'error' }));
+      }).catch(() => updateHero(pair, { candlesStatus: missed(committed.hero?.pair === pair) }));
 
       const tradeTask = getDisplayTrades(pair, 8).then(value => {
         const validTrades = value.pair === pair
@@ -290,7 +305,7 @@ export function useHomeMarket(): HomeMarket {
             .sort((a, b) => b.time - a.time).slice(0, 6) : [];
         if (validTrades.length > 0) { receivedTrades = validTrades; updateHero(pair, { trades: validTrades, tradesStatus: 'ok' }); }
         else updateHero(pair, { tradesStatus: 'error' });
-      }).catch(() => updateHero(pair, { tradesStatus: 'error' }));
+      }).catch(() => updateHero(pair, { tradesStatus: missed(committed.hero?.pair === pair) }));
 
       await Promise.allSettled([bookTask, candleTask, tradeTask]);
       heroInFlight = false;
@@ -302,8 +317,9 @@ export function useHomeMarket(): HomeMarket {
         heroSnapshotStale = false;
         committed.hero = { pair, book: receivedBook, candles: receivedCandles, trades: receivedTrades, observedAt: Date.now() };
         persist();
+        failed.hero = 0;
       } else {
-        heroNextAt = Date.now() + HOME_MARKET_RETRY_MS;
+        heroNextAt = Date.now() + retryIn(failed.hero++);
       }
       setHero(previous => previous.pair === pair
         && previous.bookStatus === 'ok' && previous.candlesStatus === 'ok' && previous.tradesStatus === 'ok'
@@ -346,12 +362,13 @@ export function useHomeMarket(): HomeMarket {
         setTickersStale(false);
         setPriceHistory(history);
         setTickersStatus('ok');
+        failed.tickers = 0;
         persist();
       }).catch(() => {
         if (cancelled) return;
-        tickerNextAt = Date.now() + HOME_MARKET_RETRY_MS;
+        tickerNextAt = Date.now() + retryIn(failed.tickers++);
         setTickersStale(hasTickers);
-        setTickersStatus(previous => previous === 'ok' ? 'ok' : 'error');
+        setTickersStatus(previous => previous === 'ok' ? 'ok' : missed(committed.tickers));
       }).finally(() => {
         tickerInFlight = false;
         armExpiry();
@@ -373,11 +390,12 @@ export function useHomeMarket(): HomeMarket {
           committed.rankings = { rows: res.rankings, observedAt: Date.now() };
           setRankings(res.rankings);
           setRankingsStatus('ok');
+          failed.rankings = 0;
           persist();
         }).catch(() => {
           if (cancelled) return;
-          rankingsNextAt = Date.now() + HOME_MARKET_RETRY_MS;
-          setRankingsStatus('error');
+          rankingsNextAt = Date.now() + retryIn(failed.rankings++);
+          setRankingsStatus(missed(committed.rankings));
         }).finally(armExpiry);
       }
       if (at >= globalNextAt) {
@@ -387,17 +405,18 @@ export function useHomeMarket(): HomeMarket {
           setGlobal(res.global);
           setFearGreed(res.fearGreed);
           const ok = !!(res.global || res.fearGreed);
-          setGlobalStatus(ok ? 'ok' : 'error');
+          setGlobalStatus(ok ? 'ok' : missed(committed.global));
           if (ok) {
+            failed.global = 0;
             committed.global = { global: res.global, fearGreed: res.fearGreed, observedAt: Date.now() };
             persist();
           } else {
-            globalNextAt = Date.now() + HOME_MARKET_RETRY_MS;
+            globalNextAt = Date.now() + retryIn(failed.global++);
           }
         }).catch(() => {
           if (cancelled) return;
-          globalNextAt = Date.now() + HOME_MARKET_RETRY_MS;
-          setGlobalStatus('error');
+          globalNextAt = Date.now() + retryIn(failed.global++);
+          setGlobalStatus(missed(committed.global));
         }).finally(armExpiry);
       }
       if (at >= futuresNextAt) {
@@ -406,17 +425,18 @@ export function useHomeMarket(): HomeMarket {
           if (cancelled) return;
           setFuturesSymbols(res.symbols);
           const ok = res.symbols.length > 0;
-          setFuturesStatus(ok ? 'ok' : 'error');
+          setFuturesStatus(ok ? 'ok' : missed(committed.futures));
           if (ok) {
+            failed.futures = 0;
             committed.futures = { symbols: res.symbols, observedAt: Date.now() };
             persist();
           } else {
-            futuresNextAt = Date.now() + HOME_MARKET_RETRY_MS;
+            futuresNextAt = Date.now() + retryIn(failed.futures++);
           }
         }).catch(() => {
           if (cancelled) return;
-          futuresNextAt = Date.now() + HOME_MARKET_RETRY_MS;
-          setFuturesStatus('error');
+          futuresNextAt = Date.now() + retryIn(failed.futures++);
+          setFuturesStatus(missed(committed.futures));
         }).finally(armExpiry);
       }
     }
