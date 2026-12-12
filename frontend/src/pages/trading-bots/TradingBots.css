@@ -24,7 +24,6 @@
 .bots-content .vb-section-tabs button { padding:0 0 14px; font-size:14px; color:var(--vb-muted); }
 .bots-content .vb-section-tabs button[aria-pressed=true] { color:var(--vb-text); box-shadow:0 2px var(--vb-gold); }
 .bots-content .vb-section-tabs span { font-size:11px; margin-left:5px; padding:2px 6px; border-radius:4px; background:#282a31; color:#c4c7d0; }
-.bots-content .vb-data-note { font-size:11px; color:var(--vb-muted); padding-bottom:13px; }
 .bots-content .vb-filterbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
 .bots-content .vb-filters { display:flex; gap:6px; flex-wrap:wrap; }
 .bots-content .vb-filters button { color:var(--vb-muted); border:1px solid transparent; border-radius:7px; padding:7px 13px; font-size:12px; }
@@ -129,7 +128,6 @@
   .bots-content .vb-subnav { gap:0; }
   .bots-content .vb-section-tabs { gap:18px; }
   .bots-content .vb-section-tabs button { font-size:13px; }
-  .bots-content .vb-data-note { padding:12px 0; }
   .bots-content .vb-filters { gap:2px; }
   .bots-content .vb-filters button { padding:8px 10px; }
   .bots-content.vb-modal { padding:21px 17px; border-radius:15px; }

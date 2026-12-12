@@ -1,7 +1,7 @@
 import type { PublishedListing } from '../../../src/services/listings/listingConfig';
 import existingWorker from './index.js';
 import { nrxPublicResponse } from '../../../src/services/testMarkets/nrxPublic';
-import { managedListingResponse, PUBLIC_CATALOGUE_PATH, listingForPath } from '../../../src/services/listings/listingPublic';
+import { managedListingResponse, PUBLIC_CATALOGUE_PATH, listingForPath, publicListingSlugForPath } from '../../../src/services/listings/listingPublic';
 import { authorizeListingsAdmin, listingsStub, publishedListings, ManagedListingsDO, type ListingsEnv } from './listingsStore';
 
 export { ManagedListingsDO };
@@ -14,11 +14,11 @@ export class ListingDisplayDO {
   async fetch(request: Request): Promise<Response> {
     // Only the outer Worker can address this binding. Use its exact authority
     // snapshot, and check the lease again when this request leaves the queue.
-    const { listings, revision, method } = await request.json() as {
-      listings: PublishedListing[]; revision: string; method: 'GET' | 'HEAD';
+    const { listings, revision, method, archivedSymbols } = await request.json() as {
+      listings: PublishedListing[]; revision: string; method: 'GET' | 'HEAD'; archivedSymbols?: string[];
     };
     return managedListingResponse(new Request(request.url, { method }), listings, Date.now(), revision,
-      this.env.LISTING_CATALOGUE_ARCHIVE) ?? unavailable();
+      this.env.LISTING_CATALOGUE_ARCHIVE, archivedSymbols) ?? unavailable();
   }
 }
 
@@ -58,6 +58,14 @@ export default {
       if (!published) {
         if (isCatalogue || isLaunchedPath) return unavailable();
       } else {
+        const slug = publicListingSlugForPath(url.pathname);
+        if (slug && published.archivedSymbols?.some(symbol => slug === `${symbol}-USDT`)) {
+          const preflight = request.method === 'OPTIONS';
+          return new Response(preflight || request.method === 'HEAD' ? null : JSON.stringify({ error: 'market_retired' }), {
+            status: preflight ? 204 : 410,
+            headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS' },
+          });
+        }
         const listing = listingForPath(url.pathname, published.listings);
         if (!isCatalogue && !listing) return isLaunchedPath ? unavailable() : existingWorker.fetch(request);
         if (env.LISTING_DISPLAY && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -67,7 +75,7 @@ export default {
           const displayRequest = new Request(request.url, {
             method: 'POST',
             signal: protectedRead ? AbortSignal.timeout(4500) : undefined,
-            body: JSON.stringify({ method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision }),
+            body: JSON.stringify({ method: request.method, listings: listing ? [listing] : published.listings, revision: published.revision, archivedSymbols: isCatalogue ? published.archivedSymbols : undefined }),
           });
           if (!protectedRead) return object.fetch(displayRequest);
           try {
@@ -80,7 +88,7 @@ export default {
         }
         // Reconstructing these mature charts inline previously exhausted the public Worker's CPU budget.
         if (isLaunchedPath && !env.LISTING_DISPLAY) return unavailable();
-        const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE);
+        const response = managedListingResponse(request, published.listings, Date.now(), published.revision, env.LISTING_CATALOGUE_ARCHIVE, published.archivedSymbols);
         if (response) return response;
       }
       if (isLaunchedPath) return unavailable();

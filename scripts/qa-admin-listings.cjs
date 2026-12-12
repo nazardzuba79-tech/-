@@ -697,6 +697,35 @@ async function run() {
     assert.equal(bot.body.quote.atMs,bot.body.candles.at(-1).time*1000 + trainingDue%1000 + 60000);
     assert.ok(!(await edgeJson('/market/listings')).body.assets.some(asset => asset.symbol === queueState.slots[0].market));
     check('isolated bot reads a closed quote and history through HTTP after automatic start and Worker restart; its credential cannot read the admin queue');
+
+    // Retire the display-only asset through the admin screen and check the public route.
+    await admin.reload();
+    await admin.locator('[data-archive-listing="QDL"]').click();
+    await admin.getByRole('dialog', { name: 'Снять QDL/USDT с листинга?' }).getByRole('button', { name: 'Отмена' }).click();
+    assert.ok((await edgeJson('/market/listings')).body.assets.some(asset => asset.pair === 'QDL/USDT'));
+    await admin.locator('[data-archive-listing="QDL"]').click();
+    const archiveResponse = admin.waitForResponse(response => response.url().endsWith('/archive'));
+    await admin.locator('[data-confirm-archive]').click();
+    assert.equal((await archiveResponse).status(), 200);
+    const archivedRow = admin.locator('[data-listing-row="QDL"]');
+    await archivedRow.getByText('Снят с листинга', { exact: true }).waitFor();
+    assert.equal(await archivedRow.locator('[data-open-market]').count(), 0);
+    let finalCatalogue;
+    for (let attempt = 0; attempt < 10; attempt++) {
+      finalCatalogue = (await edgeJson('/market/listings')).body;
+      if (finalCatalogue.archivedSymbols?.includes('QDL')) break;
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    assert.deepEqual(finalCatalogue.assets.map(asset => asset.pair), ['QRB/USDT']);
+    assert.deepEqual(finalCatalogue.archivedSymbols, ['QDL']);
+    assert.equal((await edgeJson('/market/test-assets/QDL-USDT/candles')).status, 410);
+    const retired = await newPage('user', 1440, 'probe');
+    await retired.goto(origin + '/trade?pair=QDL%2FUSDT');
+    await retired.getByText('Этот рынок удалён. Новые ордера недоступны.', { exact: true }).waitFor();
+    assert.equal(await retired.locator('.managed-demo-chart').count(), 0);
+    await retired.context().close();
+    check('admin archives display-only listing after confirmation, retains history and leaves the other market listed');
+
     assert.equal(report.outbound, 0, 'the Worker called out for a managed listing');
     check('the Worker made zero outbound (venue) calls during the whole run');
     assert.deepEqual(report.pageErrors.filter((e) => !e.startsWith('probe@')), []);

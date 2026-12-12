@@ -70,7 +70,7 @@ import './trade-terminal/TerminalMobileHeader.css';
 // Spot and CFD on a phone in the Futures phone layout (owner, 2026-11-19).
 import './trade-terminal/SpotMobileReference.css';
 import { BOOK_REFRESH_MS } from '../lib/bookFreshness';
-import { isKnownPrivateTestMarket, isLaunchedModelPair, isManagedListingPair, isPublicScenarioPrice, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
+import { isKnownPrivateTestMarket, isLaunchedModelPair, isManagedListingPair, isPrivateTestPair, isTestMarketPair } from '../lib/testMarkets';
 import { isEdgeMarketPair } from '../lib/nrxMarket';
 import { useManagedListingDiscovery, usePrivateTestMarketDiscovery, useTestMarket, TEST_MARKET_TERMINAL_INTERVAL_MS } from '../lib/testMarketStore';
 import { useMarketData } from '../lib/useMarketData';
@@ -98,7 +98,10 @@ const BOTTOM_TABS: { id: BottomTab; labelKey: 'trade.tabOpenOrders' | 'trade.tab
 /** Guard at the route boundary: no account/venue/market hooks run for retired NRX. */
 export function RetiredMarketTradeRoute() {
   const [params] = useSearchParams();
-  if (isRetiredMarketPair(params.get('pair') ?? '')) return <div className="trade-terminal"><Nav active="/trade" staticTicker /><main style={{padding: '48px 20px', textAlign: 'center'}}><h1>NRX/USDT</h1><p role="status">Этот рынок удалён. Новые ордера недоступны.</p><a href="/markets">Рынки</a></main></div>;
+  const pair = (params.get('pair') ?? '').trim().toUpperCase().replace(/[-_]/g, '/');
+  const legacyRetired = isRetiredMarketPair(pair);
+  const { archivedPairs } = useManagedListingDiscovery(!!pair && !legacyRetired && params.get('market') !== 'cfd' && !isPrivateTestPair(pair));
+  if (legacyRetired || archivedPairs?.includes(pair)) return <div className="trade-terminal"><Nav active="/trade" staticTicker /><main style={{padding: '48px 20px', textAlign: 'center'}}><h1>{legacyRetired ? 'NRX/USDT' : pair}</h1><p role="status">Этот рынок удалён. Новые ордера недоступны.</p><a href="/markets">Рынки</a></main></div>;
   return <TradePage />;
 }
 
@@ -484,7 +487,7 @@ export function TradePage() {
       <ConnectionBanner key={pair} connected={testPair ? testMarket.loaded && !testMarket.error && !!testMarket.asset : bookFeed.pair === pair && bookFeed.healthy} />
 
       <div className="terminal" ref={terminalSwipeRef} data-mobile-tab={mobileTab} data-mobile-pane={mobilePane} data-mobile-market="spot">
-        <TickerBar key={pair} pair={pair} spotPrecision scenarioPrice={isPublicScenarioPrice(pair, testMarket.asset)} onSelectPair={openPairSearch} />
+        <TickerBar key={pair} pair={pair} spotPrecision onSelectPair={openPairSearch} />
         {mobileTabs}
         <div className="terminal-mobile-chart-tabs" role="group" aria-label={t('futures.chart')}>
           <button type="button" aria-pressed={mobilePane === 'chart'} onClick={() => setMobilePane('chart')}>{t('futures.chart')}</button>

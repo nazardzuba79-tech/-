@@ -76,6 +76,7 @@ export interface TestMarketsState {
   loaded: boolean;
   error: boolean;
   assets: TestAsset[];
+  archivedPairs?: string[];
   /** Server time minus local time at receipt: countdowns follow the server. */
   clockOffsetMs: number;
 }
@@ -199,7 +200,8 @@ export class TestMarketStore {
         });
         if (this.privateSource) registerPrivateTestMarkets(snapshot.assets);
         else registerManagedListings(snapshot.assets);
-        this.state = { loaded: true, error: false, assets: snapshot.assets, clockOffsetMs: snapshot.serverTime - Date.now() };
+        this.state = { loaded: true, error: false, assets: snapshot.assets, clockOffsetMs: snapshot.serverTime - Date.now(),
+          ...(snapshot.archivedPairs ? { archivedPairs: snapshot.archivedPairs } : {}) };
         this.scheduleLease();
       }), !this.privateSource)
       .catch(() => {

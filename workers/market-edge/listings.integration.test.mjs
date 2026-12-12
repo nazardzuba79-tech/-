@@ -539,6 +539,47 @@ test('delete one published market and draft, reject stale identity, preserve sib
   assert.equal((await catalogue()).assets.some(x=>x.pair==='ZTY/USDT'),false);
 });
 
+
+test('archive a published display-only listing without deleting its versions or reopening it', async () => {
+  const id = 'fixture-archive-spot';
+  const symbol = 'ZARH';
+  const cfg = config({ symbol, name: 'Archive fixture', seed: 'archive-spot-fixture', tradable: false, ownerAllocation: '0' });
+  const saved = await (await saveDraft(id, cfg, 0)).json();
+  assert.equal((await publish(id, saved.draftRevision, 'publish-archive-00001')).status, 200);
+  const before = await catalogue();
+  assert.ok(before.assets.some(asset => asset.pair === symbol + '/USDT'));
+
+  const url = '/internal/listings/' + id + '/archive';
+  const body = { symbol, draftRevision: saved.draftRevision, activeVersion: 1 };
+  assert.equal((await admin(url, { method: 'POST', body, headers: { Authorization: 'Bearer wrong' } })).status, 401);
+  assert.equal((await admin(url, { method: 'POST', body: { ...body, activeVersion: 2 } })).status, 409);
+  const response = await admin(url, { method: 'POST', body });
+  assert.equal(response.status, 200, await response.clone().text());
+  const receipt = await response.json();
+  assert.ok(Date.parse(receipt.archivedAt) > 0);
+  assert.deepEqual(await (await admin(url, { method: 'POST', body })).json(), receipt);
+  assert.equal((await publish(id, saved.draftRevision, 'publish-archive-again')).status, 410);
+  assert.equal((await admin('/internal/listings/' + id + '/versions/1')).status, 200);
+
+  const archived = await catalogue();
+  assert.deepEqual(archived.assets.map(asset => asset.pair), before.assets.map(asset => asset.pair).filter(pair => pair !== symbol + '/USDT'));
+  assert.ok(archived.archivedSymbols.includes(symbol));
+  for (const endpoint of [
+    '/market/test-assets/' + symbol + '-USDT/candles',
+    '/market/ticker/' + symbol + '-USDT',
+    '/market/display/spot-book/' + symbol + '-USDT',
+    '/orderbook/' + symbol + '-USDT',
+  ]) assert.equal((await pub(endpoint)).status, 410, endpoint);
+
+  await mf.dispose();
+  mf = new Miniflare(options);
+  const row = (await (await admin('/internal/listings')).json()).listings.find(item => item.id === id);
+  assert.equal(row.archivedAt, receipt.archivedAt);
+  assert.equal(row.activeVersion, 1);
+  assert.equal(row.versions.length, 1);
+  assert.ok((await catalogue()).archivedSymbols.includes(symbol));
+});
+
 test('Q21 queue writes and restart preserve existing listing versions, countdowns and public catalogue', async () => {
   const before=await (await admin('/internal/listings')).json();
   const publications=async()=>{

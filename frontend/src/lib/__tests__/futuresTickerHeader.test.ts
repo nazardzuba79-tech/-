@@ -357,10 +357,6 @@ test.each([
   // still trips it.
   const normalized = path === 'frontend/src/components/TickerBar.tsx'
     ? read(path)
-      // The Spot scenario caption only changes the displayed label.
-      .replace(', scenarioPrice = false', '')
-      .replace('; scenarioPrice?: boolean', '')
-      .replace("t(scenarioPrice ? 'trade.scenarioPrice' : 'trade.lastPrice')", "t('trade.lastPrice')")
       // 2026-10-04 phone instrument row: the four secondary 24h figures fold
       // behind a «24h +» disclosure (display state only). Remove exactly that
       // state, its attribute and its button; every read and handler stays pinned.

@@ -71,6 +71,7 @@ export interface TestAsset {
 export interface TestMarketsSnapshot {
   serverTime: number;
   assets: TestAsset[];
+  archivedPairs?: string[];
 }
 
 /** Presentation only: the server owns execution permission and market phase.
@@ -137,11 +138,6 @@ export function isKnownPrivateTestMarket(pair: string | null | undefined): boole
 export const isLaunchedModelPair = (pair: unknown): boolean =>
   typeof pair === 'string' && /^(AITH|ECLV|NRYIA|AELRI)\/USDT$/i.test(pair);
 
-/** Identifies generated prices displayed on the public terminal. */
-export function isPublicScenarioPrice(pair: string, asset?: TestAsset | null): boolean {
-  return isLaunchedModelPair(pair) || !!(asset?.pair === pair && asset.provenanceLabel && !asset.privateTest);
-}
-
 export function isManagedListingPair(pair: string | null | undefined): boolean {
   return isLaunchedModelPair(pair) || (typeof pair === 'string' && managedListings.has(pair.toUpperCase()));
 }
@@ -176,7 +172,7 @@ const finiteOrNull = (value: unknown): number | null => (typeof value === 'numbe
  * pairs with their provenance. A public source never yields one.
  */
 export function parseTestMarkets(payload: unknown, source: 'public' | 'private' = 'public'): TestMarketsSnapshot | null {
-  const body = payload as { serverTime?: unknown; assets?: unknown } | null;
+  const body = payload as { serverTime?: unknown; assets?: unknown; archivedSymbols?: unknown } | null;
   if (!body || typeof body.serverTime !== 'number' || !Array.isArray(body.assets)) return null;
   const assets: TestAsset[] = [];
   for (const raw of body.assets as any[]) {
@@ -258,7 +254,11 @@ export function parseTestMarkets(payload: unknown, source: 'public' | 'private' 
       } : {}),
     });
   }
-  return { serverTime: body.serverTime, assets };
+  const archivedPairs = source === 'public' && Array.isArray(body.archivedSymbols)
+    ? body.archivedSymbols.filter((symbol: unknown): symbol is string => typeof symbol === 'string' && /^[A-Z0-9]{2,10}$/.test(symbol))
+      .map((symbol: string) => `${symbol}/USDT`)
+    : [];
+  return { serverTime: body.serverTime, assets, ...(archivedPairs.length ? { archivedPairs } : {}) };
 }
 
 export type TestMarketTicker = MarketTicker & { isTestAsset: true };

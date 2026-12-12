@@ -371,6 +371,23 @@ export function adminListingsRouter(
     } catch (error) { failure(res, error); }
   });
 
+  router.post('/admin/listings/:id/archive', ...guard, async (req: AuthedRequest, res) => {
+    noStore(res);
+    if (!ID.test(req.params.id)) return res.status(404).json({ error: 'not_found' });
+    const { symbol, draftRevision, activeVersion } = (req.body ?? {}) as Record<string, unknown>;
+    if (typeof symbol !== 'string' || !/^[A-Z0-9]{2,10}$/.test(symbol)
+      || !Number.isSafeInteger(draftRevision) || Number(draftRevision) < 1
+      || !Number.isSafeInteger(activeVersion) || Number(activeVersion) < 1)
+      return res.status(400).json({ error: 'invalid_archive_request' });
+    try {
+      if (!store.archiveListing) return res.status(503).json({ error: 'ARCHIVE_UNAVAILABLE' });
+      const archived = await store.archiveListing(req.params.id, symbol, Number(draftRevision), Number(activeVersion), req.userId!);
+      previewCache.clear();
+      registry.invalidate();
+      return res.json(archived);
+    } catch (error) { return failure(res, error); }
+  });
+
   /** ADMIN-only hard delete. The economic read is intentionally fail-closed. */
   router.post('/admin/listings/:id/delete', ...guard, async (req: AuthedRequest, res) => {
     noStore(res);

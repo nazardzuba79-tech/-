@@ -78,7 +78,7 @@ const check = (name, condition) => { assert.ok(condition, name); report.checks.p
       await page.screenshot({path:path.join(OUT,'bots-'+width+'.png'),fullPage:true});
       const values=await page.locator('.vb-bot .vb-roi').allTextContents();
       check(width+': positive model range',values.every(v=>parseFloat(v.replace('+',''))>=120&&parseFloat(v.replace('+',''))<=217));
-      check(width+': model disclosure visible',await page.locator('.vb-data-note').isVisible());
+      check(width+': ROI labels remain visible',await page.locator('.vb-roi-row .vb-label').first().isVisible());
       await page.locator('[data-bot="atlas"] .vb-open').click();
       check(width+': modal opens',await page.locator('dialog[open]').count()===1);
       await page.locator('#vb-budget').fill('2499');

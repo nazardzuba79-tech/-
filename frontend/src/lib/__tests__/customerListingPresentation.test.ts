@@ -82,14 +82,12 @@ const FORMER_NOTICE = [
 ];
 const expectNoNotice = (html: string) => { for (const text of FORMER_NOTICE) expect(html).not.toContain(text); };
 
-test.each(['pre-listing', 'live'] as const)('model quotes use one price caption without banners (%s)', phase => {
+test.each(['pre-listing', 'live'] as const)('model quotes keep the existing price caption without banners (%s)', phase => {
   const asset = { ...fixture, pair: 'AITH/USDT', symbol: 'AITH', provenanceLabel: 'DEMO · SIMULATED · NO REAL TRADING', state: { ...fixture.state, phase } };
   const strip = renderToStaticMarkup(React.createElement(
     component('pages/markets-bolt/TestMarketsStrip.tsx', 'en', [asset]).TestMarketsStrip,
     { search: '', favoritesOnly: false, favorites: new Set(), onToggleFavorite: () => {}, onOpen: () => {} }));
-  expect(strip).toContain(phase === 'live' ? '>Scenario price<' : '>Price<');
-  expect(markets.isPublicScenarioPrice('AITH/USDT', null)).toBe(true);
-  expect(markets.isPublicScenarioPrice('BTC/USDT', asset)).toBe(false);
+  expect(strip).toContain('>Price<');
   expect(strip + chart(asset)).not.toMatch(/data-private-provenance|data-demo-provenance|DEMO · SIMULATED|NO REAL TRADING|SIMULATION|Model price/i);
 });
 

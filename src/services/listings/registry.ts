@@ -23,6 +23,7 @@ export class ManagedListingRegistry {
   private loadedAt: number | null = null;
   private inFlight: Promise<void> | null = null;
   private aithValidUntil = 0;
+  private archivedSymbols = new Set<string>();
 
   constructor(private readonly store: ListingStore, private readonly clock: () => number = Date.now) {}
 
@@ -35,6 +36,12 @@ export class ManagedListingRegistry {
    * an unknown pair may then be a Worker-only managed listing.
    */
   resolved(): boolean { return !this.configured || (this.loadedAt !== null && this.clock() - this.loadedAt < STALE_MS); }
+
+  isArchivedSpotPair(pair: string): boolean {
+    const normalized = pair.trim().toUpperCase().replace(/[-_]/g, '/');
+    const symbol = normalized.replace(/\/?USDT$/, '');
+    return this.archivedSymbols.has(symbol) || this.archivedSymbols.has(normalized);
+  }
 
   snapshot(): readonly PublishedListing[] { return this.listings.filter(item => !isAith(item.config.symbol) || this.clock() < this.aithValidUntil); }
 
@@ -54,6 +61,7 @@ export class ManagedListingRegistry {
     const startedAt = this.attemptedAt;
     this.inFlight = this.store.published()
       .then((published) => {
+        for (const symbol of published.archivedSymbols ?? []) this.archivedSymbols.add(symbol);
         const aith = published.listings.find(item => isAith(item.config.symbol));
         this.aithValidUntil = aith?.readLease && validAithLease(aith.readLease, aith.version, aith.readLease.issuedAt)
           ? aithLeaseDeadline(aith.readLease, startedAt) : 0;

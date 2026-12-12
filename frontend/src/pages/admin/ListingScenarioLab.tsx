@@ -38,7 +38,7 @@ function ScenarioChart({ bars, interval }: { bars: readonly LabBar[]; interval: 
         return <g key={i}><line x1={left} x2={right} y1={level} y2={level} stroke="#e4e3df" />
           <text x={right + 8} y={level + 4} fill="#525861" fontSize="11">{price(n)}</text></g>;
       })}
-      <text x={left + 10} y={22} fill="#6b570b" fontSize="13" fontWeight="600">СИМУЛЯЦИЯ · {intervalName} · UTC</text>
+      <text x={left + 10} y={22} fill="#6b570b" fontSize="13" fontWeight="600">{intervalName} · UTC</text>
       <text x={left + 10} y={277} fill="#525861" fontSize="11">Активность · условные единицы</text>
       {bars.map((b, i) => {
         const x = left + (i + 0.5) * step, up = b.close >= b.open, color = up ? '#17725d' : '#b73e48';
