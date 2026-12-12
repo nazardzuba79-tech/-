@@ -8010,3 +8010,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - Pages 6f8761f0-e9ce-4e9b-a60d-5daeeb85233d serves 09a0f7703f0a7f1d04096c2c5c55a8c56f3c5948 on 4ea61d087. Main-compatible change 45bb7e29e. Check the live baseline again before publishing.
 - Reduced the lead and four feature text sizes in crypto-card.css and refreshed two Card test expectations. Only the Card stylesheet changed after normalizing bundle filenames. Preserved art, heading, buttons, copy, other sections and Claude releases.
 - 84 local focused tests passed. Nine viewport widths checked in local fixtures. Live /card entry and stylesheet verified byte-for-byte. No open layout issues.
+
+### 2026-12-12 · Codex · /card smaller type and higher heading
+- Live source 0b7eb4989b9d414ba747e964f7e217a03ea7ece6 on top of 09a0f7703, Pages 06067927-513b-487b-a4fe-67eda99df446. Main-compatible change f557c75fe. Check the live baseline again before publishing.
+- crypto-card.css and two Card visual tests. Lifted intro, reduced lead, feature titles and descriptions and both CTA labels. Kept heading size, art, icons, product behavior and other releases.
+- 84 focused tests passed and ten viewport widths in local fixtures. Live /card entry and stylesheet verified byte-for-byte.
