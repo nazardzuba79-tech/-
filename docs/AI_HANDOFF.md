@@ -8020,3 +8020,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - Pages 0a2c6dc8-e5ec-4970-aa00-94d282786a0a serves fc52e8fda87bbee8ae405eb11cd61b3a1436afe8 atop 0b7eb4989. Main-compatible 4e77dc360. Check current live release before any deploy.
 - CardChoiceSection, FeesSection, scoped CSS and seven locales including the FAQ and fee notes now display a 1% withdrawal fee for both cards. Display only. No transaction processing, eligibility, hero or unrelated changes. Other design options remain offline.
 - 84 focused tests passed, 14 local viewport and locale cases. Production /card entry, JS, CSS and all 170 referenced assets verified. No signed-in live UI check.
+
+### 2026-12-12 · Codex · Card feature icons
+- Pages 98355106-c998-4a77-bc76-be4238cd298d serves 47d31e8b777d01d68af43880e0543c7dd355ed7c atop fc52e8fda. Main-compatible 3494ce99f. Check current live release before any deploy.
+- Hero.tsx, crypto-card.css and the Card promotion hashes only. Four feature icons at 85% with lighter strokes. Kept all hero text, layout, art, buttons, fees and prior releases intact.
+- 84 tests passed. Compared local fixture layouts at ten widths. Live /card entry, Card JS and CSS verified byte-for-byte. No signed-in live UI check.
