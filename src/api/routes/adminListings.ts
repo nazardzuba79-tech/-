@@ -17,7 +17,10 @@ import { requireAuth, type AuthedRequest } from '../middleware/auth';
 import { queueCommand, slotId } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
 import { trainingCandles } from '../../services/listings/trainingCandles';
-import { listingTrainingFeed } from './listingTrainingFeed';
+import { trainingBotRoutes, trainingSessionReader } from './listingTrainingFeed';
+import { asyncRoute } from '../asyncRoute';
+import { isNativeTestAccount } from '../../private-trading/native/testAccounts';
+import type { ListingQueue } from '../../shared/listingQueue';
 import { requireAdmin } from '../middleware/admin';
 import {
   ListingValidationError, LISTING_COUNTDOWN_ACTIONS, LISTING_SCHEMA_VERSION, generateSeed, listingPair, listingPreviewAssetConfig, parseListingConfig,
@@ -81,10 +84,39 @@ export function adminListingsRouter(
   trainingStore: Pick<ListingStore, 'queue'> = store,
 ): Router {
   const router = Router();
-  router.use('/private/training/listings', listingTrainingFeed(async () => {
+  const readSession = trainingSessionReader(async () => {
     if (!trainingStore.queue) throw new Error('Training queue unavailable');
     return trainingStore.queue('training-reader');
-  }, clock));
+  }, clock);
+  router.use('/private/training/listings', trainingBotRoutes(readSession));
+
+  // Keep the existing admin scope and bot credential separate from terminal reads.
+  const sessions = Router();
+  sessions.use(requireAuth(prisma), asyncRoute(async (req: AuthedRequest, res, next) => {
+    res.set('Cache-Control', 'private, no-store');
+    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { role: true, blockedAt: true } });
+    if (!user || user.blockedAt) return res.sendStatus(403);
+    if (user.role !== 'ADMIN' && !isNativeTestAccount(req.userId)) {
+      // Discovery also runs on ordinary Spot. No catalogue applies to this account.
+      return res.sendStatus(req.method === 'GET' && req.path === '/' ? 204 : 403);
+    }
+    if (!trainingStore.queue) return res.sendStatus(404);
+    res.locals.trainingTerminal = true;
+    next();
+  }));
+  sessions.get('/', async (req: AuthedRequest, res) => {
+    if (!trainingStore.queue) return res.sendStatus(503);
+    try {
+      const state = await trainingStore.queue(req.userId!) as ListingQueue;
+      const slots = state.slots.map(({ id, market, pair, training, at, status, startedAt }) => ({
+        id, market, pair, at, status, startedAt,
+        training: { name: training.name, logo: training.logo, initialPrice: training.initialPrice },
+      }));
+      res.json({ enabled: state.enabled, serverTime: clock(), tradable: false, slots });
+    } catch { res.sendStatus(503); }
+  });
+  sessions.get('/:slot/candles', readSession);
+  router.use('/training/listings', sessions);
   const guard = [requireAuth(prisma), requireAdmin(prisma)];
   const noStore = (res: Response) => res.set('Cache-Control', 'no-store');
   // A small per-router LRU, populated only by explicit admin preview requests.

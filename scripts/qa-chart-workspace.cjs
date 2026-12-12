@@ -192,6 +192,7 @@ function start() {
   app.get('/__qa/hits', (_q, r) => r.json(hits));
   app.get('/api/v1/me', (_q, r) => r.json({ id: 'qa-chart', email: 'preview@localhost.invalid', role: 'USER', isAdmin: false, avatarUrl: null, createdAt: '2025-01-01T00:00:00Z', emailVerified: true, kycStatus: 'NONE' }));
   app.get('/api/v1/private-trading/access', (_q, r) => r.json({ allowed: false }));
+  app.get('/api/v1/training/listings', (_q, r) => r.sendStatus(204));
   app.get('/api/v1/orders/access', (_q, r) => r.json({ allowed: false }));
   app.get('/api/v1/futures/config', (_q, r) => r.json({ symbols: SYMBOLS, minLeverage: 1, maxLeverage: 100, leverageStep: 1, fundingIntervalHours: 8, highLeverageWarningThreshold: 50,
     leverageTiers: [{ notionalCap: 2000000, maxLeverage: 100, maintenanceMarginRate: 0.005, maintenanceAmount: 0 }, { notionalCap: null, maxLeverage: 50, maintenanceMarginRate: 0.01, maintenanceAmount: 10000 }] }));

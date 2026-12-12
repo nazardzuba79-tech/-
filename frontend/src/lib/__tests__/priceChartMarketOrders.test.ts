@@ -753,8 +753,17 @@ describe('the change is a removal, not a replacement', () => {
     expect(trade).toContain('market="spot"');
   });
 
+  test('isolated queue charts never poll account orders', async () => {
+    const chart = mount({ ...FUTURES, market: 'spot', pair: 'MRVE/SIMUSDT', isolated: true });
+    chart.render();
+    await flush();
+    jest.advanceTimersByTime(12_000);
+    expect(chart.getMyOrders).not.toHaveBeenCalled();
+    chart.unmount();
+  });
+
   test('the poll effect depends on the market gate, not on pair alone', () => {
     expect(source).toContain('}, [pair, spotConditionalOrders]);');
-    expect(source).toContain("const spotConditionalOrders = market === 'spot';");
+    expect(source).toContain("const spotConditionalOrders = market === 'spot' && !isolated;");
   });
 });

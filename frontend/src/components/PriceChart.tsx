@@ -189,6 +189,7 @@ export function PriceChart({
   drawingTools = false,
   market = 'spot',
   candleLoader,
+  isolated = false,
   compactTools = false,
   privateTrading,
   positionLines,
@@ -214,6 +215,7 @@ export function PriceChart({
    *  drawings — spot BTC levels are not futures BTC levels. */
   market?: DrawingMarket;
   candleLoader?: ChartCandleLoader;
+  isolated?: boolean;
   privateTrading?: ChartTradingInteraction;
   /**
    * Server-confirmed open positions to draw on the price scale: entry,
@@ -288,7 +290,7 @@ export function PriceChart({
    * path changes — same endpoint, same 4s cadence, same pair filter, same
    * drag and the same updateOrderTrigger call.
    */
-  const spotConditionalOrders = market === 'spot';
+  const spotConditionalOrders = market === 'spot' && !isolated;
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   /**

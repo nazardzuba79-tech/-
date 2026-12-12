@@ -31,7 +31,7 @@ function setup() {
   const api = { getExternalOrderBook: jest.fn(() => {
     const request = deferred(); requests.push(request); return request.promise;
   }) };
-  const refs = { bookPairRef: { current: 'BTC/USDT' }, bookGenerationRef: { current: 1 },
+  const refs = { isolated: false, bookPairRef: { current: 'BTC/USDT' }, bookGenerationRef: { current: 1 },
     bookRequestRef: { current: 0 }, bookWsVersionRef: { current: 0 },
     bookPendingRef: { current: null as null | { generation: number; request: number } } };
   const setBook = jest.fn(), setBookFeed = jest.fn();

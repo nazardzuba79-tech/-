@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import { trainingCandles } from '../../services/listings/trainingCandles';
@@ -23,13 +23,14 @@ type StartReplay = (queue: () => Promise<unknown>, clock: () => number) => Repla
 
 /** Only the private reader can opt in to a local replay. No queue command transport. */
 export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: () => number,
-  startReplay: StartReplay = (queue, now) => require(resolve(__dirname, '../../../scripts/history20/queue-replay.cjs')).startQueueReplay(queue, now),
+  startReplay?: StartReplay,
 ): Router {
+  return trainingBotRoutes(trainingSessionReader(readQueue, clock, startReplay));
+}
+
+export function trainingBotRoutes(read: RequestHandler): Router {
   const router = Router();
-  const requested = Boolean(process.env.HISTORY20_QUEUE_REPLAY_DIR);
-  const replay = requested && process.env.NODE_ENV !== 'production' && process.env.LISTING_QUEUE_TRAINING === 'isolated'
-    ? startReplay(readQueue, clock) : null;
-  router.get('/:slot/market-data', async (req, res) => {
+  router.get('/:slot/market-data', (req, res, next) => {
     res.set('Cache-Control', 'private, no-store');
     const key = process.env.LISTING_TRAINING_READER_TOKEN;
     if (process.env.LISTING_QUEUE_TRAINING !== 'isolated' || !key || key.length < 32)
@@ -38,6 +39,19 @@ export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: ()
     if (!bearer || !timingSafeEqual(digest(bearer[1]), digest(key)))
       return res.sendStatus(401);
 
+    next();
+  }, read);
+  return router;
+}
+
+/** Shared session data only. Callers authenticate before invoking this handler. */
+export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: () => number,
+  startReplay: StartReplay = (queue, now) => require(resolve(__dirname, '../../../scripts/history20/queue-replay.cjs')).startQueueReplay(queue, now),
+): RequestHandler {
+  const requested = Boolean(process.env.HISTORY20_QUEUE_REPLAY_DIR);
+  const replay = requested && process.env.NODE_ENV !== 'production' && process.env.LISTING_QUEUE_TRAINING === 'isolated'
+    ? startReplay(readQueue, clock) : null;
+  return async (req, res) => {
     const listing = trainingListings.find(item => item.slot === req.params.slot);
     if (!listing) return res.sendStatus(404);
     const params = query.safeParse(req.query);
@@ -48,6 +62,12 @@ export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: ()
     try {
       if (requested && !replay) return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
       const receipt = await readQueue();
+      if (res.locals.trainingTerminal) {
+        const row = (receipt as { slots: Array<{id: string; status: string; at: number; startedAt: number | null}> })
+          .slots.find(s => s.id === listing.slot);
+        if (!row || row.status !== 'ACTIVE' || row.startedAt !== row.at || !Number.isSafeInteger(row.at) || row.at > now)
+          return res.status(409).json({ error: 'TRAINING_NOT_STARTED' });
+      }
       if (replay) return res.json(replay.read(receipt, listing.slot, params.data.interval, params.data.limit, params.data.beforeMs ?? now));
       const slot = queueState.parse(receipt).slots.find(item => item.id === listing.slot);
       if (!slot || (slot.status === 'ACTIVE') !== (slot.startedAt !== null))
@@ -74,6 +94,5 @@ export function listingTrainingFeed(readQueue: () => Promise<unknown>, clock: ()
     } catch {
       return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
     }
-  });
-  return router;
+  };
 }
