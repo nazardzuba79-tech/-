@@ -108,6 +108,7 @@ export type ListingTimerTone = 'staged' | 'running' | 'paused' | 'open' | 'overd
  * timer existed counts as running (today's behaviour).
  */
 export function listingTimerStatus(listing: AdminListing, serverNow: number, timerSupported = true): { tone: ListingTimerTone; text: string; actions: ListingCountdownAction[] } | null {
+  if (listing.archivedAt) return { tone: 'staged', text: 'Снят с листинга', actions: [] };
   if (listing.activeVersion === null || !listing.active) return null;
   // An API without the timer (listingTimerCapability) answers 404 to every action: offer none.
   if (!timerSupported) {
@@ -170,6 +171,7 @@ export function AdminListingsPage() {
   /** The stages program to restore on «Вернуться к этапам». */
   const stagesProgram = useRef<ListingMovement | null>(null);
   const [previewInterval, setPreviewInterval] = useState('5m');
+  const [archiving, setArchiving] = useState<AdminListing | null>(null);
   const [publishing, setPublishing] = useState<{ listing: AdminListing; key: string; startTimer: boolean } | null>(null);
   const [deleting, setDeleting] = useState<AdminListing | null>(null);
   const [rescheduling, setRescheduling] = useState<AdminListing | null>(null);
@@ -430,6 +432,21 @@ export function AdminListingsPage() {
     } finally { setBusy(false); }
   }
 
+  async function confirmArchive(listing: AdminListing) {
+    if (busy || listing.archivedAt || !listing.active || listing.active.tradable) return;
+    setBusy(true); setTimerError(null);
+    try {
+      const receipt = await adminListingsApi.archiveListing(listing);
+      if (receipt.id !== listing.id || receipt.symbol !== listing.symbol) throw new Error('Сервер не подтвердил снятие листинга.');
+      setArchiving(null);
+      setNotice(`Листинг ${receipt.symbol} снят. Публичный каталог обновится в течение нескольких секунд.`);
+      await load();
+    } catch (error) {
+      setTimerError(errorText(error));
+      await load();
+    } finally { setBusy(false); }
+  }
+
   async function confirmDelete() {
     if (!deleting || busy || deleteConfirmText !== `УДАЛИТЬ ${deleting.symbol}`) return;
     setBusy(true); setTimerError(null);
@@ -521,10 +538,13 @@ export function AdminListingsPage() {
                   <button type="button" onClick={() => openEdit(listing)} data-edit-listing={listing.draft.symbol}>Изменить</button>
                   {canRescheduleListing(listing, Date.now() + clockOffsetMs) && <button type="button" disabled={busy}
                     onClick={() => { if (canRescheduleListing(listing, Date.now() + clockOffsetMs)) setRescheduling(listing); else void load(); }} data-reschedule-listing={listing.symbol}>Перенести дату</button>}
-                   <button type="button" className="listing-delete-button" disabled={busy} onClick={() => {
-                     setDeleting(listing); setDeleteConfirmText(''); setTimerError(null);
-                   }} data-delete-listing={listing.draft.symbol}>Удалить</button>
-                  {listing.activeVersion !== null && <Link to={`/trade?pair=${listing.draft.symbol}/${listing.active?.privateTest ? 'SIMUSDT' : 'USDT'}`} data-open-market={listing.draft.symbol}>Открыть рынок</Link>}
+                  {!listing.archivedAt && listing.active && !listing.active.tradable &&
+                    <button type="button" className="listing-delete-button" disabled={busy}
+                      onClick={() => { setArchiving(listing); setTimerError(null); }} data-archive-listing={listing.symbol}>Снять с листинга</button>}
+                  {!listing.archivedAt && (listing.activeVersion === null || listing.active?.tradable) && <button type="button" className="listing-delete-button" disabled={busy} onClick={() => {
+                    setDeleting(listing); setDeleteConfirmText(''); setTimerError(null);
+                  }} data-delete-listing={listing.draft.symbol}>Удалить</button>}
+                  {listing.activeVersion !== null && !listing.archivedAt && <Link to={`/trade?pair=${listing.draft.symbol}/${listing.active?.privateTest ? 'SIMUSDT' : 'USDT'}`} data-open-market={listing.draft.symbol}>Открыть рынок</Link>}
                 </span>
                 {timerStatus && listing.active && (
                   <span className={`listing-timer listing-timer-${timerStatus.tone}`} data-listing-timer={timerStatus.tone} role={timerStatus.tone === 'overdue' ? 'alert' : undefined}>
@@ -677,14 +697,14 @@ export function AdminListingsPage() {
             </div>
           )}
           {preview && draftIsSaved && (
-            <section className="listing-preview" data-listing-preview={preview.asset.state.phase} aria-label={form.originalRegime ? 'Предпросмотр' : 'Предпросмотр симуляции'}>
+            <section className="listing-preview" data-listing-preview={preview.asset.state.phase} aria-label="Предпросмотр">
               <header>
                 {/* A growth window is priced in the preview's own accounting unit, never a deposit currency. */}
                 <b>{preview.scenarioSummary?.historicalGrowth ? preview.asset.pair.replace(/\/USDT$/, `/${HISTORICAL_GROWTH_PREVIEW_UNIT}`) : preview.asset.pair}</b>
-                <span>{preview.asset.state.phase === 'live' ? (form.originalRegime ? 'После листинга' : 'Симуляция после листинга') : 'До листинга'} · {new Date(preview.previewAt).toISOString().replace('.000Z', 'Z')}</span>
+                <span>{preview.asset.state.phase === 'live' ? 'После листинга' : 'До листинга'} · {new Date(preview.previewAt).toISOString().replace('.000Z', 'Z')}</span>
                 {preview.asset.state.lastPrice !== null && <span data-preview-price>{preview.asset.state.lastPrice} {preview.scenarioSummary?.historicalGrowth ? HISTORICAL_GROWTH_PREVIEW_UNIT : 'USDT'} ({preview.asset.state.change24hPercent?.toFixed(2)}%)</span>}
               </header>
-              {!form.originalRegime && <p className="listing-hint">Цены, объёмы, стакан и сделки в этом предпросмотре сгенерированы. Это симуляция, а не реальные рыночные данные.</p>}
+              {!form.originalRegime && <p className="listing-hint">Цены, объёмы, стакан и сделки в этом предпросмотре сгенерированы.</p>}
               {preview.scenarioSummary && (() => {
                 const summary = preview.scenarioSummary, window = summary.historicalGrowth, unit = window ? window.unit : 'USDT';
                 return <dl className="listing-preview-metrics" data-preview-summary>
@@ -697,7 +717,7 @@ export function AdminListingsPage() {
                 </dl>;
               })()}
               <ListingCandlePreview candles={preview.candles} />
-              <small className="listing-hint">{preview.candles.length} свечей · время на графике: Всемирное время (UTC).{!form.originalRegime && ' Объём — модельная активность.'}</small>
+              <small className="listing-hint">{preview.candles.length} свечей · время на графике: Всемирное время (UTC).</small>
               {preview.scenarioSummary?.historicalGrowth && (() => {
                 const window = preview.scenarioSummary.historicalGrowth;
                 const provenance = historicalGrowthProvenance({ intrabar: window.intrabar, source: { dataKind: window.dataKind, provider: window.provider, metric: window.metric } });
@@ -707,9 +727,9 @@ export function AdminListingsPage() {
                 </p>;
               })()}
               <div className="listing-preview-grid">
-                <div><h3>{form.originalRegime ? 'Стакан' : 'Стакан (симуляция)'}</h3>{preview.book.available ? preview.book.asks.slice(0, 5).reverse().concat(preview.book.bids.slice(0, 5)).map((level, i) =>
+                <div><h3>Стакан</h3>{preview.book.available ? preview.book.asks.slice(0, 5).reverse().concat(preview.book.bids.slice(0, 5)).map((level, i) =>
                   <div key={i} className={i < 5 ? 'ask' : 'bid'}><span>{level.price}</span><span>{level.quantity}</span></div>) : <p className="listing-muted">—</p>}</div>
-                <div><h3>{form.originalRegime ? 'Сделки' : 'Сделки (симуляция)'}</h3>{preview.trades.slice(0, 10).map((trade) => <div key={trade.id} className={trade.side === 'BUY' ? 'bid' : 'ask'}><span>{trade.price}</span><span>{trade.quantity}</span></div>)}
+                <div><h3>Сделки</h3>{preview.trades.slice(0, 10).map((trade) => <div key={trade.id} className={trade.side === 'BUY' ? 'bid' : 'ask'}><span>{trade.price}</span><span>{trade.quantity}</span></div>)}
                   {!preview.trades.length && <p className="listing-muted">—</p>}</div>
               </div>
             </section>
@@ -723,6 +743,20 @@ export function AdminListingsPage() {
         </form>
       )}
 
+      {archiving && (
+        <div className="listing-dialog-backdrop" role="presentation">
+          <div className="listing-dialog" role="dialog" aria-modal="true" aria-labelledby="archive-listing-title">
+            <h2 id="archive-listing-title">Снять {archiving.symbol}/{archiving.active?.privateTest ? 'SIMUSDT' : 'USDT'} с листинга?</h2>
+            <p>Пара исчезнет из списка доступных рынков. Опубликованные версии и история останутся в архиве.</p>
+            {timerError && <p role="alert">{timerError}</p>}
+            <div className="listing-buttons">
+              <button type="button" autoFocus disabled={busy} onClick={() => setArchiving(null)}>Отмена</button>
+              <button type="button" className="listing-delete-button" disabled={busy}
+                onClick={() => void confirmArchive(archiving)} data-confirm-archive>Снять с листинга</button>
+            </div>
+          </div>
+        </div>
+      )}
       {deleting && (
         <div className="listing-dialog-backdrop" role="presentation">
           <div className="listing-dialog" role="dialog" aria-modal="true" aria-label="Удаление листинга" data-delete-dialog>

@@ -6,7 +6,7 @@ import { TerminalChart } from './TerminalChart';
 import { refreshTestMarket } from '../lib/testMarketStore';
 import { nrxListingTime } from '../lib/nrxMarket';
 import { testMarketCandleLoader } from '../lib/testMarketCandles';
-import { countdownParts, formatListingMoment, formatTestAxisPrice, formatTestPrice, isLaunchedModelPair, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
+import { countdownParts, formatListingMoment, formatTestAxisPrice, formatTestPrice, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import './TestMarketTerminal.css';
 
 /**
@@ -37,8 +37,6 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
   const preListing = !asset || asset.state.phase === 'pre-listing';
   const counting = preListing && asset?.listingArmed === true && Number.isFinite(listingAt);
   const now = useServerNow(clockOffsetMs, counting);
-  const privateModelLabel = asset?.managed && isLaunchedModelPair(pair) && !asset.isTradable
-    ? (asset.provenanceLabel || 'SIMULATION') : undefined;
   const presentation = asset ? testMarketPresentation(asset, now) : null;
   const reachedRef = useRef(false);
   const left = counting ? listingAt - now : NaN;
@@ -61,7 +59,6 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
       tradingView={false} priceScaleMode="normal" priceFormatter={formatTestAxisPrice} chartSettings />;
     return <div className="managed-demo-chart">
       {error && <div className="managed-demo-status" role="alert">{t('listing.dataStale')}</div>}
-      {privateModelLabel && <div className="managed-demo-status" role="status" data-private-provenance>{privateModelLabel}</div>}
       {chart}
     </div>;
   }

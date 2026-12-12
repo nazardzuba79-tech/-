@@ -95,7 +95,7 @@ describe('isolated scenario laboratory', () => {
     expect(model).not.toMatch(/\bimport\s|\bfetch\s*\(|WebSocket|Math\.random|Date\.now/);
     expect(ui).not.toMatch(/\bfetch\s*\(|WebSocket|setInterval|adminListingsApi|\.publish\(/);
     expect(ui).toContain('onSessionChange');
-    expect(ui).toContain('СИМУЛЯЦИЯ');
+    expect(ui).toContain('{intervalName} · UTC');
     expect(ui).toContain('sessionStorage');
     expect(ui).toContain('не обращается к балансам');
     const offenders: string[] = [];

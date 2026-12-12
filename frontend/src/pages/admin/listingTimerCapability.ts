@@ -29,5 +29,5 @@ export function listingTimerSupported(listings: readonly AdminListing[] | null):
  * nothing about its visibility and is allowed on either API.
  */
 export function listingPublicationAllowed(listing: AdminListing, timerSupported: boolean): boolean {
-  return listing.activeVersion !== null || timerSupported;
+  return !listing.archivedAt && (listing.activeVersion !== null || timerSupported);
 }

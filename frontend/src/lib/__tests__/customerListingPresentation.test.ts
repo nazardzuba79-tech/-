@@ -82,6 +82,15 @@ const FORMER_NOTICE = [
 ];
 const expectNoNotice = (html: string) => { for (const text of FORMER_NOTICE) expect(html).not.toContain(text); };
 
+test.each(['pre-listing', 'live'] as const)('model quotes keep the existing price caption without banners (%s)', phase => {
+  const asset = { ...fixture, pair: 'AITH/USDT', symbol: 'AITH', provenanceLabel: 'DEMO · SIMULATED · NO REAL TRADING', state: { ...fixture.state, phase } };
+  const strip = renderToStaticMarkup(React.createElement(
+    component('pages/markets-bolt/TestMarketsStrip.tsx', 'en', [asset]).TestMarketsStrip,
+    { search: '', favoritesOnly: false, favorites: new Set(), onToggleFavorite: () => {}, onOpen: () => {} }));
+  expect(strip).toContain('>Price<');
+  expect(strip + chart(asset)).not.toMatch(/data-private-provenance|data-demo-provenance|DEMO · SIMULATED|NO REAL TRADING|SIMULATION|Model price/i);
+});
+
 describe.each(ORIGINAL_REGIMES)('future listing $id never adds warning copy', regime => {
   test.each(LOCALES)('production parser, countdown/chart and Markets strip in %s', lang => {
     for (const phase of ['pre-listing', 'live'] as const) {

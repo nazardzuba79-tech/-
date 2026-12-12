@@ -65,7 +65,7 @@ export function ListingHistoricalLibrary({source,startDateUtc,hours,clipCount,on
       });
       if(!active.current)return;
       onAdd(clip);
-      setNotice('Отрезок добавлен к черновику симуляции. Исходный CSV повторно не требуется.');
+      setNotice('Отрезок добавлен к черновику. Исходный CSV повторно не требуется.');
     }catch(e){if(active.current)setError(e instanceof Error?e.message:'Не удалось добавить отрезок');}
     finally {if(active.current)setBusy(false);}
   }
