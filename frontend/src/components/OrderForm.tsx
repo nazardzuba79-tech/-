@@ -13,7 +13,7 @@ import { parseChangePercent } from '../lib/priceChange';
 import { positiveOrderNumber, orderFundingPrice, balancePercentageQuantity } from '../lib/spotOrderEntry';
 import { spotOrderFeedback, type SpotOrderFeedback } from '../lib/spotOrderFeedback';
 import { customerErrorText } from '../lib/customerError';
-import { isManagedTradablePair, isTestMarketPair } from '../lib/testMarkets';
+import { isLaunchedModelPair, isManagedTradablePair, isTestMarketPair } from '../lib/testMarkets';
 import { MOBILE_TERMINAL_QUERY, useMediaQuery } from '../lib/useMediaQuery';
 import { orderDecimal, ticketTotal, ticketQuantity } from '../lib/orderTicketNumbers';
 import { useOrderTicketAccess } from '../lib/useOrderTicketAccess';
@@ -234,7 +234,7 @@ export function OrderForm({
   // hint. Order placement, validation and execution are unchanged, and the
   // server re-validates every trigger direction against its own book.
   useEffect(() => {
-    if (!referenceTicker) { if (privateVta) { setMarketPrice(null); setMarketStats(null); } return; }
+    if (!referenceTicker) { if (privateVta || isLaunchedModelPair(pair)) { setMarketPrice(null); setMarketStats(null); } return; }
     setMarketPrice(positiveOrderNumber(referenceTicker.lastPrice));
     setMarketStats({
       changePercent24h: parseChangePercent(referenceTicker.changePercent24h, pair),
@@ -313,6 +313,7 @@ export function OrderForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (presentationOnly) return;
+    if (isLaunchedModelPair(pair)) return;
     if (awaitingPair) return;
     if (!ticketAccess.canSubmit()) return;
     if (submittingRef.current) return;

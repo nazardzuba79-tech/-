@@ -104,6 +104,7 @@ export function OrderBookPanel({
   spotPrecision = false,
   initialFinestGrouping = false,
   headerTitle,
+  referenceLastPrice,
 }: {
   bids: Level[];
   asks: Level[];
@@ -115,6 +116,7 @@ export function OrderBookPanel({
   /** Start a precision-aware book at the finest available step for dense Futures depth. */
   initialFinestGrouping?: boolean;
   headerTitle?: ReactNode;
+  referenceLastPrice?: number | null;
 }) {
   const { t } = useLanguage();
   const asksViewport = useRef<HTMLDivElement>(null);
@@ -138,6 +140,7 @@ export function OrderBookPanel({
   const spotMetrics = useMemo(() => spotBookMetrics(bids, asks), [bids, asks]);
   const midPrice = spotPrecision ? spotMetrics.mid : bestAsk !== null && bestBid !== null ? (bestAsk + bestBid) / 2 : null;
 
+  const displayedPrice = referenceLastPrice === undefined ? midPrice : referenceLastPrice;
   const initialPrecisionStep = (price: number | null) => precisionDefaultGroupStep(price, initialFinestGrouping);
   const [storedGroupStep, setGroupStep] = useState(() => spotPrecision ? initialPrecisionStep(midPrice) : defaultGroupStep(midPrice));
   const [storedGroupSteps, setGroupSteps] = useState(() => spotPrecision ? spotGroupSteps(midPrice) : GROUP_STEPS);
@@ -229,8 +232,8 @@ export function OrderBookPanel({
 
       <div className="orderbook-spread">
         <div className="ob-spread-price">
-          {midPrice !== null ? priceLabel(midPrice) : '—'}
-          {showUsd && midPrice !== null && <span className="usd">≈ ${priceLabel(midPrice)}</span>}
+          {displayedPrice !== null ? priceLabel(displayedPrice) : '—'}
+          {showUsd && displayedPrice !== null && <span className="usd">≈ ${priceLabel(displayedPrice)}</span>}
         </div>
         {spread !== null && spreadPct !== null && (
           <div className="ob-spread-detail">
