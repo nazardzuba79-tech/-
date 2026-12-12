@@ -7987,3 +7987,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - Code and comparison: 2b6486650091f17f3cbbbe31fd7953dcc547906b. TradePage, TestMarketTerminal, TrainingListingView, session reads in adminListings/listingTrainingFeed, related tests and docs/qa/queue-original-terminal.
 - Reused Spot and the original countdown. Kept #754 discovery, #755 confirmation, UTC and МСК, the isolated SIMUSDT queue, calendar, brand assets, History20 and parallel frontend work. Existing test IDs receive read-only sessions without admin privileges.
 - Local build and both type checks passed, 585 Jest tests, 26 listings checks and 13 original-regime checks passed. Desktop and mobile viewport evidence is local. Owner design approval pending. No merge or deployment.
+
+### 2026-12-12 · Codex · Queue ticket behavior, PR #756
+- 3d2c831798cd672bc268b4e17f84846056cba784 keeps the isolated Spot OrderForm enabled and silent on click and Enter during countdown and replay. No order request, validation message or draft reset. Updated browser checks and local comparisons under docs/qa/queue-original-terminal.
+- f0980590a9842c98f43da93c17a146c1990d9f93 keeps TradePage lazy, handles empty catalogue discovery for ordinary signed-in accounts with 204, retains private candle authorization and updates route and terminal tests. Existing design, UTC / МСК, calendar, History20 and financial isolation retained.
+- Local verification included both TypeScript projects, Vite (chunk warning), 620 Jest tests across two runs, 30 listing and 13 regime checks. Rechecked the final build in a targeted 10-check browser run including 32 MRVE submissions at 1440 and 390 px with fixtures. No live changes. Review CI and obtain release approval before merge or deployment.
