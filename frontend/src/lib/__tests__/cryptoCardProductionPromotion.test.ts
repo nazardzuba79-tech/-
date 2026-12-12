@@ -26,7 +26,7 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/data/heroFeatures.ts": "43d207573f3569b4c3a19e56a48ff69fcf531bad0f9381cba7961622b194171b",
   "frontend/src/pages/crypto-card-final/CardApplication.tsx": "3e7e7df0b2d344e05813f97c7f473fa127d833ed1c59e7cabebb9b72373e85f7",
   "frontend/src/pages/crypto-card-final/cardApplicationState.ts": "526e909eb7b161ee41bffdf474e1412082ce991d20a6b43e9cb54c8ed1913042",
-  "frontend/src/pages/crypto-card-final/crypto-card.css": "fb034e766c61afe6be3b5fcfef50a39aedc4c61ad76604d00149b412d2e7fa09",
+  "frontend/src/pages/crypto-card-final/crypto-card.css": "2a59cb64caf03940b32135018fadd34a3ece1b279a6655d63e4ca0ee9bc51236",
   "frontend/src/pages/crypto-card-final/useCardCopy.ts": "15c6a83116b08528e6bbd471d655017fa91551bb6a47291269911050f612f015",
   "frontend/src/pages/crypto-card-final/components/AtmSection.tsx": "e0341badbe91a3e3098b845a05f3be5ac017c461ad487963d9b112fbd31e64b9",
   "frontend/src/pages/crypto-card-final/components/BrandMarks.tsx": "42c92d5892b537de7dd079a0ce857fd73362954e0b3e2d16bc2239b6f9849478",
