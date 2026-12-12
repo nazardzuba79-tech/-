@@ -21,6 +21,7 @@ async function read(path: string, signal?: AbortSignal) {
     cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     headers: { Authorization: 'Bearer ' + token },
   });
+  if (response.status === 204) throw new TrainingReadError(204);
   if (!response.ok) throw new TrainingReadError(response.status);
   const data = await response.json();
   if (token !== getToken() || data?.tradable !== false) throw new TrainingReadError(403);

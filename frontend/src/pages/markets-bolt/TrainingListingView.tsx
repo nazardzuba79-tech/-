@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react';
+import { lazy, useMemo, useState } from 'react';
 import { ListingCard, ListingChart } from '../../components/TestMarketTerminal';
 import { ListingCountdown, useServerNow } from '../../components/ListingCountdown';
 import { localeOf, useLanguage } from '../../lib/i18n';
 import { managedListingTime } from '../../lib/testMarkets';
-import { TradePage } from '../TradePage';
 import { useTrainingQueue } from './useTrainingQueue';
-import { hasStarted, trainingLoader, type TrainingSlot } from './trainingSession';
+import { hasStarted, trainingLoader, type TrainingSlot, type TrainingQueue } from './trainingSession';
 
+const TradePage = lazy(() => import('../TradePage').then(m => ({ default: m.TradePage })));
 const COUNTDOWN_WINDOW = 10 * 24 * 60 * 60 * 1000;
 
 function ListingContent({ slot, enabled, offset, live, stale, onPrice }: {
@@ -41,7 +41,7 @@ export function TrainingListingView({ id }: { id: string }) {
 }
 
 function SessionTerminal({ slot, queue, offset, stale }: {
-  slot: TrainingSlot; queue: import('./trainingSession').TrainingQueue; offset: number; stale: boolean;
+  slot: TrainingSlot; queue: TrainingQueue; offset: number; stale: boolean;
 }) {
   const [price, setPrice] = useState<number | null>(null);
   const live = hasStarted(slot, queue.serverTime);

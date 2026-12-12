@@ -92,7 +92,7 @@ describe('Admin → Listings routes', () => {
       const root = '/api/v1/training/listings';
       const chart = root + '/LQ-01/candles?interval=1m';
       await http.get(root).expect(401);
-      await http.get(root).set('Authorization', auth('u1')).expect(403);
+      await http.get(root).set('Authorization', auth('u1')).expect(204);
       await http.get(chart).set('Authorization', auth('u1')).expect(403);
       expect(reads).not.toHaveBeenCalled();
       const get = (path: string) => http.get(path).set('Authorization', auth(tester));
@@ -120,7 +120,9 @@ describe('Admin → Listings routes', () => {
       prisma.user.findUnique.mockResolvedValue({ role: 'USER', blockedAt: new Date() });
       await get(chart).expect(403);
       delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
-      await get(root).expect(403);
+      prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
+      await get(root).expect(204);
+      await get(chart).expect(403);
     } finally {
       if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;

@@ -95,8 +95,11 @@ export function adminListingsRouter(
   sessions.use(requireAuth(prisma), asyncRoute(async (req: AuthedRequest, res, next) => {
     res.set('Cache-Control', 'private, no-store');
     const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { role: true, blockedAt: true } });
-    if (!user || user.blockedAt || (user.role !== 'ADMIN' && !isNativeTestAccount(req.userId)))
-      return res.sendStatus(403);
+    if (!user || user.blockedAt) return res.sendStatus(403);
+    if (user.role !== 'ADMIN' && !isNativeTestAccount(req.userId)) {
+      // Discovery also runs on ordinary Spot. No catalogue applies to this account.
+      return res.sendStatus(req.method === 'GET' && req.path === '/' ? 204 : 403);
+    }
     if (!trainingStore.queue) return res.sendStatus(404);
     res.locals.trainingTerminal = true;
     next();

@@ -30,7 +30,7 @@ export function useTrainingQueue(enabled = true) {
       } catch (error) {
         if (!current()) return;
         const status = error instanceof TrainingReadError ? error.status : 0;
-        denied = status === 401 || status === 403 || status === 404;
+        denied = status === 204 || status === 401 || status === 403 || status === 404;
         retry = !denied;
         setSnapshot(previous => ({
           token: sessionToken, unavailable: true,
