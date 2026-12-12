@@ -437,13 +437,16 @@ async function run() {
       }
       await rail.locator('[data-pair="BTC/USDT"]').waitFor({ state: 'visible' });
       for (const field of ['price', 'change']) {
-        await rail.locator('[data-sort-field="' + field + '"]').click();
-        assert.equal(await rail.locator('.pairs-list .pair-row').first().getAttribute('data-pair'), 'MRVE/SIMUSDT');
+        const sort = rail.locator('[data-sort-field="' + field + '"]');
+        for (const direction of ['-1', '1']) {
+          await sort.click();
+          assert.equal(await sort.getAttribute('data-sort-dir'), direction);
+          assert.equal(await rail.locator('.pairs-list .pair-row').first().getAttribute('data-pair'), 'BTC/USDT');
+          assert.equal(await privateRows.count(), 0);
+        }
+        await sort.click();
         assert.equal(await privateRows.count(), 20);
-        await privateRows.first().evaluate(row => {
-          const box = row.getBoundingClientRect(), list = row.closest('.pairs-list').getBoundingClientRect();
-          if (box.top < list.top - 1 || box.bottom > list.bottom + 1) throw new Error('MRVE is outside the visible list');
-        });
+        assert.equal(await privateRows.first().getAttribute('data-pair'), 'MRVE/SIMUSDT');
       }
       await shot(marketsPage, 'spot-owner-listings-' + width + '.png');
       await privateRows.first().getByRole('link').click();

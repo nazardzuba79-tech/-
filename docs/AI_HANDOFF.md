@@ -7996,3 +7996,7 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 ### 2026-12-12 · Codex · Read-only training catalogue for all signed-in accounts
 - eb274e8796a710f40ecccbc3fae59ef0ed795c35 removes the native tester check only from the two training read endpoints in adminListings.ts. Preserves authentication, block checks, admin and bot isolation, the #756 frontend, History20 and scheduling. No other trading access changes.
 - adminListings.test.ts passed 31 cases. Targeted local qa-admin-listings.cjs browser run passed 11 checks, including an ordinary account outside the native tester list, the timer and confirmed session chart. #756 was deployed separately (merge 53a07433774f7a088acdc74eca6afc14ecb44c92). This additional server change requires its own CI and release approval.
+
+### 2026-12-12 · Codex · Spot numeric rankings and training listing protections
+- ba7faca0638357e058cf799e6989105120b6f101 fixes PairListSidebar.tsx, spotPairListUpcoming.test.ts and qa-admin-listings.cjs. Price and 24h change no longer pin 20 training rows. Documented the owner's instructions in AGENTS.md. Preserved the #756 terminal, #757 account access, parallel design and calendar.
+- 73 focused tests and 11 targeted local browser checks passed. #757 shipped as f16877d5d1168c684516d520ff6df89b85f9a5c8. Only the new Spot frontend change is pending approval. Preserve the current Pages source at release.
