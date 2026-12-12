@@ -60,10 +60,12 @@ test('final approved marketing copy and monthly Black Signature limit are explic
   expect([cardCopyRu.benefitCashback, cardCopyRu.benefitFees, cardCopyRu.benefitLimit])
     .toEqual(['До 20% кешбека.', '0% комиссии VOLTEX.', '$1 млн в месяц.']);
   expect([cardCopyRu.benefitCashbackNote, cardCopyRu.benefitFeesNote, cardCopyRu.benefitLimitNote])
-    .toEqual(['На повседневные покупки и выбранные категории.', 'За покупки, снятие наличных и конвертацию валют.', 'Решение для крупных платежей.']);
+    .toEqual(['На повседневные покупки и выбранные категории.', 'За покупки и конвертацию валют.', 'Решение для крупных платежей.']);
   expect(component('PaymentSection')).toContain('c.cashbackUpTo');
-  expect(component('FeesSection')).toContain('cardProducts.map');
-  expect(component('FeesSection')).toContain('card.monthlyLimit');
+  expect(component('FeesSection')).toContain('c.cashWithdrawals, c.withdrawalFee');
+  expect(component('FeesSection')).toContain('c.purchases, c.voltexFeeZero');
+  expect(component('FeesSection')).toContain('c.currencyConversion, c.voltexMarkupZero');
+  expect(component('CardChoiceSection')).toContain('card.monthlyLimit');
   expect(cardCopyRu.monthly).toBe('в месяц');
 
   const activeSources = [read('src/pages/CardPage.tsx'), ...componentFiles.map(name => component(name.slice(0, -4))),
@@ -85,7 +87,7 @@ test('two product tiers have independent approved terms and comparison order', (
     expect(card.subscriptionCompensation).toBe('100%');
   }
   expect(component('CardChoiceSection')).toContain('cardProducts.map');
-  expect(component('CardChoiceSection')).toContain('<VoltexCard tone={card.tone}');
+  expect(component('CardChoiceSection')).toContain('src={CARD_MASTER[card.tone]}');
   expect(component('CardChoiceSection')).not.toMatch(/vc-absolute|vc-overlap|vc--m/);
 });
 
