@@ -7974,3 +7974,7 @@ Added an admin archive action for published non-tradable listings. The listing D
 ## 2026-12-12 — Codex — Spot listing selection (80ac52dcb20b31fa65ce2805d052a4ae3b39b556)
 
 Restored Spot chart selection and dated queue links with a ten-day countdown and server-confirmed session switch. NRYIA retries a transient display outage via the same Worker's validated catalogue. Preserved Claude's unrelated frontend work, archive rules, access, execution restrictions, prices and schedule. Local checks passed (406 tests, type check, build, 26 listing and 13 History20 checks). Local Chrome with Worker reads reproduced the prior message under injected 503 and recovered on the new build. The production endpoint returned 200 when sampled, so the original incident's HTTP status remains unknown. No deployment.
+
+## 2026-12-12 — Codex — owner queue visibility (32689adb8ce7ee01ec0a69d7985bdca74aa06046)
+
+On Pages fff77d2b, the owner queue returned 20 approved, enabled slots (MRVE first, 2026-12-20 13:00 UTC). Markets and both detail countdowns worked. Spot put all 20 after the live list on a column sort and carried USDC into Soon, hiding all 20. Keep the scheduled block above column-sorted rows and ignore the inactive quote while Soon is selected. Compact rows keep the date on hover and in the accessible name. Both new tests failed before and passed after. 413 focused tests, type check and build passed. No auth, calendar, replay, trading or Claude Marketplace changes. Pending owner review, no deployment.
