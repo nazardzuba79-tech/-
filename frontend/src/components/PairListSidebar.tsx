@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { ListingQueueView } from '../pages/admin/adminListingsApi';
+import type { TrainingQueue } from '../pages/markets-bolt/trainingSession';
 import { useMarketTickers } from '../lib/useMarketData';
 import { useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
@@ -69,7 +69,7 @@ export const PairListSidebar = forwardRef<
   PairListHandle,
   {
     pair: string;
-    training?: ListingQueueView;
+    training?: TrainingQueue;
     /** `upcoming`: a listing still counting down — the phone opens its countdown, not the ticket. */
     onChange: (pair: string, options?: { upcoming?: boolean }) => void;
     onCollapse?: () => void;

@@ -17,13 +17,14 @@ import type { ChartCandleLoader, ChartPositionLine, ChartTradingInteraction } fr
 import './TerminalChart.css';
 
 /** Switch only the chart subtree: tickets, order families and books keep their state. */
-export function TerminalChart({ pair, market='spot', compactTools=false, privateTrading, positionLines, candleLoader, tradingView=true, priceScaleMode, priceFormatter, pairFormatter, chartSettings=false, foldHeading=false, onSelectPair }: {
+export function TerminalChart({ pair, market='spot', compactTools=false, privateTrading, positionLines, candleLoader, isolated=false, tradingView=true, priceScaleMode, priceFormatter, pairFormatter, chartSettings=false, foldHeading=false, onSelectPair }: {
   pair:string; market?:ChartMarket; chrome?:'default'|'terminal'; drawingTools?:boolean;
   compactTools?:boolean;
   privateTrading?:ChartTradingInteraction;
   /** Open positions to draw on the price scale. See PriceChart. */
   positionLines?:ChartPositionLine[];
   candleLoader?:ChartCandleLoader;
+  isolated?:boolean;
   /** False for a market TradingView does not carry (a VOLTEX test asset):
    *  its embed would show some other venue's symbol under this name. */
   tradingView?:boolean;
@@ -147,7 +148,7 @@ export function TerminalChart({ pair, market='spot', compactTools=false, private
     <PriceChart key={`${market}:${pair}`} pair={pair} chrome="terminal" drawingTools market={market} compactTools={compactTools}
       privateTrading={privateTrading} positionLines={positionLines} priceScaleMode={priceScaleMode} priceFormatter={priceFormatter}
       chartSettings={chartSettings} toolbarEnd={folded ? <>{viewTabs}{switcher}</> : undefined} sheetFeatures={sheetFeatures}
-      candleLoader={mainCaps.loader} candleSource={mainCaps.source} onSelectPair={onSelectPair} syncBus={syncBus} syncId="main"
+      isolated={isolated} candleLoader={mainCaps.loader} candleSource={mainCaps.source} onSelectPair={onSelectPair} syncBus={syncBus} syncId="main"
       compactLayout={compact} fullscreen={fullscreen} onFullscreen={toggleFullscreen} paused={parked || (expanded !== null && expanded !== 0)} />
   </TradingViewRulerLayer>;
   const panes = effectiveLayout > 1 ? workspace.panes.slice(0, effectiveLayout - 1).map((pane, i) => (

@@ -3,12 +3,12 @@ import { request, getToken, onSessionChange } from './api';
 
 /** Presentation capability only. Every execution endpoint independently checks
  * the current session and the server's two pinned identities. Never persisted. */
-export function useOrderTicketAccess() {
+export function useOrderTicketAccess(enabled = true) {
   const [session, setSession] = useState(getToken);
   const [verdict, setVerdict] = useState<{ token: string; allowed: boolean } | null>(null);
   useEffect(() => onSessionChange(() => { setVerdict(null); setSession(getToken()); }), []);
   useEffect(() => {
-    if (!session) return;
+    if (!session || !enabled) return;
     let disposed = false;
     let generation = 0;
     const check = async () => {
@@ -24,7 +24,7 @@ export function useOrderTicketAccess() {
     const refresh = () => { setVerdict(null); void check(); };
     window.addEventListener('focus', refresh);
     return () => { disposed = true; window.removeEventListener('focus', refresh); };
-  }, [session]);
-  const canSubmit = () => !!verdict?.allowed && verdict.token === getToken();
+  }, [session, enabled]);
+  const canSubmit = () => enabled && !!verdict?.allowed && verdict.token === getToken();
   return { allowed: canSubmit(), canSubmit };
 }

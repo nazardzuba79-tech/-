@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import type { ChartCandleLoader } from '../lib/chartTrading';
 import { ListingCountdown, useServerNow } from './ListingCountdown';
 import { useEffect, useRef } from 'react';
 import { localeOf, useLanguage } from '../lib/i18n';
@@ -42,12 +44,7 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
     // The same chart as any Spot pair (2026-10-14): the viewer's chart settings and their gear,
     // the volume in its own strip and the Spot scale margins — the listing's chart used to keep
     // the plain chart's bottom margin and showed a price axis below zero under its first bars.
-    const chart = <TerminalChart key={`${pair}:${asset.version ?? 0}`} pair={pair} chrome="terminal" drawingTools market="spot" compactTools candleLoader={testMarketCandleLoader}
-      tradingView={false} priceScaleMode="normal" priceFormatter={formatTestAxisPrice} chartSettings />;
-    return <div className="managed-demo-chart">
-      {error && <div className="managed-demo-status" role="alert">{t('listing.dataStale')}</div>}
-      {chart}
-    </div>;
+    return <ListingChart pair={pair} version={asset.version ?? 0} loader={testMarketCandleLoader} error={error} />;
   }
 
   const startsAt = asset ? (asset.symbol === 'NRX' ? nrxListingTime(asset.listingAt)
@@ -56,8 +53,44 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
   const name = asset?.name ?? (pair === 'NRX/USDT' ? 'NEURIX' : pair === 'VTA/USDT' ? 'VOLTORA' : pair.split('/')[0]);
 
   return (
-    <section className="vta-prelisting" aria-label={`${name} ${pair}`} data-state={asset ? 'pre-listing' : 'loading'}
-      data-countdown={asset?.managed ? asset.countdown ?? 'running' : undefined}>
+    <ListingCard name={name} pair={pair} state={asset ? 'pre-listing' : 'loading'}
+      countdown={asset?.managed ? asset.countdown ?? 'running' : undefined}>
+      {error && asset && <p role="alert">{t('listing.dataStale')}</p>}
+      {asset ? (
+        <>
+          {presentation?.showCountdown && <ListingCountdown left={left} />}
+          {presentation?.scheduleKey && <p className="vta-prelisting-when">{t(presentation.scheduleKey)}</p>}
+          <dl className="vta-prelisting-facts">
+            {presentation?.showDate && <div><dt>{t('listing.scheduledAt')}</dt><dd>{startsAt}</dd></div>}
+            <div><dt>{t('listing.initialPrice')}</dt><dd>{asset.symbol === 'AITH' ? asset.initialPrice.toFixed(6) : formatTestPrice(asset.initialPrice)} {asset.quote}</dd></div>
+          </dl>
+        </>
+      ) : <p className="vta-prelisting-when" role={loaded || error ? 'alert' : 'status'}>
+        {t(loaded || error ? 'listing.loadFailed' : 'trade.loading')}
+      </p>}
+    </ListingCard>
+  );
+}
+
+export function ListingChart({ pair, loader, version, error, isolated }: {
+  pair: string; loader: ChartCandleLoader; version: number; error: boolean; isolated?: boolean;
+}) {
+  const { t } = useLanguage();
+  const chart = <TerminalChart key={`${pair}:${version}`} pair={pair} chrome="terminal" drawingTools market="spot" compactTools candleLoader={loader} isolated={isolated}
+    tradingView={false} priceScaleMode="normal" priceFormatter={formatTestAxisPrice} chartSettings />;
+  return <div className="managed-demo-chart">
+    {error && <div className="managed-demo-status" role="alert">{t('listing.dataStale')}</div>}
+    {chart}
+  </div>;
+}
+
+export function ListingCard({ name, pair, state, countdown, logo, children }: {
+  name: string; pair: string; state: 'pre-listing' | 'loading'; countdown?: string;
+  logo?: string; children: ReactNode;
+}) {
+  return (
+    <section className="vta-prelisting" aria-label={logo ? pair : `${name} ${pair}`} data-state={state}
+      data-countdown={countdown}>
       <div className="vta-prelisting-card">
         <div className={`vta-prelisting-mark${pair === 'TYVN/USDT' ? ' vta-prelisting-mark--tyvn' : ''}`}>
           {pair === 'TYVN/USDT' ? (
@@ -65,23 +98,11 @@ export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = fa
               {/* Frame the approved original monogram; keep the name below as accessible text. */}
               <image href="/brand/tyvn/teryvane-approved-variant-3.webp" width="1254" height="1254" />
             </svg>
-          ) : <CryptoIcon symbol={pair.split('/')[0]} size={64} />}
+          ) : <CryptoIcon symbol={pair.split('/')[0]} size={64} imageUrl={logo} metadataOnly={!!logo} />}
         </div>
         <h2 className="vta-prelisting-name">{name}</h2>
         <div className="vta-prelisting-pair">{pair}</div>
-        {error && asset && <p role="alert">{t('listing.dataStale')}</p>}
-        {asset ? (
-          <>
-            {presentation?.showCountdown && <ListingCountdown left={left} />}
-            {presentation?.scheduleKey && <p className="vta-prelisting-when">{t(presentation.scheduleKey)}</p>}
-            <dl className="vta-prelisting-facts">
-              {presentation?.showDate && <div><dt>{t('listing.scheduledAt')}</dt><dd>{startsAt}</dd></div>}
-              <div><dt>{t('listing.initialPrice')}</dt><dd>{asset.symbol === 'AITH' ? asset.initialPrice.toFixed(6) : formatTestPrice(asset.initialPrice)} {asset.quote}</dd></div>
-            </dl>
-          </>
-        ) : <p className="vta-prelisting-when" role={loaded || error ? 'alert' : 'status'}>
-          {t(loaded || error ? 'listing.loadFailed' : 'trade.loading')}
-        </p>}
+        {children}
       </div>
     </section>
   );

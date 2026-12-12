@@ -33,11 +33,12 @@ interface Stats {
  * Labels stay translated rather than hard-coded English, since the app ships
  * seven languages.
  */
-export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
+export function TickerBar({ training, trainingPrice, pair, onSelectPair, spotPrecision = false }: { training?: { logo: string }; trainingPrice?: number | null; pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
   const { t } = useLanguage();
   const [baseAsset, quoteAsset] = pair.split('/');
   const displayPrice = spotPrecision ? formatSpotBookNumber : formatPrice;
-  const assetName = useAssetMetadata([baseAsset])[baseAsset.toUpperCase()]?.name ?? null;
+  const metadata = useAssetMetadata(training ? [] : [baseAsset]);
+  const assetName = training ? null : metadata[baseAsset.toUpperCase()]?.name ?? null;
 
   // 3s, the cadence this bar has always used. The store polls at the
   // fastest cadence any live subscriber asks for, so this stays as fresh
@@ -52,7 +53,7 @@ export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair:
   // It is never coerced to a zero price, and a failed poll keeps the last
   // known good figures on screen rather than blanking them — the store
   // holds the previous snapshot for exactly that reason.
-  const stats: Stats | null = ticker
+  const stats: Stats | null = !training && ticker
     ? {
         lastPrice: parseFloat(ticker.lastPrice),
         changePercent: parseChangePercent(ticker.changePercent24h, pair),
@@ -92,7 +93,7 @@ export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair:
             }
           }}
         >
-          <CryptoIcon symbol={baseAsset} size={24} />
+          {<CryptoIcon symbol={baseAsset} size={24} imageUrl={training?.logo} metadataOnly={!!training} />}
           <span className="pair-identity">
             <span className="pair-name">{pair}</span>
             <span className="pair-asset">{assetName}</span>
@@ -103,7 +104,7 @@ export function TickerBar({ pair, onSelectPair, spotPrecision = false }: { pair:
 
       <div className="ticker-item">
         <span className="label">{t('trade.lastPrice')}</span>
-        <span className={`value price ${dir}`}>{stats ? displayPrice(stats.lastPrice) : '—'}</span>
+        <span className={`value price ${dir}`}>{trainingPrice != null ? displayPrice(trainingPrice) : stats ? displayPrice(stats.lastPrice) : '—'}</span>
       </div>
       <div className="ticker-item">
         {/* "Изменение 24ч", not "24ч %" — this cell leads with the absolute

@@ -38,7 +38,7 @@ describe('actual OrderForm submit handler', () => {
   const code = ts.transpileModule(handler, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
   function fixture(response: unknown, notTradingYet = false, extra: Record<string, unknown> = {}) {
     const toast = { success: jest.fn(), error: jest.fn(), info: jest.fn() };
-    const bindings = { isLaunchedModelPair, awaitingPair: false, presentationOnly: false, ticketAccess: { canSubmit: () => true }, orderDecimal, privateVta: false, vtaUnconfirmed: false, getToken: () => 'fixture', api: { placeOrder: jest.fn().mockResolvedValue(response) }, toast,
+    const bindings = { isLaunchedModelPair, awaitingPair: false, presentationOnly: false, isolated: false, ticketAccess: { canSubmit: () => true }, orderDecimal, privateVta: false, vtaUnconfirmed: false, getToken: () => 'fixture', api: { placeOrder: jest.fn().mockResolvedValue(response) }, toast,
       t: (key: string, values?: unknown) => key + (values ? JSON.stringify(values) : ''),
       spotOrderFeedback, positiveOrderNumber, submittingRef: { current: false },
       setError: jest.fn(), setSubmitting: jest.fn(), resetFields: jest.fn(), onPlaced: jest.fn(), setBalanceVersion: jest.fn(),
@@ -94,7 +94,7 @@ describe('actual OrderForm submit handler', () => {
     const f = fixture({ order: { status: 'FILLED' }, trades: [] }, true); await f.submit({ preventDefault() {} });
     expect(f.setError.mock.calls).toEqual([[null]]);
     expect(f.toast.error).not.toHaveBeenCalled();
-    expect(source).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
+    expect(source).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
     expect(f.api.placeOrder).not.toHaveBeenCalled();
     expect(f.onPlaced).not.toHaveBeenCalled();
     expect(f.submittingRef.current).toBe(false);

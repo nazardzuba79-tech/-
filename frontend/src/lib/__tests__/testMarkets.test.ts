@@ -171,15 +171,15 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
   const panels = src('components/TestMarketTerminal.tsx');
   const form = src('components/OrderForm.tsx');
   test('the standard ticker bar, book and order form; only the chart area is the listing card', () => {
-    expect(page).toContain('<TickerBar key={pair} pair={pair} spotPrecision onSelectPair={openPairSearch} />');
+    expect(page).toContain('<TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} spotPrecision onSelectPair={openPairSearch} />');
     expect(page).toContain('<OrderForm key={pair} pair={pair} onPlaced={handleOrderPlaced} pickedPrice={pickedPrice} refreshKey={ordersRefreshKey} demo={demoPair ? demoMode : \'off\'}');
     // Live originals use this same ticket; pre-listing and other pairs keep their dispatch.
-    expect(page).toContain("presentationOnly={testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'}");
+    expect(page).toContain("presentationOnly={training ? training.live : testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'}");
     // Demo Spot (Issue #592) never applies to a listing, test market or VTA.
-    expect(page).toContain("const demoPair = demoMode !== 'off' && isDemoSpotPair(pair);");
+    expect(page).toContain("const demoPair = !isolated && demoMode !== 'off' && isDemoSpotPair(pair);");
     expect(page).not.toMatch(/TestMarketTickerBar|TestMarketBook|TestMarketOrderPanel/);
     expect(page).toContain("marketType !== 'spot' || isBrowserInactive()) return;");
-    expect(page).toContain("const bookLive = modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');");
+    expect(page).toContain("const bookLive = !isolated && modelReadable && (!testPair || testMarket.asset?.state.phase === 'live');");
     expect(page).toContain("!testMarket.error && testMarket.asset?.state.phase === 'live'");
     // A deep link to an unresolved pair also waits (managed listings never read venue depth).
     expect(page).toContain("if (marketType !== 'spot' || !bookLive || pairResolving) return;");
@@ -192,7 +192,7 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
     // #691: admitted trades retain listing gates; viewers are active synchronous no-ops.
     expect(submit).toContain('if (!ticketAccess.canSubmit()) return;');
     expect(submit).toContain('if (orderBlocked) return;');
-    expect(form).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
+    expect(form).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
     expect(form).not.toMatch(/assetNotTradingYet|assetPurchaseUnavailable|assetOrderTypeUnavailable/);
     // VTA is still gated exactly as before; NRX and a TRADABLE managed listing
     // (Admin → Listings) use the ordinary Spot path, refused server-side before listing.

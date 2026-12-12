@@ -77,6 +77,56 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
+  test('terminal reads: existing test identities can view sessions, never preview, administer or place orders', async () => {
+    const tester = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+    const previous = process.env.PRIVATE_TRADING_TEST_USER_IDS;
+    process.env.PRIVATE_TRADING_TEST_USER_IDS = tester;
+    try {
+      const state = initialQueue();
+      const slot = state.slots[0];
+      const reads = jest.fn().mockResolvedValue(state);
+      const prisma = prismaFor('USER');
+      let now = slot.at - 1;
+      const app = express().use('/api/v1', adminListingsRouter(prisma as any, fakeStore(), null, undefined, () => now, { queue: reads }));
+      const http = request(app);
+      const root = '/api/v1/training/listings';
+      const chart = root + '/LQ-01/candles?interval=1m';
+      await http.get(root).expect(401);
+      await http.get(root).set('Authorization', auth('u1')).expect(403);
+      await http.get(chart).set('Authorization', auth('u1')).expect(403);
+      expect(reads).not.toHaveBeenCalled();
+      const get = (path: string) => http.get(path).set('Authorization', auth(tester));
+      const { body } = await get(root).expect('Cache-Control', /no-store/).expect(200);
+      expect(body.slots).toHaveLength(20);
+      expect(body.slots.map((s: any) => s.pair)).toEqual(state.slots.map(s => s.pair));
+      expect(body.slots[0].training).toEqual({ name: slot.training.name, initialPrice: slot.training.initialPrice, logo: slot.training.logo });
+      expect(body.tradable).toBe(false);
+      await get('/api/v1/admin/listings/queue').expect(403);
+      await http.post('/api/v1/admin/listings/queue').set('Authorization', auth(tester)).expect(403);
+      await http.post(root).set('Authorization', auth(tester)).expect(404);
+      await get(chart + '&view=preview').expect(400);
+      await get(chart).expect(409);
+      slot.status = 'ACTIVE';
+      slot.startedAt = slot.at;
+      await get(chart).expect(409);
+      now = slot.at + 3600000;
+      slot.startedAt++;
+      await get(chart).expect(409);
+      slot.startedAt = slot.at;
+      const session = await get(chart).expect(200);
+      expect(session.body).toMatchObject({ pair: slot.pair, source: 'SYNTHETIC_BOT_TRAINING', tradable: false });
+      expect(session.body.candles).toHaveLength(60);
+      expect(reads.mock.calls.every(args => args.length === 1)).toBe(true);
+      prisma.user.findUnique.mockResolvedValue({ role: 'USER', blockedAt: new Date() });
+      await get(chart).expect(403);
+      delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
+      await get(root).expect(403);
+    } finally {
+      if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
+      else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;
+    }
+  });
+
   test('same-site admin uses the existing private calendar while ordinary listings use their original store', async () => {
     const publicStore = Object.assign(fakeStore(), { queue: jest.fn() });
     const state = { revision: 2, approved: true, enabled: true, slots: [{ id: 'LQ-01', at: 1797771600000, startedAt: null }] };

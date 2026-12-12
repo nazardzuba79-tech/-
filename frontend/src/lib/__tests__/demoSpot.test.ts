@@ -43,7 +43,7 @@ test('only ordinary pairs use the demo ledger; test markets, listings and VTA ke
   expect(isDemoSpotPair('ETH/USDT')).toBe(true);
   for (const pair of ['NRX/USDT', 'NRX/BTC', 'BTC/NRX', 'NRX/SIMUSDT', 'NRXSIMUSDT', 'VTA/USDT', 'vta/usdt']) expect(isDemoSpotPair(pair)).toBe(false);
   const page = read('pages/TradePage.tsx');
-  expect(page).toContain("const demoPair = demoMode !== 'off' && isDemoSpotPair(pair);");
+  expect(page).toContain("const demoPair = !isolated && demoMode !== 'off' && isDemoSpotPair(pair);");
   expect(page).toContain("demo={demoPair ? demoMode : 'off'}");
 });
 
@@ -55,7 +55,7 @@ test('an account without an admin credit: Buy/Sell stay clickable, nothing is se
   // Before any request, toast, error line or validation message.
   for (const later of ['setError(t(', 'toast.', 'api.', 'submittingRef.current = true']) expect(submit.indexOf(later)).toBeGreaterThan(silent);
   // The button is not disabled for it: only the existing orderBlocked rule disables it.
-  expect(form).toContain('<button type="submit" disabled={!viewer && (submitting || orderBlocked)}');
+  expect(form).toContain('<button type="submit" disabled={(isolated && !presentationOnly) || (!viewer && (submitting || orderBlocked))}');
   // Its balance reads as zero without a request.
   expect(form).toContain("await (demoLedger ? (demo === 'trader' ? api.getDemoBalances() : Promise.resolve([])) : api.getBalances())");
 });
@@ -101,7 +101,7 @@ function submitFixture(overrides: Record<string, unknown> = {}) {
   class ApiError extends Error { constructor(message: string, public status: number, public body: Record<string, unknown> = {}) { super(message); } }
   const toast = { success: jest.fn(), error: jest.fn(), info: jest.fn() };
   const bindings: Record<string, unknown> = {
-    isLaunchedModelPair: testMarkets.isLaunchedModelPair, awaitingPair: false, presentationOnly: false, ticketAccess: { canSubmit: () => true }, orderDecimal, privateVta: false, vtaUnconfirmed: false, getToken: () => 'fixture', toast, ApiError,
+    isLaunchedModelPair: testMarkets.isLaunchedModelPair, awaitingPair: false, presentationOnly: false, isolated: false, ticketAccess: { canSubmit: () => true }, orderDecimal, privateVta: false, vtaUnconfirmed: false, getToken: () => 'fixture', toast, ApiError,
     api: { placeOrder: jest.fn().mockResolvedValue({ order: { status: 'OPEN' }, trades: [] }), placeOcoOrder: jest.fn().mockResolvedValue({}),
       placeDemoSpotOrder: jest.fn().mockResolvedValue({ order: { status: 'OPEN' }, trades: [] }) },
     t: (key: string) => key, spotOrderFeedback: (r: any) => (r?.order ? { kind: 'placed' } : { kind: 'unknown' }),
@@ -118,7 +118,7 @@ function submitFixture(overrides: Record<string, unknown> = {}) {
   return { ...bindings, toast, submit: () => submit({ preventDefault() {} }) } as any;
 }
 
-test.each([{ awaitingPair: true }, { presentationOnly: true }, ...['ECLV','NRYIA','AITH','AELRI'].map(symbol => ({pair: symbol + '/USDT'}))])('quiet submit while resolving a pair or editing an original ticket %j', async (overrides) => {
+test.each([{ isolated: true, pair: 'MRVE/SIMUSDT' }, { awaitingPair: true }, { presentationOnly: true }, ...['ECLV','NRYIA','AITH','AELRI'].map(symbol => ({pair: symbol + '/USDT'}))])('quiet submit while resolving a pair or editing an original ticket %j', async (overrides) => {
   const f = submitFixture(overrides);
   await f.submit();
   for (const call of [...Object.values(f.api), ...Object.values(f.toast), f.setError, f.setSubmitting, f.resetFields, f.onPlaced, f.setBalanceVersion]) {
