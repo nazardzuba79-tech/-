@@ -1151,7 +1151,12 @@
 }
 
 /* ── Hero: the slowly turning gold network behind the headline (components/background/HeroNetwork) ── */
-.quant-skin .qx-hero-net { position: absolute; left: 0; top: 0; width: 56%; height: 100%; z-index: 0; pointer-events: none; }
+/* It ends where the featured card begins: a canvas repainting under the card's frosted glass makes the
+   browser blur it again on every frame. */
+.quant-skin .qx-hero-net { position: absolute; left: 0; top: 0; width: 51%; height: 100%; z-index: 0; pointer-events: none;
+  /* the sphere's gold glow, painted once here instead of on every frame of the canvas */
+  background: radial-gradient(closest-side circle at 52% 50%, rgba(248, 194, 58, 0.16) 0%, rgba(248, 194, 58, 0.06) 62%, rgba(248, 194, 58, 0) 100%);
+}
 .quant-skin .qx-hero-net canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 1023px) {
   /* The hero stacks: the drawing keeps to the headline block and is quieter. */

@@ -8165,3 +8165,16 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 - The still picture under `prefers-reduced-motion` is removed, deliberately: the most likely reason the owner saw no motion is that setting on their own machine, and they asked for motion. The file's header says so. It still stops off screen and in a hidden tab. If the owner later wants the system setting honoured again, restore the `matchMedia` branch in `sync`.
 - Checks on the dev build: at 1920, 1440, 1024, 768, 390, 320 drawn and moving, the hero button takes the click, no sideways scroll or page errors; frozen off screen, resumed on return; moving with reduced motion emulated. An eight-second recording of the real page shows the streaks. Both page checks pass; `tsc -b`; `jest frontend/src` 17 suites failed, the known set.
 - Not measured: CPU or battery cost on a low-end phone (140 nodes, about 400 links per frame).
+
+### 2026-12-12 · Claude · Published: hero network filling the block, with streaks
+- Production deployment `85508666` (metadata commit and source e29ab2ead). The canonical deployment was read immediately before the upload and was still `237f3786`. The build differed from it in one file, the quant `App` chunk.
+- After publication: live entry equal to the local one, 158 of 158 assets equal, seven routes 200, the network drawn and moving at six widths on the live domain, the bots-page check passing there.
+
+### 2026-12-12 · Claude · Hero network made cheap to draw (measured)
+- The owner asked whether the drawing could slow the page («це може бути гіфка?»). It is a canvas, not a GIF, so it was measured on the live page with Chrome's processor throttle and the page's frame pacing (this container renders without a GPU, so the figures are pessimistic, but a control — the network hidden and a 24px square blinking in its place — cost 3–13%, so the cost was the network's own).
+- Before (`85508666`): desktop 60 fps, main thread 45% busy; phone size at 4x slowdown 12 fps, 96% busy; at 6x 7 fps.
+- Causes found and removed, in order of effect: three canvas-wide gradient fills every frame (the glow and the two fades that keep the headline readable); a canvas shadow on the streaks; the canvas reaching under the featured card's frosted glass; 40 frames a second; 140 nodes on a phone.
+- Now: the glow is a static CSS background of `.qx-hero-net`; the fade is a factor worked out per link, node, block and streak segment (`keep(x, y)`), no painting; the streak's glow is a wide faint stroke under a narrow bright one; the canvas is 51% wide and ends where the card begins; about 25 frames a second on a wide screen; on a phone 84 nodes, about 16 frames a second, canvas at no more than 1.5x.
+- After, production build: desktop 60 fps, 15% busy; phone size at 4x 60 fps, 37% busy; at 6x 60 fps, 53% busy (the same page with the network scrolled away: 3%, 13%, 18%).
+- Checks on the production build served locally: network drawn and moving at six widths, hero button takes the click, frozen off screen and resumed; both page checks pass; `tsc -b`; `jest frontend/src` 17 suites failed, the known set.
+- Not measured: a real phone with a GPU, battery drain.
