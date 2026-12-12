@@ -55,7 +55,7 @@ const names = ['Спокойный тренд', 'Импульсное движе
       for (const [value, count] of [[15, 192], [60, 48], [240, 12]]) {
         await page.locator(`[data-lab-interval="${value}"]`).click();
         assert.equal(await page.locator('[data-lab-bar]').count(), count);
-        assert.match(await page.locator('[data-lab-chart]').textContent(), /СИМУЛЯЦИЯ/);
+        assert.match(await page.locator('[data-lab-chart]').textContent(), /· UTC/);
       }
       assert.equal(calls.length, before, 'local scenarios made an API request');
       await page.reload();

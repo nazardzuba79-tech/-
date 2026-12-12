@@ -60,6 +60,7 @@ export interface AdminListing {
   versions: { version: number; publishedAt: string; publishedBy: string }[];
   /** Null (or absent) until the listing has a timer: published before it existed, or never staged. */
   countdown?: ListingCountdown | null;
+  archivedAt?: string | null;
 }
 
 export type ListingPreviewHorizon = 'first24h' | 'growth' | 'afterGrowth' | 'history' | 'window';
@@ -133,6 +134,9 @@ async function call<T>(path: string, init: { method?: string; body?: unknown; if
   } else if (valid && path.endsWith('/publish')) {
     valid = typeof body!.id === 'string' && path === `/admin/listings/${encodeURIComponent(body!.id)}/publish`
       && revision(body!.version) && typeof body!.replayed === 'boolean' && instant(body!.publishedAt) && countdownShape(body!.countdown);
+  } else if (valid && path.endsWith('/archive')) {
+    valid = typeof body!.id === 'string' && path === `/admin/listings/${encodeURIComponent(body!.id)}/archive`
+      && typeof body!.symbol === 'string' && instant(body!.archivedAt) && typeof body!.catalogueRevision === 'string';
   } else if (valid && path.endsWith('/delete')) {
     valid = body!.deleted === true && typeof body!.id === 'string'
       && path === `/admin/listings/${encodeURIComponent(body!.id)}/delete`
@@ -152,6 +156,7 @@ async function call<T>(path: string, init: { method?: string; body?: unknown; if
     valid = Array.isArray(body!.listings) && body!.listings.every(item => object(item) && typeof item.id === 'string'
       && revision(item.draftRevision) && configShape(item.draft)
       && (item.activeVersion === null ? item.active === null : revision(item.activeVersion) && configShape(item.active))
+      && (item.archivedAt == null || instant(item.archivedAt))
       && countdownShape(item.countdown)
       && Array.isArray(item.versions) && item.versions.every(version => object(version) && revision(version.version)
         && instant(version.publishedAt) && typeof version.publishedBy === 'string'));
@@ -200,6 +205,10 @@ export const adminListingsApi = {
   publish: (id: string, draftRevision: number, publishKey: string, countdown?: 'staged' | 'running') =>
     call<{ id: string; version: number; replayed: boolean; publishedAt: string; countdown?: ListingCountdown | null }>(
       `/admin/listings/${encodeURIComponent(id)}/publish`, { method: 'POST', body: { draftRevision, publishKey, ...(countdown ? { countdown } : {}) } }),
+  archiveListing: (listing: Pick<AdminListing, 'id' | 'symbol' | 'draftRevision' | 'activeVersion'>) =>
+    call<{ id: string; symbol: string; archivedAt: string; catalogueRevision: string }>(`/admin/listings/${encodeURIComponent(listing.id)}/archive`, {
+      method: 'POST', body: { symbol: listing.symbol, draftRevision: listing.draftRevision, activeVersion: listing.activeVersion },
+    }),
   deleteListing: (listing: Pick<AdminListing, 'id' | 'symbol' | 'draftRevision' | 'activeVersion'>) =>
     call<{ id: string; symbol: string; deleted: true; catalogueRevision: string }>(`/admin/listings/${encodeURIComponent(listing.id)}/delete`, {
       method: 'POST', body: { symbol: listing.symbol, draftRevision: listing.draftRevision,

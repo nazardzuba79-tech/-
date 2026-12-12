@@ -22,10 +22,11 @@ export const adminListingSchema = z.object({
   versions: z.array(versionSchema),
   /** The pre-listing timer; null until the listing has one (published before the timer existed, or never staged). */
   countdown: listingCountdownSchema.nullable().optional(),
+  archivedAt: z.string().datetime().nullable().optional(),
 });
 export type AdminListing = z.infer<typeof adminListingSchema>;
 const adminListSchema = z.object({ revision: z.string(), serverTime: z.number(), listings: z.array(adminListingSchema) });
-const publishedSchema = z.object({ revision: z.string(), listings: z.array(publishedListingSchema) });
+const publishedSchema = z.object({ revision: z.string(), listings: z.array(publishedListingSchema), archivedSymbols: z.array(z.string().regex(/^[A-Z0-9]{2,10}$/)).optional() });
 const publishReceiptSchema = z.object({ id: z.string(), version: z.number(), replayed: z.boolean(), publishedAt: z.string(), countdown: listingCountdownSchema.nullable().optional() });
 const countdownReceiptSchema = z.object({ id: z.string(), countdown: listingCountdownSchema, changed: z.boolean() });
 export const rescheduleRequestSchema = z.object({
@@ -36,6 +37,7 @@ export type ListingRescheduleRequest = z.infer<typeof rescheduleRequestSchema>;
 const rescheduleReceiptSchema = z.object({ id: z.string(), draftRevision: z.number().int().positive(),
   activeVersion: z.number().int().positive().nullable(), previousListingAt: z.string(), listingAt: z.string(),
   replayed: z.boolean(), countdown: listingCountdownSchema.nullable(), operationKey: z.string() });
+const archiveReceiptSchema = z.object({ id: z.string(), symbol: z.string(), archivedAt: z.string().datetime(), catalogueRevision: z.string() });
 const deleteReceiptSchema = z.object({ id: z.string(), symbol: z.string(), deleted: z.literal(true), catalogueRevision: z.string() });
 export type ListingPublishReceipt = z.infer<typeof publishReceiptSchema>;
 export type ListingCountdownReceipt = z.infer<typeof countdownReceiptSchema>;
@@ -43,7 +45,7 @@ export type ListingCountdownReceipt = z.infer<typeof countdownReceiptSchema>;
 export interface ListingStore {
   queue?(actor: string, command?: import('../../shared/listingQueue').QueueCommand): Promise<unknown>;
   list(): Promise<z.infer<typeof adminListSchema>>;
-  published(): Promise<{ revision: string; listings: PublishedListing[] }>;
+  published(): Promise<{ revision: string; listings: PublishedListing[]; archivedSymbols?: string[] }>;
   saveDraft(id: string, config: ListingConfig, ifMatch: number, actor: string): Promise<{ id: string; draftRevision: number; draft: ListingConfig }>;
   /** `countdown: 'staged'` keeps a first publication off the public edge until its timer is started. */
   publish(id: string, draftRevision: number, publishKey: string, actor: string, countdown?: 'staged' | 'running'): Promise<ListingPublishReceipt>;
@@ -51,6 +53,7 @@ export interface ListingStore {
   countdown?(id: string, action: ListingCountdownAction, actor: string): Promise<ListingCountdownReceipt>;
   reschedule?(id: string, body: ListingRescheduleRequest, actor: string): Promise<z.infer<typeof rescheduleReceiptSchema>>;
   replacePrelisting?(id: string, body: Record<string, unknown>, actor: string): Promise<Record<string, unknown>>;
+  archiveListing?(id: string, symbol: string, draftRevision: number, activeVersion: number, actor: string): Promise<z.infer<typeof archiveReceiptSchema>>;
   deleteListing?(id: string, symbol: string, draftRevision: number, activeVersion: number | null, actor: string): Promise<z.infer<typeof deleteReceiptSchema>>;
 }
 
@@ -142,6 +145,9 @@ export class CloudflareListingStore implements ListingStore {
   }
   reschedule(id: string, body: ListingRescheduleRequest, actor: string) {
     return this.call(`/${encodeURIComponent(id)}/reschedule`, rescheduleReceiptSchema, { method: 'POST', body, actor });
+  }
+  archiveListing(id: string, symbol: string, draftRevision: number, activeVersion: number, actor: string) {
+    return this.call(`/${encodeURIComponent(id)}/archive`, archiveReceiptSchema, { method: 'POST', body: { symbol, draftRevision, activeVersion }, actor });
   }
   deleteListing(id: string, symbol: string, draftRevision: number, activeVersion: number | null, actor: string) {
     return this.call(`/${encodeURIComponent(id)}/delete`, deleteReceiptSchema, {

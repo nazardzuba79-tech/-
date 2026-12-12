@@ -7961,3 +7961,12 @@ Implementation 567cfdd982da3a15e6e89b1dac937c483456859e. The private training re
 ## 2026-12-11 — Codex — PR #751 launched Spot listing reads
 
 Implementation commits 20eba98ee4d3d91e02a6735b64af706d13f45b3a and b803729070ea6c07203664411f5125d959e41107. The listing Worker, public response, terminal data stores and offline History20 importer now handle the four launched models. Evidence and reproduction steps are in docs/qa/spot-listing-recovery. The 20-launch calendar, public closed candles, financial records and existing private NRYIA ledger were preserved. Credentials only permitted a live Worker/DO tail and sampled historical analytics. The continuous browser test and exact-head CI results are recorded on PR #751. Awaiting owner review.
+
+
+## 2026-12-12 — Codex — PR #752 presentation copy
+
+PR #752 follow-up to 46e50b3c85f511afd8632d1efb4244a607821178. The Spot price caption identifies scenario prices. The chart, countdown, and Markets list omit the old badges. Trading Bots and the admin listing tools use shorter copy. The browser check distinguishes the pinned historical Pages artifact from the current frontend. Quant Marketplace source filters and Copy Trading ROI disclosures remain in place. All 381 focused tests passed.
+
+## 2026-12-12 — Codex — PR #752 listing archive
+
+Added an admin archive action for published non-tradable listings. The listing Durable Object keeps the draft, versions, and actor/time for the archival operation. Public market reads use the archived state, including catalogue removal and HTTP 410 on retired pair routes. The screenshot banners are out of Spot, and the original price captions are restored. The three requested listing IDs are AELRI aelri-ai-20261101, ECLV eclv-7a4cc6fe, and AITH aith-b923339a. The archive action was exercised locally. Production changes require the Worker, admin API, and frontend release.

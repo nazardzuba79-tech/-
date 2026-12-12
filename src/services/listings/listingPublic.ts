@@ -47,10 +47,13 @@ export function publicListingAsset(listing: PublishedListing, now: number) {
 export const PUBLIC_CATALOGUE_PATH = '/market/listings';
 
 /** Which published listing, if any, a public path is about. */
-export function listingForPath(pathname: string, listings: readonly PublishedListing[]): PublishedListing | null {
+export function publicListingSlugForPath(pathname: string): string | null {
   const match = /^\/(?:market\/(?:test-assets|external\/(?:candles|orderbook|trades|tickers)|display\/spot-(?:book|trades|candles)|ticker)|orderbook)\/([A-Z0-9]+-USDT)(?:\/candles)?$/i.exec(pathname);
-  if (!match) return null;
-  const slug = match[1].toUpperCase();
+  return match?.[1].toUpperCase() ?? null;
+}
+
+export function listingForPath(pathname: string, listings: readonly PublishedListing[]): PublishedListing | null {
+  const slug = publicListingSlugForPath(pathname);
   return listings.find((listing) => listingSlug(listing.config.symbol) === slug) ?? null;
 }
 
@@ -58,7 +61,7 @@ export function listingForPath(pathname: string, listings: readonly PublishedLis
  * Answer a public request about managed listings, or `null` when the path is
  * not about one (the caller then continues with its other handlers).
  */
-export function managedListingResponse(request: Request, listings: readonly PublishedListing[], now: number, revision: string, archive?: string): Response | null {
+export function managedListingResponse(request: Request, listings: readonly PublishedListing[], now: number, revision: string, archive?: string, archivedSymbols?: readonly string[]): Response | null {
   // A History20 private test is never public data, whoever passes it in.
   listings = listings.filter(item => !item.config.privateTest && (!isAith(item.config.symbol) || validAithLease(item.readLease, item.version, now)));
   const url = new URL(request.url);
@@ -75,7 +78,7 @@ export function managedListingResponse(request: Request, listings: readonly Publ
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (!['GET', 'HEAD'].includes(request.method)) return respond({ error: 'method_not_allowed' }, 405);
   if (isCatalogue) {
-    return respond({ serverTime: now, revision, ...cataloguePartition(listings.map((item) => publicListingAsset(item, now)), archive) });
+    return respond({ serverTime: now, revision, ...(archivedSymbols?.length ? { archivedSymbols } : {}), ...cataloguePartition(listings.map((item) => publicListingAsset(item, now)), archive) });
   }
   const current = listing as PublishedListing;
   if (isLaunchedModelSymbol(current.config.symbol) && url.searchParams.has('listingVersion') && url.searchParams.get('listingVersion') !== String(current.version)) {

@@ -184,6 +184,38 @@ export class ManagedListingsDO {
   }
 
 
+  private archiveListing(id: string, input: Record<string, unknown> | undefined, actor: string, now: number): Response {
+    const { symbol, draftRevision, activeVersion } = input ?? {};
+    if (typeof symbol !== 'string' || !/^[A-Z0-9]{2,10}$/.test(symbol)
+      || !Number.isSafeInteger(draftRevision) || Number(draftRevision) < 1
+      || !Number.isSafeInteger(activeVersion) || Number(activeVersion) < 1)
+      return reply({ error: 'invalid_archive_request' }, 400);
+
+    return this.state.storage.transactionSync(() => {
+      const row = this.sql.exec('SELECT symbol, draft_revision, active_version FROM listing WHERE id = ?', id).toArray()[0];
+      if (!row) return reply({ error: 'not_found' }, 404);
+      if (row.symbol !== symbol || Number(row.draft_revision) !== draftRevision || Number(row.active_version) !== activeVersion)
+        return reply({ error: 'LISTING_CHANGED' }, 409);
+      if (this.replacement()?.id === id) return reply({ error: 'replacement_in_progress' }, 409);
+
+      const version = this.version(id, Number(activeVersion));
+      if (!version) return reply({ error: 'LISTING_CHANGED' }, 409);
+      const config = JSON.parse(String(version.config)) as ListingConfig;
+      if (config.tradable) return reply({ error: 'LISTING_ARCHIVE_REQUIRES_DISPLAY_ONLY' }, 422);
+
+      const previous = this.archivedAt(id);
+      if (previous) return reply({ id, symbol, archivedAt: previous, catalogueRevision: this.catalogueRevision() });
+      const archivedAt = new Date(now).toISOString();
+      this.setMeta(`archive:${id}`, JSON.stringify({ archivedAt, archivedBy: actor }));
+      return reply({ id, symbol, archivedAt, catalogueRevision: this.bumpCatalogueRevision() });
+    });
+  }
+
+  private archivedAt(id: string): string | null {
+    const row = this.sql.exec('SELECT v FROM meta WHERE k = ?', `archive:${id}`).toArray()[0];
+    return row ? JSON.parse(String(row.v)).archivedAt : null;
+  }
+
   /** Atomic exact-target removal; no public DELETE endpoint. */
   private deleteListing(id: string, input: Record<string, unknown> | undefined): Response {
     const symbol = input?.symbol, revision = input?.draftRevision, activeVersion = input?.activeVersion;
@@ -272,14 +304,19 @@ export class ManagedListingsDO {
    * not public: only Render learns it, with the timer state, so its ticker
    * stays restricted everywhere.
    */
-  published(includeRestricted = false): { revision: string; listings: PublishedListing[] } {
+  published(includeRestricted = false): PublishedSnapshot {
     const rows = this.sql.exec(`SELECT l.id, v.version, v.config, v.published_at FROM listing l
       JOIN listing_version v ON v.listing_id = l.id AND v.version = l.active_version ORDER BY v.published_at, l.id`).toArray();
     const now = Date.now();
     const pending = this.replacement();
     const listings: PublishedListing[] = [];
+    const archivedSymbols: string[] = [];
     for (const row of rows) {
       const config = JSON.parse(String(row.config)) as ListingConfig;
+      if (this.archivedAt(String(row.id))) {
+        if (!config.privateTest) archivedSymbols.push(config.symbol);
+        continue;
+      }
       if (config.privateTest && !includeRestricted) continue;
       const countdown = this.countdownOf(String(row.id));
       if (countdown?.state === 'staged' && !includeRestricted) continue;
@@ -297,6 +334,7 @@ export class ManagedListingsDO {
     return {
       revision: this.catalogueRevision(),
       listings,
+      ...(archivedSymbols.length ? { archivedSymbols } : {}),
     };
   }
 
@@ -317,6 +355,7 @@ export class ManagedListingsDO {
         active: active ? JSON.parse(String(active.config)) as ListingConfig : null,
         versions,
         countdown: this.countdownOf(id),
+        archivedAt: this.archivedAt(id),
       };
     });
     return { revision: this.catalogueRevision(), serverTime: Date.now(), listings };
@@ -490,12 +529,15 @@ export class ManagedListingsDO {
         return row ? reply({ id: history[1], version: Number(row.version), config: JSON.parse(String(row.config)),
           publishedAt: new Date(Number(row.published_at)).toISOString(), publishedBy: String(row.published_by) }) : reply({ error: 'not_found' }, 404);
       }
-      const match = /^\/internal\/listings\/([^/]+)\/(draft|publish|replace-prelisting|countdown|delete|reschedule)$/.exec(url.pathname);
+      const match = /^\/internal\/listings\/([^/]+)\/(draft|publish|replace-prelisting|countdown|delete|reschedule|archive)$/.exec(url.pathname);
       if (!match || !LISTING_ID_PATTERN.test(match[1])) return reply({ error: 'not_found' }, 404);
       if (!ACTOR.test(actor)) return reply({ error: 'actor_required' }, 400);
       const body = await readJson(request);
       if (body.error) return body.error;
       if (match[2] === 'reschedule' && request.method === 'POST') return this.reschedule(match[1], body.value, actor, Date.now());
+      if (match[2] === 'archive' && request.method === 'POST') return this.archiveListing(match[1], body.value, actor, Date.now());
+      if (this.archivedAt(match[1]) && ['publish', 'replace-prelisting', 'countdown', 'delete', 'reschedule'].includes(match[2]))
+        return reply({ error: 'market_retired' }, 410);
       if (match[2] === 'delete' && request.method === 'POST') return this.deleteListing(match[1], body.value);
       if (match[2] === 'replace-prelisting' && request.method === 'POST') {
         if (request.headers.get('X-Voltex-Listing-Protocol') !== AITH_PUBLICATION_PROTOCOL) return reply({ error: 'replacement_protocol_required' }, 428);
@@ -533,10 +575,11 @@ export function listingsStub(env: ListingsEnv) {
  * rather than dropping listed markets.
  */
 export const PUBLISHED_CACHE_MS = 15_000;
-let cache: { at: number; revision: string; listings: PublishedListing[] } | null = null;
-let inFlight: Promise<{ revision: string; listings: PublishedListing[] } | null> | null = null;
+type PublishedSnapshot = { revision: string; listings: PublishedListing[]; archivedSymbols?: string[] };
+let cache: (PublishedSnapshot & { at: number }) | null = null;
+let inFlight: Promise<PublishedSnapshot | null> | null = null;
 
-function usablePublished(snapshot: { revision: string; listings: PublishedListing[] } | null, now: number) {
+function usablePublished(snapshot: PublishedSnapshot | null, now: number) {
   return snapshot && { ...snapshot, listings: snapshot.listings.filter(item => !isAith(item.config.symbol) || validAithLease(item.readLease, item.version, now)) };
 }
 
@@ -547,7 +590,7 @@ function onAuthorityFailure() {
     !isLaunchedModelSymbol(item.config.symbol) || isAith(item.config.symbol)) };
 }
 
-export async function publishedListings(env: ListingsEnv, now = Date.now()): Promise<{ revision: string; listings: PublishedListing[] } | null> {
+export async function publishedListings(env: ListingsEnv, now = Date.now()): Promise<PublishedSnapshot | null> {
   if (cache && now - cache.at < envMs(env.LISTINGS_PUBLIC_CACHE_MS, PUBLISHED_CACHE_MS, 0)) return usablePublished(cache, now);
   const stub = listingsStub(env);
   if (!stub) return usablePublished(onAuthorityFailure(), now);
@@ -562,10 +605,12 @@ export async function publishedListings(env: ListingsEnv, now = Date.now()): Pro
     const read = Promise.resolve().then(async () => {
       const response = await stub.fetch(new Request('https://listings.internal/published', { signal: controller.signal }));
       if (!response.ok) throw new Error(`store ${response.status}`);
-      const body = await response.json() as { revision: string; listings: PublishedListing[] };
+      const body = await response.json() as PublishedSnapshot;
       // Validate before serving: a malformed row is dropped, never shown.
       const listings = body.listings.filter((item) => { try { parseListingConfig(item.config, item.id === 'eclv-7a4cc6fe' && item.version === 1); return true; } catch { return false; } });
-      return { at: Date.now(), revision: String(body.revision), listings };
+      const archivedSymbols = Array.isArray(body.archivedSymbols)
+        ? body.archivedSymbols.filter(symbol => typeof symbol === 'string' && /^[A-Z0-9]{2,10}$/.test(symbol)) : [];
+      return { at: Date.now(), revision: String(body.revision), listings, ...(archivedSymbols.length ? { archivedSymbols } : {}) };
     });
     inFlight = Promise.race([read, deadline])
       .then(snapshot => { cache = snapshot; return snapshot; })
