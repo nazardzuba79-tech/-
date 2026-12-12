@@ -57,7 +57,7 @@ function component(file: string, lang: typeof LOCALES[number], assets = [fixture
   };
   const source = readFileSync(resolve(frontend, 'src', file), 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  new Function('require', 'exports', code)((name: string) => name.endsWith('.css') ? {} : imports[name] ?? req(name), output);
+  new Function('require', 'exports', code)((name: string) => name.endsWith('.css') ? {} : name === './ListingCountdown' ? component('components/ListingCountdown.tsx', lang) : imports[name] ?? req(name), output);
   return output;
 }
 function chart(asset: markets.TestAsset | null, lang: typeof LOCALES[number] = 'ru', error = false, loaded = true) {

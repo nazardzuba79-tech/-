@@ -15,7 +15,7 @@ function startsWithMarketListFolded(): boolean {
 
 import { readSpotPublicBook } from '../lib/spotPublicMarket';
 import { SampledDataNote } from '../components/SampledDataNote';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../lib/i18n';
 import { Nav } from '../components/Nav';
@@ -95,6 +95,8 @@ const BOTTOM_TABS: { id: BottomTab; labelKey: 'trade.tabOpenOrders' | 'trade.tab
   { id: 'assets', labelKey: 'trade.tabAssets' },
 ];
 
+const TrainingSpot = lazy(() => import('./markets-bolt/TrainingListingView').then(m => ({ default: m.TrainingSpot })));
+
 /** Guard at the route boundary: no account/venue/market hooks run for retired NRX. */
 export function RetiredMarketTradeRoute() {
   const [params] = useSearchParams();
@@ -102,6 +104,9 @@ export function RetiredMarketTradeRoute() {
   const legacyRetired = isRetiredMarketPair(pair);
   const { archivedPairs } = useManagedListingDiscovery(!!pair && !legacyRetired && params.get('market') !== 'cfd' && !isPrivateTestPair(pair));
   if (legacyRetired || archivedPairs?.includes(pair)) return <div className="trade-terminal"><Nav active="/trade" staticTicker /><main style={{padding: '48px 20px', textAlign: 'center'}}><h1>{legacyRetired ? 'NRX/USDT' : pair}</h1><p role="status">Этот рынок удалён. Новые ордера недоступны.</p><a href="/markets">Рынки</a></main></div>;
+  const listing = params.get('listing');
+  if (!pair && listing && /^LQ-(?:0[1-9]|1[0-9]|20)$/.test(listing))
+    return <Suspense fallback={null}><TrainingSpot id={listing} /></Suspense>;
   return <TradePage />;
 }
 
@@ -392,7 +397,7 @@ export function TradePage() {
       setMobilePane('chart');
       // A listing still counting down has no ticket to fill: its chart tab
       // carries the countdown (owner, 2026-11-04).
-      setMobileTab(options?.upcoming ? 'chart' : 'trade');
+      setMobileTab(options?.upcoming || isLaunchedModelPair(nextPair) ? 'chart' : 'trade');
       window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
   }, [setSearchParams]);

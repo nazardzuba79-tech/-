@@ -132,6 +132,6 @@ describe('upcoming listings in the Spot market rail', () => {
     await click(host.querySelector('.pair-row[data-pair="QVTR/USDT"] .pair-select'));
     expect(selected).toEqual([['QVTR/USDT', { upcoming: true }]]);
     const page = readFileSync(resolve(frontend, 'src/pages/TradePage.tsx'), 'utf8');
-    expect(page).toContain("setMobileTab(options?.upcoming ? 'chart' : 'trade');");
+    expect(page).toContain("setMobileTab(options?.upcoming || isLaunchedModelPair(nextPair) ? 'chart' : 'trade');");
   });
 });
