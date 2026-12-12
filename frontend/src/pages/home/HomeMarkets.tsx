@@ -144,7 +144,9 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
     <section ref={section} className="mx-auto w-full max-w-[1460px] px-6">
       <h2 className="mb-4 text-[21px] font-semibold tracking-[-0.01em] text-white">{t('home.markets.title')}</h2>
 
-      <div className="overflow-hidden rounded-[8px] border border-white/6 bg-ink-850">
+      {/* On a phone the card reaches 8px past the text column on each side and its cells sit closer:
+          with five-figure prices the four columns no longer fitted 360–390px (12 Dec 2026). */}
+      <div className="-mx-2 overflow-hidden rounded-[8px] border border-white/6 bg-ink-850 sm:mx-0">
         <div className="flex flex-wrap items-center gap-1.5 border-b border-white/6 px-3 py-2.5">
           {TABS.map((item) => (
             <button
@@ -164,12 +166,12 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
           <table className="w-full sm:min-w-[560px]">
             <thead>
               <tr className="border-b border-white/6 text-left text-[11px] text-faint sm:text-[12.5px]">
-                <th scope="col" className="px-3 py-2 font-normal sm:px-4">{t('markets.pair')}</th>
-                <th scope="col" className="px-2 py-2 text-right font-normal">{t('markets.price')}</th>
-                <th scope="col" className="px-2 py-2 text-right font-normal">{t('trade.change24h')}</th>
+                <th scope="col" className="px-2 py-2 font-normal sm:px-4">{t('markets.pair')}</th>
+                <th scope="col" className="px-1 py-2 text-right font-normal sm:px-2">{t('markets.price')}</th>
+                <th scope="col" className="px-1 py-2 text-right font-normal sm:px-2">{t('trade.change24h')}</th>
                 <th scope="col" className="hidden px-2 py-2 text-center font-normal sm:table-cell">{t('home.markets.chart')}</th>
                 <th scope="col" className="hidden px-2 py-2 text-right font-normal sm:table-cell">{t('trade.volume24h')}</th>
-                <th scope="col" className="px-3 py-2 text-right font-normal sm:px-4"><span className="sr-only sm:not-sr-only">{t('trade.action')}</span></th>
+                <th scope="col" className="px-2 py-2 text-right font-normal sm:px-4"><span className="sr-only sm:not-sr-only">{t('trade.action')}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -193,7 +195,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                       key={r.key}
                       className="border-b border-white/5 transition-colors duration-150 ease-out last:border-b-0 hover:bg-white/[0.03]"
                     >
-                      <td className="px-3 py-[11px] sm:px-4">
+                      <td className="px-2 py-[11px] sm:px-4">
                         <div className="flex items-center gap-2.5">
                           <CryptoIcon symbol={r.base} size={24} imageUrl={market.logoOf(r.base)} />
                           <span className="leading-tight">
@@ -202,10 +204,10 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                           </span>
                         </div>
                       </td>
-                      <td className="px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums text-white sm:text-[14px]">
+                      <td className="px-1 py-[11px] text-right font-mono text-[12.5px] tabular-nums text-white sm:px-2 sm:text-[14px]">
                         {formatPriceValue(r.price)}
                       </td>
-                      <td className={`px-2 py-[11px] text-right font-mono text-[12.5px] tabular-nums sm:text-[14px] ${up ? 'text-up' : 'text-down'}`}>
+                      <td className={`px-1 py-[11px] text-right font-mono text-[12.5px] tabular-nums sm:px-2 sm:text-[14px] ${up ? 'text-up' : 'text-down'}`}>
                         {up ? '+' : ''}{r.change.toFixed(2)}%
                       </td>
                       <td className="hidden px-2 py-[11px] sm:table-cell">
@@ -222,7 +224,7 @@ export function HomeMarkets({ market }: { market: HomeMarket }) {
                             ? `$${(r.quoteVolume / 1e9).toFixed(2)}B`
                             : `$${(r.quoteVolume / 1e6).toFixed(1)}M`}
                       </td>
-                      <td className="px-3 py-[11px] text-right sm:px-4">
+                      <td className="px-2 py-[11px] text-right sm:px-4">
                         {/* On a phone the four visible columns only fit when this is an arrow key (2026-11-04); the label stays for assistive technology. */}
                         <Link
                           to={r.to}
