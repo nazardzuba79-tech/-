@@ -14,10 +14,9 @@ import './TrainingListingView.css';
 
 const COUNTDOWN_WINDOW = 10 * 24 * 60 * 60 * 1000;
 
-function ScheduledCard({ slot, enabled }: { slot: ListingQueueSlot; enabled: boolean }) {
+function ScheduledCard({ slot, enabled, offset }: { slot: ListingQueueSlot; enabled: boolean; offset: number }) {
   const { t, lang } = useLanguage();
-  const clock = useManagedListingDiscovery(true);
-  const now = useServerNow(clock.clockOffsetMs, enabled);
+  const now = useServerNow(offset, enabled);
   const left = slot.at - now;
   const iso = new Date(slot.at).toISOString();
   return <section className="vta-prelisting" data-state="pre-listing" aria-label={slot.pair}>
@@ -36,11 +35,28 @@ function ScheduledCard({ slot, enabled }: { slot: ListingQueueSlot; enabled: boo
   </section>;
 }
 
-function ListingContent({ slot, enabled }: { slot: ListingQueueSlot; enabled: boolean }) {
-  // Only the authenticated queue can start a session. The clock never authorizes a candle read.
-  return slot.startedAt === null
-    ? <ScheduledCard key={slot.id} slot={slot} enabled={enabled} />
-    : <TrainingListingChart key={slot.id} slot={slot} view="session" />;
+function ListingContent({ slot, enabled, markets = false }: {
+  slot: ListingQueueSlot; enabled: boolean; markets?: boolean;
+}) {
+  const { lang } = useLanguage();
+  const clock = useManagedListingDiscovery(true);
+  // TRAINING_START commits these two fields together. Completing the last slot
+  // disables scheduling, so enabled alone cannot establish an active session.
+  const confirmed = slot.status === 'ACTIVE' && slot.startedAt === slot.at
+    && clock.loaded && slot.at <= Date.now() + clock.clockOffsetMs;
+  if (!confirmed) {
+    return <ScheduledCard key={slot.id} slot={slot} enabled={enabled} offset={clock.clockOffsetMs} />;
+  }
+
+  const chart = <TrainingListingChart key={slot.id} slot={slot} view="session" />;
+  if (!markets) return chart;
+  const iso = new Date(slot.at).toISOString();
+  return <section className="listing-queue">
+    <div className="page-intro"><h1>{slot.pair}</h1><time dateTime={iso}>
+      {managedListingTime(iso, 'UTC', localeOf(lang))}
+    </time></div>
+    <div className="listing-queue-content">{chart}</div>
+  </section>;
 }
 
 export function TrainingSpot({ id }: { id: string }) {
@@ -68,20 +84,14 @@ export function TrainingSpot({ id }: { id: string }) {
 
 export function TrainingListingView({ id }: { id: string }) {
   const state = useTrainingQueue();
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const slot = state?.queue?.slots.find(s => s.id === id);
   return <div className="markets-bolt-root">
     <Nav active="/markets" />
-    <main className="markets-page">
+    <main className="markets-page training-listing-page">
       <Link to="/markets">{t('nav.markets')}</Link>
-      {slot ? <section className="listing-queue">
-        <div className="page-intro"><h1>{slot.pair}</h1>{slot.startedAt !== null && <time dateTime={new Date(slot.at).toISOString()}>
-          {managedListingTime(new Date(slot.at).toISOString(), 'UTC', localeOf(lang))}
-        </time>}</div>
-        <div className="listing-queue-content">
-          <ListingContent slot={slot} enabled={!!state?.queue?.enabled} />
-        </div>
-      </section> : state ? <p role="alert">{t('listing.loadFailed')}</p> : <p role="status">{t('markets.loading')}</p>}
+      {slot ? <ListingContent slot={slot} enabled={!!state?.queue?.enabled} markets />
+        : state ? <p role="alert">{t('listing.loadFailed')}</p> : <p role="status">{t('markets.loading')}</p>}
     </main>
     <Footer />
   </div>;

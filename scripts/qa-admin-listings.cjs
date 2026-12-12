@@ -299,19 +299,21 @@ async function run() {
       // A fixed server clock keeps the ten-day window independent of the CI date.
       const launch = Date.parse('2026-12-20T13:00:00Z');
       let clock = launch - 9 * 86400_000;
-      let running = false;
+      let receipt = { status: 'READY', startedAt: null };
       let sessionReads = 0;
+      let schedule;
       await marketsPage.route('**/admin/listings/queue', async route => {
         const response = await route.fetch();
         const queue = await response.json();
-        if (running) queue.slots[0].startedAt = launch;
+        schedule = queue.slots;
+        Object.assign(queue.slots[0], receipt);
         await route.fulfill({ response, json: { ...queue, enabled: true, approved: true } });
       });
       await marketsPage.route('**/market/listings', async route => {
         const response = await route.fetch();
         await route.fulfill({ response, json: { ...await response.json(), serverTime: clock } });
       });
-      marketsPage.on('request', req => { if (req.url().includes('/queue/LQ-01/candles')) sessionReads++; });
+      marketsPage.on('request', req => { if (/\/queue\/LQ-\d+\/candles/.test(req.url())) sessionReads++; });
       await marketsPage.goto(origin + '/markets');
       const privateLinks = marketsPage.locator('.training-market-open');
       await privateLinks.nth(19).waitFor();
@@ -337,9 +339,31 @@ async function run() {
       assert.equal(await headerTime.innerText(), displayTime(await headerTime.getAttribute('datetime')));
       assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'same-site private listing ' + width);
+      const verifyCountdown = async () => {
+        const timer = marketsPage.getByRole('timer');
+        await timer.waitFor({ timeout: 6000 });
+        const card = marketsPage.locator('main .vta-prelisting');
+        assert.equal(await card.locator('img').getAttribute('src'), catalogue[0].logo);
+        assert.equal(await card.locator('.vta-prelisting-name').innerText(), 'Miravelle');
+        assert.equal(await card.locator('.vta-prelisting-pair').innerText(), 'MRVE/SIMUSDT');
+        assert.equal(await card.locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
+        assert.equal(await card.locator('dd').last().innerText(), '0.48 SIMUSDT');
+        assert.equal(await timer.locator('strong').count(), 4);
+        assert.equal(await marketsPage.locator('.training-chart').count(), 0);
+        assert.equal(sessionReads, 0);
+      };
+      await verifyCountdown();
+      const firstTick = await marketsPage.getByRole('timer').innerText();
+      await marketsPage.waitForFunction(t => document.querySelector('[role=timer]')?.innerText !== t, firstTick);
       await shot(marketsPage, 'same-site-private-listing-' + width + '.png');
+      // A numeric placeholder or a future receipt cannot open an empty session chart.
+      receipt = { status: 'READY', startedAt: 0 };
       await marketsPage.reload();
-      await marketsPage.getByRole('timer').waitFor();
+      await verifyCountdown();
+      receipt = { status: 'ACTIVE', startedAt: launch };
+      await marketsPage.reload();
+      await verifyCountdown();
+      receipt = { status: 'READY', startedAt: null };
       await marketsPage.goBack();
       await privateLinks.nth(19).waitFor();
       await marketsPage.goto(origin + '/trade?pair=BTC%2FUSDT');
@@ -381,6 +405,7 @@ async function run() {
       await marketsPage.waitForFunction(value => document.querySelector('[role=timer]')?.innerText !== value, initial);
       assert.equal(sessionReads, 0);
       await noOverflow(marketsPage, 'spot countdown ' + width);
+      await verifyCountdown();
       await shot(marketsPage, 'spot-timer-' + width + '.png');
       await marketsPage.goBack();
       if (width === 390) {
@@ -388,20 +413,38 @@ async function run() {
         await marketsPage.getByRole('button', { name: 'Рынки', exact: true }).click();
       }
       await rail.getByRole('textbox').fill('Vordalis');
+      await privateRows.filter({ hasText: 'VDLS' }).waitFor();
       assert.equal(await privateRows.count(), 1);
       assert.equal(await rail.locator('.empty-state').count(), 0);
       await privateRows.getByRole('link').click();
       await marketsPage.getByRole('region', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
       assert.equal(await marketsPage.getByRole('timer').count(), 0);
       assert.equal(await marketsPage.locator('.training-chart').count(), 0);
+      // Exercise every queue slot in its own countdown window. Only the local
+      // server clock changes. Both entry points are checked for MRVE above.
+      for (const slot of schedule) {
+        clock = slot.at - 2 * 86400_000;
+        const path = width === 390 ? '/trade' : '/markets';
+        await marketsPage.goto(origin + path + '?listing=' + slot.id);
+        const region = marketsPage.getByRole('region', { name: slot.pair, exact: true });
+        await region.getByRole('timer').waitFor();
+        assert.equal(await region.locator('time').getAttribute('datetime'), new Date(slot.at).toISOString());
+        assert.equal(await region.locator('img').getAttribute('src'), slot.training.logo);
+        assert.equal(await region.locator('dd').last().innerText(), slot.training.initialPrice + ' SIMUSDT');
+        assert.equal(await marketsPage.locator('.training-chart').count(), 0);
+      }
       clock = launch + 1;
+      receipt = { status: 'READY', startedAt: launch };
+      await marketsPage.clock.install();
       await marketsPage.goto(origin + '/trade?listing=LQ-01');
       await marketsPage.getByText('Ожидаем подтверждения запуска рынка').waitFor();
       assert.equal(sessionReads, 0);
-      running = true;
-      await marketsPage.reload();
+      receipt = { status: 'ACTIVE', startedAt: launch };
+      await marketsPage.clock.fastForward(61_000);
       await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       assert.ok(sessionReads > 0);
+      await marketsPage.goto(origin + destination);
+      await marketsPage.locator('[data-training-series="LQ-01-4h"]').waitFor();
       check('Spot dates for 20 slots, countdown, delayed start and session chart at ' + width);
       await marketsPage.context().close();
     }
