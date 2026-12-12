@@ -1135,7 +1135,3 @@
 /* The calculator keeps its distance from the cards above it on the strategy page. */
 .quant-skin.light .th-calculator { margin-top: 20px; }
 .quant-skin.light .qx-calc .th-calculator { margin-top: 0; }
-/* Monthly bars in colour bands: the key says what a colour is — a level of the month's return, not an asset. */
-.quant-skin.light .qx-band-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; padding: 0 4px; list-style: none; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-.quant-skin.light .qx-band-legend li { display: inline-flex; align-items: center; gap: 7px; }
-.quant-skin.light .qx-band-legend i { width: 12px; height: 12px; border-radius: 4px; }

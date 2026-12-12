@@ -282,17 +282,20 @@ export const TerminalPerformanceChart: React.FC<{
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}
-          margin={{ top: 14, right: 12, left: 0, bottom: 4 }}
+          margin={{ top: 18, right: 20, left: 0, bottom: 4 }}
         >
           <defs>
+            {/* One modern curve for every strategy page (owner, 12 Dec 2026): a blue-to-mint-to-amber line
+                over a soft fill. The strategy's own accent stays on the cursor and in the tooltip. */}
             <linearGradient id="terminalAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={secondaryColor} stopOpacity={0.26} />
-              <stop offset="65%" stopColor={accentColor} stopOpacity={0.07} />
-              <stop offset="100%" stopColor={accentColor} stopOpacity={0} />
+              <stop offset="0%" stopColor="#2fc7a1" stopOpacity={0.3} />
+              <stop offset="60%" stopColor="#3aa8f5" stopOpacity={0.09} />
+              <stop offset="100%" stopColor="#3aa8f5" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="terminalStrokeGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor={accentColor} />
-              <stop offset="100%" stopColor={secondaryColor} />
+              <stop offset="0%" stopColor="#3aa8f5" />
+              <stop offset="55%" stopColor="#2fc7a1" />
+              <stop offset="100%" stopColor="#f7b538" />
             </linearGradient>
           </defs>
           <CartesianGrid
@@ -343,14 +346,28 @@ export const TerminalPerformanceChart: React.FC<{
             type="monotone"
             dataKey="value"
             stroke="url(#terminalStrokeGrad)"
-            strokeWidth={2.5}
+            strokeWidth={3.5}
+            strokeLinecap="round"
             fill="url(#terminalAreaGrad)"
             isAnimationActive={false}
+            // Points are drawn while there are few enough to read (a monthly series); a daily one gets only
+            // the last point, with a halo, so the eye lands on where the curve has arrived.
+            dot={(props: { cx?: number; cy?: number; index?: number }) => {
+              const { cx, cy, index } = props;
+              const last = index === data.length - 1;
+              if (cx === undefined || cy === undefined || (!last && data.length > 26)) return <g key={`dot-${index}`} />;
+              return (
+                <g key={`dot-${index}`}>
+                  {last && <circle cx={cx} cy={cy} r={13} fill="#f7b538" opacity={0.22} />}
+                  <circle cx={cx} cy={cy} r={last ? 6.5 : 4.5} fill="#ffffff" stroke={last ? "#f7b538" : "#2fc7a1"} strokeWidth={3} />
+                </g>
+              );
+            }}
             activeDot={{
-              r: 5,
-              fill: accentColor,
-              stroke: "var(--bg-surface)",
-              strokeWidth: 2,
+              r: 7,
+              fill: "#ffffff",
+              stroke: "#2fc7a1",
+              strokeWidth: 3,
             }}
           />
         </AreaChart>
@@ -359,48 +376,37 @@ export const TerminalPerformanceChart: React.FC<{
   );
 };
 
-/** Band colours of the monthly bars, bottom to top, and the steps the band height is chosen from. */
-const BAND_COLOURS = ["#3aa8f5", "#2fc7a1", "#f7b538", "#f97366"];
-const BAND_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 500, 1000];
+/** The spectrum of the monthly bars, bottom to top (owner, 12 Dec 2026: gradient bars with many colours). */
+const BAR_SPECTRUM = ["#4aa3f7", "#35bfe0", "#2fc9ad", "#6fd487", "#c9d95c", "#f6c653", "#f7a04c", "#f47a72", "#ea6aa6"];
 
 export const MonthlyBarChart: React.FC<{
   entries: MonthlyReturnEntry[];
   height?: number;
   model?: boolean;
 }> = ({ entries, height = 270, model = false }) => {
-  // Colour bands (owner, 12 Dec 2026: multicoloured bars). Presentation of the same monthly figure:
-  // each band is one step of the value axis, so a taller month reaches more colours. The model has no
-  // per-asset data, and the bands do not stand for assets. Used only for an all-positive model period.
-  const peak = Math.max(0, ...entries.map((entry) => entry.returnPct));
-  const banded = model && entries.length > 0 && entries.every((entry) => Number.isFinite(entry.returnPct) && entry.returnPct >= 0) && peak > 0;
-  const bandStep = banded ? (BAND_STEPS.find((step) => step * BAND_COLOURS.length >= peak) ?? Math.ceil(peak / BAND_COLOURS.length)) : 0;
-  const rows = banded
-    ? entries.map((entry) => ({
-        ...entry,
-        ...Object.fromEntries(BAND_COLOURS.map((_, band) => [
-          "band" + band,
-          band === BAND_COLOURS.length - 1
-            ? Math.max(0, entry.returnPct - band * bandStep)
-            : Math.min(bandStep, Math.max(0, entry.returnPct - band * bandStep)),
-        ])),
-      }))
-    : entries;
+  // The spectrum is a fill style of the bar: the same smooth gradient in every month, no separate segments
+  // and no key. It does not stand for assets or shares; the model has only the month's return and trade count.
+  const spectrum = model && entries.length > 0 && entries.every((entry) => Number.isFinite(entry.returnPct) && entry.returnPct >= 0);
   const barLabel = (value: unknown) => {
     const n = Number(value);
     return Number.isFinite(n) ? `${n > 0 ? "+" : ""}${numberText(n, Number.isInteger(n) ? 0 : 1)}%` : "";
   };
   return (
-    <div className="qx-month-chart select-none">
-    <div style={{ width: "100%", height }}>
+    <div style={{ width: "100%", height }} className="qx-month-chart select-none">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={rows}
+          data={entries}
           margin={{ top: 26, right: 8, left: 0, bottom: 2 }}
         >
           <defs>
+            <linearGradient id="qxBarSpectrum" x1="0" y1="1" x2="0" y2="0">
+              {BAR_SPECTRUM.map((colour, index) => (
+                <stop key={colour} offset={`${(index / (BAR_SPECTRUM.length - 1)) * 100}%`} stopColor={colour} />
+              ))}
+            </linearGradient>
             <linearGradient id="qxBarUp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9b7bff" />
-              <stop offset="100%" stopColor="#6a3df5" />
+              <stop offset="0%" stopColor="#2fc7a1" />
+              <stop offset="100%" stopColor="#3aa8f5" />
             </linearGradient>
             <linearGradient id="qxBarDown" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#f472a0" />
@@ -474,46 +480,11 @@ export const MonthlyBarChart: React.FC<{
               );
             }}
           />
-          {banded ? (
-            BAND_COLOURS.map((colour, band) => (
-              <Bar
-                key={band}
-                dataKey={"band" + band}
-                stackId="bands"
-                fill={colour}
-                stroke="#ffffff"
-                strokeWidth={2}
-                radius={6}
-                maxBarSize={52}
-                background={band === 0 ? { fill: "rgba(23,18,46,0.035)", radius: 12 } : undefined}
-                isAnimationActive={false}
-              >
-                {/* The month's figure above the whole stack. It hangs on the lowest band, which every month has;
-                    the top of the stack is found from that band's own scale. */}
-                {band === 0 && entries.length <= 12 && (
-                  <LabelList
-                    dataKey="band0"
-                    content={(props) => {
-                      const { x, y, width, height, value, index } = props as { x?: number; y?: number; width?: number; height?: number; value?: number; index?: number };
-                      const total = index === undefined ? NaN : entries[index]?.returnPct;
-                      if (x === undefined || y === undefined || !width || !height || !value || !Number.isFinite(total)) return null;
-                      const top = y + height - (height / value) * total;
-                      return (
-                        <text x={x + width / 2} y={top - 9} textAnchor="middle" className="qx-bar-label">
-                          {barLabel(total)}
-                        </text>
-                      );
-                    }}
-                  />
-                )}
-              </Bar>
-            ))
-          ) : (
           <Bar
             dataKey="returnPct"
-            radius={[12, 12, 4, 4]}
-            maxBarSize={52}
-            background={{ fill: "rgba(106,61,245,0.05)", radius: 12 }}
+            radius={[14, 14, 6, 6]}
+            maxBarSize={46}
+            background={{ fill: "rgba(23,18,46,0.035)", radius: 14 }}
             isAnimationActive={false}
           >
             {entries.length <= 12 && (
@@ -522,35 +493,19 @@ export const MonthlyBarChart: React.FC<{
                 position="top"
                 offset={8}
                 className="qx-bar-label"
+                fill="#17122e"
                 formatter={barLabel}
               />
             )}
             {entries.map((entry, idx) => (
               <Cell
                 key={`${entry.year}-${entry.monthIndex}-${idx}`}
-                fill={entry.returnPct >= 0 ? "url(#qxBarUp)" : "url(#qxBarDown)"}
+                fill={spectrum ? "url(#qxBarSpectrum)" : entry.returnPct >= 0 ? "url(#qxBarUp)" : "url(#qxBarDown)"}
               />
             ))}
           </Bar>
-          )}
         </BarChart>
       </ResponsiveContainer>
-    </div>
-    {banded && (
-      <ul className="qx-band-legend" aria-label="Цвет — уровень месячной доходности">
-        {BAND_COLOURS.map((colour, band) => (
-          band > 0 && peak <= band * bandStep ? null :
-          <li key={band}>
-            <i style={{ background: colour }} aria-hidden="true" />
-            {band === BAND_COLOURS.length - 1
-              ? `выше ${numberText(band * bandStep, 0)}%`
-              : band === 0
-                ? `до ${numberText(bandStep, 0)}%`
-                : `${numberText(band * bandStep, 0)}–${numberText((band + 1) * bandStep, 0)}%`}
-          </li>
-        ))}
-      </ul>
-    )}
     </div>
   );
 };
