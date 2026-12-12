@@ -77,7 +77,7 @@ type ActiveModal = 'deposit' | 'withdraw' | 'transfer' | 'convert' | null;
  */
 export function WalletPage() {
   const { t } = useLanguage();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [modal, setModal] = useState<ActiveModal>(() => {
     const action = searchParams.get('action');
     return action === 'deposit' || action === 'withdraw' || action === 'transfer' ? action : null;
@@ -126,6 +126,12 @@ export function WalletPage() {
     const action = searchParams.get('action');
     if (action === 'deposit' || action === 'withdraw' || action === 'transfer') setModal(action);
   }, [searchParams]);
+  // Once that dialog is closed the address no longer asks for it: a reload does not reopen it, and the
+  // same link opens it again. Replaced, not pushed, so Back still leaves the wallet in one step.
+  useEffect(() => {
+    if (modal !== null || !searchParams.has('action')) return;
+    setSearchParams(current => { const params = new URLSearchParams(current); params.delete('action'); return params; }, { replace: true });
+  }, [modal, searchParams, setSearchParams]);
 
   // An error is only an error once the ordinary ledger failed AND no margin
   // account answered: the owner's figures do not come from /wallet/overview,

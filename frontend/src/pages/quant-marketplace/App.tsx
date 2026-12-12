@@ -129,14 +129,16 @@ export default function App({presentation}: {presentation?: import("../../../../
     selectedStrategy?.id === "range" && !presentation
       ? thomasShowcase
       : selectedStrategy;
+  // How many history steps lie between this view and the marketplace it was opened from. «Назад к
+  // маркетплейсу» walks back over them, so the browser's Back afterwards does not reopen the page just left.
+  // A view opened by a direct link has no such steps: the marketplace then takes its place in history.
+  const stepsFromMarketplace = (location.state as { marketBack?: number } | null)?.marketBack ?? 0;
+  const nextStep = () => ({ state: { marketBack: activeView === "marketplace" ? 1 : stepsFromMarketplace ? stepsFromMarketplace + 1 : 0 } });
   const handleOpenProfile = (id: string) =>
-    navigate(base + "/strategy/" + encodeURIComponent(id));
-  const handleOpenBotStudio = () => navigate("/trading-bots/studio");
-  const handleNavigateMarketplace = (id?: string) =>
-    navigate(base + (id ? "#" + id : ""));
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
+    navigate(base + "/strategy/" + encodeURIComponent(id), nextStep());
+  const handleOpenBotStudio = () => navigate("/trading-bots/studio", nextStep());
+  const handleNavigateMarketplace = () =>
+    stepsFromMarketplace > 0 ? navigate(-stepsFromMarketplace) : navigate(base, { replace: true });
 
   return (
     <div

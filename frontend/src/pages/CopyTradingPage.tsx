@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Toaster } from 'sonner';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import './copy-trading-bolt/CopyTradingBolt.css';
 import './copy-trading-bolt/CopyTradingRefinement.css';
 import './copy-trading-bolt/KseniaReview.css';
-import { type Trader, nazarTrader } from './copy-trading-bolt/traders';
+import { type Trader, allTraders, nazarTrader } from './copy-trading-bolt/traders';
 import { Marketplace, Profile } from './copy-trading-bolt/components';
 import { FeaturedAvatarProvider } from './copy-trading-bolt/FeaturedAvatarContext';
 import { syntheticNazaraTrader } from '../lib/syntheticCopyTrading';
@@ -14,6 +15,7 @@ import { projectNataModelRoi } from '../lib/nataModelRoi';
 import { useCopyMarketplace } from '../lib/useCopyMarketplace';
 import { DemoRoiProvider } from './copy-trading-bolt/DemoRoiContext';
 import { StrategySocialProvider } from './copy-trading-bolt/StrategySocials';
+import { currentView, pushView } from '../lib/viewHistory';
 
 // Integration of the approved Bolt.new Copy Trading / Marketplace archive
 // (see copy-trading-bolt/) — same Marketplace/Profile views, same trader
@@ -40,13 +42,33 @@ export function CopyTradingPage() {
 
   const visibleTrader = selectedTrader.id === nazarTrader.id ? liveNazara : selectedTrader.id === KSENIA_TRADER_ID ? liveKsenia : selectedTrader;
 
+  // A profile is one step in the browser's history: Back returns to the trader list instead of leaving
+  // Copy Trading, Forward opens the profile again, and «Назад к копитрейдингу» is that same step back.
+  // The same holds after a reload or a return from another page: the entry still names its trader.
+  const opened = useRef(new Map<string, Trader>());
+  const kseniaNow = useRef(liveKsenia);
+  kseniaNow.current = liveKsenia;
+  useEffect(() => {
+    const sync = () => {
+      const id = currentView()?.replace(/^copy-profile:/, '');
+      const trader = id ? opened.current.get(id) ?? allTraders.find(t => t.id === id) ?? (id === KSENIA_TRADER_ID ? kseniaNow.current : undefined) : undefined;
+      if (trader) { setSelectedTrader(trader); setView('profile'); } else setView('marketplace');
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+
   function openProfile(trader: Trader) {
+    opened.current.set(trader.id, trader);
+    pushView('copy-profile:' + trader.id);
     setSelectedTrader(trader);
     setView('profile');
     window.scrollTo(0, 0);
   }
 
   function backToMarketplace() {
+    if (currentView()?.startsWith('copy-profile:')) { window.history.back(); return; }
     setView('marketplace');
     window.scrollTo(0, 0);
   }

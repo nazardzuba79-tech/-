@@ -20,7 +20,7 @@ export function TradingToolsPage() {
   return <>
     <Nav active="/tools" hideTicker />
     <TradingToolsWorkspace key={sessionEpoch} mode={mode}
-      onModeChange={next => setParams({ calc: next })} />
+      onModeChange={next => setParams({ calc: next }, { replace: true })} />
     <Footer />
   </>;
 }

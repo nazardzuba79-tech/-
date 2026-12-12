@@ -1,7 +1,8 @@
 declare const __VOLTEX_STOCKS_ENABLED__: boolean;
 const stocksEnabled = typeof __VOLTEX_STOCKS_ENABLED__ !== 'undefined' && __VOLTEX_STOCKS_ENABLED__;
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
+import { ScrollManager } from './components/ScrollManager';
 import { AuthPage } from './pages/AuthPage';
 import { HomePage } from './pages/home/HomePage';
 import { RouteSeo } from './lib/seo/RouteSeo';
@@ -86,12 +87,31 @@ function RequireAuth({ children }: { children: JSX.Element }) {
  * sign-in page — instead of the home page `handleLogout` navigates to. Every
  * other route already defers the read to a component; this one now does too. */
 function RootEntry() {
-  return getToken() ? <Navigate to={defaultTradingPath()} replace /> : <HomePage />;
+  const stepOver = useStepOverWhenSignedIn();
+  if (!getToken()) return <HomePage />;
+  return stepOver ? null : <Navigate to={defaultTradingPath()} replace />;
+}
+
+/**
+ * Back into a page that only signed-out visitors see (the landing page, sign-in, registration) after
+ * signing in. Redirecting forward again made that press of Back do nothing, once per such page; the page
+ * is stepped over instead, so Back from the terminal leads to where the visitor was before. The first
+ * entry of the tab has nothing behind it within the app and keeps the ordinary redirect.
+ */
+function useStepOverWhenSignedIn(): boolean {
+  const type = useNavigationType();
+  const navigate = useNavigate();
+  const stepOver = Boolean(getToken()) && type === 'POP' && ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
+  const stepped = useRef(false); // once per visit: development double-runs effects
+  useEffect(() => { if (stepOver && !stepped.current) { stepped.current = true; navigate(-1); } }, [stepOver, navigate]);
+  return stepOver;
 }
 
 function RedirectIfAuthed({ children }: { children: JSX.Element }) {
   const location = useLocation();
+  const stepOver = useStepOverWhenSignedIn();
   if (!getToken()) return children;
+  if (stepOver) return null;
   return <Navigate to={readNext(location.search) ?? defaultTradingPath()} replace />;
 }
 
@@ -102,6 +122,7 @@ export function App() {
   return (
     <BrowserRouter>
       <RouteSeo />
+      <ScrollManager />
       <Suspense fallback={<RouteShell />}>
       <Routes>
         {stocksEnabled && <><Route path="/stocks" element={<StocksPage/>}/><Route path="/stocks/:instrumentId" element={<StocksPage/>}/></>}
