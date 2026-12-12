@@ -8015,3 +8015,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - Live source 0b7eb4989b9d414ba747e964f7e217a03ea7ece6 on top of 09a0f7703, Pages 06067927-513b-487b-a4fe-67eda99df446. Main-compatible change f557c75fe. Check the live baseline again before publishing.
 - crypto-card.css and two Card visual tests. Lifted intro, reduced lead, feature titles and descriptions and both CTA labels. Kept heading size, art, icons, product behavior and other releases.
 - 84 focused tests passed and ten viewport widths in local fixtures. Live /card entry and stylesheet verified byte-for-byte.
+
+### 2026-12-12 · Codex · Card comparison and ATM fee
+- Pages 0a2c6dc8-e5ec-4970-aa00-94d282786a0a serves fc52e8fda87bbee8ae405eb11cd61b3a1436afe8 atop 0b7eb4989. Main-compatible 4e77dc360. Check current live release before any deploy.
+- CardChoiceSection, FeesSection, scoped CSS and seven locales including the FAQ and fee notes now display a 1% withdrawal fee for both cards. Display only. No transaction processing, eligibility, hero or unrelated changes. Other design options remain offline.
+- 84 focused tests passed, 14 local viewport and locale cases. Production /card entry, JS, CSS and all 170 referenced assets verified. No signed-in live UI check.
