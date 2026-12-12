@@ -1,0 +1,68 @@
+/* Futures on a phone, the trade screen tidied (owner's choice of 12 Dec 2026, variant «Звичайна, але впорядкована»).
+ *
+ * Presentation only, and only what the markup already carries:
+ *  - the instrument row gains a second line: the last price with its 24h change on the left, the funding rate
+ *    and its countdown on the right (both were behind the «24h +» key; the key still opens every figure);
+ *  - the funding block that stood above the order book is therefore not repeated there, and the book starts
+ *    level with the ticket;
+ *  - Long and Short stand side by side across the whole width under the ticket and the book.
+ *
+ * No control is added, removed or rewired. Rules are <=900px, inside #archive-terminal-preview, and for the trade
+ * screen only. Imported after FuturesMobileReference; TerminalPanelTiles stays the last import.
+ */
+@media (max-width:900px) {
+  #archive-terminal-preview.futures-terminal { --fmt-gap:10px; --fmt-submit:44px; }
+
+  /* ── Instrument row, second line ── */
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) {
+    grid-template-rows:48px auto; padding-bottom:8px;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .ticker-item.futures-primary-price {
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; grid-column:1; grid-row:2; min-width:0; padding:0; text-align:left;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-primary-price .value.price {
+    font-size:20px; line-height:24px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-primary-price .futures-mobile-price-change {
+    font-size:13px; line-height:18px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-primary-price .archive-price-direction { display:none; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .ticker-item.futures-funding {
+    display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:0; grid-column:2; grid-row:2; min-width:0; padding:0; text-align:right;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-funding > .label {
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; line-height:13px; color:var(--text-tertiary);
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-funding .futures-funding-values {
+    display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 3px; font-size:12px; line-height:16px; font-variant-numeric:tabular-nums;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-funding .futures-funding-values :is(.label,.value) { font-size:12px; line-height:16px; }
+
+  /* The funding figures now sit in the instrument row; the book column starts with the book. */
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .futures-mobile-funding { display:none; }
+
+  /* ── Long | Short across the whole width ──
+     The ticket becomes a column whose last item is pushed to its foot; that item is as wide as the ticket, the
+     gap and the book together, and the book column keeps the same strip clear at its own foot. */
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .main-grid { gap:0 var(--fmt-gap); }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-panel { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+  /* A little more air in the ticket: finger-sized selectors, and the book beside it keeps five levels a side. */
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-mlRow > .fo-mlTrigger,
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .order-family-select select { height:36px; min-height:36px; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-infoBox { padding:8px; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-form > .fo-mlWrap { order:-3; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-form > .fo-availRow { order:-2; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-panel > :is(.order-family-select,.order-family-tabs) { order:-1; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-form > .fo-submitPair {
+    order:5; margin-top:auto; width:calc(100% / 0.58 + var(--fmt-gap)); max-width:none;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--fmt-gap);
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .fo-submitPair button {
+    width:100%; min-height:var(--fmt-submit); height:var(--fmt-submit); border-radius:calc(var(--fmt-submit) / 2); font-size:16px;
+  }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .main-grid > .orderbook-area { padding-bottom:calc(var(--fmt-submit) + 8px); }
+}
+@media (max-width:359px) {
+  #archive-terminal-preview.futures-terminal { --fmt-gap:8px; }
+  #archive-terminal-preview.futures-terminal .terminal[data-mobile-tab=trade] .ticker-bar:not([data-mobile-details=true]) .futures-primary-price .value.price { font-size:18px; }
+}

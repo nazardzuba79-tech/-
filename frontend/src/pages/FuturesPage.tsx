@@ -79,6 +79,8 @@ import './trade-terminal/FuturesMobileLargeText.css';
 import './trade-terminal/FuturesPanelResize.css';
 // The phone layout after the owner's reference (2026-11-19); TerminalPanelTiles stays last.
 import './trade-terminal/FuturesMobileReference.css';
+// The phone trade screen tidied: price in the instrument row, Long | Short across the width (owner, 2026-12-12); TerminalPanelTiles stays last.
+import './trade-terminal/FuturesMobileTidy.css';
 import './trade-terminal/TerminalPanelTiles.css';
 
 // Hard fallback only for a browser that has never loaded Futures before.
