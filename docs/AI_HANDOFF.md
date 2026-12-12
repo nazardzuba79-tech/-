@@ -8000,3 +8000,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 ### 2026-12-12 · Codex · Spot numeric rankings and training listing protections
 - ba7faca0638357e058cf799e6989105120b6f101 fixes PairListSidebar.tsx, spotPairListUpcoming.test.ts and qa-admin-listings.cjs. Price and 24h change no longer pin 20 training rows. Documented the owner's instructions in AGENTS.md. Preserved the #756 terminal, #757 account access, parallel design and calendar.
 - 73 focused tests and 11 targeted local browser checks passed. #757 shipped as f16877d5d1168c684516d520ff6df89b85f9a5c8. Only the new Spot frontend change is pending approval. Preserve the current Pages source at release.
+
+### 2026-12-12 · Codex · /card first screen
+- Live source 4ea61d087e13ee2ce59d7cc8ee1fdab416afc10f on Claude's 6f8bdbad6. Pages fa73896c-ecd2-4668-a7b1-e94e535ad194, entry index-BIwMPiSI.js. Re-read the active deployment before publishing. The same isolated change on main is 2f41fd0f2.
+- Card Hero.tsx, crypto-card.css, cardCopy.ru.ts, heroFeatures.ts, voltex-watch-globe.png and focused tests. Original watch scene from the approved PNG, real HTML controls and four localized features. Kept Home, Spot, Quant, access, application, fees and every later Card section unchanged.
+- Production /card and PNG HTTP 200, 170 served assets equal to build. Local fixture browser tests across 12 widths and 7 locales. LF tests 84/84 on the main-based patch. On the live source two existing Copy Trading fingerprints differ identically before and after. No main merge.
