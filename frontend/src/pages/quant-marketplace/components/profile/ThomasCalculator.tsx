@@ -71,7 +71,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
   const profit = closing && opening ? closing.minus(opening) : null;
   const amounts = [
     { label: "Начальный капитал", amount: opening },
-    { label: "Расчётный результат", amount: profit },
+    { label: "Результат", amount: profit },
     { label: "Конечный капитал", amount: closing },
   ];
   const largeResult = amounts.some(({ amount }) => amount && (amount.e ?? 0) >= 15);
@@ -91,7 +91,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
               aria-pressed={mode === m}
               onClick={() => setMode(m)}
             >
-              {m === "scenario" ? "Сценарий" : "Подтверждённая история"}
+              {m === "scenario" ? "По месяцам" : "Подтверждённая история"}
             </button>
           ))}
         </div>
@@ -153,7 +153,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
                 <small>{label}</small>
                 <strong data-negative={amount?.isNegative() || undefined}>
                   {amount ? ((amount.e ?? 0) >= 15 ? "≈ " : "") +
-                    (label === "Расчётный результат" && amount.gt(0) ? "+" : "") + shortAmount(amount) : "—"}
+                    (label === "Результат" && amount.gt(0) ? "+" : "") + shortAmount(amount) : "—"}
                 </strong>
                 <small>USDT</small>
               </div>
@@ -162,7 +162,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
           {largeResult && profit && closing && (
             <details className="th-exact-capital">
               <summary>Полные суммы в USDT</summary>
-              <p>Расчётный результат: {fullAmount(profit)}</p>
+              <p>Результат: {fullAmount(profit)}</p>
               <p>Конечный капитал: {fullAmount(closing)}</p>
             </details>
           )}
@@ -175,20 +175,21 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={series}
-                  margin={{ top: 12, right: 16, bottom: 0, left: 0 }}
+                  margin={{ top: 18, right: 20, bottom: 0, left: 0 }}
                 >
                   <defs>
+                    {/* The same curve as the strategy page's performance chart (owner, 12 Dec 2026): a
+                        blue-to-mint-to-amber line over a soft fill, points on a monthly series, a halo on the
+                        last point. userSpaceOnUse keeps the line painted when every value is equal. */}
                     <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="0%"
-                        stopColor="#35836b"
-                        stopOpacity={0.27}
-                      />
-                      <stop
-                        offset="100%"
-                        stopColor="#35836b"
-                        stopOpacity={0.025}
-                      />
+                      <stop offset="0%" stopColor="#2fc7a1" stopOpacity={0.3} />
+                      <stop offset="60%" stopColor="#3aa8f5" stopOpacity={0.09} />
+                      <stop offset="100%" stopColor="#3aa8f5" stopOpacity={0} />
+                    </linearGradient>
+                    <linearGradient id={id + "s"} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0">
+                      <stop offset="0%" stopColor="#3aa8f5" />
+                      <stop offset="55%" stopColor="#2fc7a1" />
+                      <stop offset="100%" stopColor="#f7b538" />
                     </linearGradient>
                   </defs>
                   <CartesianGrid
@@ -200,14 +201,19 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
                     dataKey="label"
                     minTickGap={40}
                     tick={{ fill: "var(--chart-axis)", fontSize: 11 }}
+                    axisLine={{ stroke: "var(--chart-grid)" }}
+                    tickLine={false}
                   />
                   <YAxis
                     domain={["auto", "auto"]}
                     width={largeResult ? 82 : 62}
                     tickFormatter={n => Math.abs(n) >= 1e15 ? shortAmount(new BigNumber(n)) : compact.format(n)}
                     tick={{ fill: "var(--chart-axis)", fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
                   />
                   <Tooltip
+                    cursor={{ stroke: "#2fc7a1", strokeWidth: 1, strokeDasharray: "3 3" }}
                     formatter={(n, _name, item) => [
                       fullAmount(new BigNumber(item.payload?.exactCapital ?? Number(n))) + " USDT",
                       "Капитал",
@@ -216,15 +222,29 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
                       background: "var(--bg-surface)",
                       color: "var(--text-primary)",
                       borderColor: "var(--border-subtle)",
+                      borderRadius: 12,
                     }}
                   />
                   <Area
-                    type="linear"
+                    type="monotone"
                     dataKey="capital"
-                    stroke="var(--text-teal)"
-                    strokeWidth={2.5}
+                    stroke={"url(#" + id + "s)"}
+                    strokeWidth={3.5}
+                    strokeLinecap="round"
                     fill={"url(#" + id + ")"}
                     isAnimationActive={false}
+                    dot={(props: { cx?: number; cy?: number; index?: number }) => {
+                      const { cx, cy, index } = props;
+                      const last = index === series.length - 1;
+                      if (cx === undefined || cy === undefined || (!last && series.length > 26)) return <g key={"dot-" + index} />;
+                      return (
+                        <g key={"dot-" + index}>
+                          {last && <circle cx={cx} cy={cy} r={12} fill="#f7b538" opacity={0.22} />}
+                          <circle className={!last && series.length > 13 ? "qx-dot-dense" : undefined} cx={cx} cy={cy} r={last ? 6 : 4} fill="#ffffff" stroke={last ? "#f7b538" : "#2fc7a1"} strokeWidth={2.5} />
+                        </g>
+                      );
+                    }}
+                    activeDot={{ r: 6.5, fill: "#ffffff", stroke: "#2fc7a1", strokeWidth: 3 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -251,7 +271,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
         </small>
       ) : (
         <small>
-          Модельный расчёт без реинвестирования. Доходность каждого месяца применяется к начальной сумме инвестиции.
+          Без реинвестирования: доходность каждого месяца применяется к начальной сумме инвестиции.
         </small>
       )}
     </section>

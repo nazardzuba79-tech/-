@@ -101,7 +101,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         </div>
         <div className="qx-flag-return">
           <span>
-            {modelExample ? "Сценарий доходности" : "Доходность за период"}{" "}
+            {"Доходность за период"}{" "}
             · {tfLabel}
           </span>
           <b>{displayReturn(latestVal)}</b>
@@ -126,7 +126,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         <FlagshipPerformanceChart data={activeSeries} height={190} />
       </div>
 
-      <dl className="qx-flag-stats" aria-label={modelExample ? "Показатели презентационного сценария" : "Показатели стратегии"}>
+      <dl className="qx-flag-stats" aria-label="Показатели стратегии">
         <div>
           <dt>Доходность за 30 дней</dt>
           <dd data-tone="up">{displayReturn(strategy.return30d)}</dd>
@@ -157,7 +157,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         </div>
         {modelExample ? <>
           <div>
-            <dt>Диапазон сценария</dt>
+            <dt>Диапазон прибыльных сделок</dt>
             <dd>95,3–98,2%</dd>
           </div>
           <div>
@@ -186,7 +186,7 @@ export const FlagshipThomasSection: React.FC<FlagshipThomasSectionProps> = ({
         </button>
         {!presentation && <span>
           {strategy.source === "model"
-            ? "Иллюстративная модель. Условные месяцы суммируются арифметически."
+            ? "Показатели не являются подтверждённой историей сделок."
             : "Подтверждённая торговая история."}
         </span>}
       </footer>

@@ -1135,3 +1135,8 @@
 /* The calculator keeps its distance from the cards above it on the strategy page. */
 .quant-skin.light .th-calculator { margin-top: 20px; }
 .quant-skin.light .qx-calc .th-calculator { margin-top: 0; }
+
+/* Calculator chart: on a phone a two-year series keeps the line and the last point only, so the points do not run into each other. */
+@media (max-width: 640px) {
+  .quant-skin.light .th-capital-chart .qx-dot-dense { display: none; }
+}

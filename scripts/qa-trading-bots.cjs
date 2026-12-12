@@ -189,7 +189,7 @@ const check = (name, condition) => { assert.ok(condition, name); report.checks.p
       }
       if(width===1440 || width===390 || width===320) {
         await page.goto(base+'/trading-bots/presentation');
-        await page.getByText('Презентационный сценарий · без исполнения сделок',{exact:true}).waitFor();
+        await page.getByText('О показателях',{exact:true}).waitFor();
         check(width+' presentation no FAQ',await page.getByRole('heading',{name:'Частые вопросы',exact:true}).count()===0);
         const presentationUrl=page.url();
         const buttons=page.getByRole('button',{name:'Копировать бота',exact:true});

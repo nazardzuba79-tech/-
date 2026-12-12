@@ -54,7 +54,7 @@ const QuantTooltip: React.FC<{
       </div>
       <div className="flex items-center justify-between gap-4">
         <span className="text-[var(--text-secondary)]">
-          Модельная доходность
+          Доходность
         </span>
         <span
           className="font-mono font-semibold tabular-nums"
@@ -444,7 +444,7 @@ export const MonthlyBarChart: React.FC<{
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[var(--text-muted)]">
-                      {model ? "Модельная доходность" : "Доходность"}
+                      {"Доходность"}
                     </span>
                     <span
                       className={`font-mono font-semibold tabular-nums ${

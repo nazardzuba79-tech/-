@@ -7,7 +7,7 @@ function rangeLabel(entries: MonthlyReturnEntry[]) {
   const first = entries[0], last = entries[entries.length - 1];
   return first.year > 2
     ? first.monthShort + " " + first.year + " — " + last.monthShort + " " + last.year
-    : "Модельный год " + first.year;
+    : "Год " + first.year;
 }
 
 export function MonthlyScenario({ entries }: { entries: MonthlyReturnEntry[] }) {
@@ -20,9 +20,9 @@ export function MonthlyScenario({ entries }: { entries: MonthlyReturnEntry[] }) 
   const scale = Math.max(1, ...months.map(m => Math.abs(m.returnPct)));
 
   return (
-    <section className="th-panel th-monthly" aria-label="Помесячная модель Quant AI">
+    <section className="th-panel th-monthly" aria-label="Помесячная доходность Quant AI">
       <header>
-        <h2>Помесячная доходность модели</h2>
+        <h2>Помесячная доходность</h2>
       </header>
       <div className="th-month-periods" role="group" aria-label="Период графика">
         {windows.map((group, index) => (

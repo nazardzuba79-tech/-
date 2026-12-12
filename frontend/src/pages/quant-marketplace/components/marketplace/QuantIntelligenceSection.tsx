@@ -52,7 +52,7 @@ export const QuantIntelligenceSection: React.FC<
           <div>
             <div className="flex items-center gap-2 text-xs text-[var(--text-teal)] font-medium mb-1">
               <Compass className="w-3.5 h-3.5" />
-              <span>Аналитический отбор моделей</span>
+              <span>Аналитический отбор стратегий</span>
             </div>
             <h2 className="qx-intel-title font-display font-bold text-[var(--text-primary)]">
               <span>Подбор торговых стратегий</span>
@@ -228,7 +228,7 @@ export const QuantIntelligenceSection: React.FC<
                 <div className="qx-mini-chart relative z-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-2.5 pt-2.5 pb-1">
                   <div className="flex items-baseline justify-between px-1 mb-1">
                     <span className="text-[11px] text-[var(--text-muted)]">
-                      {strategy.source === "model" ? "Модель" : "Подтверждено"} (
+                      {strategy.source === "model" ? "Доходность" : "Подтверждено"} (
                       {chartWindow === "30D"
                         ? "30Д"
                         : chartWindow === "90D"

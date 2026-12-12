@@ -260,7 +260,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
             {strategy.source === "verified"
               ? "Подтверждённая торговая история"
               : strategy.source === "model"
-                ? "Модельная статистика"
+                ? "Статистика стратегии"
                 : "История отсутствует"}
           </div>}
           {!readOnly && <PlanActions strategy={strategy} />}
@@ -295,7 +295,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
         <div className="space-y-6">
           {/* Thomas presentation uses one integrated exchange-style metrics strip. */}
           {isThomas && (readOnly || showcase) ? (
-            <div className="thomas-terminal-metrics" role="group" aria-label="Презентационный сценарий Quant AI">
+            <div className="thomas-terminal-metrics" role="group" aria-label="Показатели Quant AI">
               {([
                 ["Доходность за весь период", strategy.returnAllArithmetic, "gold"],
                 ["За 1 год", strategy.return1yArithmetic, "gold"],
@@ -312,12 +312,12 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 </div>
               ))}
               <div className="thomas-terminal-metric">
-                <span>Прибыльные сделки · модель</span>
+                <span>Прибыльные сделки</span>
                 <strong data-tone="up">{numberText(strategy.winRate, 1)}%</strong>
                 <small>Диапазон 95,3–98,2%</small>
               </div>
               <div className="thomas-terminal-metric">
-                <span>Период сценария</span>
+                <span>Период</span>
                 <strong>24 месяца</strong>
               </div>
               <div className="thomas-terminal-metric">
@@ -325,7 +325,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 <strong>5 000 USDT</strong>
               </div>
               <p className="thomas-terminal-disclaimer">
-                Сценарий · расчётные показатели.
+                Показатели не являются подтверждённой историей сделок.
               </p>
             </div>
           ) : (
@@ -338,9 +338,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 {percent(strategy.return30d, true)}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-1">
-                {strategy.source === "model"
-                  ? "Модельное окно 30Д"
-                  : "Период 30Д"}
+                Период 30Д
               </div>
             </div>
 
@@ -353,7 +351,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-1">
                 {strategy.source === "model"
-                  ? "Сумма условных месяцев"
+                  ? "Сумма месяцев"
                   : "ROI за год"}
               </div>
             </div>
@@ -367,7 +365,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-1">
                 {strategy.source === "model"
-                  ? "Сумма условных месяцев"
+                  ? "Сумма месяцев"
                   : "ROI с начала стратегии"}
               </div>
             </div>
@@ -380,7 +378,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 {percent(strategy.maxDrawdown, false)}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-1">
-                Пик-дно модели
+                Пик-дно
               </div>
             </div>
 
@@ -392,7 +390,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                 {percent(strategy.winRate, false)}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] mt-1">
-                Win Rate модели
+                Win Rate
               </div>
             </div>
 
@@ -489,7 +487,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                     strategy.verified.asOf.slice(0, 10) +
                     " UTC."
                   : strategy.source === "model"
-                    ? "Иллюстративная модель. Для длинных периодов Quant AI отображается сумма условных месячных результатов."
+                    ? "Для длинных периодов Quant AI отображается сумма месячных результатов."
                     : "Данные отсутствуют."}
               </span>}
               <button
@@ -506,7 +504,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5">
               <h3 className="font-display text-base font-semibold text-[var(--text-primary)] mb-2">
-                Логика модели и рыночный фокус
+                Логика стратегии и рыночный фокус
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
                 {strategy.methodologySummary}
@@ -612,11 +610,11 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
             </h2>
             {illustrativeRisk ? (
               <div className="relative z-10 text-xs text-[var(--text-muted)] mb-4">
-                <p>Расчётный сценарий · 24 месяца · 1 000 условных сделок</p>
+                <p>24 месяца · 1 000 сделок</p>
                 <details className="mt-2">
                   <summary className="cursor-pointer text-[var(--text-gold)]">Методика расчёта</summary>
                   <p className="mt-1 leading-relaxed">
-                    Условная выборка: 971 прибыльная и 29 убыточных операций,
+                    Выборка: 971 прибыльная и 29 убыточных операций,
                     убыток −10% на убыточную операцию; прибыльная ставка рассчитана
                     для итогового роста {percent(strategy.returnAllArithmetic, true)} с реинвестированием.
                     Безрисковая ставка 0%, 500 операций в год.
@@ -658,7 +656,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
                   accent: "text-[var(--text-primary)]",
                 },
                 {
-                  label: "Годовая модельная волатильность",
+                  label: "Годовая волатильность",
                   val: `${percent(strategy.statistics.annualizedVolatility)}`,
                   accent: "text-[var(--text-secondary)]",
                 },
@@ -884,7 +882,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
 
             {!readOnly && !showcase && <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] leading-relaxed">
               {strategy.source === "model"
-                ? "Модельный сценарий. Данные не являются подтверждённой историей сделок."
+                ? "Данные не являются подтверждённой историей сделок."
                 : strategy.source === "verified"
                   ? "Подтверждённые данные стратегии."
                   : "Торговая история отсутствует."}
@@ -946,7 +944,7 @@ export const StrategyProfileView: React.FC<StrategyProfileViewProps> = ({
               <p className="text-[var(--text-muted)]">
                 Статус VIP-разработчика позволяет публиковать авторские
                 стратегии в витрине Quant Marketplace, настраивать параметры
-                риск-профиля и управлять обновлениями модели через интерфейс Bot
+                риск-профиля и управлять обновлениями стратегии через интерфейс Bot
                 Studio.
               </p>
             </div>
