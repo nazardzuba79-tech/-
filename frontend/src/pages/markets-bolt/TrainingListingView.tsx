@@ -5,7 +5,7 @@ import { localeOf, useLanguage } from '../../lib/i18n';
 import { managedListingTime } from '../../lib/testMarkets';
 import { useManagedListingDiscovery } from '../../lib/testMarketStore';
 import { PairListSidebar } from '../../components/PairListSidebar';
-import { ListingCountdown, useServerNow } from '../../components/TestMarketTerminal';
+import { ListingCountdown, useServerNow } from '../../components/ListingCountdown';
 import type { ListingQueueSlot } from '../admin/adminListingsApi';
 import { TrainingListingChart } from '../admin/TrainingListingChart';
 import { useTrainingQueue } from './useTrainingQueue';

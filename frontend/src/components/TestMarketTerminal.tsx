@@ -1,13 +1,12 @@
-import { browserSetInterval, browserClearInterval } from '../lib/browserActivity';
-import { useEffect, useRef, useState } from 'react';
+import { ListingCountdown, useServerNow } from './ListingCountdown';
+import { useEffect, useRef } from 'react';
 import { localeOf, useLanguage } from '../lib/i18n';
 import { CryptoIcon } from './CryptoIcon';
 import { TerminalChart } from './TerminalChart';
 import { refreshTestMarket } from '../lib/testMarketStore';
 import { nrxListingTime } from '../lib/nrxMarket';
 import { testMarketCandleLoader } from '../lib/testMarketCandles';
-import { countdownParts, formatListingMoment, formatTestAxisPrice, formatTestPrice, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
-import './TestMarketTerminal.css';
+import { formatListingMoment, formatTestAxisPrice, formatTestPrice, managedListingTime, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 
 /**
  * The chart area of the Spot terminal for an upcoming listing (VOLTORA,
@@ -16,39 +15,6 @@ import './TestMarketTerminal.css';
  * before the first trade, so it shows the listing card and its countdown
  * instead, then the chart once the server says the market is live.
  */
-
-/** Server "now", ticking once a second while there is a countdown to draw. */
-export function useServerNow(clockOffsetMs: number, active: boolean): number {
-  const [now, setNow] = useState(() => Date.now() + clockOffsetMs);
-  useEffect(() => {
-    if (!active) return;
-    setNow(Date.now() + clockOffsetMs);
-    const timer = browserSetInterval(() => setNow(Date.now() + clockOffsetMs), 1000);
-    return () => browserClearInterval(timer);
-  }, [clockOffsetMs, active]);
-  return now;
-}
-
-export function ListingCountdown({ left }: { left: number }) {
-  const { t } = useLanguage();
-  const parts = countdownParts(Number.isFinite(left) ? left : 0);
-  const pad = (value: number) => String(value).padStart(2, '0');
-  const cells: [number, string][] = [
-    [parts.days, t('listing.days')], [parts.hours, t('listing.hours')], [parts.minutes, t('listing.minutes')], [parts.seconds, t('listing.seconds')],
-  ];
-  return <>
-    <p className="vta-prelisting-when">{t('listing.untilListing')}</p>
-    <div className="vta-countdown" role="timer"
-      aria-label={`${t('listing.untilListing')}: ${cells.map(([value, label]) => `${value} ${label}`).join(', ')}`}>
-      {cells.map(([value, label]) => (
-        <div className="vta-countdown-cell" key={label}>
-          <strong>{pad(value)}</strong>
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
-  </>;
-}
 
 export function TestMarketChart({ pair, asset, loaded, clockOffsetMs, error = false }: {
   pair: string; asset: TestAsset | null; loaded: boolean; clockOffsetMs: number; error?: boolean;
