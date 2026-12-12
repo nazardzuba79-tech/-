@@ -3,7 +3,8 @@
  * главный бот — в сиреневом оттенке, как подсветка надписи VOLTEX Quant Intelligence»).
  * Loaded last inside the same shadow root, after approved.css, light-stage.css and thomas-profile.css.
  * Presentation only. One palette for the whole page, taken from the lilac the owner pointed at:
- * lavender #e1dcf5, lilac #dcd1f0, ink #17122e, violet #6a3df5 for actions. The rose tint was toned down on 12 Dec.
+ * lavender #e1dcf5, lilac #dcd1f0, ink #17122e, violet #6a3df5 for actions. No rose anywhere since 12 Dec 2026: the owner
+ * marked the page's own lavender (#f2effb on the canvas, #e0d8f2 on the featured card) as the one tint to keep.
  * Plain CSS, no build step. Unlayered and later than the other sheets, so equal selectors win here.
  */
 
@@ -40,7 +41,7 @@
   --qx-violet-deep: #4f2bd0;
   --qx-lavender: #e1dcf5;
   --qx-lilac: #dcd1f0;
-  --qx-rose: #f0cbdf;
+  --qx-rose: #e0d8f2; /* kept as a name only; the rose itself is gone */
   --qx-action: linear-gradient(135deg, #7c4dff 0%, #6a3df5 48%, #4c35e6 100%);
   --qx-accent-text: linear-gradient(96deg, #5a2fd4 0%, #7c5cf6 50%, #a58af5 100%);
   --qx-radius: 26px;
@@ -402,12 +403,7 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:first-child { stop-color: #6a3df5; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:nth-child(2) { stop-color: #a855f7; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealStroke stop:last-child { stop-color: #b48cf7; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:first-child { stop-color: #8b5cf6; stop-opacity: 0.3; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:nth-child(2) { stop-color: #c084fc; stop-opacity: 0.14; }
-.quant-skin.light .qx-flag-chart #thomasGoldTealFill stop:last-child { stop-color: #d8c9fb; stop-opacity: 0.02; }
+/* The featured card's curve carries its own colours now (flagStrokeGrad / flagAreaGrad in StrategyCharts). */
 /* Figures as tiles: each one a separate reading. */
 .quant-skin.light .qx-flag-stats { gap: 8px; }
 /* Eight figures make two full rows of four; six make two rows of three. No orphan tile. */
@@ -500,7 +496,7 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--qx-radius);
   color: var(--qx-ink);
-  background: linear-gradient(100deg, #dcd1f0 0%, #e5d6ef 44%, #f0cbdf 100%);
+  background: linear-gradient(100deg, #dcd1f0 0%, #e0d8f2 46%, #d9d6f5 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 50px -32px rgba(90, 47, 212, 0.5);
 }
 .quant-skin.light .qx-vip-card > .absolute { height: 0; }
@@ -595,7 +591,8 @@
 }
 .quant-skin.light .qx-risk > span { color: inherit; font-weight: 600; }
 .quant-skin.light .qx-risk[data-risk="Низкий"] { background: #dcf5ea; color: #075c43; }
-.quant-skin.light .qx-risk[data-risk="Повышенный"] { background: #fde3ea; color: #9b1c47; }
+/* Elevated risk is a deeper orange than the moderate amber above: a step up in warmth, and no pink. */
+.quant-skin.light .qx-risk[data-risk="Повышенный"] { background: #ffe1c2; color: #8a3a00; }
 .quant-skin.light .qx-intel-horizon { margin-top: 6px; }
 .quant-skin.light .qx-mini-chart {
   padding: 12px 12px 4px;
@@ -742,7 +739,7 @@
 .quant-skin.light [class*="bg-[#D4AF6A]/"] { background-color: rgba(106, 61, 245, 0.1); }
 .quant-skin.light [class*="border-[#B88933]"] { border-color: rgba(106, 61, 245, 0.42); }
 .quant-skin.light [class*="text-[#7A5614]"] { color: var(--qx-violet-deep); }
-.quant-skin.light [class*="from-[#D4AF6A]/"] { background: linear-gradient(135deg, #e1dcf5, #f0cbdf); }
+.quant-skin.light [class*="from-[#D4AF6A]/"] { background: linear-gradient(135deg, #e1dcf5, #d9d6f5); }
 .quant-skin.light [class*="to-[#E5C98B]"]:not(.qx-btn) {
   border-radius: 999px;
   background: var(--qx-action);
@@ -1138,5 +1135,17 @@
 
 /* Calculator chart: on a phone a two-year series keeps the line and the last point only, so the points do not run into each other. */
 @media (max-width: 640px) {
-  .quant-skin.light .th-capital-chart .qx-dot-dense { display: none; }
+  .quant-skin.light .th-capital-chart .qx-dot-dense,
+  .quant-skin.light .qx-flag-chart .qx-dot-dense { display: none; }
+}
+
+/* ── No rose (owner, 12 Dec 2026): the older sheets' rose stops are replaced by the page's lavender ── */
+.quant-skin.light .qx-intel-accent > span { background-image: linear-gradient(100deg, #dcd1f0 0%, #e0d8f2 50%, #d6d2f4 100%); }
+@media (max-width: 639px) {
+  .quant-skin.light .qx-intel-aurora {
+    background:
+      radial-gradient(ellipse 85% 31% at 100% 0%, #e1dcf5 0%, rgba(225, 220, 245, 0) 100%),
+      radial-gradient(ellipse 75% 34% at 0% 80%, #e6e2f8 0%, rgba(230, 226, 248, 0) 100%),
+      #f6f4fb;
+  }
 }

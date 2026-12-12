@@ -185,24 +185,21 @@ export const FlagshipPerformanceChart: React.FC<{
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}
-          margin={{ top: 10, right: 8, left: 0, bottom: 2 }}
+          margin={{ top: 16, right: 18, left: 0, bottom: 2 }}
         >
           <defs>
-            <linearGradient id="thomasGoldTealFill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FBBF24" stopOpacity={0.34} />
-              <stop offset="50%" stopColor="#22D3EE" stopOpacity={0.18} />
-              <stop offset="100%" stopColor="#A855F7" stopOpacity={0.04} />
+            {/* The featured card's curve is drawn like the strategy page's (owner, 12 Dec 2026): a
+                blue-to-mint-to-amber line over a soft fill, points on a monthly series, a halo on the last point.
+                New gradient ids on purpose: the older sheets recolour #thomasGoldTeal* and must not reach these. */}
+            <linearGradient id="flagAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2fc7a1" stopOpacity={0.3} />
+              <stop offset="60%" stopColor="#3aa8f5" stopOpacity={0.09} />
+              <stop offset="100%" stopColor="#3aa8f5" stopOpacity={0} />
             </linearGradient>
-            <linearGradient
-              id="thomasGoldTealStroke"
-              x1="0"
-              y1="0"
-              x2="1"
-              y2="0"
-            >
-              <stop offset="0%" stopColor="#F59E0B" />
-              <stop offset="50%" stopColor="#FCD34D" />
-              <stop offset="100%" stopColor="#22D3EE" />
+            <linearGradient id="flagStrokeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0">
+              <stop offset="0%" stopColor="#3aa8f5" />
+              <stop offset="55%" stopColor="#2fc7a1" />
+              <stop offset="100%" stopColor="#f7b538" />
             </linearGradient>
           </defs>
           <CartesianGrid
@@ -217,21 +214,22 @@ export const FlagshipPerformanceChart: React.FC<{
             tickLine={false}
             minTickGap={16}
           />
+          {/* Wide enough for «+8000%» in the page's face; at 48 the first characters were cut off. */}
           <YAxis
             tick={{ fill: "var(--chart-axis)", fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `${v > 0 ? "+" : ""}${v}%`}
-            width={48}
+            width={62}
           />
           <ReferenceLine y={0} stroke="var(--chart-ref)" />
           <Tooltip
             cursor={{
-              stroke: "#FBBF24",
+              stroke: "#2fc7a1",
               strokeWidth: 1,
               strokeDasharray: "3 3",
             }}
-            content={<QuantTooltip accentColor="#22D3EE" showBenchmark />}
+            content={<QuantTooltip accentColor="#0a7d5c" showBenchmark />}
           />
           <Area
             type="monotone"
@@ -245,16 +243,23 @@ export const FlagshipPerformanceChart: React.FC<{
           <Area
             type="monotone"
             dataKey="value"
-            stroke="url(#thomasGoldTealStroke)"
-            strokeWidth={2.5}
-            fill="url(#thomasGoldTealFill)"
+            stroke="url(#flagStrokeGrad)"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            fill="url(#flagAreaGrad)"
             isAnimationActive={false}
-            activeDot={{
-              r: 4.5,
-              fill: "#D4AF6A",
-              stroke: "var(--bg-surface)",
-              strokeWidth: 2,
+            dot={(props: { cx?: number; cy?: number; index?: number }) => {
+              const { cx, cy, index } = props;
+              const last = index === data.length - 1;
+              if (cx === undefined || cy === undefined || (!last && data.length > 26)) return <g key={`dot-${index}`} />;
+              return (
+                <g key={`dot-${index}`}>
+                  {last && <circle cx={cx} cy={cy} r={12} fill="#f7b538" opacity={0.22} />}
+                  <circle className={!last && data.length > 13 ? "qx-dot-dense" : undefined} cx={cx} cy={cy} r={last ? 6 : 4} fill="#ffffff" stroke={last ? "#f7b538" : "#2fc7a1"} strokeWidth={2.5} />
+                </g>
+              );
             }}
+            activeDot={{ r: 6.5, fill: "#ffffff", stroke: "#2fc7a1", strokeWidth: 3 }}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -314,7 +319,7 @@ export const TerminalPerformanceChart: React.FC<{
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `${v > 0 ? "+" : ""}${v}%`}
-            width={52}
+            width={62}
           />
           <ReferenceLine y={0} stroke="var(--chart-ref)" />
           <Tooltip
