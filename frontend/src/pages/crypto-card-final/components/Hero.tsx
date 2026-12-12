@@ -1,21 +1,37 @@
-import { ArrowRightIcon, RefreshCw, ShoppingCart } from 'lucide-react';
+import { ArrowRightIcon, RefreshCw } from 'lucide-react';
 import { heroFeatures } from '../data/heroFeatures';
 import { useCardCopy } from '../useCardCopy';
 
+function CartIcon() {
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 7h5l5 22a4 4 0 0 0 4 3h17a4 4 0 0 0 4-3l4-15H11" />
+    <path d="M19 23h15" strokeWidth="2.5" />
+    <circle cx="18" cy="40" r="2.7" fill="currentColor" stroke="none" />
+    <circle cx="35" cy="40" r="2.7" fill="currentColor" stroke="none" />
+  </svg>;
+}
+
 function SubscriptionIcon() {
-  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round">
-    <rect x="2" y="7" width="44" height="34" rx="4" /><path d="m19 16 12 8-12 8z" />
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+    <rect x="4" y="7" width="40" height="29" rx="6" />
+    <path d="M20 15.5v12l10-6z" fill="currentColor" strokeWidth="2" />
+    <path d="M15 42h18" />
   </svg>;
 }
 
 function CashIcon() {
-  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
-    <path d="M7 23H3V7h42v16h-4M11 16h26M12 16l-2 26h28l-2-26" />
-    <path strokeWidth="2.6" d="M28 24c-1-3-8-3-8 1 0 4 8 2 8 6 0 4-7 4-9 1m5-12v2m0 12v2" />
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M6 23a2 2 0 0 1-2-2V9a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v12a2 2 0 0 1-2 2M10 14h28" />
+    <path d="M13 14v25a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V14" />
+    <path strokeWidth="2.5" d="M28 23.5c-2-2.6-8-2.1-8 1.3 0 4.4 8 1.8 8 6.2 0 3.7-6 4.1-8.5 1.4M24 20v2m0 12v2" />
   </svg>;
 }
 
-const icons = [ShoppingCart, SubscriptionIcon, CashIcon, RefreshCw];
+function ExchangeIcon() {
+  return <RefreshCw strokeWidth={1.55} />;
+}
+
+const icons = [CartIcon, SubscriptionIcon, CashIcon, ExchangeIcon];
 
 export function Hero() {
   const { c, lang } = useCardCopy('hero');

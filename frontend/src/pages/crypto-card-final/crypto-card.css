@@ -156,21 +156,36 @@
 }
 .vc-card-features li { padding-right: calc(12 * var(--u)); }
 .vc-card-features li:last-child { padding-right: 0; }
+/* Keep each original slot so the text and action row stay aligned. */
 .vc-card-features li > span {
+  position: relative;
   display: grid;
   place-items: center;
   width: calc(81 * var(--u));
   aspect-ratio: 1;
   margin: 0 0 calc(9 * var(--u)) calc(8 * var(--u));
-  border: 1px solid #bc7d0c;
-  border-radius: 23%;
-  color: #ffbd15;
-  background: linear-gradient(135deg, #734506 0%, #160e02 47%, #070500);
-  box-shadow: inset 1px 1px 2px #ffe28d, inset 0 -8px 14px #ec940029, 0 0 15px #ffae0038;
+  color: #ffd265;
 }
 .vc-card-features li:nth-child(2) > span { margin-left: 0; }
 .vc-card-features li:last-child > span { margin-left: calc(26 * var(--u)); }
-.vc-card-features svg { width: 61%; height: 61%; filter: drop-shadow(0 0 5px #ff9c0080); }
+.vc-card-features li > span::before {
+  content: "";
+  position: absolute;
+  inset: 7.5%;
+  border: 1px solid transparent;
+  border-radius: 26%;
+  background:
+    radial-gradient(ellipse at 20% 0%, #422e11, transparent 68%) padding-box,
+    linear-gradient(145deg, #201a10, #0f0e0c 73%, #221a0d) padding-box,
+    linear-gradient(135deg, #ffde88, #9a6c25 36%, #523913 63%, #d39938) border-box;
+  box-shadow: inset 0 1px 1px #fff1bb30, 0 2px 12px #ffae0019;
+}
+.vc-card-features svg {
+  position: relative;
+  width: 52%;
+  height: 52%;
+  filter: drop-shadow(0 1px 3px #ffad003d);
+}
 .vc-card-features h2 {
   min-height: 2.16em;
   max-width: 7.9em;
