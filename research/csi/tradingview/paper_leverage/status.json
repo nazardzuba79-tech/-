@@ -1,10 +1,10 @@
 {
- "updated_utc": "2026-12-11T10:14:54Z",
+ "updated_utc": "2026-12-12T08:40:04Z",
  "start_utc": "2026-12-02T00:00:00Z",
  "pretend_start": null,
- "last_closed_4h_bar": "2026-12-11T04:00Z",
- "days_since_start": 9.3,
- "price": 46276.1,
+ "last_closed_4h_bar": "2026-12-12T04:00Z",
+ "days_since_start": 10.3,
+ "price": 47469.9,
  "rules_now": [
   0,
   1,
@@ -12,9 +12,9 @@
  ],
  "accounts": {
   "X1": {
-   "equity_usd": 9712.77,
-   "result_pct": -2.87,
-   "maxdd_pct": -3.1,
+   "equity_usd": 9791.4,
+   "result_pct": -2.09,
+   "maxdd_pct": -3.5,
    "trades": 1,
    "liquidations": 0,
    "waiting_for_fresh_entry": [],
@@ -26,15 +26,15 @@
      "liq_price": 252.8,
      "margin_pct_of_start": 33.38,
      "position_pct_of_start": 33.3,
-     "unrealised_pct_of_start": -2.82,
-     "funding_paid_pct_of_start": 0.003
+     "unrealised_pct_of_start": -2.03,
+     "funding_paid_pct_of_start": 0.004
     }
    ]
   },
   "X5_M10": {
-   "equity_usd": 9569.16,
-   "result_pct": -4.31,
-   "maxdd_pct": -4.7,
+   "equity_usd": 9687.1,
+   "result_pct": -3.13,
+   "maxdd_pct": -5.2,
    "trades": 1,
    "liquidations": 0,
    "waiting_for_fresh_entry": [],
@@ -46,30 +46,21 @@
      "liq_price": 40694.3,
      "margin_pct_of_start": 10.08,
      "position_pct_of_start": 50,
-     "unrealised_pct_of_start": -4.23,
-     "funding_paid_pct_of_start": 0.004
+     "unrealised_pct_of_start": -3.05,
+     "funding_paid_pct_of_start": 0.006
     }
    ]
   },
   "X10_M5": {
-   "equity_usd": 9569.16,
-   "result_pct": -4.31,
-   "maxdd_pct": -4.7,
+   "equity_usd": 9492.5,
+   "result_pct": -5.07,
+   "maxdd_pct": -5.3,
    "trades": 1,
-   "liquidations": 0,
-   "waiting_for_fresh_entry": [],
-   "open": [
-    {
-     "step": "Supertrend 4 години",
-     "since": "2026-12-09T16:00Z",
-     "entry": 50551.9,
-     "liq_price": 45749.5,
-     "margin_pct_of_start": 5.08,
-     "position_pct_of_start": 50,
-     "unrealised_pct_of_start": -4.23,
-     "funding_paid_pct_of_start": 0.004
-    }
-   ]
+   "liquidations": 1,
+   "waiting_for_fresh_entry": [
+    "Supertrend 4 години"
+   ],
+   "open": []
   }
  },
  "last_events": {
@@ -98,6 +89,13 @@
     "what": "entry",
     "price": 50551.9,
     "liq_price": 45749.5
+   },
+   {
+    "t": "2026-12-11T14:00Z",
+    "step": 1,
+    "what": "liquidation",
+    "price": 45655,
+    "result_of_account": -0.05075
    }
   ]
  },
