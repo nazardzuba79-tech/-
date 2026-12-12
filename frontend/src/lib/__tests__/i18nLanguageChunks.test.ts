@@ -546,7 +546,7 @@ describe('translation integrity', () => {
         // now reads `serverError.forbidden`. Its original line is put back here for the old digest.
         .replace(/(\n  'serverError\.notFound': [^\n]*)/, `$1\n  'serverError.practiceOnly': '${removedPracticeCopy[code]}',`)
         .replace(/(\n  'home\.marketDataUnavailable': [^\n]*)/, `$1\n  'home.cfdSoon': '${removedHomeCfdSoon[code]}',`);
-      const body = restored.slice(restored.indexOf('= {') + 2).replace(/\s*as const;\s*$/, '').replace(/;\s*$/, '');
+      const body = restored.replace(/\n  'trade\.scenarioPrice': '[^'\n]*',/, '').slice(restored.indexOf('= {') + 2).replace(/\s*as const;\s*$/, '').replace(/;\s*$/, '');
       expect({ code, digest: createHash('sha256').update(body).digest('hex').slice(0, 16) })
         .toEqual({ code, digest: digests[code] });
     }

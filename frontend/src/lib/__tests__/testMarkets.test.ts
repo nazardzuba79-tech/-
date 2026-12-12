@@ -171,7 +171,7 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
   const panels = src('components/TestMarketTerminal.tsx');
   const form = src('components/OrderForm.tsx');
   test('the standard ticker bar, book and order form; only the chart area is the listing card', () => {
-    expect(page).toContain('<TickerBar key={pair} pair={pair} spotPrecision onSelectPair={openPairSearch} />');
+    expect(page).toContain('<TickerBar key={pair} pair={pair} spotPrecision scenarioPrice={isPublicScenarioPrice(pair, testMarket.asset)} onSelectPair={openPairSearch} />');
     expect(page).toContain('<OrderForm key={pair} pair={pair} onPlaced={handleOrderPlaced} pickedPrice={pickedPrice} refreshKey={ordersRefreshKey} demo={demoPair ? demoMode : \'off\'}');
     // Live originals use this same ticket; pre-listing and other pairs keep their dispatch.
     expect(page).toContain("presentationOnly={testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'}");
