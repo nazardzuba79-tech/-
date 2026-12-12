@@ -34,9 +34,20 @@ async function readListing<T>(url: string, signal?: AbortSignal): Promise<T> {
     const deadline = AbortSignal.timeout(6000);
     const readSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
     try {
-      const response = await browserFallbackFetch(url, {
+      // If the per-pair display is temporarily unavailable, use the same Worker's
+      // independently served catalogue for the one retry. Never substitute candles.
+      const retrySnapshot = attempt === 1 && url === NRX_EDGE_BASE + '/market/test-assets/NRYIA-USDT';
+      const response = await browserFallbackFetch(retrySnapshot ? NRX_EDGE_BASE + '/market/listings' : url, {
         signal: readSignal, credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' },
       });
+      if (response.ok && retrySnapshot) {
+        const catalogue = await response.json();
+        const row = catalogue?.assets?.find((asset: { pair?: string }) => asset?.pair === 'NRYIA/USDT');
+        if (!Number.isFinite(catalogue?.serverTime) || !row?.managed || row.isTradable !== false || row.source !== 'simulation' ||
+            row.state?.serverTime !== catalogue.serverTime || catalogue.archivedSymbols?.includes('NRYIA'))
+          throw new Error('listing_snapshot_identity');
+        return row;
+      }
       if (response.ok) return await response.json();
       if (attempt === 1 || ![500, 502, 503, 504].includes(response.status))
         throw new Error(`market_http_${response.status}`);

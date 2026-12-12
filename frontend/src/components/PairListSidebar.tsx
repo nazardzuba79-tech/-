@@ -26,6 +26,8 @@ import { ListingReminder } from './ListingReminder';
 // returns only id/name/logo for the symbols actually on screen, in one
 // request, keyed by canonical id rather than by ticker.
 
+const listingDate = new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+
 type SortField = 'volume' | 'price' | 'change' | 'symbol';
 type ColumnField = 'price' | 'change';
 
@@ -376,10 +378,11 @@ export const PairListSidebar = forwardRef<
           {marketRows.map((tk) => {
             if ('training' in tk) {
               return (
-                <div className="pair-row private-listing-row" key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
-                  <Link className="private-listing-link" to={'/markets?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair}>
+                <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
+                  <Link className="private-listing-link" to={'/trade?listing=' + tk.id} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
                     <img src={tk.training.logo} alt="" width="20" height="20" />
                     <b>{tk.market}</b>
+                    <time dateTime={new Date(tk.at).toISOString()}>{listingDate.format(tk.at)}</time>
                     <small className="private-listing-badge" lang="en">New Listing</small>
                   </Link>
                 </div>

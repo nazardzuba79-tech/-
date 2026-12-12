@@ -205,10 +205,12 @@ describe('the listing opens in the ordinary Spot terminal and cannot trade', () 
   });
   test('no technical wording on the listing card or the Markets row', () => {
     const strip = src('pages/markets-bolt/TestMarketsStrip.tsx');
-    for (const file of [panels, strip]) {
+    const countdown = src('components/ListingCountdown.tsx');
+    for (const file of [panels, countdown, strip]) {
       expect(file).not.toMatch(/TEST_ASSET_STATUS_LABEL|TEST_ASSET_NOT_TRADABLE_MESSAGE|Simulated|Preview|vta-badge|test-market-badge/);
     }
-    expect(panels).toContain('role="timer"');
+    expect(panels).toContain('<ListingCountdown');
+    expect(countdown).toContain('role="timer"');
   });
   test('the countdown ticks only while an armed listing is still ahead', () => {
     expect(panels).toContain("const counting = preListing && asset?.listingArmed === true && Number.isFinite(listingAt);");

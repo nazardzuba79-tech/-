@@ -162,7 +162,11 @@ export class TestMarketStore {
 
   refresh(): Promise<void> {
     if (this.privateSource && this.dormant) return Promise.resolve();
-    if (this.inFlight) return this.inFlight;
+    if (this.inFlight) {
+      // Rapid A → B → A can subscribe again while the cancelled read is settling.
+      if (this.controller?.signal.aborted && this.subscribers.size) this.refreshAfterFlight = true;
+      return this.inFlight;
+    }
     if (typeof document !== 'undefined' && isBrowserInactive() && this.state.loaded) return Promise.resolve();
     const controller = new AbortController();
     const requestStartedAt = aithReadClock();
@@ -323,9 +327,11 @@ if (import.meta.env.VITE_SIMULATION_PREVIEW === '1' && typeof window !== 'undefi
 
 /** Every test market. `enabled: false` subscribes to nothing. */
 function useStore(store: TestMarketStore, intervalMs: number, enabled: boolean): TestMarketsState {
-  const [state, setState] = useState<TestMarketsState>(() => store.getState());
-  useEffect(() => (enabled ? store.subscribe(setState, intervalMs) : undefined), [store, intervalMs, enabled]);
-  return state;
+  const [snapshot, setSnapshot] = useState(() => ({ store, state: store.getState() }));
+  useEffect(() => enabled ? store.subscribe(state => setSnapshot({ store, state }), intervalMs) : undefined,
+    [store, intervalMs, enabled]);
+  // Do not render the previous pair's loaded/error flag while React rebinds the subscription.
+  return snapshot.store === store ? snapshot.state : store.getState();
 }
 
 /** A store's state without any request of its own. */
