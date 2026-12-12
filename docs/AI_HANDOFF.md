@@ -7982,3 +7982,8 @@ On Pages fff77d2b, the owner queue returned 20 approved, enabled slots (MRVE fir
 ## 2026-12-12 — Codex — owner training countdown (cf742e21ec62bd175d9cd5d8b30a036e1e7ea261)
 
 Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer with startedAt null during inspection. The reported live empty chart was not reproduced. In local browser QA a READY slot with startedAt 0 lost the timer on the previous bundle. TrainingListingView.tsx now requires ACTIVE, the scheduled receipt and elapsed launch time. TrainingListingView.css keeps the existing countdown legible in Markets. scripts/qa-admin-listings.cjs covers the two routes and all 20 slots, with screenshots in docs/qa/training-listing-countdown. Local type check, build, 414 tests and 26 + 13 browser checks passed. No calendar, History20, auth, financial, Marketplace or Futures changes. Review pending. Preserve the active Pages base if approved for release.
+
+### 2026-12-12 · Codex · Queue listing terminal
+- Code and comparison: 2b6486650091f17f3cbbbe31fd7953dcc547906b. TradePage, TestMarketTerminal, TrainingListingView, session reads in adminListings/listingTrainingFeed, related tests and docs/qa/queue-original-terminal.
+- Reused Spot and the original countdown. Kept #754 discovery, #755 confirmation, UTC and МСК, the isolated SIMUSDT queue, calendar, brand assets, History20 and parallel frontend work. Existing test IDs receive read-only sessions without admin privileges.
+- Local build and both type checks passed, 585 Jest tests, 26 listings checks and 13 original-regime checks passed. Desktop and mobile viewport evidence is local. Owner design approval pending. No merge or deployment.
