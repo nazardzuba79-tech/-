@@ -190,6 +190,7 @@ export const PairListSidebar = forwardRef<
     // Every header drives the same single sortId, so the visible arrow and
     // the stable snapshot order can never disagree.
     function toggleSort(field: ColumnField) {
+      setUpcomingOnly(false);
       setNewestFirst(false);
       setColumnSort(current => nextMarketColumnSort(current, field));
       if (listRef.current) listRef.current.scrollTop = 0;
@@ -256,13 +257,12 @@ export const PairListSidebar = forwardRef<
     const upcomingPairs = new Set(upcoming.map(asset => asset.pair));
     const liveRows = upcomingOnly ? [] : filtered.filter(tk => !upcomingPairs.has(tk.pair));
     const scheduledCount = upcoming.length + trainingSlots.filter(slot => slot.startedAt === null).length;
-    // The normal USDT view also shows the administrator's isolated quote market.
+    // Training rows have no sortable market quote. Keep them discoverable by name.
     // Preserve the actual SIMUSDT pair and open its read-only chart, never a Spot ticket.
     const privateRows = favoritesOnly || (effectiveQuoteFilter && effectiveQuoteFilter !== 'USDT' && effectiveQuoteFilter !== 'SIMUSDT')
       ? [] : trainingSlots.filter(slot => (!upcomingOnly || slot.startedAt === null)
         && matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search));
-    // Scheduled slots have no price or 24h change. Sort only live markets below them.
-    const marketRows = !privateRows.length ? liveRows : columnSort ? [...privateRows, ...liveRows] : [
+    const marketRows = !privateRows.length || (columnSort && !isSearching) ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
       ...liveRows.filter(row => listingAtByPair.has(row.pair)), ...privateRows,
       ...liveRows.filter(row => !listingAtByPair.has(row.pair)),
     ];
@@ -334,7 +334,7 @@ export const PairListSidebar = forwardRef<
               className={`pairs-tab pairs-tab-soon ${upcomingOnly ? 'active' : ''}`}
               aria-pressed={upcomingOnly}
               data-pairs-tab="soon"
-              onClick={() => { setUpcomingOnly((v) => !v); setFavoritesOnly(false); if (listRef.current) listRef.current.scrollTop = 0; }}
+              onClick={() => { setUpcomingOnly((v) => !v); setColumnSort(null); setFavoritesOnly(false); if (listRef.current) listRef.current.scrollTop = 0; }}
             >
               {t('listings.sortSoon')} <span className="pairs-tab-count">{scheduledCount}</span>
             </button>

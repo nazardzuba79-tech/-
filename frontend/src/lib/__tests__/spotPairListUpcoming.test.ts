@@ -98,13 +98,29 @@ describe('upcoming listings in the Spot market rail', () => {
   const rows = () => Array.from(host.querySelectorAll('.pairs-list .pair-row')).map(node => `${node.getAttribute('data-pair')}${node.getAttribute('data-phase') ? ':soon' : ''}`);
   const click = async (element: Element | null) => { expect(element).not.toBeNull(); await act(async () => (element as HTMLElement).click()); };
 
-  test('price and change sorts keep all owner listings together above the sorted market rows', async () => {
+  test('price and 24h ranks exclude unquoted listings in both directions and restore them on reset', async () => {
     await renderOwner();
-    for (const field of ['price', 'price', 'change', 'change']) {
-      await click(host.querySelector('[data-sort-field="' + field + '"]'));
-      expect(rows().slice(0, 20)).toEqual(slots.map(slot => slot.pair));
-      expect(rows()).toHaveLength(23);
+    const normal = rows();
+    expect(normal).toHaveLength(23);
+    for (const [field, descending] of [
+      ['price', ['BTC/USDT', 'ETH/USDT', 'VTA/USDT']],
+      ['change', ['VTA/USDT', 'BTC/USDT', 'ETH/USDT']],
+    ] as const) {
+      const header = host.querySelector('[data-sort-field="' + field + '"]');
+      await click(header);
+      expect(rows()).toEqual(descending);
+      await click(header);
+      expect(rows()).toEqual([...descending].reverse());
+      await click(header);
+      expect(rows()).toEqual(normal);
     }
+    await click(host.querySelector('[data-sort-field="change"]'));
+    await click(host.querySelector('[data-pairs-tab="soon"]'));
+    expect(host.querySelectorAll('.private-listing-row')).toHaveLength(20);
+    await click(host.querySelector('[data-sort-field="price"]'));
+    expect(rows()).toEqual(['BTC/USDT', 'ETH/USDT', 'VTA/USDT']);
+    await click(host.querySelector('[data-sort-field="new"]'));
+    expect(host.querySelectorAll('.private-listing-row')).toHaveLength(20);
     const row = host.querySelector('.private-listing-link')!;
     expect(row.textContent).toBe('MRVENew Listing');
     expect(row.getAttribute('href')).toBe('/trade?listing=LQ-01');

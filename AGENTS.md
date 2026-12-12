@@ -1,5 +1,31 @@
 # VOLTEX — shared Claude/Codex workflow
 
+## Spot training listings — owner decision, 12 December 2026
+
+Preserve this behavior unless the owner explicitly requests a change. This
+applies to refactors, UI work, tests, merges and releases. Keep the working
+terminal from #756 and the account access from #757. Never replace these
+features with an earlier build during an unrelated release.
+
+- All signed-in, unblocked accounts can read LQ-01 through LQ-20 in Markets
+  and Spot without an admin role or tester list. Keep administration, bot
+  credentials and preview endpoints private.
+- Preserve the original Spot layout, logos, names, opening prices, calendar,
+  480-hour spacing, seeds and History20. Show the compact gold New Listing
+  label in schedule order. Keep the date on the detail page and the row title.
+- Both /markets?listing=LQ-01 and /trade?listing=LQ-01 use the same terminal
+  for each slot. Use the original countdown in the final ten days, UTC / МСК,
+  and opening price in SIMUSDT. Only a confirmed launch opens the chart.
+- Keep the training origin and SIMUSDT explicit. Never connect these sessions
+  to real orders, balances or liquidity. Market and limit Buy/Sell controls
+  remain enabled. Click and Enter keep drafts, with no orders or notifications.
+- Price and 24h change rank quoted pairs in both directions. Do not pin the
+  training queue above them. The third click restores the normal view.
+  Keep discovery through Soon, New and search. Sorting never opens a pair.
+- Before changing these paths run spotPairListUpcoming.test.ts, the listing
+  API tests and scripts/qa-admin-listings.cjs. Keep the regression assertions
+  in place. If a new task conflicts with these decisions, ask the owner first.
+
 ## Future listing presentation — owner requirement, 11 November 2026
 
 All future listing implementations in the open presentation terminal use the ordinary
