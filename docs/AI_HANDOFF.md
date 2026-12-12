@@ -8206,3 +8206,8 @@ Commit: the commit containing this entry. Restore the idle CTA to «Копиро
 ### 2026-12-12 · Claude · Home table fits a 360–390px phone
 - `HomeMarkets.tsx`, phone only (below `sm`): the card reaches 8px past the text column on each side (`-mx-2`) and the cells sit closer (first and last 8px, price and change 4px). From `sm` up nothing changes.
 - Measured on a production build made WITH the production addresses, served under the production origin against the real edge and API, rows carrying «Спот · Фьючерсы»: table overflow 0 at 360, 390, 430, 768, 1280; no sideways page scroll (the live page had 5px at 360). Home tests pass; `tsc -b`.
+
+### 2026-12-12 · Claude · Published: home table fits a phone
+- Production deployment `5d9a9b97` (metadata commit and source 6f8bdbad6). The canonical deployment was read immediately before the upload and was still `f46e15dc`. The build differed from it in three files: the entry script, the main stylesheet and the Settings stylesheet (regenerated utilities).
+- After publication: live entry equal to the local one, 158 of 158 assets equal, seven routes 200. On the live home page the table overflow is 0 at 360, 390, 430, 768 and 1280 with rows carrying «Спот · Фьючерсы», and there is no sideways page scroll. In one of five runs one row still had «—» in the chart column 2.5 s after the table came on screen (its candles had not arrived yet or were refused; a refused row is asked again a minute later).
+- The live source is this branch at 6f8bdbad6. Whoever publishes next must re-read the canonical deployment first.
