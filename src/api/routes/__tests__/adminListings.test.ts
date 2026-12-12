@@ -77,7 +77,7 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
-  test('terminal reads: existing test identities can view sessions, never preview, administer or place orders', async () => {
+  test('terminal reads: all signed-in accounts can view sessions, never preview, administer or place orders', async () => {
     const tester = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
     const previous = process.env.PRIVATE_TRADING_TEST_USER_IDS;
     process.env.PRIVATE_TRADING_TEST_USER_IDS = tester;
@@ -91,12 +91,18 @@ describe('Admin → Listings routes', () => {
       const http = request(app);
       const root = '/api/v1/training/listings';
       const chart = root + '/LQ-01/candles?interval=1m';
-      await http.get(root).expect(401);
-      await http.get(root).set('Authorization', auth('u1')).expect(204);
-      await http.get(chart).set('Authorization', auth('u1')).expect(403);
+      await http.get(root).set('Authorization', 'Bearer invalid').expect(401);
       expect(reads).not.toHaveBeenCalled();
+      await http.get(root).expect(401);
+      await http.get(chart).expect(401);
+      await http.post(root).expect(401);
+      await http.get('/api/v1/admin/listings/queue').expect(401);
+      const ordinary = await http.get(root).set('Authorization', auth('u1')).expect(200);
+      await http.get(chart).set('Authorization', auth('u1')).expect(409);
       const get = (path: string) => http.get(path).set('Authorization', auth(tester));
       const { body } = await get(root).expect('Cache-Control', /no-store/).expect(200);
+      expect(ordinary.body).toEqual(body);
+      expect(Object.keys(body.slots[0]).sort()).toEqual(['at','id','market','pair','startedAt','status','training']);
       expect(body.slots).toHaveLength(20);
       expect(body.slots.map((s: any) => s.pair)).toEqual(state.slots.map(s => s.pair));
       expect(body.slots[0].training).toEqual({ name: slot.training.name, initialPrice: slot.training.initialPrice, logo: slot.training.logo });
@@ -121,8 +127,9 @@ describe('Admin → Listings routes', () => {
       await get(chart).expect(403);
       delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       prisma.user.findUnique.mockResolvedValue({ role: 'USER' });
-      await get(root).expect(204);
-      await get(chart).expect(403);
+      await get(root).expect(200);
+      expect((await get(chart).expect(200)).body).toEqual(session.body);
+      expect((await http.get(chart).set('Authorization', auth('u1')).expect(200)).body).toEqual(session.body);
     } finally {
       if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;
