@@ -140,8 +140,8 @@
 .vc-card-intro h1 span { color: #ffce52; }
 .vc-card-lead {
   max-width: calc(594 * var(--u));
-  min-height: 4.35em;
-  font-size: calc(18.9 * var(--u));
+  min-height: calc(82.2 * var(--u));
+  font-size: calc(17.5 * var(--u));
   line-height: 1.45;
   letter-spacing: -.012em;
   color: #e6e7ea;
@@ -149,6 +149,7 @@
 .vc-card-features {
   display: grid;
   width: calc(746 * var(--u));
+  min-height: calc(208 * var(--u));
   grid-template-columns: 207fr 176fr 163fr 200fr;
   margin: calc(30 * var(--u)) 0 calc(41 * var(--u));
   padding-left: calc(4 * var(--u));
@@ -173,7 +174,7 @@
 .vc-card-features h2 {
   min-height: 2.16em;
   max-width: 7.9em;
-  font-size: max(16px, calc(21 * var(--u)));
+  font-size: max(15px, calc(19.5 * var(--u)));
   font-weight: 720;
   letter-spacing: -.025em;
   line-height: 1.08;
@@ -181,7 +182,7 @@
   text-wrap: balance;
 }
 .vc-card-features p {
-  font-size: max(12px, calc(16 * var(--u)));
+  font-size: max(12px, calc(15 * var(--u)));
   letter-spacing: -.025em;
   color: #e2e2e5;
   line-height: 1.38;
@@ -209,12 +210,12 @@
 @container (max-width: 1250px) {
   .vc-card-hero-layout { --u: .8px; padding: 44px 4%; }
   .vc-card-intro h1 { font-size: 3.5cqw; max-width: 46cqw; }
-  .vc-card-lead { max-width: 45cqw; min-height: 0; font-size: 16.2px; }
+  .vc-card-lead { max-width: 45cqw; min-height: 0; font-size: 15px; }
   .crypto-card-page .vc-card-hero-artwork { height: auto; width: 53%; top: 50%; transform: translateY(-50%); }
   .vc-card-features { grid-template-columns: 1fr 1fr; width: 46cqw; gap: 23px 12px; margin: 25px 0; padding: 0; }
   .vc-card-features li > span, .vc-card-features li:last-child > span { width: 52px; margin-left: 0; }
-  .vc-card-features h2 { max-width: none; min-height: 0; font-size: 17px; line-height: 1.2; }
-  .vc-card-features p { font-size: 14px; }
+  .vc-card-features h2 { max-width: none; min-height: 0; font-size: 16px; line-height: 1.2; }
+  .vc-card-features p { font-size: 13.25px; }
   .vc-card-actions { gap: 12px; }
   .vc-card-actions a, .vc-card-actions a + a { padding: .65em 1.25em; gap: .55em; }
 }
@@ -223,7 +224,7 @@
   .vc-card-intro, .vc-card-actions, .vc-card-features { width: min(90%, 560px); margin-inline: auto; }
   .vc-card-kicker { font-size: 12px; }
   .vc-card-intro h1 { max-width: none; font-size: clamp(22px, 6.98cqw, 44px); margin: 12px 0 16px; }
-  .vc-card-lead { max-width: none; font-size: clamp(14.4px, 3.9cqw, 16.2px); }
+  .vc-card-lead { max-width: none; font-size: clamp(14px, 3.65cqw, 15px); }
   .crypto-card-page .vc-card-hero-artwork {
     position: relative;
     top: auto;
@@ -235,7 +236,7 @@
   }
   .vc-card-features { gap: 22px 16px; margin-block: 16px 28px; }
   .vc-card-features li { padding: 0; }
-  .vc-card-features h2 { font-size: clamp(16px, 4cqw, 20px); text-wrap: balance; }
+  .vc-card-features h2 { font-size: clamp(15px, 3.75cqw, 18.75px); text-wrap: balance; }
   .vc-card-features li:nth-child(-n+2) h2 { min-height: 2.4em; max-width: 8em; }
   .vc-card-features li:nth-child(2) h2 { max-width: 7em; }
   .vc-card-actions a, .vc-card-actions a + a { flex: 1; padding: .65em .4em; }
