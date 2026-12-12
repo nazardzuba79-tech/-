@@ -505,15 +505,34 @@ async function run() {
       check('Spot dates for 20 slots, countdown, delayed start and session chart at ' + width);
       await marketsPage.context().close();
     }
-    const deniedPage = await newPage('user', 390, 'private-training-denied');
-    await deniedPage.goto(origin + '/markets?listing=LQ-01');
-    await deniedPage.locator('main [role="alert"]').waitFor();
-    assert.equal(await deniedPage.getByText('Miravelle', {exact:true}).count(), 0);
-    await deniedPage.goto(origin + '/trade?pair=BTC%2FUSDT');
-    await deniedPage.locator('.pairs-section').waitFor({state:'attached'});
-    assert.equal(await deniedPage.locator('.private-listing-row').count(), 0);
-    await deniedPage.context().close();
-    check('Same-site Markets: 20 private rows, chart deep link/reload/back, desktop/mobile and private access');
+    {
+      const page = await newPage('user', 390, 'ordinary-training');
+      const launch = Date.parse('2026-12-20T13:00:00Z');
+      sessionFixture = { clock: launch - 86400_000, receipt: { status: 'READY', startedAt: null } };
+      await page.goto(origin + '/markets');
+      const links = page.locator('.training-market-open');
+      await links.nth(19).waitFor();
+      assert.equal(await links.count(), 20);
+      await links.first().click();
+      await page.getByRole('timer').waitFor();
+      assert.equal(await page.getByText('Miravelle', {exact:true}).count(), 1);
+      await page.goto(origin + '/trade?pair=BTC%2FUSDT');
+      const rows = page.locator('.private-listing-row');
+      await rows.nth(19).waitFor({state:'attached'});
+      assert.equal(await rows.count(), 20);
+      sessionFixture = { clock: launch + 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
+      const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
+      await page.goto(origin + '/trade?listing=LQ-01');
+      await page.locator('.managed-demo-chart canvas').first().waitFor();
+      const body = await (await data).json();
+      assert.equal(body.tradable, false);
+      assert.equal(body.source, 'SYNTHETIC_BOT_TRAINING');
+      assert.ok(body.candles.length > 0);
+      await page.context().close();
+      sessionFixture = undefined;
+      check('Ordinary signed-in user sees 20 training listings in Markets and Spot, MRVE timer and confirmed chart');
+    }
+    check('Same-site Markets: 20 rows, chart deep link/reload/back and desktop/mobile');
 
     await panel.getByLabel('Слот',{exact:true}).selectOption('LQ-01');
     const nextDay = new Date(Math.max(Date.now(), Date.UTC(2026,11,20,13)) + 86400000);

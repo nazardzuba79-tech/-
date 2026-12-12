@@ -19,7 +19,6 @@ import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../
 import { trainingCandles } from '../../services/listings/trainingCandles';
 import { trainingBotRoutes, trainingSessionReader } from './listingTrainingFeed';
 import { asyncRoute } from '../asyncRoute';
-import { isNativeTestAccount } from '../../private-trading/native/testAccounts';
 import type { ListingQueue } from '../../shared/listingQueue';
 import { requireAdmin } from '../middleware/admin';
 import {
@@ -94,12 +93,8 @@ export function adminListingsRouter(
   const sessions = Router();
   sessions.use(requireAuth(prisma), asyncRoute(async (req: AuthedRequest, res, next) => {
     res.set('Cache-Control', 'private, no-store');
-    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { role: true, blockedAt: true } });
+    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { blockedAt: true } });
     if (!user || user.blockedAt) return res.sendStatus(403);
-    if (user.role !== 'ADMIN' && !isNativeTestAccount(req.userId)) {
-      // Discovery also runs on ordinary Spot. No catalogue applies to this account.
-      return res.sendStatus(req.method === 'GET' && req.path === '/' ? 204 : 403);
-    }
     if (!trainingStore.queue) return res.sendStatus(404);
     res.locals.trainingTerminal = true;
     next();
