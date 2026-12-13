@@ -1271,3 +1271,21 @@
   .quant-skin.light .th-calculator .qx-segment button { font-size: 12.5px; min-height: 44px; }
   .quant-skin.light .th-calculator .th-controls { border-radius: 18px; }
 }
+
+
+/* ── Strategy architecture: what is built stands out (owner, 13 Dec 2026) ───
+   «Реализовано» is a green tag with a check and its card carries a green
+   edge; «Запланировано» is a quiet grey tag, so the two read apart at once. */
+.quant-skin.light .th-research-grid article { position: relative; }
+.quant-skin.light .th-research-grid .th-module-state {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin: 12px 0 8px; padding: 4px 10px;
+  border-radius: 999px; background: rgba(38, 22, 92, 0.06); color: #5d5a72; font: 600 12.5px var(--font-sans);
+}
+.quant-skin.light .th-research-grid article[data-ready] {
+  border-color: rgba(10, 143, 106, 0.42);
+  background: linear-gradient(140deg, rgba(47, 199, 161, 0.13) 0%, rgba(255, 255, 255, 0.72) 58%);
+}
+.quant-skin.light .th-research-grid article[data-ready] .th-module-state {
+  padding-left: 7px; background: #0a8f6a; color: #ffffff; box-shadow: 0 8px 16px -10px rgba(10, 143, 106, 0.9);
+}
+.quant-skin.light .th-research-grid article[data-ready] .th-module-state > svg { color: #ffffff; }

@@ -1,25 +1,14 @@
-import { useEffect, useState } from "react";
 import {
   Activity,
   BrainCircuit,
   ChartNoAxesCombined,
-  Layers3,
+  CircleCheck,
   Network,
   PieChart,
   ShieldCheck,
 } from "lucide-react";
-import { request } from "../../../../lib/api";
 import type { Strategy } from "../../types/strategy";
 
-type Coverage =
-  | { status: "unavailable" }
-  | {
-      status: "connected";
-      assets: number;
-      asOf: string;
-      advancing: number;
-      declining: number;
-    };
 const modules = [
   {
     title: "Multi-Asset Intelligence",
@@ -60,38 +49,9 @@ const modules = [
       "В проекте — подбор долей активов с учётом концентрации, ликвидности и общего риска портфеля.",
   },
 ];
+// The «Покрытие рыночных данных» line under the grid was removed at the owner's request (13 Dec 2026),
+// and with it the request that fed it every 45 seconds.
 export function ThomasResearch({ summary }: { summary: string }) {
-  const [coverage, setCoverage] = useState<Coverage | null>(null);
-  useEffect(() => {
-    let current: AbortController | undefined;
-    const refresh = () => {
-      if (document.hidden) {
-        current?.abort();
-        return;
-      }
-      current?.abort();
-      const controller = new AbortController();
-      current = controller;
-      request<Coverage>("/trading-bots/range/coverage", {
-        signal: controller.signal,
-      })
-        .then((data) => {
-          if (!controller.signal.aborted) setCoverage(data);
-        })
-        .catch(() => {
-          if (!controller.signal.aborted)
-            setCoverage({ status: "unavailable" });
-        });
-    };
-    refresh();
-    const timer = window.setInterval(refresh, 45_000);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      current?.abort();
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, []);
   return (
     <section className="th-panel">
       <header>
@@ -100,32 +60,16 @@ export function ThomasResearch({ summary }: { summary: string }) {
       </header>
       <div className="th-research-grid">
         {modules.map(({ title, detail, icon: Icon, ready }, i) => (
-          <article key={title}>
+          <article key={title} data-ready={ready || undefined}>
             <Icon aria-hidden size={22} />
-            <small>{ready ? "Реализовано" : "Запланировано"}</small>
+            <small className="th-module-state">
+              {ready && <CircleCheck aria-hidden size={15} strokeWidth={2.4} />}
+              {ready ? "Реализовано" : "Запланировано"}
+            </small>
             <h3>{"0" + (i + 1) + ". " + title}</h3>
             <p>{detail}</p>
           </article>
         ))}
-      </div>
-      <div className="th-coverage">
-        <Layers3 aria-hidden size={19} />
-        <div>
-          <h3>Покрытие рыночных данных</h3>
-          {coverage?.status === "connected" ? (
-            <p>
-              Активов в расчёте: {coverage.assets}. Рост за 24 ч:{" "}
-              {coverage.advancing} · Снижение: {coverage.declining}. Срез на{" "}
-              {new Date(coverage.asOf).toLocaleString("ru-RU")}.
-            </p>
-          ) : (
-            <p>
-              {coverage
-                ? "Свежие данные общей ленты недоступны."
-                : "Загрузка данных общей ленты…"}
-            </p>
-          )}
-        </div>
       </div>
     </section>
   );
