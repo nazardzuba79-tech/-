@@ -1,5 +1,5 @@
 import BigNumber from "bignumber.js";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -36,7 +36,36 @@ const terms = [
   [12, "1 год"],
   [24, "2 года"],
 ] as const;
+/** The period switch is one row of five on every screen, so its captions are the short forms. */
+const shortTerm: Record<number, string> = { 1: "1 мес.", 3: "3 мес.", 6: "6 мес.", 12: "1 год", 24: "2 года" };
 const windows: TimeframeKey[] = ["7D", "30D", "90D", "1Y", "ALL"];
+const presets = [5000, 10000, 25000, 50000, 100000];
+const SLIDER_MAX = presets[presets.length - 1];
+const percent = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+const multiple = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+
+/** A figure that runs to its new value instead of jumping (about a third of a second). The value shown at
+ * rest is always the exact one: the run only ever draws numbers between the old and the new. */
+function useRunningNumber(target: number | null): number | null {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    if (target === null || from.current === null || !Number.isFinite(target) || Math.abs(target) >= 1e15
+      || typeof requestAnimationFrame !== "function") { from.current = target; setShown(target); return; }
+    const start = from.current, began = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - began) / 320), eased = 1 - (1 - t) ** 3;
+      const value = start + (target - start) * eased;
+      from.current = value;
+      setShown(t === 1 ? target : value);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
+}
 export function ThomasCalculator({ strategy, title = "Инвестиционный калькулятор" }: { strategy: Strategy; title?: string }) {
   const [principal, setPrincipal] = useState("5000");
   const [months, setMonths] = useState(24);
@@ -75,6 +104,20 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
     { label: "Конечный капитал", amount: closing },
   ];
   const largeResult = amounts.some(({ amount }) => amount && (amount.e ?? 0) >= 15);
+  const runningProfit = useRunningNumber(profit && !largeResult ? profit.toNumber() : null);
+  const runningClosing = useRunningNumber(closing && !largeResult ? closing.toNumber() : null);
+  const running: Record<string, number | null> = { "Результат": runningProfit, "Конечный капитал": runningClosing };
+  // Plain arithmetic on the result shown beside them; nothing here is a new claim.
+  const growth = profit && opening && opening.gt(0) ? profit.div(opening).times(100) : null;
+  const facts = !profit || !closing || !opening || largeResult ? [] : [
+    { label: historical ? "Доходность за период" : "Доходность за " + terms.find(([n]) => n === months)?.[1].toLowerCase(),
+      value: (growth!.gt(0) ? "+" : "") + percent.format(growth!.toNumber()) + "%" },
+    ...(!historical && months > 1 ? [{ label: "В среднем в месяц",
+      value: (profit.gt(0) ? "+" : "") + fullAmount(profit.div(months).decimalPlaces(0, BigNumber.ROUND_HALF_UP)) + " USDT" }] : []),
+    ...(closing.gt(opening) ? [{ label: "Капитал вырос в", value: "×" + multiple.format(closing.div(opening).toNumber()) }] : []),
+  ];
+  const sliderValue = Number.isFinite(initial) ? Math.min(SLIDER_MAX, Math.max(minCapital, initial)) : minCapital;
+  const sliderFill = SLIDER_MAX > minCapital ? ((sliderValue - minCapital) / (SLIDER_MAX - minCapital)) * 100 : 0;
   return (
     <section
       className="th-panel th-calculator"
@@ -99,18 +142,34 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
       <div className="th-calc-grid">
         <div className="th-controls">
           <label>
-            Сумма инвестиции, USDT
+            Сумма инвестиции
+            <span className="qx-amount">
+              <input
+                inputMode="decimal"
+                type="number"
+                min={minCapital}
+                step="any"
+                value={principal}
+                onChange={(e) => setPrincipal(e.target.value)}
+              />
+              <span aria-hidden="true">USDT</span>
+            </span>
+          </label>
+          {SLIDER_MAX > minCapital && (
             <input
-              inputMode="decimal"
-              type="number"
+              className="qx-range"
+              type="range"
+              aria-label="Сумма инвестиции, USDT"
               min={minCapital}
-              step="any"
-              value={principal}
+              max={SLIDER_MAX}
+              step={500}
+              value={sliderValue}
+              style={{ "--qx-fill": sliderFill + "%" } as React.CSSProperties}
               onChange={(e) => setPrincipal(e.target.value)}
             />
-          </label>
-          <div className="th-options">
-            {[5000, 10000, 25000, 50000, 100000].map((n) => (
+          )}
+          <div className="th-options qx-presets">
+            {presets.map((n) => (
               <button
                 key={n}
                 aria-pressed={initial === n}
@@ -121,7 +180,7 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
             ))}
           </div>
           <span className="th-label">Период</span>
-          <div className="th-options">
+          <div className="th-options qx-segment">
             {historical
               ? windows.map((k) => (
                   <button
@@ -136,15 +195,23 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
                   <button
                     key={n}
                     aria-pressed={months === n}
+                    aria-label={t}
                     onClick={() => setMonths(n)}
                   >
-                    {t}
+                    {shortTerm[n]}
                   </button>
                 ))}
           </div>
           {!validCapital && <small role="status">
             Минимальный капитал — {money.format(minCapital)} USDT.
           </small>}
+          {facts.length > 0 && (
+            <dl className="qx-calc-facts">
+              {facts.map(({ label, value }) => (
+                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+          )}
         </div>
         <div className="th-output">
           <div className="th-values" aria-live="polite">
@@ -152,8 +219,16 @@ export function ThomasCalculator({ strategy, title = "Инвестиционны
               <div key={label}>
                 <small>{label}</small>
                 <strong data-negative={amount?.isNegative() || undefined}>
-                  {amount ? ((amount.e ?? 0) >= 15 ? "≈ " : "") +
-                    (label === "Результат" && amount.gt(0) ? "+" : "") + shortAmount(amount) : "—"}
+                  {!amount ? "—" : running[label] == null
+                    ? ((amount.e ?? 0) >= 15 ? "≈ " : "") + (label === "Результат" && amount.gt(0) ? "+" : "") + shortAmount(amount)
+                    : <>
+                        {/* The running figure is for the eye only; a screen reader is given the exact one, once. */}
+                        <span aria-hidden="true">
+                          {(label === "Результат" && amount.gt(0) ? "+" : "") +
+                            fullAmount(new BigNumber(running[label]!).decimalPlaces(amount.decimalPlaces() ?? 0, BigNumber.ROUND_HALF_UP))}
+                        </span>
+                        <span className="qx-read-only">{(label === "Результат" && amount.gt(0) ? "+" : "") + shortAmount(amount)}</span>
+                      </>}
                 </strong>
                 <small>USDT</small>
               </div>
