@@ -1,5 +1,5 @@
 {
- "last_day": 1796947200000,
+ "last_day": 1797033600000,
  "basket": [
   "ETHUSDT",
   "ZECUSDT",
@@ -156,8 +156,8 @@
  },
  "equity": {
   "P2": 10000,
-  "EW": 8330.49,
-  "BTC": 7855.16
+  "EW": 8341.62,
+  "BTC": 7965.98
  },
  "auto_not_coins": [
   "MUB",
@@ -286,8 +286,8 @@
   "ZHONGJIB",
   "COSTB"
  ],
- "updated_utc": "2026-12-12T08:37:22Z",
- "last_closed_day": "2026-12-11",
+ "updated_utc": "2026-12-13T08:37:20Z",
+ "last_closed_day": "2026-12-12",
  "view": {
   "in_market": [],
   "out": [
@@ -323,6 +323,6 @@
    "GRAMUSDT"
   ],
   "btc_above_200d": false,
-  "btc_from_ath_pct": -62.3
+  "btc_from_ath_pct": -61.8
  }
 }
