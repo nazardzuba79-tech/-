@@ -31,8 +31,9 @@ async function read(path: string, signal?: AbortSignal) {
 export async function readTrainingQueue(signal: AbortSignal): Promise<TrainingQueue> {
   const queue: TrainingQueue = await read('', signal);
   if (!Number.isSafeInteger(queue.serverTime) || typeof queue.enabled !== 'boolean' ||
-    !Array.isArray(queue.slots) || queue.slots.length !== 20 ||
-    !queue.slots.every((s, i) => s?.id === 'LQ-' + String(i + 1).padStart(2, '0') &&
+    !Array.isArray(queue.slots) || queue.slots.length > 20 ||
+    !queue.slots.every((s, i) => typeof s?.id === 'string' && /^LQ-(0[1-9]|1[0-9]|20)$/.test(s.id) &&
+      (i === 0 || queue.slots[i - 1].id < s.id) &&
       typeof s.market === 'string' && s.pair === s.market + '/SIMUSDT' && Number.isSafeInteger(s.at) &&
       (s.status === 'ACTIVE' || s.status === 'READY') && (s.startedAt === null || Number.isSafeInteger(s.startedAt)) &&
       typeof s.training?.name === 'string' && typeof s.training.logo === 'string' && typeof s.training.initialPrice === 'string'))
