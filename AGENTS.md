@@ -7,7 +7,8 @@ applies to refactors, UI work, tests, merges and releases. Keep the working
 terminal from #756 and the account visibility rules below. Never replace these
 features with an earlier build during an unrelated release.
 
-- Only the designated unblocked owner account with the ADMIN role sees the full
+- Match the designated owner by exact stored email (case-sensitive) and ADMIN
+  role. Only that unblocked account sees the full
   LQ-01 through LQ-20 schedule and manages the queue. Other signed-in, unblocked
   accounts see confirmed active listings and at most the next scheduled listing,
   strictly less than 10 days before launch, by server time. Apply this to the

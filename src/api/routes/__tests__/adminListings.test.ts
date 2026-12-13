@@ -94,10 +94,14 @@ describe('Admin → Listings routes', () => {
     const catalogue = '/api/v1/training/listings';
     const manage = '/api/v1/admin/listings/queue';
     const get = (path: string) => http.get(path).set('Authorization', auth('u1'));
-    prisma.user.findUnique.mockResolvedValue({ role: 'ADMIN', email: ownerEmail.toUpperCase() });
+    prisma.user.findUnique.mockResolvedValue({ role: 'ADMIN', email: ownerEmail });
     expect((await get(catalogue).expect(200)).body.slots.map((s: any) => s.id)).toEqual(state.slots.map(s => s.id));
     await get(manage).expect(200, state);
-    for (const account of [{ role: 'ADMIN', email: 'other@example.invalid' }, { role: 'USER', email: ownerEmail }]) {
+    for (const account of [
+      { role: 'ADMIN', email: ownerEmail.toUpperCase() },
+      { role: 'ADMIN', email: 'other@example.invalid' },
+      { role: 'USER', email: ownerEmail },
+    ]) {
       prisma.user.findUnique.mockResolvedValue(account);
       const { body } = await get(catalogue).set('X-User-Email', ownerEmail).expect(200);
       expect(body.slots.map((s: any) => s.id)).toEqual(['LQ-01']);

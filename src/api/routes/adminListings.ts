@@ -97,7 +97,8 @@ export function adminListingsRouter(
       where: { id: req.userId! }, select: { blockedAt: true, role: true, email: true },
     });
     if (!user || user.blockedAt) return res.sendStatus(403);
-    res.locals.queueOwner = user.role === 'ADMIN' && user.email?.trim().toLowerCase() === 'voltex.crypto@gmail.com';
+    // Distinct admin accounts can differ only in email case. Match the unique stored address exactly.
+    res.locals.queueOwner = user.role === 'ADMIN' && user.email === 'voltex.crypto@gmail.com';
     if (ownerOnly && !res.locals.queueOwner) return res.sendStatus(403);
     next();
   });
