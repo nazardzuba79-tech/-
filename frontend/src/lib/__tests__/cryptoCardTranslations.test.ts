@@ -10,7 +10,10 @@ test('fee promises identify VOLTEX in every locale and reuse the existing FAQ it
       expect(value).toContain('0%');
       expect(value).toContain('VOLTEX');
     }
-    expect(copy.feesNote).toContain('VOLTEX');
+    for (const text of [copy.withdrawalFee, copy.feesNote, copy.faqFeesA]) {
+      expect(text).toContain('VOLTEX');
+      expect(text).toContain('1%');
+    }
     // No external-provider fee disclaimers in public Card marketing (owner-approved).
     expect(copy.feesNote).not.toMatch(/стороннего банка|third-party bank|第三方银行|banco externo|तीसरे पक्ष|第三者の銀行|외부 은행/i);
     const faq = getCardFaq(copy);
@@ -19,8 +22,8 @@ test('fee promises identify VOLTEX in every locale and reuse the existing FAQ it
       { question: copy.faqFeesQ, answer: copy.faqFeesA },
     ]);
   }
-  expect(cardCopy.ru.faqFeesA).toBe('Нет. Выпуск и обслуживание карты бесплатны. VOLTEX также не взимает собственную комиссию за покупки, снятие наличных и конвертацию валют.');
-  expect(cardCopy.ru.feesNote).toContain('VOLTEX не взимает собственную комиссию за покупки, снятие наличных и конвертацию.');
+  expect(cardCopy.ru.faqFeesA).toBe('Нет. Выпуск и обслуживание карты бесплатны. За снятие наличных VOLTEX взимает 1%. Покупки и конвертация валют без комиссии VOLTEX.');
+  expect(cardCopy.ru.feesNote).toContain('За снятие наличных VOLTEX взимает 1%.');
 });
 
 test('Crypto Card has complete nonempty copy in all seven supported languages', () => {
