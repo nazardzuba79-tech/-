@@ -8000,3 +8000,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 ### 2026-12-12 · Codex · Spot numeric rankings and training listing protections
 - ba7faca0638357e058cf799e6989105120b6f101 fixes PairListSidebar.tsx, spotPairListUpcoming.test.ts and qa-admin-listings.cjs. Price and 24h change no longer pin 20 training rows. Documented the owner's instructions in AGENTS.md. Preserved the #756 terminal, #757 account access, parallel design and calendar.
 - 73 focused tests and 11 targeted local browser checks passed. #757 shipped as f16877d5d1168c684516d520ff6df89b85f9a5c8. Only the new Spot frontend change is pending approval. Preserve the current Pages source at release.
+
+### 2026-12-13 · Codex · Training queue visibility
+- 277d4369c9de9514beabd4c44023ea62f7a2d783 restricts the complete schedule and queue administration to the designated active ADMIN. Other authenticated accounts receive confirmed listings and only the nearest future slot strictly inside ten days. Hidden links return to the base view.
+- Updated adminListings, listingTrainingFeed, trainingSession, TrainingListingView, tests, browser fixtures and AGENTS.md. Preserved calendar, History20, terminal, sort order, authentication and order isolation.
+- Both TypeScript checks and five focused Jest suites passed. Local 1440/390 fixtures exercised owner, tester and ordinary access. No production changes. Ship the compatible frontend on top of the latest live Pages source before switching the API to the filtered response.
