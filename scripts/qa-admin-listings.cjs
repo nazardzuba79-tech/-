@@ -81,9 +81,10 @@ const edgeJson = async (p) => { const r = await fetch(`${EDGE}${p}`, { cache: 'n
 /* ---- Render: the real admin router against the Worker. Fixture accounts only. ---- */
 const testerId = '12345678-1234-1234-1234-123456789abc';
 process.env.PRIVATE_TRADING_TEST_USER_IDS = testerId;
-const accounts = { [testerId]: { role: 'USER', email: 'tester@example.invalid' }, 'qa-admin': { role: 'ADMIN', email: 'listing.admin@example.invalid' }, 'qa-user': { role: 'USER', email: 'listing.user@example.invalid' } };
+const accounts = { [testerId]: { role: 'USER', email: 'tester@example.invalid' }, 'qa-admin': { role: 'ADMIN', email: 'voltex.crypto@gmail.com' }, 'qa-user': { role: 'USER', email: 'listing.user@example.invalid' } };
 const prisma = {
-  user: { findUnique: async ({ where: { id } }) => (accounts[id] ? { id, role: accounts[id].role } : null) },
+  auditLog: { findFirst: async () => null },
+  user: { findUnique: async ({ where: { id } }) => (accounts[id] ? { id, ...accounts[id], blockedAt: null } : null) },
   session: { findUnique: async () => null, update: async () => null },
   ...Object.fromEntries(['order', 'trade', 'futuresOrder', 'futuresPosition', 'balance'].map(name => [name, { count: async () => 0 }])),
 };
@@ -307,7 +308,7 @@ async function run() {
     await mobileChart.screenshot({path:path.join(output,'training-mobile.png'),animations:'disabled'});
     await phone.context().close();
     for (const width of [1440, 390]) {
-      const marketsPage = await newPage(width === 1440 ? 'admin' : 'tester', width, 'integrated-training');
+      const marketsPage = await newPage('admin', width, 'integrated-training');
       // A fixed server clock keeps the ten-day window independent of the CI date.
       const launch = Date.parse('2026-12-20T13:00:00Z');
       let clock = launch - 9 * 86400_000;
@@ -508,21 +509,39 @@ async function run() {
       check('Spot dates for 20 slots, countdown, delayed start and session chart at ' + width);
       await marketsPage.context().close();
     }
-    {
-      const page = await newPage('user', 390, 'ordinary-training');
+    for (const [account, width] of [['user', 390], ['tester', 1440]]) {
+      const page = await newPage(account, width, 'ordinary-training');
       const launch = Date.parse('2026-12-20T13:00:00Z');
       sessionFixture = { clock: launch - 86400_000, receipt: { status: 'READY', startedAt: null } };
       await page.goto(origin + '/markets');
       const links = page.locator('.training-market-open');
-      await links.nth(19).waitFor();
-      assert.equal(await links.count(), 20);
+      await links.first().waitFor();
+      assert.equal(await links.count(), 1);
+      assert.equal(await links.first().getAttribute('href'), '/markets?listing=LQ-01');
       await links.first().click();
       await page.getByRole('timer').waitFor();
       assert.equal(await page.getByText('Miravelle', {exact:true}).count(), 1);
       await page.goto(origin + '/trade?pair=BTC%2FUSDT');
       const rows = page.locator('.private-listing-row');
-      await rows.nth(19).waitFor({state:'attached'});
-      assert.equal(await rows.count(), 20);
+      await rows.first().waitFor({state:'attached'});
+      assert.equal(await rows.count(), 1);
+      assert.equal(await rows.first().getAttribute('data-pair'), 'MRVE/SIMUSDT');
+      if (width === 390) {
+        await page.getByRole('tab', { name: 'График', exact: true }).click();
+        await page.getByRole('button', { name: 'Рынки', exact: true }).click();
+      }
+      await shot(page, 'spot-next-listing-' + width + '.png');
+      for (const path of ['/trade', '/markets']) {
+        await page.goto(origin + path + '?listing=LQ-02');
+        await page.waitForURL(url => url.pathname === path && !url.searchParams.has('listing'));
+        assert.equal(await page.locator('[data-pair="VELK/SIMUSDT"]').count(), 0);
+        assert.equal(await page.getByRole('timer').count(), 0);
+      }
+      sessionFixture.clock = launch - 10 * 86400_000;
+      const empty = page.waitForResponse(r => r.url().endsWith('/training/listings'));
+      await page.goto(origin + '/markets');
+      assert.deepEqual((await (await empty).json()).slots, []);
+      assert.equal(await links.count(), 0);
       sessionFixture = { clock: launch + 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
       const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
       await page.goto(origin + '/trade?listing=LQ-01');
@@ -533,7 +552,7 @@ async function run() {
       assert.ok(body.candles.length > 0);
       await page.context().close();
       sessionFixture = undefined;
-      check('Ordinary signed-in user sees 20 training listings in Markets and Spot, MRVE timer and confirmed chart');
+      check(account + ' sees only MRVE in Markets and Spot inside ten days, no hidden links, then the confirmed chart');
     }
     check('Same-site Markets: 20 rows, chart deep link/reload/back and desktop/mobile');
 

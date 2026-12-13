@@ -182,6 +182,33 @@ describe('History20 private test markets in the frontend', () => {
   });
 });
 
+test('the terminal accepts an empty or partial schedule and rejects malformed slot IDs, repeats and reordering', async () => {
+  const source = compile(resolve(frontend, 'src/pages/markets-bolt/trainingSession.ts'));
+  const exported: any = {};
+  let ids: string[] = [];
+  const fetchQueue = async () => ({
+    ok: true, status: 200,
+    json: async () => ({
+      enabled: true, tradable: false, serverTime: 1000,
+      slots: ids.map(id => ({
+        id, at: 2000, startedAt: null, status: 'READY', market: 'TEST', pair: 'TEST/SIMUSDT',
+        training: { name: 'Test', initialPrice: '1', logo: '/test.png' },
+      })),
+    }),
+  });
+  new Function('require', 'exports', 'fetch', source)(
+    (name: string) => name.endsWith('/api') ? { getToken: () => 'signed-in', API_BASE: '/api/v1' } : {},
+    exported, fetchQueue,
+  );
+  const read = () => exported.readTrainingQueue(new AbortController().signal);
+  for (ids of [[], ['LQ-02'], ['LQ-01', 'LQ-20']]) {
+    expect((await read()).slots.map((slot: {id: string}) => slot.id)).toEqual(ids);
+  }
+  for (ids of [['LQ-00'], ['LQ-21'], ['LQ-02', 'LQ-02'], ['LQ-20', 'LQ-01']]) {
+    await expect(read()).rejects.toMatchObject({ status: 502 });
+  }
+});
+
 describe('private listing visibility follows the authenticated session', () => {
   const React = req('react');
   const { JSDOM } = req('jsdom');

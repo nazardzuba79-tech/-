@@ -1,15 +1,18 @@
 # VOLTEX — shared Claude/Codex workflow
 
-## Spot training listings — owner decision, 12 December 2026
+## Spot training listings — owner decision, 13 December 2026
 
 Preserve this behavior unless the owner explicitly requests a change. This
 applies to refactors, UI work, tests, merges and releases. Keep the working
-terminal from #756 and the account access from #757. Never replace these
+terminal from #756 and the account visibility rules below. Never replace these
 features with an earlier build during an unrelated release.
 
-- All signed-in, unblocked accounts can read LQ-01 through LQ-20 in Markets
-  and Spot without an admin role or tester list. Keep administration, bot
-  credentials and preview endpoints private.
+- Match the designated owner by exact stored email (case-sensitive) and ADMIN
+  role. Only that unblocked account sees the full
+  LQ-01 through LQ-20 schedule and manages the queue. Other signed-in, unblocked
+  accounts see confirmed active listings and at most the next scheduled listing,
+  strictly less than 10 days before launch, by server time. Apply this to the
+  API, Markets, Spot, search and direct links. Keep bot credentials private.
 - Preserve the original Spot layout, logos, names, opening prices, calendar,
   480-hour spacing, seeds and History20. Show the compact gold New Listing
   label in schedule order. Keep the date on the detail page and the row title.
