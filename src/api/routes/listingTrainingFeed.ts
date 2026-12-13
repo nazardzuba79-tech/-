@@ -3,8 +3,22 @@ import { Router, type RequestHandler } from 'express';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import { trainingCandles } from '../../services/listings/trainingCandles';
-import { slotId } from '../../shared/listingQueue';
+import { slotId, type QueueSlot } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings } from '../../shared/trainingListings';
+
+const UPCOMING_WINDOW_MS = 10 * 24 * 60 * 60 * 1000;
+
+/** Customer projection only. Never mutate the schedule shared with the owner and bots. */
+export function visibleTrainingSlots(slots: readonly QueueSlot[], now: number) {
+  let next: QueueSlot | undefined;
+  for (const slot of slots) {
+    if (slot.status !== 'READY' || slot.startedAt !== null || !Number.isSafeInteger(slot.at)) continue;
+    const remaining = slot.at - now;
+    if (remaining > 0 && remaining < UPCOMING_WINDOW_MS && (!next || slot.at < next.at)) next = slot;
+  }
+  return slots.filter(slot => slot === next ||
+    (slot.status === 'ACTIVE' && slot.startedAt === slot.at && Number.isSafeInteger(slot.at) && slot.at <= now));
+}
 
 const query = z.object({
   interval: z.enum(TRAINING_INTERVALS).default('1m'),
@@ -63,8 +77,10 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
       if (requested && !replay) return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
       const receipt = await readQueue();
       if (res.locals.trainingTerminal) {
-        const row = (receipt as { slots: Array<{id: string; status: string; at: number; startedAt: number | null}> })
-          .slots.find(s => s.id === listing.slot);
+        const { slots } = receipt as { slots: QueueSlot[] };
+        const row = slots.find(s => s.id === listing.slot);
+        if (!res.locals.queueOwner && !visibleTrainingSlots(slots, now).some(s => s.id === listing.slot))
+          return res.sendStatus(404);
         if (!row || row.status !== 'ACTIVE' || row.startedAt !== row.at || !Number.isSafeInteger(row.at) || row.at > now)
           return res.status(409).json({ error: 'TRAINING_NOT_STARTED' });
       }

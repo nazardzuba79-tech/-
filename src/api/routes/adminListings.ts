@@ -17,7 +17,7 @@ import { requireAuth, type AuthedRequest } from '../middleware/auth';
 import { queueCommand, slotId } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
 import { trainingCandles } from '../../services/listings/trainingCandles';
-import { trainingBotRoutes, trainingSessionReader } from './listingTrainingFeed';
+import { trainingBotRoutes, trainingSessionReader, visibleTrainingSlots } from './listingTrainingFeed';
 import { asyncRoute } from '../asyncRoute';
 import type { ListingQueue } from '../../shared/listingQueue';
 import { requireAdmin } from '../middleware/admin';
@@ -89,25 +89,35 @@ export function adminListingsRouter(
   }, clock);
   router.use('/private/training/listings', trainingBotRoutes(readSession));
 
-  // Keep the existing admin scope and bot credential separate from terminal reads.
-  const sessions = Router();
-  sessions.use(requireAuth(prisma), asyncRoute(async (req: AuthedRequest, res, next) => {
+  // Only the owner can read the full schedule, including through queue management.
+  // Check the current database account, never a client-supplied email or role.
+  const queueAccess = (ownerOnly: boolean) => asyncRoute(async (req: AuthedRequest, res, next) => {
     res.set('Cache-Control', 'private, no-store');
-    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { blockedAt: true } });
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId! }, select: { blockedAt: true, role: true, email: true },
+    });
     if (!user || user.blockedAt) return res.sendStatus(403);
+    res.locals.queueOwner = user.role === 'ADMIN' && user.email?.trim().toLowerCase() === 'voltex.crypto@gmail.com';
+    if (ownerOnly && !res.locals.queueOwner) return res.sendStatus(403);
+    next();
+  });
+  const sessions = Router();
+  sessions.use(requireAuth(prisma), queueAccess(false), (_req, res, next) => {
     if (!trainingStore.queue) return res.sendStatus(404);
     res.locals.trainingTerminal = true;
     next();
-  }));
+  });
   sessions.get('/', async (req: AuthedRequest, res) => {
     if (!trainingStore.queue) return res.sendStatus(503);
     try {
       const state = await trainingStore.queue(req.userId!) as ListingQueue;
-      const slots = state.slots.map(({ id, market, pair, training, at, status, startedAt }) => ({
+      const serverTime = clock();
+      const visible = res.locals.queueOwner ? state.slots : visibleTrainingSlots(state.slots, serverTime);
+      const slots = visible.map(({ id, market, pair, training, at, status, startedAt }) => ({
         id, market, pair, at, status, startedAt,
         training: { name: training.name, logo: training.logo, initialPrice: training.initialPrice },
       }));
-      res.json({ enabled: state.enabled, serverTime: clock(), tradable: false, slots });
+      res.json({ enabled: state.enabled, serverTime, tradable: false, slots });
     } catch { res.sendStatus(503); }
   });
   sessions.get('/:slot/candles', readSession);
@@ -119,12 +129,13 @@ export function adminListingsRouter(
   // never show a previously generated, incorrectly labelled history.
   const previewCache = new Map<string, ReturnType<typeof listingScenarioPreview>>();
 
-  router.get('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+  const queueGuard = [requireAuth(prisma), queueAccess(true)];
+  router.get('/admin/listings/queue', ...queueGuard, async (req: AuthedRequest, res) => {
     noStore(res);
     if (!trainingStore.queue) return res.status(503).json({ error: 'QUEUE_STORE_UNAVAILABLE' });
     try { res.json(await trainingStore.queue(req.userId!)); } catch (error) { failure(res, error); }
   });
-  router.post('/admin/listings/queue', ...guard, async (req: AuthedRequest, res) => {
+  router.post('/admin/listings/queue', ...queueGuard, async (req: AuthedRequest, res) => {
     noStore(res);
     const result = queueCommand.safeParse(req.body);
     if (!result.success) return res.status(422).json({ error: 'INVALID_QUEUE_COMMAND' });
@@ -133,7 +144,7 @@ export function adminListingsRouter(
   });
 
   const trainingPreviewCache = new Map<string,ReturnType<typeof trainingCandles>>();
-  router.get('/admin/listings/queue/:slot/candles', ...guard, async (req: AuthedRequest, res) => {
+  router.get('/admin/listings/queue/:slot/candles', ...queueGuard, async (req: AuthedRequest, res) => {
     noStore(res);
     const id = req.params.slot, interval = req.query.interval as TrainingInterval;
     const mode = req.query.view ?? 'session';

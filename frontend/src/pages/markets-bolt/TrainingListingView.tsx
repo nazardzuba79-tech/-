@@ -1,4 +1,5 @@
 import { lazy, useMemo, useState } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
 import { ListingCard, ListingChart } from '../../components/TestMarketTerminal';
 import { ListingCountdown, useServerNow } from '../../components/ListingCountdown';
 import { localeOf, useLanguage } from '../../lib/i18n';
@@ -33,8 +34,10 @@ function ListingContent({ slot, enabled, offset, live, stale, onPrice }: {
 export function TrainingListingView({ id }: { id: string }) {
   const state = useTrainingQueue();
   const { t } = useLanguage();
+  const { pathname } = useLocation();
   const queue = state?.queue;
   const slot = queue?.slots.find(s => s.id === id);
+  if (queue && !slot) return <Navigate to={pathname} replace />;
   if (!queue || !slot) return <main>{state ? <p role="alert">{t('listing.loadFailed')}</p>
     : <p role="status">{t('markets.loading')}</p>}</main>;
   return <SessionTerminal key={id} slot={slot} queue={queue} offset={state.offset ?? 0} stale={!!state.unavailable} />;

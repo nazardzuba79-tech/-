@@ -17,7 +17,13 @@ import { defaultScenarioControls } from '../../../shared/listingScenarioControls
 import * as previewService from '../../../services/listings/listingPreview';
 
 const auth = (userId: string) => `Bearer ${jwt.sign({ sub: userId }, process.env.JWT_SECRET!)}`;
-const prismaFor = (role: 'ADMIN' | 'USER') => ({ user: { findUnique: jest.fn().mockResolvedValue({ role }) } });
+const ownerEmail = 'voltex.crypto@gmail.com';
+const prismaFor = (role: 'ADMIN' | 'USER') => ({
+  auditLog: { findFirst: jest.fn().mockResolvedValue(null) },
+  user: { findUnique: jest.fn().mockResolvedValue({
+    role, email: role === 'ADMIN' ? ownerEmail : 'user@example.invalid', blockedAt: null,
+  }) },
+});
 const form = (extra: Record<string, unknown> = {}) => ({
   symbol: 'qax', name: 'QA Example', logo: null, initialPrice: '0.25', listingAt: '2026-10-01T12:00:00Z',
   displayTimeZone: 'Europe/Kyiv', ownerAllocation: '1000', seedMode: 'auto', tradable: true, ...extra,
@@ -77,6 +83,65 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
+  test('only the active owner admin can see or manage the whole calendar', async () => {
+    const state = initialQueue();
+    const queue = jest.fn().mockResolvedValue(state);
+    const prisma = prismaFor('ADMIN');
+    const now = state.slots[0].at - 86400_000;
+    const http = request(express().use('/api/v1', adminListingsRouter(
+      prisma as any, fakeStore(), null, undefined, () => now, { queue },
+    )));
+    const catalogue = '/api/v1/training/listings';
+    const manage = '/api/v1/admin/listings/queue';
+    const get = (path: string) => http.get(path).set('Authorization', auth('u1'));
+    prisma.user.findUnique.mockResolvedValue({ role: 'ADMIN', email: ownerEmail.toUpperCase() });
+    expect((await get(catalogue).expect(200)).body.slots.map((s: any) => s.id)).toEqual(state.slots.map(s => s.id));
+    await get(manage).expect(200, state);
+    for (const account of [{ role: 'ADMIN', email: 'other@example.invalid' }, { role: 'USER', email: ownerEmail }]) {
+      prisma.user.findUnique.mockResolvedValue(account);
+      const { body } = await get(catalogue).set('X-User-Email', ownerEmail).expect(200);
+      expect(body.slots.map((s: any) => s.id)).toEqual(['LQ-01']);
+      expect(JSON.stringify(body)).not.toContain('VELK');
+      await get(catalogue + '/LQ-02/candles').expect(404);
+      await get(manage).expect(403);
+      await get(manage + '/LQ-02/candles?view=preview&interval=1m').expect(403);
+      await http.post(manage).set('Authorization', auth('u1')).expect(403);
+    }
+    prisma.user.findUnique.mockResolvedValue({ role: 'ADMIN', email: ownerEmail, blockedAt: new Date() });
+    await get(catalogue).expect(403);
+    await get(manage).expect(403);
+  });
+
+  test('server time selects at most the nearest future slot, strictly inside ten days, alongside confirmed sessions', async () => {
+    const state = initialQueue();
+    const [first, second, third] = state.slots;
+    const queue = jest.fn().mockResolvedValue(state);
+    let now = first.at - 10 * 86400_000;
+    const http = request(express().use('/api/v1', adminListingsRouter(
+      prismaFor('USER') as any, fakeStore(), null, undefined, () => now, { queue },
+    )));
+    const ids = async () => {
+      const { body } = await http.get('/api/v1/training/listings').set('Authorization', auth('u1')).expect(200);
+      expect(body.serverTime).toBe(now);
+      return body.slots.map((s: any) => s.id);
+    };
+    expect(await ids()).toEqual([]);
+    now++;
+    expect(await ids()).toEqual([first.id]);
+    now = first.at;
+    expect(await ids()).toEqual([]);
+    first.status = 'ACTIVE';
+    first.startedAt = first.at;
+    expect(await ids()).toEqual([first.id]);
+    now = second.at - 10 * 86400_000;
+    expect(await ids()).toEqual([first.id]);
+    now++;
+    expect(await ids()).toEqual([first.id, second.id]);
+    third.at = second.at - 5000;
+    expect(await ids()).toEqual([first.id, third.id]);
+    expect(state.slots).toHaveLength(20);
+  });
+
   test('terminal reads: all signed-in accounts can view sessions, never preview, administer or place orders', async () => {
     const tester = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
     const previous = process.env.PRIVATE_TRADING_TEST_USER_IDS;
@@ -103,8 +168,7 @@ describe('Admin → Listings routes', () => {
       const { body } = await get(root).expect('Cache-Control', /no-store/).expect(200);
       expect(ordinary.body).toEqual(body);
       expect(Object.keys(body.slots[0]).sort()).toEqual(['at','id','market','pair','startedAt','status','training']);
-      expect(body.slots).toHaveLength(20);
-      expect(body.slots.map((s: any) => s.pair)).toEqual(state.slots.map(s => s.pair));
+      expect(body.slots.map((s: any) => s.pair)).toEqual([slot.pair]);
       expect(body.slots[0].training).toEqual({ name: slot.training.name, initialPrice: slot.training.initialPrice, logo: slot.training.logo });
       expect(body.tradable).toBe(false);
       await get('/api/v1/admin/listings/queue').expect(403);
@@ -114,10 +178,10 @@ describe('Admin → Listings routes', () => {
       await get(chart).expect(409);
       slot.status = 'ACTIVE';
       slot.startedAt = slot.at;
-      await get(chart).expect(409);
+      await get(chart).expect(404);
       now = slot.at + 3600000;
       slot.startedAt++;
-      await get(chart).expect(409);
+      await get(chart).expect(404);
       slot.startedAt = slot.at;
       const session = await get(chart).expect(200);
       expect(session.body).toMatchObject({ pair: slot.pair, source: 'SYNTHETIC_BOT_TRAINING', tradable: false });
