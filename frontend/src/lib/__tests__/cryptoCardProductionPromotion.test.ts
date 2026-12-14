@@ -26,7 +26,7 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/data/heroFeatures.ts": "43d207573f3569b4c3a19e56a48ff69fcf531bad0f9381cba7961622b194171b",
   "frontend/src/pages/crypto-card-final/CardApplication.tsx": "3e7e7df0b2d344e05813f97c7f473fa127d833ed1c59e7cabebb9b72373e85f7",
   "frontend/src/pages/crypto-card-final/cardApplicationState.ts": "526e909eb7b161ee41bffdf474e1412082ce991d20a6b43e9cb54c8ed1913042",
-  "frontend/src/pages/crypto-card-final/crypto-card.css": "0ea9171811cb8d325cd1ed24e072f8dd9653ac105e006320c881f52158d35e82",
+  "frontend/src/pages/crypto-card-final/crypto-card.css": "f5603ad2bc35e43b82c8680a78b3a2223a51fbc9b0e986d58114ce513a08c8a5",
   "frontend/src/pages/crypto-card-final/useCardCopy.ts": "15c6a83116b08528e6bbd471d655017fa91551bb6a47291269911050f612f015",
   "frontend/src/pages/crypto-card-final/components/AtmSection.tsx": "e0341badbe91a3e3098b845a05f3be5ac017c461ad487963d9b112fbd31e64b9",
   "frontend/src/pages/crypto-card-final/components/BrandMarks.tsx": "42c92d5892b537de7dd079a0ce857fd73362954e0b3e2d16bc2239b6f9849478",
@@ -42,7 +42,7 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/components/Header.tsx": "6e3337f6e583b561937637baa54b0ee8b83134d5759a70e5ea0e3abec66eb2b0",
   "frontend/src/pages/crypto-card-final/components/Hero.tsx": "c2f9feb8ffbb1a011866839ceaab4e4f6279d9eb76f97ec6e768a18eab57e761",
   "frontend/src/pages/crypto-card-final/components/HowItWorksSection.tsx": "6fb8bd0b9fc6af6f40487987f485d0201afca1836daa44565918b2bd2963d11f",
-  "frontend/src/pages/crypto-card-final/components/PaymentSection.tsx": "c239a84af63ca8de43bbf0dab9f1f95d1e26679e0651b05893b300e66d57405e",
+  "frontend/src/pages/crypto-card-final/components/PaymentSection.tsx": "30c9fe4f0895c27a4770c520c3edf60d0f552562d05a6ea5dde29283758901d8",
   "frontend/src/pages/crypto-card-final/components/ServiceChip.tsx": "85a7c7c55734cced6406ff4e61c42ab6c78b5402f7e9618a5f9fe1f8095884ee",
   "frontend/src/pages/crypto-card-final/components/SubscriptionsSection.tsx": "7c04ff3acdd5711ab31e971b6fc2736551a3c17a4dd09da06ee32828175a670b",
   "frontend/src/pages/crypto-card-final/components/VoltexCard.tsx": "9ad5f670186e370e1a5d0bf2c0ff21650017a59387d5e746e89361933367b19f",
@@ -88,6 +88,7 @@ const preservedMainSources: Record<string, string> = {
   "frontend/src/lib/copyTradingMoney.ts": "1d29908f9517ed1f9de08965fc84cda4d39c29577dbba5dce62b50488d7da539"
 };
 const approvedAssets: Record<string, string> = {
+  "voltex-payment-terminal.webp": "df03c8cec4d36d2dca5fb9282fd30dde9e0b6d9cab38999fc0d218e34edc394b",
   "voltex-watch-globe.png": "8f987a8234d0be6b29c868733f5b9f8796bea065c50b5b49a6738fc8413ef605",
   "voltex-watch-wrist-original.png": "e853ff967008a4d1661ca029fbacb8b0a2531bc9fc4657b18922e760fea3f16b",
   "voltex-watch-wrist-ruby.png": "e4814c093ff27b9ad8d2f0a5a44ba7ea6fab5b1c67ddd539bbc373bac4a1b22e",
@@ -123,7 +124,7 @@ test('all approved masters and the product presentation assets are byte-exact an
   for (const [file, expected] of Object.entries(approvedAssets)) {
     expect({ file, sha256: digest(readFileSync(resolve(directory, file))) }).toEqual({ file, sha256: expected });
   }
-  expect(Object.keys(approvedAssets)).toHaveLength(21);
+  expect(Object.keys(approvedAssets)).toHaveLength(22);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-hero-source.png'))).toBe(false);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-register-source.png'))).toBe(false);
 });

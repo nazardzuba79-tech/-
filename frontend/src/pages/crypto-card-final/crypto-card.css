@@ -265,6 +265,72 @@
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
+.crypto-card-page .vc-payment-scene {
+  position: relative;
+  background: #0c0907;
+  color: white;
+}
+.crypto-card-page .vc-payment-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crypto-card-page .vc-payment-label {
+  position: absolute;
+  top: 2.4vw;
+  inset-inline: 3.65%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgb(255 255 255 / 65%);
+  padding-top: 1vw;
+  font-size: max(10px, 1vw);
+  text-shadow: 0 1px 5px #000;
+}
+.crypto-card-page .vc-payment-caption {
+  position: absolute;
+  left: 4%;
+  bottom: 20%;
+  font-size: max(12px, 1.4vw);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 40%);
+}
+.crypto-card-page .vc-payment-amount {
+  margin-top: .14em;
+  font-size: 9.8vw;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.crypto-card-page .vc-payment-scene:lang(en) .vc-payment-amount { font-size: 8.3vw; }
+.crypto-card-page .vc-payment-scene:lang(es) .vc-payment-amount { font-size: 6.5vw; }
+
+@media (max-width: 700px) {
+  .crypto-card-page .vc-payment-label {
+    position: static;
+    margin-inline: 5%;
+    padding: 12px 0 8px;
+    letter-spacing: .16em;
+  }
+  .crypto-card-page .vc-payment-scene {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0 28px;
+  }
+  .crypto-card-page .vc-payment-scene img {
+    order: 1;
+    height: 116vw;
+    object-fit: cover;
+    object-position: 83% center;
+    mask-image: linear-gradient(transparent, black 6% 96%, transparent);
+  }
+  .crypto-card-page .vc-payment-caption {
+    order: 2;
+    position: static;
+    padding: 16px 5% 0;
+  }
+  .crypto-card-page .vc-payment-amount { font-size: 18vw; }
+  .crypto-card-page .vc-payment-scene:lang(en) .vc-payment-amount { font-size: 16vw; }
+  .crypto-card-page .vc-payment-scene:lang(es) .vc-payment-amount { font-size: 13vw; }
+}
+
 @tailwind utilities;
 
 /* Card comparison and the common fee schedule */
