@@ -331,6 +331,112 @@
   .crypto-card-page .vc-payment-scene:lang(es) .vc-payment-amount { font-size: 13vw; }
 }
 
+.crypto-card-page .vc-atm-scene {
+  position: relative;
+  background: #100a06;
+  color: #fff;
+}
+.crypto-card-page .vc-atm-scene img {
+  width: 100%;
+}
+.crypto-card-page .vc-atm-copy {
+  position: absolute;
+  left: 3.85%;
+  top: 21.8%;
+  width: 38%;
+  letter-spacing: -.025em;
+}
+.crypto-card-page .vc-atm-copy h2 {
+  max-width: 34vw;
+  font-size: 5.6vw;
+  line-height: .94;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.crypto-card-page .vc-atm-copy em {
+  display: block;
+  margin-top: .12em;
+  width: 38vw;
+  color: #ffda76;
+  font: italic 5.25vw/1 'Times New Roman', 'Liberation Serif', serif;
+  letter-spacing: -.035em;
+}
+.crypto-card-page .vc-atm-copy p {
+  width: 34.5vw;
+  margin-top: 3.3vw;
+  font-size: max(14px, 1.55vw);
+  line-height: 1.4;
+}
+.crypto-card-page .vc-atm-steps {
+  display: grid;
+  grid-template-columns: 25% 46% 29%;
+  width: 34.5vw;
+  margin-top: 5.1vw;
+  font-size: max(11px, 1.2vw);
+  line-height: 1.25;
+  text-align: center;
+}
+.crypto-card-page .vc-atm-steps svg {
+  display: block;
+  margin: 0 auto .6em;
+  width: 3.95vw;
+  fill: none;
+  stroke: #ffda76;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.crypto-card-page .vc-atm-steps li:nth-child(2) { position: relative; }
+.crypto-card-page .vc-atm-steps li:nth-child(2)::before,
+.crypto-card-page .vc-atm-steps li:nth-child(2)::after {
+  content: '→';
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ffda76;
+  font-size: 2vw;
+  line-height: 3.95vw;
+}
+.crypto-card-page .vc-atm-steps li:nth-child(2)::after { left: auto; right: 0; }
+
+@media (min-width: 851px) {
+  .crypto-card-page .vc-atm-scene:not(:lang(ru)) h2 { font-size: 4.6vw; line-height: 1.08; }
+  .crypto-card-page .vc-atm-scene:not(:lang(ru)) em { font-size: 4.1vw; }
+  .crypto-card-page .vc-atm-scene:not(:lang(ru)) .vc-atm-steps { margin-top: 3.2vw; }
+}
+
+@media (max-width: 850px) {
+  .crypto-card-page .vc-atm-scene { padding: 20px 0 32px; }
+  .crypto-card-page .vc-atm-scene .vc-payment-label {
+    position: static;
+    margin-inline: 5%;
+    padding: 12px 0 8px;
+    letter-spacing: .16em;
+  }
+  .crypto-card-page .vc-atm-scene img {
+    height: 90vw;
+    object-fit: cover;
+    object-position: 94% center;
+    mask-image: linear-gradient(transparent, black 9% 84%, transparent);
+  }
+  .crypto-card-page .vc-atm-copy {
+    position: relative;
+    inset: auto;
+    margin: -4vw auto 0;
+    width: 90%;
+  }
+  .crypto-card-page .vc-atm-copy h2 { max-width: none; font-size: 8.6vw; line-height: 1.08; }
+  .crypto-card-page .vc-atm-copy em { width: auto; font-size: 9.2vw; }
+  .crypto-card-page .vc-atm-copy p { width: auto; margin-top: 5vw; font-size: clamp(15px, 3.8vw, 22px); }
+  .crypto-card-page .vc-atm-steps { width: 100%; margin-top: 7vw; font-size: clamp(11px, 3vw, 16px); }
+  .crypto-card-page .vc-atm-steps svg { width: clamp(36px, 9vw, 60px); }
+  .crypto-card-page .vc-atm-steps li:nth-child(2)::before,
+  .crypto-card-page .vc-atm-steps li:nth-child(2)::after {
+    font-size: 5vw;
+    line-height: clamp(36px, 9vw, 60px);
+  }
+}
+
 @tailwind utilities;
 
 /* Card comparison and the common fee schedule */
