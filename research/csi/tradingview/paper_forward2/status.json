@@ -1,32 +1,32 @@
 {
- "updated_utc": "2026-12-13T08:50:01Z",
+ "updated_utc": "2026-12-14T08:50:02Z",
  "start_utc": "2026-12-03T00:00:00Z",
  "pretend_start": null,
- "last_closed_hour": "2026-12-13T07:00Z",
- "days_since_start": 10.3,
+ "last_closed_hour": "2026-12-14T07:00Z",
+ "days_since_start": 11.3,
  "started": true,
  "F1": {
-  "equity_usd": 9192.28,
-  "result_pct": -8.08,
+  "equity_usd": 8943.8,
+  "result_pct": -10.56,
   "maxdd_pct": -17.9,
   "positions_closed": 2,
-  "signals_after_start": 15,
+  "signals_after_start": 17,
   "mean_net_pct": -5.902,
-  "btc_price": 48628.1,
+  "btc_price": 47317.2,
   "last_settlement": {
-   "t": "2026-12-13T08:00Z",
-   "rate": -0.0000022,
-   "percentile_pct": 7.6,
-   "signal": true
+   "t": "2026-12-14T08:00Z",
+   "rate": 0.00001701,
+   "percentile_pct": 19.4,
+   "signal": false
   },
   "open": {
    "first_signal": "2026-12-06T16:00Z",
    "entry": "2026-12-06T17:00Z",
-   "planned_exit": "2026-12-14T09:00Z",
-   "signals": 13,
+   "planned_exit": "2026-12-15T01:00Z",
+   "signals": 15,
    "entry_px": 46661,
-   "last_px": 48628.1,
-   "unrealised_pct_if_closed_now": 3.912
+   "last_px": 47317.2,
+   "unrealised_pct_if_closed_now": 1.103
   },
   "pending_entry": null,
   "last_positions": [
@@ -119,8 +119,8 @@
   "verdict": "too early"
  },
  "F3": {
-  "equity_usd": 10013.85,
-  "result_pct": 0.14,
+  "equity_usd": 10054.88,
+  "result_pct": 0.55,
   "maxdd_pct": -0.6,
   "events_closed": 1,
   "liquidations": 0,
@@ -137,10 +137,10 @@
     "planned_exit": "2026-12-18T00:00Z",
     "entry_px": 0.0892,
     "liq_price": 0.177954,
-    "last_px": 0.0891,
+    "last_px": 0.0701,
     "margin_usd": 200.36,
-    "unrealised_pct": -3.46,
-    "funding_pct": -3.28
+    "unrealised_pct": 17.05,
+    "funding_pct": -4.1
    }
   ],
   "waiting_for_entry": [],
