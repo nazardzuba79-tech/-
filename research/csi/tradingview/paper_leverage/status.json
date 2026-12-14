@@ -1,10 +1,10 @@
 {
- "updated_utc": "2026-12-13T08:40:05Z",
+ "updated_utc": "2026-12-14T08:40:05Z",
  "start_utc": "2026-12-02T00:00:00Z",
  "pretend_start": null,
- "last_closed_4h_bar": "2026-12-13T04:00Z",
- "days_since_start": 11.3,
- "price": 48628.1,
+ "last_closed_4h_bar": "2026-12-14T04:00Z",
+ "days_since_start": 12.3,
+ "price": 47317.2,
  "rules_now": [
   0,
   1,
@@ -12,8 +12,8 @@
  ],
  "accounts": {
   "X1": {
-   "equity_usd": 9867.69,
-   "result_pct": -1.32,
+   "equity_usd": 9781.27,
+   "result_pct": -2.19,
    "maxdd_pct": -3.5,
    "trades": 1,
    "liquidations": 0,
@@ -26,14 +26,14 @@
      "liq_price": 252.8,
      "margin_pct_of_start": 33.38,
      "position_pct_of_start": 33.3,
-     "unrealised_pct_of_start": -1.27,
-     "funding_paid_pct_of_start": 0.005
+     "unrealised_pct_of_start": -2.13,
+     "funding_paid_pct_of_start": 0.004
     }
    ]
   },
   "X5_M10": {
-   "equity_usd": 9801.54,
-   "result_pct": -1.98,
+   "equity_usd": 9671.9,
+   "result_pct": -3.28,
    "maxdd_pct": -5.2,
    "trades": 1,
    "liquidations": 0,
@@ -46,7 +46,7 @@
      "liq_price": 40694.3,
      "margin_pct_of_start": 10.08,
      "position_pct_of_start": 50,
-     "unrealised_pct_of_start": -1.9,
+     "unrealised_pct_of_start": -3.2,
      "funding_paid_pct_of_start": 0.007
     }
    ]
