@@ -26,7 +26,7 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/data/heroFeatures.ts": "43d207573f3569b4c3a19e56a48ff69fcf531bad0f9381cba7961622b194171b",
   "frontend/src/pages/crypto-card-final/CardApplication.tsx": "3e7e7df0b2d344e05813f97c7f473fa127d833ed1c59e7cabebb9b72373e85f7",
   "frontend/src/pages/crypto-card-final/cardApplicationState.ts": "526e909eb7b161ee41bffdf474e1412082ce991d20a6b43e9cb54c8ed1913042",
-  "frontend/src/pages/crypto-card-final/crypto-card.css": "16e1da7ee4ff35d54c8e555b55448bf651c8fc9e9b3cc145c471b4f142a3f805",
+  "frontend/src/pages/crypto-card-final/crypto-card.css": "e7a0681833c5df4044adf450ffd2460de013ac0bd1ddbb656ac4b309dbf4f0a5",
   "frontend/src/pages/crypto-card-final/useCardCopy.ts": "15c6a83116b08528e6bbd471d655017fa91551bb6a47291269911050f612f015",
   "frontend/src/pages/crypto-card-final/components/AtmSection.tsx": "f8a4b6fc7fa72c11d483954e4aae81499467e14bcfd992e0ae97685241952fd6",
   "frontend/src/pages/crypto-card-final/components/BrandMarks.tsx": "42c92d5892b537de7dd079a0ce857fd73362954e0b3e2d16bc2239b6f9849478",
@@ -44,7 +44,7 @@ const approvedCardSources: Record<string, string> = {
   "frontend/src/pages/crypto-card-final/components/HowItWorksSection.tsx": "6fb8bd0b9fc6af6f40487987f485d0201afca1836daa44565918b2bd2963d11f",
   "frontend/src/pages/crypto-card-final/components/PaymentSection.tsx": "30c9fe4f0895c27a4770c520c3edf60d0f552562d05a6ea5dde29283758901d8",
   "frontend/src/pages/crypto-card-final/components/ServiceChip.tsx": "85a7c7c55734cced6406ff4e61c42ab6c78b5402f7e9618a5f9fe1f8095884ee",
-  "frontend/src/pages/crypto-card-final/components/SubscriptionsSection.tsx": "7c04ff3acdd5711ab31e971b6fc2736551a3c17a4dd09da06ee32828175a670b",
+  "frontend/src/pages/crypto-card-final/components/SubscriptionsSection.tsx": "5037f35ab7aea8087b23706cc99ac9fbe356011ef872a395f2dc3f120a0d917d",
   "frontend/src/pages/crypto-card-final/components/VoltexCard.tsx": "9ad5f670186e370e1a5d0bf2c0ff21650017a59387d5e746e89361933367b19f",
   // Preserve concurrent production f183f77: Russia and all-ATM wording only.
   "frontend/src/pages/crypto-card-final/data/cardCopy.ru.ts": "166495c5c9c652bef47ba90ce3c11915744707f4008e0bd118ae69dff66a347e",
@@ -88,6 +88,13 @@ const preservedMainSources: Record<string, string> = {
   "frontend/src/lib/copyTradingMoney.ts": "1d29908f9517ed1f9de08965fc84cda4d39c29577dbba5dce62b50488d7da539"
 };
 const approvedAssets: Record<string, string> = {
+  "voltex-sub-cinema.gif": "cb48faf216aa953d80717842f65d0c0f86a32575ebc8e5d7a2bcc1e6cf0af5f9",
+  "voltex-sub-cinema.webp": "1d2937dc69acaffb2e945d3435f5fe6309ac2f7b751480b8d27d6c7933d5f424",
+  "voltex-sub-desk.webp": "ba12055f2166959489d075d6fd8c319a775c51ed343035719c48eac16c3a9a30",
+  "voltex-sub-editor.gif": "42b20634f15ad99cefc703db8f8b02a38fdd16b5c32ae7d31dcaa937119d443c",
+  "voltex-sub-editor.webp": "b74c0388c4aef36c3e0edb1aabaed1b1676467cfeb1b4bfb97228433713aab7a",
+  "voltex-sub-markets.gif": "cf7fc04e8451ac7bbd993a4387570fafc512c1f393d30e2a3208b92c9af7a0a9",
+  "voltex-sub-markets.webp": "caa80264e4438ef91fef5b41be2c2df480e600a4b8703aa6679a7b5e1052784a",
   "voltex-atm-withdrawal.webp": "142928bed3059699d5b3ebbe889b949415c28dcb99298167951c50b67b12245b",
   "voltex-payment-terminal.webp": "df03c8cec4d36d2dca5fb9282fd30dde9e0b6d9cab38999fc0d218e34edc394b",
   "voltex-watch-globe.png": "8f987a8234d0be6b29c868733f5b9f8796bea065c50b5b49a6738fc8413ef605",
@@ -125,7 +132,7 @@ test('all approved masters and the product presentation assets are byte-exact an
   for (const [file, expected] of Object.entries(approvedAssets)) {
     expect({ file, sha256: digest(readFileSync(resolve(directory, file))) }).toEqual({ file, sha256: expected });
   }
-  expect(Object.keys(approvedAssets)).toHaveLength(23);
+  expect(Object.keys(approvedAssets)).toHaveLength(30);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-hero-source.png'))).toBe(false);
   expect(existsSync(resolve(directory, 'voltex-cards-phone-register-source.png'))).toBe(false);
 });

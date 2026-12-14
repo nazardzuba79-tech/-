@@ -437,6 +437,310 @@
   }
 }
 
+/* 03/07 — subscriptions */
+.vc-sub {
+  --motion: paused;
+  width: 100%;
+  background: #f7ead6;
+  color: #211b16;
+  overflow: hidden;
+}
+.vc-sub[data-running="true"] { --motion: running; }
+.vc-sub-top {
+  position: relative;
+  isolation: isolate;
+  height: 14.65vw;
+  padding: 1.15vw 3.15vw 0;
+  background:
+    radial-gradient(ellipse 33% 113% at 77% -32%, #fffdf9 20%, #fff5e7 59%, #ead4b3bb 66%, transparent 67%),
+    radial-gradient(ellipse 39% 112% at 97% 116%, #fffdf9 25%, #dec49e 56%, #c7a26c 57%, #fff3de 58%, transparent 76%),
+    linear-gradient(112deg, #f4e5d1 0%, #fffaf2 34%, #f7e7d2 58%, #e3c396 82%, #fff9ef);
+}
+.vc-sub-silk {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #a4651e47;
+  mask-image: linear-gradient(to right, transparent 43%, #000 59%);
+  transform-origin: right center;
+  stroke-width: .75;
+  animation: vc-sub-silk 12s ease-in-out infinite alternate var(--motion);
+}
+@keyframes vc-sub-silk { to { transform: scale(1.03,1.14); } }
+.vc-sub-index {
+  display: flex;
+  align-items: center;
+  gap: 1.7vw;
+  font-weight: 620;
+  font-size: 1.12vw;
+  text-transform: uppercase;
+  letter-spacing: .21em;
+  line-height: 1.2;
+}
+.vc-sub-index::after { content: ""; flex: 1; height: 1px; background: #46381966; }
+.vc-sub-index span + span { order: 1; }
+.vc-sub h2 {
+  margin: 1.05vw 0 0;
+  max-width: 70%;
+  font-size: 4.53vw;
+  font-weight: 670;
+  letter-spacing: -.06em;
+  line-height: 1;
+  color: inherit;
+}
+.vc-sub h2 strong {
+  background: linear-gradient(155deg,#9d5711 9%,#d49a43 33%,#874308 73%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: inherit;
+}
+.vc-sub h2 em {
+  display: block;
+  font: italic 1.05em/.99 "Times New Roman", Times, serif;
+  letter-spacing: -.04em;
+  color: #6c390c;
+}
+.vc-sub:is(:lang(es), :lang(ja), :lang(hi)) h2 { font-size: 4.12vw; }
+.vc-sub:not(:lang(ru), :lang(es), :lang(en)) h2 { margin-top: 2.35vw; font-size: 3.85vw; line-height: 1.12; }
+.vc-sub:lang(ja) h2 { margin-top: 1.25vw; line-break: strict; font-size: 3.3vw; }
+.vc-sub-display {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  right: 9.3%;
+  top: 22%;
+  width: 15.6%;
+  aspect-ratio: 1460 / 892;
+  perspective: 73vw;
+  container-type: inline-size;
+}
+.vc-sub-display::before {
+  content: "";
+  position: absolute;
+  width: 88%;
+  height: 16%;
+  left: 6%;
+  top: 90%;
+  border-radius: 50%;
+  background: #63340288;
+  filter: blur(8px);
+  animation: vc-sub-shadow 12s ease-in-out infinite var(--motion);
+}
+.vc-sub-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: vc-sub-rotate 12s cubic-bezier(.42,0,.45,1) infinite var(--motion);
+}
+.vc-sub-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4% / 6.55%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(.5px);
+  box-shadow: 0 .5cqw .4cqw #744213b8, 1cqw 2.2cqw 5cqw #55300640;
+}
+.vc-sub-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(114deg, transparent 36%, #fffcf66b 49%, transparent 60%) 100% 0 / 300% 100%;
+  box-shadow: inset 0 0 0 .4cqw #fff9eb61;
+  border-radius: inherit;
+  animation: vc-sub-sheen 6s ease-in-out infinite var(--motion);
+}
+.vc-sub-face img { position: absolute; max-width: none; width: 108.22%; height: 111.66%; left: -4.04%; top: -5.72%; }
+.vc-sub-back {
+  transform: rotateY(180deg) translateZ(.5px);
+  background:
+    repeating-linear-gradient(0deg, #ffffff17 0 1px, transparent 1px 2px),
+    linear-gradient(138deg,#aaa9a7,#f4f2ef 33%,#ceccca 51%,#aaa8a4 78%,#e4dfd9);
+}
+.vc-sub-stripe { position: absolute; inset: 11% 0 65%; background: linear-gradient(110deg,#171818,#3c3b3c 40%,#171818 71%); }
+.vc-sub-signature {
+  position: absolute;
+  inset: 43% 28% 41% 7%;
+  background: repeating-linear-gradient(165deg,#f6f4ef 0 2px,#e8e5dc 2px 3px);
+  border-radius: .75cqw;
+}
+.vc-sub-brand { position: absolute; bottom: 8%; left: 7%; color: #202124; font-size: 6cqw; letter-spacing: .17em; font-weight: 700; }
+.vc-sub-back b { color: #b98222; }
+.vc-sub-back i {
+  position: absolute;
+  border-radius: 50%;
+  right: 6%;
+  bottom: 10%;
+  width: 14%;
+  aspect-ratio: 1;
+  border: 1.6cqw solid #b38c50;
+  box-shadow: 0 0 0 1px #ffe7b5, 0 0 0 4cqw #8b817b28, 0 0 0 8cqw #8b817b14;
+}
+@keyframes vc-sub-rotate {
+  0% { transform: translateY(1%) rotateZ(6deg) rotateY(0deg); }
+  24% { transform: translateY(-3%) rotateZ(4deg) rotateY(10deg); }
+  47% { transform: translateY(-2%) rotateZ(-5deg) rotateY(177deg); }
+  61% { transform: translateY(1%) rotateZ(-4deg) rotateY(187deg); }
+  85% { transform: translateY(-3%) rotateZ(4deg) rotateY(355deg); }
+  100% { transform: translateY(1%) rotateZ(6deg) rotateY(360deg); }
+}
+@keyframes vc-sub-shadow { 35%,73% { transform: scaleX(.39); opacity: .6; } 0%,22%,48%,60%,86%,100% { transform: scaleX(1); } }
+@keyframes vc-sub-sheen { 0%,34% { background-position: 100% 0; } 80%,100% { background-position: 0 0; } }
+.vc-sub-display:focus-visible { outline: 2px solid #62421f; outline-offset: .45rem; }
+.vc-sub-scenes {
+  display: grid;
+  height: 41.6vw;
+  gap: max(1px, .14vw);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 701px) and (min-aspect-ratio: 3/2) {
+  .vc-sub-scenes { height: max(34vw, calc(100svh - 14.65vw)); }
+}
+.vc-sub-scenes article {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: #120e0b;
+  min-width: 0;
+}
+/* The GIFs cover only the moving display areas. Keep the surrounding photographs in full colour. */
+.vc-sub-frame {
+  position: absolute;
+  top: 0;
+  left: 29%;
+  transform: translateX(-29%);
+  height: 100%;
+  aspect-ratio: 880 / 746;
+}
+.vc-sub-cinema .vc-sub-frame {
+  left: 69%;
+  transform: translateX(-69%);
+  aspect-ratio: 1114 / 932;
+}
+.vc-sub-frame > img:first-child { width: 100%; height: 100%; }
+.vc-sub-frame .vc-sub-screen { position: absolute; }
+.vc-sub-cinema .vc-sub-screen {
+  left: 35.7271%;
+  top: 0;
+  width: 60.3232%;
+  height: 42.4893%;
+}
+.vc-sub-markets .vc-sub-screen {
+  left: 18.6364%;
+  top: 15.5496%;
+  width: 33.1818%;
+  height: 30.0268%;
+}
+.vc-sub-desk {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  width: calc(23.4vw + 100cqw);
+  aspect-ratio: 1672 / 941;
+}
+.vc-sub-desk img { width: 100%; }
+.vc-sub-desk .vc-sub-editor { position: absolute; left: 24.76%; top: 9.56%; height: 51.44%; width: 50.18%; object-fit: fill; border-radius: 1.25% 1.25% 0 0; }
+.vc-sub-desk::after { content: ""; position: absolute; inset: 75% 0 -1px; background: linear-gradient(transparent,#120e0b); }
+.vc-sub-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: min(18cqw,9vw) 5.7cqw min(4.8cqw,1.75vw);
+  background: linear-gradient(transparent,#140e0870 31%,#110b07db 70%,#0d0906f2);
+  color: #fff;
+}
+.vc-sub-caption h3 { margin: 0 0 min(3.5cqw,1.25vw); font-size: min(9.1cqw,3.2vw); letter-spacing: -.04em; font-weight: 650; line-height: 1.1; }
+.vc-sub-caption > div { display: flex; align-items: center; gap: min(10cqw,3.25vw); font-size: min(5cqw,1.78vw); font-weight: 520; letter-spacing: -.027em; }
+.vc-sub-markets .vc-sub-caption > div { font-size: min(4.75cqw,1.7vw); gap: 6cqw; }
+.vc-sub-caption span { display: inline-flex; align-items: center; gap: .36em; white-space: nowrap; }
+.vc-sub-caption :is(svg,b) { width: 1.5em; height: 1.5em; }
+.vc-sub-app { background: linear-gradient(#29b4fa,#0865fc); padding: .18em; border-radius: 22%; }
+.vc-sub-caption b { display: grid; place-items: center; color: #100e0c; background: white; border-radius: 13%; font-weight: 900; }
+@media (max-width: 700px) {
+  .vc-sub-top { height: auto; min-height: 71vw; padding: 5.2vw; }
+  .vc-sub-silk { inset: 35% 0 0; height: 65%; mask-image: linear-gradient(transparent, #000 52%); }
+  .vc-sub-index { font-size: 2.85vw; gap: 3.4vw; }
+  .vc-sub h2, .vc-sub:is(:lang(es),:lang(ja),:lang(hi),:lang(zh),:lang(ko)) h2 {
+    max-width: 100%; font-size: 8.65vw; margin-top: 4.5vw; line-height: 1.05;
+  }
+  .vc-sub:is(:lang(es),:lang(hi),:lang(ja)) h2 { font-size: 7vw; }
+  .vc-sub-display { position: relative; top: auto; right: auto; margin: 6vw auto 0; width: 47%; perspective: 175vw; }
+  .vc-sub-scenes { height: auto; grid-template-columns: 1fr; gap: 2px; }
+  .vc-sub-scenes article { height: 98vw; }
+  .vc-sub-scenes .vc-sub-work { height: 108vw; }
+  .vc-sub-desk { width: 171%; }
+  .vc-sub-caption { padding: 22vw 5.2vw 5.5vw; }
+  .vc-sub-caption h3 { font-size: 8.3vw; margin-bottom: 3.2vw; }
+  .vc-sub-caption > div, .vc-sub-markets .vc-sub-caption > div { font-size: 4.65vw; gap: 7vw; }
+}
+/* Tie the compact payment heading to the rule used by the numbered chapters. */
+.crypto-card-page #possibilities > div:first-child {
+  padding: clamp(24px, 2.85vw, 52px) clamp(20px, 4.4vw, 80px);
+}
+.crypto-card-page #possibilities > div:first-child > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+  padding: 0;
+  border: 0;
+}
+.crypto-card-page #possibilities > div:first-child > div::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #bb8848, #b3926436);
+}
+.crypto-card-page #possibilities h2 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(24px, 3.15vw, 52px);
+  font-weight: 560;
+  letter-spacing: -.046em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .crypto-card-page #possibilities h2 { font-size: clamp(20px, 5.9vw, 31px); }
+  .crypto-card-page #possibilities > div:first-child > div::after { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.crypto-card-page) { scroll-behavior: smooth; }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 24%) {
+    .crypto-card-page > main > section:not(#top),
+    .crypto-card-page .vc-payment-scene {
+      animation: vc-section-enter auto cubic-bezier(.22,.64,.35,1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 24%;
+    }
+    .crypto-card-page > main > section:not(#top) h2 {
+      animation: vc-title-enter auto cubic-bezier(.22,.64,.35,1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 23%;
+    }
+  }
+}
+@keyframes vc-section-enter {
+  from { opacity: .48; }
+  to { opacity: 1; }
+}
+@keyframes vc-title-enter {
+  from { translate: 0 14px; opacity: .68; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+.vc-sub-caption span > span[aria-hidden="true"] { display: contents; }
+.vc-sub-claude { color: #ef8053; }
+.vc-sub-netflix { color: #f01422; }
+
 @tailwind utilities;
 
 /* Card comparison and the common fee schedule */
