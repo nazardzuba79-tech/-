@@ -1,124 +1,137 @@
-import { motion } from 'framer-motion';
-import { cryptoCurrencies, fiatCurrencies } from '../data/currencies';
-import type { CurrencyItem } from '../data/currencies';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { cryptoCurrencies, fiatCurrencies, type CurrencyItem } from '../data/currencies';
 import { cardBalanceYieldCopy } from '../data/cardBalanceYield';
 import { CurrencyMark } from './CurrencyMarks';
 import { VoltexCard } from './VoltexCard';
 import { useCardCopy } from '../useCardCopy';
 
-const RADIUS_X = 39;
-const RADIUS_Y = 41;
-const SPREAD = 74;
+const CARD_INTERVAL = 3000;
+const labels = {
+  ru: ['Валюты', 'годовых', 'Предыдущая карта', 'Следующая карта', 'Приостановить анимацию', 'Возобновить анимацию'],
+  en: ['Currencies', 'per year', 'Previous card', 'Next card', 'Pause animation', 'Resume animation'],
+  es: ['Monedas', 'anual', 'Tarjeta anterior', 'Siguiente tarjeta', 'Pausar animación', 'Reanudar animación'],
+  zh: ['币种', '年利率', '上一张卡', '下一张卡', '暂停动画', '继续动画'],
+  ja: ['通貨', '年率', '前のカード', '次のカード', 'アニメーションを停止', 'アニメーションを再開'],
+  ko: ['통화', '연간', '이전 카드', '다음 카드', '애니메이션 일시 정지', '애니메이션 재생'],
+  hi: ['मुद्राएँ', 'वार्षिक', 'पिछला कार्ड', 'अगला कार्ड', 'एनीमेशन रोकें', 'एनीमेशन चलाएँ'],
+};
 
-interface ArcPoint {
-  item: CurrencyItem;
-  x: number;
-  y: number;
-}
-
-function buildArc(items: CurrencyItem[], side: 'left' | 'right'): ArcPoint[] {
+// Start fiat on the left and crypto on the right. Advance both arcs on the same clock.
+function buildArc(items: CurrencyItem[], side: 'left' | 'right') {
   return items.map((item, index) => {
-    const ratio = items.length === 1 ? 0.5 : index / (items.length - 1);
-    const degrees = -SPREAD + ratio * SPREAD * 2;
-    const radians = degrees * Math.PI / 180;
-    const horizontal = Math.cos(radians) * RADIUS_X * (side === 'left' ? -1 : 1);
-    return { item, x: 50 + horizontal, y: 50 + Math.sin(radians) * RADIUS_Y };
+    const sweep = (index / (items.length - 1) - .5) * (side === 'left' ? 141 : 132);
+    const degrees = side === 'left' ? 180 - sweep : sweep;
+    return { item, phase: -((degrees + 360) % 360) / 360, type: side === 'left' ? 'fiat' : 'crypto' } as const;
   });
 }
 
-const fiatArc = buildArc(fiatCurrencies, 'left');
-const cryptoArc = buildArc(cryptoCurrencies, 'right');
+const orbit = [...buildArc(fiatCurrencies, 'left'), ...buildArc(cryptoCurrencies, 'right')];
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14m-6-6 6 6-6 6" />
+  </svg>;
+}
 
 export function CurrencySection() {
   const { c, lang } = useCardCopy();
   const yieldCopy = cardBalanceYieldCopy[lang];
+  const [label, annual, previous, next, pause, resume] = labels[lang];
+  const split = c.currencyTitle.search(/[—,，、]/) + 1;
+  const lead = split ? c.currencyTitle.slice(0, split) : c.currencyTitle;
+  const accent = split ? c.currencyTitle.slice(split).trim() : '';
+  const note = yieldCopy.text.split(/[.。।]\s*/).filter(Boolean);
+  const section = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(true);
+  const [black, setBlack] = useState(true);
+  const [highlight, setHighlight] = useState('');
+  const running = visible && !paused;
+  const changeCard = () => setBlack(value => !value);
+  const current = orbit.find(({ item }) => item.code === highlight)?.item;
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPaused(media.matches);
+    update();
+    media.addEventListener('change', update);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(section.current!);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener('change', update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setBlack(!black), CARD_INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [running, black]);
+
   return (
-    <section className="voltex-grid vc-relative vc-overflow-hidden vc-bg-voltex-black vc-px-5 vc-py-24 vc-text-white sm:vc-px-8 lg:vc-px-12 lg:vc-py-36">
-      <div className="vc-mx-auto vc-max-w-[1344px]">
-        <div className="vc-grid vc-gap-8 lg:vc-grid-cols-[1fr_0.4fr] lg:vc-items-end">
-          <h2 className="vc-max-w-5xl vc-text-[clamp(3.1rem,6vw,6.9rem)] vc-font-medium vc-leading-[0.94] vc-tracking-[-0.065em]">{c.currencyTitle}</h2>
-          <div className="vc-border-l vc-border-voltex-gold/35 vc-pl-5 lg:vc-pl-7">
-            <p className="vc-text-[11px] vc-font-semibold vc-uppercase vc-tracking-wide3 vc-text-voltex-goldLight">{yieldCopy.title}</p>
-            <div className="vc-mt-4 vc-flex vc-flex-wrap vc-items-baseline vc-gap-x-5 vc-gap-y-2">
-              <span className="vc-text-3xl vc-font-semibold vc-tracking-[-0.04em]">12% <span className="vc-text-sm vc-font-medium vc-text-voltex-muted">USDT</span></span>
-              <span className="vc-text-3xl vc-font-semibold vc-tracking-[-0.04em]">9% <span className="vc-text-sm vc-font-medium vc-text-voltex-muted">EUR</span></span>
+    <section id="currencies" className="vc-fx" lang={lang} ref={section} data-moving={running}
+      data-card={black ? 'black' : 'titanium'} aria-labelledby="vc-fx-title">
+      <div className="vc-fx-header"><span>{label}</span><i /><span>04 <b>/</b> 07</span></div>
+      <div className="vc-fx-copy">
+        <h2 id="vc-fx-title" aria-label={c.currencyTitle}>{lead}{accent && <em>{accent}</em>}</h2>
+      </div>
+      <div className="vc-fx-art">
+        <div className="vc-fx-globe" aria-hidden="true" />
+        <svg className="vc-fx-routes" viewBox="0 0 960 800" fill="none" aria-hidden="true">
+          <ellipse cx="480" cy="392" rx="332" ry="304" stroke="#e7b767" strokeWidth="1.25" />
+          <g stroke="#f2bf76" strokeWidth=".7" opacity=".45">
+            <ellipse cx="480" cy="392" rx="316" ry="285" />
+            <ellipse cx="480" cy="392" rx="350" ry="322" strokeDasharray="1 8" strokeWidth="1.5" />
+            <ellipse cx="480" cy="392" rx="397" ry="192" transform="rotate(-22 480 392)" />
+          </g>
+          <ellipse className="vc-fx-beam" cx="480" cy="392" rx="332" ry="304" stroke="#fff0c2"
+            strokeWidth="2.35" strokeLinecap="round" strokeDasharray="58 940" />
+        </svg>
+        <div className="vc-fx-orbit" role="group" aria-label={label}>
+          {orbit.map(({ item, phase, type }) => (
+            <div className="vc-fx-arm" key={item.code} style={{ '--phase': phase } as CSSProperties}>
+              <button className="vc-fx-node" type="button" data-code={item.code} data-active={highlight === item.code}
+                aria-label={item.code + ' · ' + (item.nameKey ? c[item.nameKey] : item.name)}
+                onPointerEnter={() => setHighlight(item.code)} onPointerLeave={() => setHighlight('')}
+                onFocus={() => setHighlight(item.code)} onBlur={() => setHighlight('')}
+                onClick={() => setHighlight(item.code)}>
+                <span className="vc-fx-coin"><CurrencyMark code={item.code} type={type} className="vc-fx-icon" /></span>
+                <span className="vc-fx-code">{item.code}</span>
+              </button>
             </div>
-            <p className="vc-mt-3 vc-max-w-sm vc-text-sm vc-leading-6 vc-text-voltex-muted">{yieldCopy.text}</p>
-          </div>
+          ))}
         </div>
-
-        <div className="vc-relative vc-mt-16 vc-hidden vc-min-h-[720px] vc-border-y vc-border-white/10 sm:vc-block lg:vc-min-h-[860px]">
-          <div className="vc-absolute vc-left-0 vc-top-6 vc-text-[11px] vc-font-medium vc-uppercase vc-tracking-wide3 vc-text-voltex-muted"><span className="vc-mr-2 vc-text-voltex-goldLight">01</span>{c.fiat}</div>
-          <div className="vc-absolute vc-right-0 vc-top-6 vc-text-[11px] vc-font-medium vc-uppercase vc-tracking-wide3 vc-text-voltex-muted">{c.crypto}<span className="vc-ml-2 vc-text-voltex-goldLight">02</span></div>
-
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="vc-absolute vc-inset-0 vc-h-full vc-w-full" aria-hidden="true">
-            <g fill="none" vectorEffect="non-scaling-stroke">
-              <path d={arcPath('left')} stroke="rgba(201,162,75,0.42)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-              <path d={arcPath('right')} stroke="rgba(201,162,75,0.42)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-              {[...fiatArc, ...cryptoArc].map(({ item, x, y }) =>
-              <line key={item.code} x1={x} y1={y} x2={x < 50 ? 38 : 62} y2="50" stroke="rgba(255,255,255,0.13)" strokeWidth="1" strokeDasharray="2 4" vectorEffect="non-scaling-stroke" />
-              )}
-            </g>
-          </svg>
-
-          {fiatArc.map((point, index) => <ArcNode key={point.item.code} point={point} type="fiat" align="right" delay={index * 0.04} />)}
-          {cryptoArc.map((point, index) => <ArcNode key={point.item.code} point={point} type="crypto" align="left" delay={index * 0.04} />)}
-
-          <div className="vc-absolute vc-left-1/2 vc-top-1/2 vc-w-[34%] vc-max-w-[430px] -vc-translate-x-1/2 -vc-translate-y-1/2">
-            <div className="vc-absolute -vc-inset-x-10 -vc-inset-y-16 vc-rounded-[50%] vc-border vc-border-voltex-gold/20" />
-            <VoltexCard />
-          </div>
+        <div className="vc-fx-floating">
+          <button type="button" className="vc-fx-stack" onClick={changeCard} aria-label={next}>
+            <span className="vc-fx-slab vc-fx-black" aria-hidden={!black}><VoltexCard /></span>
+            <span className="vc-fx-slab vc-fx-silver" aria-hidden={black}><VoltexCard tone="titanium" compact /></span>
+          </button>
         </div>
-
-        <div className="vc-mt-14 sm:vc-hidden">
-          <VoltexCard className="vc-mx-auto vc-w-full vc-max-w-[340px]" />
-          <div className="vc-mt-10 vc-grid vc-grid-cols-2 vc-gap-x-4 vc-gap-y-3">
-            <p className="vc-col-span-2 vc-text-[11px] vc-font-medium vc-uppercase vc-tracking-wide3 vc-text-voltex-goldLight">{c.fiat} &amp; {c.crypto}</p>
-            {[...fiatCurrencies, ...cryptoCurrencies].map((item) =>
-            <div key={item.code} className="vc-flex vc-items-center vc-gap-2.5 vc-border-b vc-border-white/10 vc-pb-3">
-                <CurrencyMark code={item.code} type={fiatCurrencies.includes(item) ? 'fiat' : 'crypto'} className="vc-h-8 vc-w-8" />
-                <span className="vc-text-[13px] vc-font-semibold">{item.code}</span>
-              </div>
-            )}
-          </div>
+        {current && <span className="vc-fx-hint">{current.nameKey ? c[current.nameKey] : current.name}</span>}
+        <div className="vc-fx-switch">
+          <button type="button" className="vc-fx-prev" aria-label={previous} onClick={changeCard}><Arrow /></button>
+          <button type="button" className="vc-fx-toggle" aria-label={paused ? resume : pause}
+            title={paused ? resume : pause} onClick={() => setPaused(value => !value)}>
+            {black ? 'Black Signature' : 'Titanium'}
+          </button>
+          <button type="button" className="vc-fx-next" aria-label={next} onClick={changeCard}><Arrow /></button>
         </div>
       </div>
-    </section>);
-
-}
-
-function arcPath(side: 'left' | 'right') {
-  const points = side === 'left' ? fiatArc : cryptoArc;
-  const first = points[0];
-  const last = points[points.length - 1];
-  return `M ${first.x} ${first.y} A ${RADIUS_X} ${RADIUS_Y} 0 0 ${side === 'left' ? 0 : 1} ${last.x} ${last.y}`;
-}
-
-interface ArcNodeProps {
-  point: ArcPoint;
-  type: 'fiat' | 'crypto';
-  align: 'left' | 'right';
-  delay: number;
-}
-
-function ArcNode({ point, type, align, delay }: ArcNodeProps) {
-  const { c } = useCardCopy();
-  return (
-    <div className="vc-absolute -vc-translate-x-1/2 -vc-translate-y-1/2" style={{ left: `${point.x}%`, top: `${point.y}%` }}>
-      <motion.div
-        className="vc-flex vc-items-center vc-gap-3"
-        style={{ flexDirection: align === 'left' ? 'row-reverse' : 'row' }}
-        initial={{ opacity: 0, scale: 0.96 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1], delay }}>
-        
-        <div className={align === 'left' ? "vc-text-left" : "vc-text-right"}>
-          <div className="vc-text-[15px] vc-font-semibold vc-leading-none">{point.item.code}</div>
-          <div className="vc-mt-2 vc-max-w-[125px] vc-text-[12px] vc-leading-tight vc-text-voltex-muted">{point.item.nameKey ? c[point.item.nameKey] : point.item.name}</div>
+      <div className="vc-fx-yield" title={yieldCopy.text}>
+        <h3>{yieldCopy.title}</h3>
+        <div className="vc-fx-rates">
+          <div data-active={highlight === 'USDT'} onPointerEnter={() => setHighlight('USDT')} onPointerLeave={() => setHighlight('')}>
+            <CurrencyMark code="USDT" type="crypto" className="vc-fx-icon" />
+            <strong>12% <span>USDT</span></strong><span>{annual}</span>
+          </div>
+          <div data-active={highlight === 'EUR'} onPointerEnter={() => setHighlight('EUR')} onPointerLeave={() => setHighlight('')}>
+            <CurrencyMark code="EUR" type="fiat" className="vc-fx-icon" />
+            <strong>9% <span>EUR</span></strong><span>{annual}</span>
+          </div>
         </div>
-        <CurrencyMark code={point.item.code} type={type} className="vc-h-12 vc-w-12 vc-ring-1 vc-ring-white/15 lg:vc-h-14 lg:vc-w-14" />
-      </motion.div>
-    </div>);
-
+        <p>{note.length > 1 ? note[1] + yieldCopy.text.slice(-1) : yieldCopy.text}</p>
+      </div>
+    </section>
+  );
 }
