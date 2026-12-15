@@ -3446,3 +3446,12 @@ withdrawal was placed.
 - Wrote `research/csi/tradingview/BRIEF_UA.md`: full task for a session running on the owner's computer (stages A–E, browser safety rules, storage layout, testing protocol reusing `v1/csi/backtest.py` and the walk-forward approach, bot preconditions).
 - No tests were run in this step (documentation only).
 - Unresolved: everything in the brief; forward ledger stale since 2026-09-23.
+
+### 2026-12-15 — Claude — CSI side study: MQL5 signals screening (research-only)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/mql5_signals/` added. No production file touched.
+- Owner showed an MQL5 signal with a 93.8% win rate and asked what the strategy is, then whether the site has good working systems.
+- Signal 2362349: six forex robots incl. grid/martingale (author's own description); average loss 5.4x average win; floating loss 86% of the time; a deposit was added the day after the deepest drawdown.
+- Crawled the public list (3,691 signals), fixed criteria before looking (`CRITERIA.txt`), stage 1 left 145, stage 2 (six checks from each page) left 13; only 4 of those have 2+ years of live monitoring. Realistic live results are roughly 8–20% a year and fade; no 90%+ win-rate signal passed. Details: `research/csi/mql5_signals/SUMMARY_UA.md`.
+- No tests were run (data screening scripts only). Raw HTML pages are not committed.
+- Unresolved: trade-level history needs a logged-in account; TradingView indicator collection (see `research/csi/tradingview/BRIEF_UA.md`) still not done.

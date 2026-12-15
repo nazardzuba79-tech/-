@@ -1,0 +1,11 @@
+Screening criteria for MQL5 signals, fixed 2026-12-15 BEFORE looking at the crawled list.
+Stage 1 (list): real account; age >= 104 weeks; trades >= 200; max drawdown <= 35%; growth > 0; profit factor >= 1.2.
+Stage 2 (signal page):
+  A. average loss / average win <= 3
+  B. worst trade <= 10 x average win
+  C. worst floating loss (equity below balance) not deeper than -20%; time with floating loss below -5% of balance <= 10%
+  D. at least 24 monthly results; last 12 months sum > 0; negative months in last 12 <= 5
+  E. no grid / martingale / averaging wording in the description; no risk warning shown by MQL5
+  F. balance >= 1000 in account currency
+Pass = all of A-F. Ranking of passes: by worst calendar year, then by equity drawdown. No other criteria are added after seeing results.
+Known bias stated up front: the list shows only signals that are still alive; closed and blown accounts are not listed.
