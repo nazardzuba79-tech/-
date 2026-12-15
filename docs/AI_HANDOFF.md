@@ -3990,4 +3990,5 @@ withdrawal was placed.
 - Signal 2362349: six forex robots incl. grid/martingale (author's own description); average loss 5.4x average win; floating loss 86% of the time; a deposit was added the day after the deepest drawdown.
 - Crawled the public list (3,691 signals), fixed criteria before looking (`CRITERIA.txt`), stage 1 left 145, stage 2 (six checks from each page) left 13; only 4 of those have 2+ years of live monitoring. Realistic live results are roughly 8–20% a year and fade; no 90%+ win-rate signal passed. Details: `research/csi/mql5_signals/SUMMARY_UA.md`.
 - No tests were run (data screening scripts only). Raw HTML pages are not committed.
-- Unresolved: trade-level history needs a logged-in account; TradingView indicator collection (see `research/csi/tradingview/BRIEF_UA.md`) still not done.
+- Preserved from the other session: 227 commits pushed to this branch by the session on the owner's computer (TradingView, paper trading, whale watch and more under `research/csi/tradingview/`) were merged unchanged; the only conflict was this log, resolved by keeping both sides. That work was not reviewed here.
+- Unresolved: trade-level history of MQL5 signals needs a logged-in account.
