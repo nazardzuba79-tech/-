@@ -1,6 +1,7 @@
 import { Router, Response } from 'express';
+import { isDeepStrictEqual } from 'node:util';
 import { KrakenMarketDataService, ExternalMarketDataError } from '../../services/KrakenMarketDataService';
-import { CoinGeckoService, ExternalRankingError } from '../../services/CoinGeckoService';
+import { CoinGeckoService, ExternalRankingError, type CoinRanking } from '../../services/CoinGeckoService';
 import { FearGreedService } from '../../services/FearGreedService';
 import { PrismaClient } from '@prisma/client';
 import { FuturesChartCandles } from '../../services/FuturesChartCandles';
@@ -130,10 +131,28 @@ export function marketRouter(
   // rather than a hand-maintained ranking that would go stale. Purely
   // additive: a coin missing here just doesn't get a rank/category badge,
   // it's never removed from the tradable pair list over it.
-  router.get('/market/external/rankings', async (_req, res) => {
+  // The provider owns freshness and serves one top-market snapshot at a time.
+  // Keep its encoded public body only while that array is reachable. A caller
+  // can mutate a nested sparkline, so identity alone cannot validate the bytes.
+  const rankingsBodies = new WeakMap<CoinRanking[], { snapshot?: CoinRanking[]; bytes: Buffer }>();
+  router.get('/market/external/rankings', async (req, res) => {
     try {
       const rankings = await coinGeckoService.getRankings();
-      res.json({ source: 'coingecko', rankings });
+      if (req.app.get('json replacer') || req.app.get('json spaces') || req.app.get('json escape')) {
+        return res.json({ source: 'coingecko', rankings });
+      }
+      const cached = rankingsBodies.get(rankings);
+      if (cached) {
+        // Only pay for a comparison snapshot if we see this provider response again.
+        cached.snapshot ??= JSON.parse(cached.bytes.toString('utf8')).rankings;
+        if (isDeepStrictEqual(rankings, cached.snapshot)) {
+          return res.type('application/json').send(cached.bytes);
+        }
+      }
+      // Express still computes the ETag and handles conditional GETs and HEAD.
+      const bytes = Buffer.from(JSON.stringify({ source: 'coingecko', rankings }));
+      rankingsBodies.set(rankings, { bytes });
+      res.type('application/json').send(bytes);
     } catch (err) {
       if (err instanceof ExternalRankingError) {
         return res.status(502).json({ error: err.message });
