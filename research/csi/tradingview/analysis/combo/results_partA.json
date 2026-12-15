@@ -1,0 +1,7171 @@
+{
+ "generated_at": "2026-12-02T11:02:04.166Z",
+ "plan": "research/csi/tradingview/PREREGISTRATION_COMBINATIONS.md, part A",
+ "is_trade_signal": false,
+ "data": {
+  "window": [
+   "2025-06-01",
+   "2026-11-30"
+  ],
+  "last_complete_price_day": "2026-12-01",
+  "backfill": {
+   "ethereum": {
+    "from_block": 22606143,
+    "to_block": 26531541,
+    "done": true,
+    "next_block": 26531542,
+    "logs": 223526,
+    "nonstandard_skipped": 1962,
+    "endpoints": {
+     "https://gateway.tenderly.co/public/mainnet": 394
+    },
+    "errors": []
+   },
+   "arbitrum": {
+    "from_block": 342607969,
+    "to_block": 528989331,
+    "done": true,
+    "next_block": 528989332,
+    "logs": 1183,
+    "nonstandard_skipped": 24,
+    "endpoints": {
+     "https://gateway.tenderly.co/public/arbitrum": 3728
+    },
+    "errors": []
+   }
+  },
+  "history": {
+   "ethereum": {
+    "logs": 223526,
+    "first_day": "2025-06-01",
+    "last_day": "2026-11-30",
+    "days_with_logs": 548
+   },
+   "arbitrum": {
+    "logs": 1183,
+    "first_day": "2025-06-08",
+    "last_day": "2026-11-20",
+    "days_with_logs": 173
+   }
+  },
+  "wallets_used": [
+   "wintermute-1 (Wintermute, market maker, ethereum)",
+   "wintermute-2 (Wintermute, market maker, ethereum)",
+   "wintermute-multisig (Wintermute, market maker, ethereum)",
+   "jump-trading (Jump Trading, market maker, ethereum)",
+   "jump-trading-2 (Jump Trading, market maker, ethereum)",
+   "a16z (a16z (Andreessen Horowitz), fund, ethereum)",
+   "dwf-labs (DWF Labs, market maker, ethereum)",
+   "galaxy-digital (Galaxy Digital, fund, ethereum)",
+   "galaxy-otc (Galaxy Digital, market maker, ethereum)",
+   "wlfi-multisig (World Liberty Financial, public figure / politically connected, ethereum)",
+   "wlfi-1 (World Liberty Financial, public figure / politically connected, ethereum)",
+   "donald-trump (Donald Trump, public figure / politically connected, ethereum)",
+   "justin-sun (Justin Sun, public figure / politically connected, ethereum)",
+   "vitalik (Vitalik Buterin, public figure / politically connected, ethereum)",
+   "ethereum-foundation (Ethereum Foundation, project treasury, ethereum)",
+   "uniswap-timelock (Uniswap DAO, project treasury, ethereum)",
+   "lido-agent (Lido DAO, project treasury, ethereum)",
+   "tether-treasury (Tether, project treasury, ethereum)",
+   "arbitrum-dao-treasury (Arbitrum DAO, project treasury, arbitrum)",
+   "jump-trading-arb (Jump Trading, market maker, arbitrum)",
+   "galaxy-otc-arb (Galaxy Digital, market maker, arbitrum)"
+  ],
+  "organisations": {
+   "Wintermute": "market maker",
+   "Jump Trading": "market maker",
+   "a16z (Andreessen Horowitz)": "fund",
+   "DWF Labs": "market maker",
+   "Galaxy Digital": "market maker",
+   "World Liberty Financial": "public figure / politically connected",
+   "Donald Trump": "public figure / politically connected",
+   "Justin Sun": "public figure / politically connected",
+   "Vitalik Buterin": "public figure / politically connected",
+   "Ethereum Foundation": "project treasury",
+   "Uniswap DAO": "project treasury",
+   "Lido DAO": "project treasury",
+   "Tether": "project treasury",
+   "Arbitrum DAO": "project treasury"
+  },
+  "price_summary": {
+   "logs_read": 224709,
+   "contracts_on_countable_sides": 4709,
+   "no_coingecko_id": 4387,
+   "excluded_stable": 20,
+   "excluded_wrapped": 12,
+   "coins": 289,
+   "coins_priced": 97,
+   "coins_unpriced": 192,
+   "pairs_refused_same_ticker": 77,
+   "verified_pairs_by_exchange": {
+    "binance": 160,
+    "bybit": 98,
+    "okx": 127,
+    "coinbase": 85
+   },
+   "dynamic_stablecoins_dropped": [
+    "metamask-usd",
+    "xsgd"
+   ],
+   "dynamic_wrapped_or_staked_dropped": []
+  },
+  "counts": {
+   "logs_total": 224709,
+   "duplicates": 0,
+   "outside_window": 0,
+   "self_transfers": 15,
+   "sides_counted": 22487,
+   "sides_unsolicited_inflow_skipped": 10631,
+   "sides_token_not_priceable": 123137,
+   "sides_own_token_skipped": 475,
+   "sides_no_price_that_day": 513,
+   "sides_no_decimals": 0,
+   "sides_excluded_stable_or_wrapped": 67741
+  },
+  "org_days_over_threshold": {
+   "accumulation": 48,
+   "distribution": 47
+  },
+  "org_days_by_org": {
+   "Galaxy Digital +": 32,
+   "Galaxy Digital -": 32,
+   "Jump Trading +": 16,
+   "Jump Trading -": 15
+  },
+  "events_without_any_return": 0,
+  "max_abs_daily_net_usd_by_org": {
+   "Galaxy Digital": 50846030,
+   "Jump Trading": 13206584,
+   "Justin Sun": 22776,
+   "DWF Labs": 41,
+   "Wintermute": 2199,
+   "World Liberty Financial": 3,
+   "Lido DAO": 0,
+   "Ethereum Foundation": 32,
+   "Vitalik Buterin": 332
+  },
+  "org_coin_days_with_any_counted_flow": 4217
+ },
+ "settings": {
+  "threshold_usd": 250000,
+  "cost_round_trip": 0.003,
+  "horizons_days": [
+   1,
+   3,
+   7,
+   30
+  ],
+  "decision_horizon": 7,
+  "split": 0.6,
+  "min_events": 30,
+  "t_min": 2
+ },
+ "results": {
+  "A1": {
+   "side": "long",
+   "events": 48,
+   "events_with_7d_result": 48,
+   "first_event_day": "2025-06-06",
+   "last_event_day": "2026-11-20",
+   "split_boundary_day": "2026-01-27",
+   "selection": {
+    "events": 28,
+    "h1": {
+     "abs_net": {
+      "n": 28,
+      "mean": -0.01333,
+      "t": -0.943,
+      "median": -0.02186,
+      "win": 0.25
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": -0.00184,
+      "t": -0.145,
+      "median": -0.01765,
+      "win": 0.286
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": 0.00116,
+      "t": 0.092,
+      "median": -0.01465,
+      "win": 0.321
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 28,
+      "mean": -0.00863,
+      "t": -0.359,
+      "median": 0.00419,
+      "win": 0.5
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": 0.01708,
+      "t": 0.97,
+      "median": 0.00737,
+      "win": 0.571
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": 0.02008,
+      "t": 1.14,
+      "median": 0.01037,
+      "win": 0.571
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 28,
+      "mean": -0.02594,
+      "t": -0.868,
+      "median": -0.04415,
+      "win": 0.464
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": 0.01051,
+      "t": 0.522,
+      "median": -0.01942,
+      "win": 0.429
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": 0.01351,
+      "t": 0.671,
+      "median": -0.01642,
+      "win": 0.429
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 28,
+      "mean": -0.10278,
+      "t": -2.655,
+      "median": -0.0977,
+      "win": 0.25
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": -0.03837,
+      "t": -1.265,
+      "median": -0.05853,
+      "win": 0.25
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": -0.03537,
+      "t": -1.166,
+      "median": -0.05553,
+      "win": 0.25
+     }
+    }
+   },
+   "holdout": {
+    "events": 20,
+    "h1": {
+     "abs_net": {
+      "n": 20,
+      "mean": -0.01911,
+      "t": -0.985,
+      "median": -0.00804,
+      "win": 0.4
+     },
+     "excess_net": {
+      "n": 20,
+      "mean": -0.01389,
+      "t": -0.814,
+      "median": -0.00701,
+      "win": 0.35
+     },
+     "price_excess_gross": {
+      "n": 20,
+      "mean": -0.01089,
+      "t": -0.639,
+      "median": -0.00401,
+      "win": 0.35
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 20,
+      "mean": -0.05109,
+      "t": -2.247,
+      "median": -0.01646,
+      "win": 0.35
+     },
+     "excess_net": {
+      "n": 20,
+      "mean": -0.03656,
+      "t": -2.663,
+      "median": -0.02981,
+      "win": 0.3
+     },
+     "price_excess_gross": {
+      "n": 20,
+      "mean": -0.03356,
+      "t": -2.444,
+      "median": -0.02681,
+      "win": 0.3
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 20,
+      "mean": -0.08214,
+      "t": -2.581,
+      "median": -0.0477,
+      "win": 0.2
+     },
+     "excess_net": {
+      "n": 20,
+      "mean": -0.05427,
+      "t": -2.22,
+      "median": -0.03706,
+      "win": 0.15
+     },
+     "price_excess_gross": {
+      "n": 20,
+      "mean": -0.05127,
+      "t": -2.097,
+      "median": -0.03406,
+      "win": 0.15
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 19,
+      "mean": -0.13572,
+      "t": -2.553,
+      "median": -0.13772,
+      "win": 0.105
+     },
+     "excess_net": {
+      "n": 19,
+      "mean": -0.05042,
+      "t": -1.247,
+      "median": -0.03268,
+      "win": 0.211
+     },
+     "price_excess_gross": {
+      "n": 19,
+      "mean": -0.04742,
+      "t": -1.173,
+      "median": -0.02968,
+      "win": 0.211
+     }
+    }
+   },
+   "decision": {
+    "holdout_7d_excess_net": {
+     "n": 20,
+     "mean": -0.05427,
+     "t": -2.22,
+     "median": -0.03706,
+     "win": 0.15
+    },
+    "holdout_7d_excess_net_non_overlapping": {
+     "n": 19,
+     "mean": -0.05655,
+     "t": -2.204,
+     "median": -0.03783,
+     "win": 0.158
+    },
+    "plan_criterion_pass": false,
+    "non_overlap_pass": false,
+    "PASS": false
+   },
+   "distinct_tokens": 22,
+   "by_category_information_only": {
+    "market maker": {
+     "events": 48,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 48,
+        "mean": -0.01574,
+        "t": -1.378,
+        "median": -0.01547,
+        "win": 0.313
+       },
+       "excess_net": {
+        "n": 48,
+        "mean": -0.00686,
+        "t": -0.675,
+        "median": -0.01293,
+        "win": 0.313
+       },
+       "price_excess_gross": {
+        "n": 48,
+        "mean": -0.00386,
+        "t": -0.38,
+        "median": -0.00993,
+        "win": 0.333
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 48,
+        "mean": -0.02632,
+        "t": -1.545,
+        "median": -0.00982,
+        "win": 0.438
+       },
+       "excess_net": {
+        "n": 48,
+        "mean": -0.00527,
+        "t": -0.43,
+        "median": -0.00983,
+        "win": 0.458
+       },
+       "price_excess_gross": {
+        "n": 48,
+        "mean": -0.00227,
+        "t": -0.185,
+        "median": -0.00683,
+        "win": 0.458
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 48,
+        "mean": -0.04936,
+        "t": -2.239,
+        "median": -0.04415,
+        "win": 0.354
+       },
+       "excess_net": {
+        "n": 48,
+        "mean": -0.01648,
+        "t": -1.026,
+        "median": -0.03575,
+        "win": 0.313
+       },
+       "price_excess_gross": {
+        "n": 48,
+        "mean": -0.01348,
+        "t": -0.839,
+        "median": -0.03275,
+        "win": 0.313
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 47,
+        "mean": -0.11609,
+        "t": -3.715,
+        "median": -0.12157,
+        "win": 0.191
+       },
+       "excess_net": {
+        "n": 47,
+        "mean": -0.04324,
+        "t": -1.794,
+        "median": -0.05058,
+        "win": 0.234
+       },
+       "price_excess_gross": {
+        "n": 47,
+        "mean": -0.04024,
+        "t": -1.669,
+        "median": -0.04758,
+        "win": 0.234
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 20,
+        "mean": -0.01911,
+        "t": -0.985,
+        "median": -0.00804,
+        "win": 0.4
+       },
+       "excess_net": {
+        "n": 20,
+        "mean": -0.01389,
+        "t": -0.814,
+        "median": -0.00701,
+        "win": 0.35
+       },
+       "price_excess_gross": {
+        "n": 20,
+        "mean": -0.01089,
+        "t": -0.639,
+        "median": -0.00401,
+        "win": 0.35
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 20,
+        "mean": -0.05109,
+        "t": -2.247,
+        "median": -0.01646,
+        "win": 0.35
+       },
+       "excess_net": {
+        "n": 20,
+        "mean": -0.03656,
+        "t": -2.663,
+        "median": -0.02981,
+        "win": 0.3
+       },
+       "price_excess_gross": {
+        "n": 20,
+        "mean": -0.03356,
+        "t": -2.444,
+        "median": -0.02681,
+        "win": 0.3
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 20,
+        "mean": -0.08214,
+        "t": -2.581,
+        "median": -0.0477,
+        "win": 0.2
+       },
+       "excess_net": {
+        "n": 20,
+        "mean": -0.05427,
+        "t": -2.22,
+        "median": -0.03706,
+        "win": 0.15
+       },
+       "price_excess_gross": {
+        "n": 20,
+        "mean": -0.05127,
+        "t": -2.097,
+        "median": -0.03406,
+        "win": 0.15
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 19,
+        "mean": -0.13572,
+        "t": -2.553,
+        "median": -0.13772,
+        "win": 0.105
+       },
+       "excess_net": {
+        "n": 19,
+        "mean": -0.05042,
+        "t": -1.247,
+        "median": -0.03268,
+        "win": 0.211
+       },
+       "price_excess_gross": {
+        "n": 19,
+        "mean": -0.04742,
+        "t": -1.173,
+        "median": -0.02968,
+        "win": 0.211
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   },
+   "by_dominant_wallet_category_information_only": {
+    "market maker": {
+     "events": 35,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 35,
+        "mean": 0.0005,
+        "t": 0.038,
+        "median": -0.01099,
+        "win": 0.4
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": 0.00063,
+        "t": 0.049,
+        "median": -0.01141,
+        "win": 0.343
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": 0.00363,
+        "t": 0.283,
+        "median": -0.00841,
+        "win": 0.371
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 35,
+        "mean": 0.00783,
+        "t": 0.492,
+        "median": 0.01042,
+        "win": 0.543
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": 0.01009,
+        "t": 0.711,
+        "median": 0.00444,
+        "win": 0.543
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": 0.01309,
+        "t": 0.922,
+        "median": 0.00744,
+        "win": 0.543
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 35,
+        "mean": -0.01102,
+        "t": -0.473,
+        "median": -0.03027,
+        "win": 0.429
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": -0.00688,
+        "t": -0.332,
+        "median": -0.02234,
+        "win": 0.371
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": -0.00388,
+        "t": -0.187,
+        "median": -0.01934,
+        "win": 0.371
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 34,
+        "mean": -0.07236,
+        "t": -1.856,
+        "median": -0.08236,
+        "win": 0.265
+       },
+       "excess_net": {
+        "n": 34,
+        "mean": -0.04309,
+        "t": -1.305,
+        "median": -0.04119,
+        "win": 0.235
+       },
+       "price_excess_gross": {
+        "n": 34,
+        "mean": -0.04009,
+        "t": -1.214,
+        "median": -0.03819,
+        "win": 0.235
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 15,
+        "mean": 0.00275,
+        "t": 0.134,
+        "median": 0.00296,
+        "win": 0.533
+       },
+       "excess_net": {
+        "n": 15,
+        "mean": -0.00101,
+        "t": -0.049,
+        "median": -0.0069,
+        "win": 0.4
+       },
+       "price_excess_gross": {
+        "n": 15,
+        "mean": 0.00199,
+        "t": 0.097,
+        "median": -0.0039,
+        "win": 0.4
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 15,
+        "mean": -0.01805,
+        "t": -1.035,
+        "median": -0.00997,
+        "win": 0.467
+       },
+       "excess_net": {
+        "n": 15,
+        "mean": -0.02159,
+        "t": -1.592,
+        "median": -0.02353,
+        "win": 0.333
+       },
+       "price_excess_gross": {
+        "n": 15,
+        "mean": -0.01859,
+        "t": -1.37,
+        "median": -0.02053,
+        "win": 0.333
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 15,
+        "mean": -0.04837,
+        "t": -1.356,
+        "median": -0.03114,
+        "win": 0.267
+       },
+       "excess_net": {
+        "n": 15,
+        "mean": -0.05061,
+        "t": -1.562,
+        "median": -0.03546,
+        "win": 0.2
+       },
+       "price_excess_gross": {
+        "n": 15,
+        "mean": -0.04761,
+        "t": -1.469,
+        "median": -0.03246,
+        "win": 0.2
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 14,
+        "mean": -0.10496,
+        "t": -1.537,
+        "median": -0.10305,
+        "win": 0.143
+       },
+       "excess_net": {
+        "n": 14,
+        "mean": -0.06435,
+        "t": -1.187,
+        "median": -0.03656,
+        "win": 0.143
+       },
+       "price_excess_gross": {
+        "n": 14,
+        "mean": -0.06135,
+        "t": -1.132,
+        "median": -0.03356,
+        "win": 0.143
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 13,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 13,
+        "mean": -0.05945,
+        "t": -3.139,
+        "median": -0.06927,
+        "win": 0.077
+       },
+       "excess_net": {
+        "n": 13,
+        "mean": -0.02704,
+        "t": -1.963,
+        "median": -0.0317,
+        "win": 0.231
+       },
+       "price_excess_gross": {
+        "n": 13,
+        "mean": -0.02404,
+        "t": -1.745,
+        "median": -0.0287,
+        "win": 0.231
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 13,
+        "mean": -0.11827,
+        "t": -3.281,
+        "median": -0.18142,
+        "win": 0.154
+       },
+       "excess_net": {
+        "n": 13,
+        "mean": -0.04664,
+        "t": -2.218,
+        "median": -0.06318,
+        "win": 0.231
+       },
+       "price_excess_gross": {
+        "n": 13,
+        "mean": -0.04364,
+        "t": -2.075,
+        "median": -0.06018,
+        "win": 0.231
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 13,
+        "mean": -0.15257,
+        "t": -3.729,
+        "median": -0.22333,
+        "win": 0.154
+       },
+       "excess_net": {
+        "n": 13,
+        "mean": -0.04235,
+        "t": -2.17,
+        "median": -0.04812,
+        "win": 0.154
+       },
+       "price_excess_gross": {
+        "n": 13,
+        "mean": -0.03935,
+        "t": -2.016,
+        "median": -0.04512,
+        "win": 0.154
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 13,
+        "mean": -0.23048,
+        "t": -6.971,
+        "median": -0.26116,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 13,
+        "mean": -0.04364,
+        "t": -2.974,
+        "median": -0.05557,
+        "win": 0.231
+       },
+       "price_excess_gross": {
+        "n": 13,
+        "mean": -0.04064,
+        "t": -2.77,
+        "median": -0.05257,
+        "win": 0.231
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 5,
+        "mean": -0.08469,
+        "t": -2.355,
+        "median": -0.09097,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 5,
+        "mean": -0.05255,
+        "t": -2.07,
+        "median": -0.0389,
+        "win": 0.2
+       },
+       "price_excess_gross": {
+        "n": 5,
+        "mean": -0.04955,
+        "t": -1.951,
+        "median": -0.0359,
+        "win": 0.2
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 5,
+        "mean": -0.15022,
+        "t": -2.594,
+        "median": -0.18142,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 5,
+        "mean": -0.08149,
+        "t": -2.605,
+        "median": -0.06318,
+        "win": 0.2
+       },
+       "price_excess_gross": {
+        "n": 5,
+        "mean": -0.07849,
+        "t": -2.509,
+        "median": -0.06018,
+        "win": 0.2
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 5,
+        "mean": -0.18347,
+        "t": -3.7,
+        "median": -0.21441,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 5,
+        "mean": -0.06523,
+        "t": -3.838,
+        "median": -0.04812,
+        "win": 0
+       },
+       "price_excess_gross": {
+        "n": 5,
+        "mean": -0.06223,
+        "t": -3.662,
+        "median": -0.04512,
+        "win": 0
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 5,
+        "mean": -0.22184,
+        "t": -3.838,
+        "median": -0.22665,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 5,
+        "mean": -0.01142,
+        "t": -0.433,
+        "median": -0.01105,
+        "win": 0.4
+       },
+       "price_excess_gross": {
+        "n": 5,
+        "mean": -0.00842,
+        "t": -0.319,
+        "median": -0.00805,
+        "win": 0.4
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   }
+  },
+  "A2": {
+   "side": "long",
+   "events": 0,
+   "events_with_7d_result": 0,
+   "first_event_day": null,
+   "last_event_day": null,
+   "split_boundary_day": null,
+   "selection": {
+    "events": 0,
+    "h1": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    }
+   },
+   "holdout": {
+    "events": 0,
+    "h1": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    }
+   },
+   "decision": {
+    "holdout_7d_excess_net": {
+     "n": 0,
+     "mean": null,
+     "t": null,
+     "median": null,
+     "win": null
+    },
+    "holdout_7d_excess_net_non_overlapping": {
+     "n": 0,
+     "mean": null,
+     "t": null,
+     "median": null,
+     "win": null
+    },
+    "plan_criterion_pass": false,
+    "non_overlap_pass": false,
+    "PASS": false
+   },
+   "distinct_tokens": 0,
+   "by_category_information_only": {
+    "market maker": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   },
+   "by_dominant_wallet_category_information_only": {
+    "market maker": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   }
+  },
+  "A3": {
+   "side": "short",
+   "events": 47,
+   "events_with_7d_result": 47,
+   "first_event_day": "2025-06-11",
+   "last_event_day": "2026-11-18",
+   "split_boundary_day": "2026-03-02",
+   "selection": {
+    "events": 28,
+    "h1": {
+     "abs_net": {
+      "n": 28,
+      "mean": -0.00268,
+      "t": -0.21,
+      "median": 0.00032,
+      "win": 0.5
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": -0.00131,
+      "t": -0.114,
+      "median": 0.00056,
+      "win": 0.5
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": -0.00169,
+      "t": -0.148,
+      "median": -0.00356,
+      "win": 0.464
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 28,
+      "mean": 0.02141,
+      "t": 0.958,
+      "median": 0.03165,
+      "win": 0.571
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": 0.01059,
+      "t": 0.54,
+      "median": 0.01745,
+      "win": 0.536
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": -0.01359,
+      "t": -0.693,
+      "median": -0.02045,
+      "win": 0.464
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 28,
+      "mean": 0.01898,
+      "t": 0.691,
+      "median": 0.01688,
+      "win": 0.536
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": 0.00339,
+      "t": 0.142,
+      "median": -0.0029,
+      "win": 0.5
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": -0.00639,
+      "t": -0.268,
+      "median": -0.0001,
+      "win": 0.5
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 28,
+      "mean": 0.09108,
+      "t": 2.735,
+      "median": 0.12742,
+      "win": 0.714
+     },
+     "excess_net": {
+      "n": 28,
+      "mean": 0.0653,
+      "t": 2.198,
+      "median": 0.10212,
+      "win": 0.75
+     },
+     "price_excess_gross": {
+      "n": 28,
+      "mean": -0.0683,
+      "t": -2.299,
+      "median": -0.10512,
+      "win": 0.25
+     }
+    }
+   },
+   "holdout": {
+    "events": 19,
+    "h1": {
+     "abs_net": {
+      "n": 19,
+      "mean": 0.01824,
+      "t": 1.376,
+      "median": -0.00517,
+      "win": 0.474
+     },
+     "excess_net": {
+      "n": 19,
+      "mean": 0.00505,
+      "t": 0.565,
+      "median": 0.00173,
+      "win": 0.579
+     },
+     "price_excess_gross": {
+      "n": 19,
+      "mean": -0.00805,
+      "t": -0.9,
+      "median": -0.00473,
+      "win": 0.421
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 19,
+      "mean": 0.02178,
+      "t": 1.305,
+      "median": 0.01833,
+      "win": 0.684
+     },
+     "excess_net": {
+      "n": 19,
+      "mean": 0.00678,
+      "t": 0.472,
+      "median": 0.00168,
+      "win": 0.526
+     },
+     "price_excess_gross": {
+      "n": 19,
+      "mean": -0.00978,
+      "t": -0.681,
+      "median": -0.00468,
+      "win": 0.474
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 19,
+      "mean": 0.05963,
+      "t": 2.427,
+      "median": 0.03638,
+      "win": 0.684
+     },
+     "excess_net": {
+      "n": 19,
+      "mean": 0.02276,
+      "t": 1.001,
+      "median": 0.01544,
+      "win": 0.526
+     },
+     "price_excess_gross": {
+      "n": 19,
+      "mean": -0.02576,
+      "t": -1.133,
+      "median": -0.01844,
+      "win": 0.421
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 10,
+      "mean": -0.03759,
+      "t": -0.604,
+      "median": -0.02951,
+      "win": 0.4
+     },
+     "excess_net": {
+      "n": 10,
+      "mean": -0.04263,
+      "t": -1.069,
+      "median": -0.06747,
+      "win": 0.4
+     },
+     "price_excess_gross": {
+      "n": 10,
+      "mean": 0.03963,
+      "t": 0.994,
+      "median": 0.06447,
+      "win": 0.6
+     }
+    }
+   },
+   "decision": {
+    "holdout_7d_excess_net": {
+     "n": 19,
+     "mean": 0.02276,
+     "t": 1.001,
+     "median": 0.01544,
+     "win": 0.526
+    },
+    "holdout_7d_excess_net_non_overlapping": {
+     "n": 19,
+     "mean": 0.02276,
+     "t": 1.001,
+     "median": 0.01544,
+     "win": 0.526
+    },
+    "plan_criterion_pass": false,
+    "non_overlap_pass": false,
+    "PASS": false
+   },
+   "distinct_tokens": 20,
+   "by_category_information_only": {
+    "market maker": {
+     "events": 47,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 47,
+        "mean": 0.00578,
+        "t": 0.619,
+        "median": -0.00187,
+        "win": 0.489
+       },
+       "excess_net": {
+        "n": 47,
+        "mean": 0.00126,
+        "t": 0.165,
+        "median": 0.00173,
+        "win": 0.532
+       },
+       "price_excess_gross": {
+        "n": 47,
+        "mean": -0.00426,
+        "t": -0.557,
+        "median": -0.00473,
+        "win": 0.447
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 47,
+        "mean": 0.02156,
+        "t": 1.459,
+        "median": 0.02608,
+        "win": 0.617
+       },
+       "excess_net": {
+        "n": 47,
+        "mean": 0.00905,
+        "t": 0.7,
+        "median": 0.00187,
+        "win": 0.532
+       },
+       "price_excess_gross": {
+        "n": 47,
+        "mean": -0.01205,
+        "t": -0.932,
+        "median": -0.00487,
+        "win": 0.468
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 47,
+        "mean": 0.03542,
+        "t": 1.845,
+        "median": 0.03357,
+        "win": 0.596
+       },
+       "excess_net": {
+        "n": 47,
+        "mean": 0.01122,
+        "t": 0.667,
+        "median": 0.00575,
+        "win": 0.511
+       },
+       "price_excess_gross": {
+        "n": 47,
+        "mean": -0.01422,
+        "t": -0.845,
+        "median": -0.00875,
+        "win": 0.468
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 38,
+        "mean": 0.05722,
+        "t": 1.875,
+        "median": 0.09228,
+        "win": 0.632
+       },
+       "excess_net": {
+        "n": 38,
+        "mean": 0.0369,
+        "t": 1.461,
+        "median": 0.07979,
+        "win": 0.658
+       },
+       "price_excess_gross": {
+        "n": 38,
+        "mean": -0.0399,
+        "t": -1.58,
+        "median": -0.08279,
+        "win": 0.342
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 19,
+        "mean": 0.01824,
+        "t": 1.376,
+        "median": -0.00517,
+        "win": 0.474
+       },
+       "excess_net": {
+        "n": 19,
+        "mean": 0.00505,
+        "t": 0.565,
+        "median": 0.00173,
+        "win": 0.579
+       },
+       "price_excess_gross": {
+        "n": 19,
+        "mean": -0.00805,
+        "t": -0.9,
+        "median": -0.00473,
+        "win": 0.421
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 19,
+        "mean": 0.02178,
+        "t": 1.305,
+        "median": 0.01833,
+        "win": 0.684
+       },
+       "excess_net": {
+        "n": 19,
+        "mean": 0.00678,
+        "t": 0.472,
+        "median": 0.00168,
+        "win": 0.526
+       },
+       "price_excess_gross": {
+        "n": 19,
+        "mean": -0.00978,
+        "t": -0.681,
+        "median": -0.00468,
+        "win": 0.474
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 19,
+        "mean": 0.05963,
+        "t": 2.427,
+        "median": 0.03638,
+        "win": 0.684
+       },
+       "excess_net": {
+        "n": 19,
+        "mean": 0.02276,
+        "t": 1.001,
+        "median": 0.01544,
+        "win": 0.526
+       },
+       "price_excess_gross": {
+        "n": 19,
+        "mean": -0.02576,
+        "t": -1.133,
+        "median": -0.01844,
+        "win": 0.421
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 10,
+        "mean": -0.03759,
+        "t": -0.604,
+        "median": -0.02951,
+        "win": 0.4
+       },
+       "excess_net": {
+        "n": 10,
+        "mean": -0.04263,
+        "t": -1.069,
+        "median": -0.06747,
+        "win": 0.4
+       },
+       "price_excess_gross": {
+        "n": 10,
+        "mean": 0.03963,
+        "t": 0.994,
+        "median": 0.06447,
+        "win": 0.6
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   },
+   "by_dominant_wallet_category_information_only": {
+    "market maker": {
+     "events": 35,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 35,
+        "mean": 0.00968,
+        "t": 0.81,
+        "median": 0.00251,
+        "win": 0.514
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": 0.00309,
+        "t": 0.316,
+        "median": 0.00412,
+        "win": 0.543
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": -0.00609,
+        "t": -0.624,
+        "median": -0.00712,
+        "win": 0.429
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 35,
+        "mean": 0.02934,
+        "t": 1.582,
+        "median": 0.03082,
+        "win": 0.6
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": 0.01536,
+        "t": 0.932,
+        "median": 0.01023,
+        "win": 0.543
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": -0.01836,
+        "t": -1.113,
+        "median": -0.01323,
+        "win": 0.457
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 35,
+        "mean": 0.04232,
+        "t": 1.743,
+        "median": 0.03126,
+        "win": 0.571
+       },
+       "excess_net": {
+        "n": 35,
+        "mean": 0.01676,
+        "t": 0.769,
+        "median": 0.01544,
+        "win": 0.543
+       },
+       "price_excess_gross": {
+        "n": 35,
+        "mean": -0.01976,
+        "t": -0.907,
+        "median": -0.01844,
+        "win": 0.457
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 30,
+        "mean": 0.08773,
+        "t": 2.657,
+        "median": 0.13744,
+        "win": 0.7
+       },
+       "excess_net": {
+        "n": 30,
+        "mean": 0.04708,
+        "t": 1.618,
+        "median": 0.08505,
+        "win": 0.667
+       },
+       "price_excess_gross": {
+        "n": 30,
+        "mean": -0.05008,
+        "t": -1.721,
+        "median": -0.08805,
+        "win": 0.333
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 12,
+        "mean": 0.03941,
+        "t": 2.168,
+        "median": 0.04011,
+        "win": 0.667
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": 0.0173,
+        "t": 1.407,
+        "median": 0.01883,
+        "win": 0.75
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": -0.0203,
+        "t": -1.651,
+        "median": -0.02183,
+        "win": 0.25
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 12,
+        "mean": 0.03502,
+        "t": 1.402,
+        "median": 0.02959,
+        "win": 0.75
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": 0.01619,
+        "t": 0.727,
+        "median": 0.0205,
+        "win": 0.583
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": -0.01919,
+        "t": -0.861,
+        "median": -0.0235,
+        "win": 0.417
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 12,
+        "mean": 0.06887,
+        "t": 1.865,
+        "median": 0.05774,
+        "win": 0.667
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": 0.02968,
+        "t": 0.833,
+        "median": 0.01833,
+        "win": 0.583
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": -0.03268,
+        "t": -0.918,
+        "median": -0.02133,
+        "win": 0.417
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 7,
+        "mean": 0.02397,
+        "t": 0.375,
+        "median": 0.0112,
+        "win": 0.571
+       },
+       "excess_net": {
+        "n": 7,
+        "mean": -0.01785,
+        "t": -0.473,
+        "median": -0.05515,
+        "win": 0.429
+       },
+       "price_excess_gross": {
+        "n": 7,
+        "mean": 0.01485,
+        "t": 0.393,
+        "median": 0.05215,
+        "win": 0.571
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 12,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 12,
+        "mean": -0.00562,
+        "t": -0.51,
+        "median": -0.0145,
+        "win": 0.417
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": -0.00405,
+        "t": -0.408,
+        "median": -0.00289,
+        "win": 0.5
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": 0.00105,
+        "t": 0.106,
+        "median": -0.00011,
+        "win": 0.5
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 12,
+        "mean": -0.00113,
+        "t": -0.056,
+        "median": 0.02213,
+        "win": 0.667
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": -0.00936,
+        "t": -0.598,
+        "median": -0.0028,
+        "win": 0.5
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": 0.00636,
+        "t": 0.407,
+        "median": -0.0002,
+        "win": 0.5
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 12,
+        "mean": 0.01528,
+        "t": 0.591,
+        "median": 0.03498,
+        "win": 0.667
+       },
+       "excess_net": {
+        "n": 12,
+        "mean": -0.00494,
+        "t": -0.275,
+        "median": -0.00828,
+        "win": 0.417
+       },
+       "price_excess_gross": {
+        "n": 12,
+        "mean": 0.00194,
+        "t": 0.108,
+        "median": 0.00528,
+        "win": 0.5
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 8,
+        "mean": -0.05722,
+        "t": -0.898,
+        "median": -0.05092,
+        "win": 0.375
+       },
+       "excess_net": {
+        "n": 8,
+        "mean": -0.00128,
+        "t": -0.025,
+        "median": 0.05326,
+        "win": 0.625
+       },
+       "price_excess_gross": {
+        "n": 8,
+        "mean": -0.00172,
+        "t": -0.034,
+        "median": -0.05626,
+        "win": 0.375
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 7,
+        "mean": -0.01806,
+        "t": -2.713,
+        "median": -0.01624,
+        "win": 0.143
+       },
+       "excess_net": {
+        "n": 7,
+        "mean": -0.01595,
+        "t": -2.058,
+        "median": -0.01692,
+        "win": 0.286
+       },
+       "price_excess_gross": {
+        "n": 7,
+        "mean": 0.01295,
+        "t": 1.671,
+        "median": 0.01392,
+        "win": 0.714
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 7,
+        "mean": -0.0009,
+        "t": -0.069,
+        "median": 0.00067,
+        "win": 0.571
+       },
+       "excess_net": {
+        "n": 7,
+        "mean": -0.00935,
+        "t": -1.335,
+        "median": -0.01558,
+        "win": 0.429
+       },
+       "price_excess_gross": {
+        "n": 7,
+        "mean": 0.00635,
+        "t": 0.907,
+        "median": 0.01258,
+        "win": 0.571
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 7,
+        "mean": 0.04379,
+        "t": 1.845,
+        "median": 0.03638,
+        "win": 0.714
+       },
+       "excess_net": {
+        "n": 7,
+        "mean": 0.0109,
+        "t": 0.803,
+        "median": -0.00089,
+        "win": 0.429
+       },
+       "price_excess_gross": {
+        "n": 7,
+        "mean": -0.0139,
+        "t": -1.024,
+        "median": -0.00211,
+        "win": 0.429
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 3,
+        "mean": -0.18123,
+        "t": -1.487,
+        "median": -0.10714,
+        "win": 0
+       },
+       "excess_net": {
+        "n": 3,
+        "mean": -0.10046,
+        "t": -0.937,
+        "median": -0.09038,
+        "win": 0.333
+       },
+       "price_excess_gross": {
+        "n": 3,
+        "mean": 0.09746,
+        "t": 0.909,
+        "median": 0.08738,
+        "win": 0.667
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   }
+  },
+  "A4": {
+   "side": "short",
+   "events": 0,
+   "events_with_7d_result": 0,
+   "first_event_day": null,
+   "last_event_day": null,
+   "split_boundary_day": null,
+   "selection": {
+    "events": 0,
+    "h1": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    }
+   },
+   "holdout": {
+    "events": 0,
+    "h1": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h3": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h7": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    },
+    "h30": {
+     "abs_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "excess_net": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     },
+     "price_excess_gross": {
+      "n": 0,
+      "mean": null,
+      "t": null,
+      "median": null,
+      "win": null
+     }
+    }
+   },
+   "decision": {
+    "holdout_7d_excess_net": {
+     "n": 0,
+     "mean": null,
+     "t": null,
+     "median": null,
+     "win": null
+    },
+    "holdout_7d_excess_net_non_overlapping": {
+     "n": 0,
+     "mean": null,
+     "t": null,
+     "median": null,
+     "win": null
+    },
+    "plan_criterion_pass": false,
+    "non_overlap_pass": false,
+    "PASS": false
+   },
+   "distinct_tokens": 0,
+   "by_category_information_only": {
+    "market maker": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   },
+   "by_dominant_wallet_category_information_only": {
+    "market maker": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "fund": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "public figure / politically connected": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    },
+    "project treasury": {
+     "events": 0,
+     "all": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     },
+     "holdout": {
+      "h1": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h3": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h7": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      },
+      "h30": {
+       "abs_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "excess_net": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       },
+       "price_excess_gross": {
+        "n": 0,
+        "mean": null,
+        "t": null,
+        "median": null,
+        "win": null
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "A1": "FAIL",
+  "A2": "FAIL",
+  "A3": "FAIL",
+  "A4": "FAIL"
+ }
+}

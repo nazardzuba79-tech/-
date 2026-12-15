@@ -1,0 +1,215 @@
+//@version=6
+// CSI Плечо v1.1. Тот же сигнал, что в «CSI Сигнал» (три трендовых правила, проверенные на истории BTC),
+// но для торговли с плечом на фьючерсе с изолированной маржой: каждое правило это отдельный шаг со своим залогом.
+//   1 день:   Donchian 20/10        4 часа: Supertrend (ATR 10, множитель 3)        4 часа: Donchian 55/20
+// Надписи: BUY 33% / 67% / 100% (открыть столько от полной позиции), TAKE 33% / 67% (закрыть часть),
+// TAKE 100% (закрыть всё), LIQ (цена дошла до ликвидации шага раньше, чем правило вышло).
+// Для каждого шага показаны цена входа, приблизительная цена ликвидации и уровень, где правило выйдет.
+// Цена ликвидации = вход x (1 - 1/плечо + 0.5%). На бирже она зависит от тарифа и размера позиции.
+//
+// Проверка на истории (бессрочный контракт BTC Binance, 12.2019-11.2026, настоящее финансирование, комиссия 0.15%):
+// без плеча 22.4% в год, просадка -51.7%; x5 при залоге 10% депозита на шаг 26.1% и -70.4%;
+// x10 при залоге 5% на шаг 21.9% и -63.3%; при залоге 20% на шаг и больше счёт почти полностью сгорал.
+// Плечо не делает сигнал точнее, оно увеличивает размер. Подробности: research/csi/tradingview/RESULTS_LEVERAGE_UA.md.
+// Состояние берётся только из ЗАКРЫТЫХ баров 4 часов и 1 дня, индикатор не перерисовывается.
+// Смотреть на графиках от 1 минуты до 4 часов. Надписи это шаги правила, а НЕ совет и не обещание прибыли.
+indicator("CSI Плечо", shorttitle = "CSI Плечо", overlay = true, max_labels_count = 500)
+
+// ---------- Настройки ----------
+levIn    = input.int(5, "Плечо", minval = 1, maxval = 50)
+marIn    = input.float(10.0, "Залог на один шаг, % депозита", minval = 0.5, maxval = 33.0, step = 0.5)
+depIn    = input.float(1000.0, "Депозит, USDT", minval = 1.0)
+showLbl  = input.bool(true, "Надписи шагов на графике")
+lblSize  = input.string("Маленькие", "Размер надписей", options = ["Маленькие", "Средние"])
+showSt   = input.bool(true, "Линия Supertrend (4 часа)")
+showExit = input.bool(true, "Уровни выхода двух каналов Donchian")
+showLiq  = input.bool(true, "Цены ликвидации открытых шагов")
+showTbl  = input.bool(true, "Таблица")
+tblPos   = input.string("Вверху справа", "Где показывать таблицу", options = ["Вверху справа", "Внизу справа", "Вверху слева", "Внизу слева"])
+
+f_donch(int nIn, int nOut) =>
+    var int on = 0
+    float hh = ta.highest(high, nIn)[1]
+    float ll = ta.lowest(low, nOut)[1]
+    if not na(hh)
+        if on == 0 and close > hh
+            on := 1
+        else if on == 1 and close < ll
+            on := 0
+    on
+
+f_h4() =>
+    [stLine, stDir] = ta.supertrend(3, 10)
+    float stOn = stDir < 0 ? 1.0 : 0.0
+    float dOn  = f_donch(55, 20)
+    float lo   = ta.lowest(low, 20)
+    [stOn[1], dOn[1], stLine[1], lo[1]]
+
+f_d1() =>
+    float dOn = f_donch(20, 10)
+    float lo  = ta.lowest(low, 10)
+    [dOn[1], lo[1]]
+
+[h4St0, h4D0, h4Line0, h4Lo0] = request.security(syminfo.tickerid, "240", f_h4(), lookahead = barmerge.lookahead_on)
+[d1D0, d1Lo0] = request.security(syminfo.tickerid, "D", f_d1(), lookahead = barmerge.lookahead_on)
+
+bool ok = timeframe.in_seconds() <= 14400
+bool ready = ok and not na(h4St0) and not na(h4D0) and not na(d1D0)
+bool stOn = ready and h4St0 > 0.5
+bool d4On = ready and h4D0 > 0.5
+bool ddOn = ready and d1D0 > 0.5
+int expo = (stOn ? 1 : 0) + (d4On ? 1 : 0) + (ddOn ? 1 : 0)
+int prev = nz(expo[1])
+bool wasReady = ready[1]
+
+// Шаг: 1 BUY (с нуля), 2 BUY (добавить), 3 TAKE (часть), 4 TAKE 100%
+int step = 0
+if ready and wasReady and expo != prev
+    if expo > prev
+        step := prev == 0 ? 1 : 2
+    else
+        step := expo == 0 ? 4 : 3
+int stepAmt = math.abs(expo - prev)
+string amtTxt = stepAmt == 1 ? "33%" : stepAmt == 2 ? "67%" : "100%"
+
+// ---------- Входы шагов и ликвидации ----------
+// Вход шага: цена открытия первого бара после сигнала. e1 Donchian 1 день, e2 Supertrend, e3 Donchian 4 часа.
+var float e1 = na
+var float e2 = na
+var float e3 = na
+var bool q1 = false
+var bool q2 = false
+var bool q3 = false
+var int liqCount = 0
+if ddOn and not ddOn[1]
+    e1 := open
+    q1 := false
+if not ddOn
+    e1 := na
+    q1 := false
+if stOn and not stOn[1]
+    e2 := open
+    q2 := false
+if not stOn
+    e2 := na
+    q2 := false
+if d4On and not d4On[1]
+    e3 := open
+    q3 := false
+if not d4On
+    e3 := na
+    q3 := false
+
+float liqK = 1.0 - 1.0 / levIn + 0.005
+float lq1 = not na(e1) and not q1 ? e1 * liqK : na
+float lq2 = not na(e2) and not q2 ? e2 * liqK : na
+float lq3 = not na(e3) and not q3 ? e3 * liqK : na
+bool newLiq = false
+if not na(lq1) and low <= lq1
+    q1 := true
+    newLiq := true
+if not na(lq2) and low <= lq2
+    q2 := true
+    newLiq := true
+if not na(lq3) and low <= lq3
+    q3 := true
+    newLiq := true
+if newLiq
+    liqCount += 1
+
+// ---------- Рисование ----------
+plot(showSt and ok ? h4Line0 : na, "Supertrend 4 часа", color = stOn ? color.green : color.red, linewidth = 2)
+plot(showExit and d4On ? h4Lo0 : na, "Уровень выхода Donchian 4 часа", color = color.new(color.purple, 20), style = plot.style_linebr)
+plot(showExit and ddOn ? d1Lo0 : na, "Уровень выхода Donchian 1 день", color = color.new(color.orange, 20), style = plot.style_linebr)
+// Цены ликвидации рисуются линиями, а не графиками, чтобы не растягивать шкалу цены
+plot(lq1, "Ликвидация шага Donchian 1 день", display = display.data_window)
+plot(lq2, "Ликвидация шага Supertrend", display = display.data_window)
+plot(lq3, "Ликвидация шага Donchian 4 часа", display = display.data_window)
+var line ln1 = na
+var line ln2 = na
+var line ln3 = na
+if barstate.islast
+    line.delete(ln1)
+    line.delete(ln2)
+    line.delete(ln3)
+    if showLiq and not na(lq1)
+        ln1 := line.new(bar_index - 20, lq1, bar_index, lq1, extend = extend.right, color = color.new(color.red, 20), style = line.style_dashed)
+    if showLiq and not na(lq2)
+        ln2 := line.new(bar_index - 20, lq2, bar_index, lq2, extend = extend.right, color = color.new(color.red, 20), style = line.style_dashed)
+    if showLiq and not na(lq3)
+        ln3 := line.new(bar_index - 20, lq3, bar_index, lq3, extend = extend.right, color = color.new(color.red, 20), style = line.style_dashed)
+
+string sz = lblSize == "Средние" ? size.small : size.tiny
+if showLbl and (step == 1 or step == 2)
+    label.new(bar_index, low, "BUY " + amtTxt, style = label.style_label_up, color = color.new(step == 1 ? color.green : color.teal, 0), textcolor = color.white, size = sz, yloc = yloc.belowbar)
+if showLbl and step == 3
+    label.new(bar_index, high, "TAKE " + amtTxt, style = label.style_label_down, color = color.new(color.orange, 0), textcolor = color.white, size = sz, yloc = yloc.abovebar)
+if showLbl and step == 4
+    label.new(bar_index, high, "TAKE 100%", style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = sz, yloc = yloc.abovebar)
+if showLbl and newLiq
+    label.new(bar_index, low, "LIQ x" + str.tostring(levIn), style = label.style_label_up, color = color.new(color.maroon, 0), textcolor = color.white, size = sz, yloc = yloc.belowbar)
+
+// Ряды для сверки и окна данных
+plot(ready ? expo : na, "Позиция по правилу, трети (0-3)", display = display.data_window)
+plot(ready ? step : na, "Шаг (1 BUY, 2 BUY добавить, 3 TAKE часть, 4 TAKE 100%)", display = display.data_window)
+plot(e1, "Вход шага Donchian 1 день", display = display.data_window)
+plot(e2, "Вход шага Supertrend", display = display.data_window)
+plot(e3, "Вход шага Donchian 4 часа", display = display.data_window)
+plot(liqCount, "Ликвидаций шагов на графике", display = display.data_window)
+
+// ---------- Таблица ----------
+f_p(float x) => na(x) ? "-" : str.tostring(x, "#")
+f_1(float x) => na(x) ? "-" : str.tostring(x, "#.#")
+
+f_row(table t, int r, string name, bool on, float e, bool q, float lq, float ex) =>
+    color bg = chart.bg_color
+    color fg = chart.fg_color
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small, bgcolor = on ? color.new(color.green, 60) : bg, text_color = fg)
+    table.cell(t, 1, r, on ? f_p(e) : "нет", text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(t, 2, r, on ? (q ? "ликвид." : f_p(lq)) : "-", text_size = size.small, bgcolor = bg, text_color = color.red)
+    table.cell(t, 3, r, on ? f_p(ex) : "-", text_size = size.small, bgcolor = bg, text_color = color.orange)
+
+string tblWhere = tblPos == "Внизу справа" ? position.bottom_right : tblPos == "Вверху слева" ? position.top_left : tblPos == "Внизу слева" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 4, 8, border_width = 1)
+if barstate.islast and showTbl
+    bool a1 = not na(e1) and not q1
+    bool a2 = not na(e2) and not q2
+    bool a3 = not na(e3) and not q3
+    int nAct = (a1 ? 1 : 0) + (a2 ? 1 : 0) + (a3 ? 1 : 0)
+    float r1 = a1 and not na(d1Lo0) ? math.max(-marIn, marIn * levIn * (d1Lo0 / e1 - 1)) : 0.0
+    float r2 = a2 and not na(h4Line0) ? math.max(-marIn, marIn * levIn * (h4Line0 / e2 - 1)) : 0.0
+    float r3 = a3 and not na(h4Lo0) ? math.max(-marIn, marIn * levIn * (h4Lo0 / e3 - 1)) : 0.0
+    float rSum = r1 + r2 + r3
+    float notPct = nAct * marIn * levIn
+    float nearLiq = math.max(a1 ? lq1 : 0.0, a2 ? lq2 : 0.0, a3 ? lq3 : 0.0)
+    color bg = chart.bg_color
+    color fg = chart.fg_color
+    table.cell(tb, 0, 0, "CSI Плечо x" + str.tostring(levIn) + " · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "Вход", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    table.cell(tb, 2, 0, "Ликвид.", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    table.cell(tb, 3, 0, "Выход", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    f_row(tb, 1, "Donchian 1д", ddOn, e1, q1, lq1, d1Lo0)
+    f_row(tb, 2, "Supertrend 4ч", stOn, e2, q2, lq2, h4Line0)
+    f_row(tb, 3, "Donchian 4ч", d4On, e3, q3, lq3, h4Lo0)
+    table.cell(tb, 0, 4, not ok ? "только до 4 часов" : not ready ? "мало истории" : "Шагов: " + str.tostring(nAct) + " из 3", text_halign = text.align_left, text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 1, 4, "залог " + f_1(nAct * marIn) + "%", text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 2, 4, "поз. " + f_p(notPct) + "%", text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 3, 4, f_p(depIn * notPct / 100) + " USDT", text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 0, 5, "На уровнях выхода", text_halign = text.align_left, text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 1, 5, nAct > 0 ? f_1(rSum) + "%" : "-", text_size = size.small, bgcolor = bg, text_color = rSum >= 0 ? color.green : color.red)
+    table.cell(tb, 2, 5, nAct > 0 ? f_p(depIn * rSum / 100) + " USDT" : "-", text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 3, 5, "", text_size = size.small, bgcolor = bg)
+    table.cell(tb, 0, 6, "Ближайшая ликвид.", text_halign = text.align_left, text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 1, 6, nAct > 0 ? f_p(nearLiq) : "-", text_size = size.small, bgcolor = bg, text_color = color.red)
+    table.cell(tb, 2, 6, nAct > 0 ? f_1((nearLiq / close - 1) * 100) + "%" : "-", text_size = size.small, bgcolor = bg, text_color = color.red)
+    table.cell(tb, 3, 6, "ликвидаций: " + str.tostring(liqCount), text_size = size.small, bgcolor = bg, text_color = fg)
+    table.cell(tb, 0, 7, "Шаги правила, не совет. Ликвидация приблизительно", text_halign = text.align_left, text_size = size.tiny, bgcolor = bg, text_color = fg)
+    table.merge_cells(tb, 0, 7, 3, 7)
+
+// ---------- Оповещения (ставьте «Один раз за бар») ----------
+alertcondition(step == 1, "BUY", "CSI Плечо: BUY. Открыть первый шаг, {{ticker}}")
+alertcondition(step == 2, "BUY добавить", "CSI Плечо: BUY. Открыть ещё один шаг, {{ticker}}")
+alertcondition(step == 3, "TAKE", "CSI Плечо: TAKE. Закрыть часть позиции, {{ticker}}")
+alertcondition(step == 4, "TAKE 100%", "CSI Плечо: TAKE 100%. Закрыть всё, {{ticker}}")
+alertcondition(newLiq, "LIQ", "CSI Плечо: LIQ. Цена дошла до ликвидации шага, {{ticker}}")
+alertcondition(step != 0, "Любое изменение позиции", "CSI Плечо: позиция по правилу изменилась, {{ticker}}")

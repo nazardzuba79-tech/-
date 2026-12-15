@@ -1,0 +1,78 @@
+{
+ "K": 20269,
+ "iso": "2025-06-30",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_hub_trunc/out",
+ "ref": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_hub_full/out",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 104989,
+  "trunc": 105773,
+  "only_ref": 0,
+  "only_trunc": 784,
+  "different": 0,
+  "examples": [
+   "only_trunc 30,S,ACH,20265,0xa8430d65e6a31d519806923cfb33a73f0800baac CEX,2139144065041157,3334254311857337,6,2139144164941157,999995164913382711,57,18",
+   "only_trunc 60,S,ACH,20265,0xa8430d65e6a31d519806923cfb33a73f0800baac CEX,2139144164941157,3334254411757337,6,2139144164941157,999995164913382711,57,18",
+   "only_trunc 60,S,API3,19566,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 CEX,139265794373725000000000,139265794373725000000000,9,1210691723785627745649607,125744355410834538937466782,24,3",
+   "only_trunc 60,S,API3,19567,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 CEX,139265794373725000000000,139265794373725000000000,9,1210691723785627745649607,125744355410834538937466782,24,3",
+   "only_trunc 60,S,API3,19574,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 CEX,142595836532967500000000,142595836532967500000000,6,1292826524598245245649607,125790899058782685693409140,29,3",
+   "only_trunc 60,S,API3,19580,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 CEX,477190258792711533533481,477190258792711533533481,9,1627420946857989279183088,125825500538465643407497993,61,3"
+  ]
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 102705,
+  "trunc": 103430,
+  "only_ref": 0,
+  "only_trunc": 725,
+  "different": 0,
+  "examples": [
+   "only_trunc 60,S,API3,19566,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,3,,,",
+   "only_trunc 60,S,API3,19567,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,3,,,",
+   "only_trunc 60,S,API3,19574,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,3,,,",
+   "only_trunc 60,S,API3,19580,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,2,,,",
+   "only_trunc 60,L,API3,19580,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,2,,,",
+   "only_trunc 60,S,API3,19581,0xa15b41801fb5cd518b7bb4b59ec31b007ea397b4 0,2,,,"
+  ]
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 171812,
+  "trunc": 174029,
+  "only_ref": 167,
+  "only_trunc": 2384,
+  "different": 6370,
+  "examples": [
+   "diff D,D_W30_L_M2_X0,MDT,19726 ref=19696,2,2.85263818,-1.31672516 trunc=19696,2,3.06121708,-1.31672516",
+   "diff D,D_W30_L_M2_X0,MDT,19727 ref=19697,2,2.60187817,-1.29757162 trunc=19697,2,2.81045707,-1.29757162",
+   "diff D,D_W30_L_M2_X0,MDT,19728 ref=19698,3,2.16332115,-0.82014746 trunc=19698,3,2.37190005,-0.82014746",
+   "diff D,D_W30_L_M2_X0,MDT,19729 ref=19699,3,2.05164983,-0.69665368 trunc=19699,3,2.27649175,-0.69665368",
+   "diff D,D_W30_L_M2_X0,MDT,19730 ref=19700,3,1.70161783,-0.02535303 trunc=19700,3,1.92642572,-0.02535303",
+   "diff D,D_W30_L_M2_X0,MDT,19731 ref=19701,3,1.59461319,0.08962854 trunc=19701,3,1.81942108,0.08962854"
+  ]
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 8306,
+  "trunc": 8389,
+  "only_ref": 100,
+  "only_trunc": 183,
+  "different": 2202,
+  "examples": [
+   "diff P_W30_S_M2_X0,MDT,19726 ref={\"q\":55,\"d_und\":19696,\"c\":19726,\"e\":19727,\"instrument\":\"spot\",\"P0\":0.05316,\"NO\":2,\"wallets\":2,\"AGG\":2.85263818,\"EXF\":-1.31672516,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"} trunc={\"q\":55,\"d_und\":19696,\"c\":19726,\"e\":19727,\"instrument\":\"spot\",\"P0\":0.05316,\"NO\":2,\"wallets\":2,\"AGG\":3.06121708,\"EXF\":-1.31672516,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"}",
+   "diff P_W30_S_M2_X0,MDT,19881 ref={\"q\":91,\"d_und\":19851,\"c\":19881,\"e\":19882,\"instrument\":\"spot\",\"P0\":0.05885,\"NO\":4,\"wallets\":4,\"AGG\":0.73183271,\"EXF\":-0.96424327,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":91,\"d_und\":19851,\"c\":19881,\"e\":19882,\"instrument\":\"spot\",\"P0\":0.05885,\"NO\":4,\"wallets\":4,\"AGG\":0.73182784,\"EXF\":-0.96424327,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,MDT,20122 ref={\"q\":125,\"d_und\":20092,\"c\":20122,\"e\":20123,\"instrument\":\"spot\",\"P0\":0.03862,\"NO\":3,\"wallets\":3,\"AGG\":0.73425041,\"EXF\":-0.44103619,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":125,\"d_und\":20092,\"c\":20122,\"e\":20123,\"instrument\":\"spot\",\"P0\":0.03862,\"NO\":3,\"wallets\":3,\"AGG\":0.73029531,\"EXF\":-0.44103619,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,METIS,20192 ref={\"q\":136,\"d_und\":20162,\"c\":20192,\"e\":20193,\"instrument\":\"spot\",\"P0\":13.7,\"NO\":2,\"wallets\":2,\"AGG\":0.51187507,\"EXF\":-0.37895712,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":136,\"d_und\":20162,\"c\":20192,\"e\":20193,\"instrument\":\"spot\",\"P0\":13.7,\"NO\":2,\"wallets\":2,\"AGG\":0.80188507,\"EXF\":-0.37895712,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}"
+  ]
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 8278,
+  "trunc": 8359,
+  "only_ref": 10,
+  "only_trunc": 91,
+  "different": 2103,
+  "examples": [
+   "diff P_W60_S_M2_X0,64 ref=|INJ:19974:spot:16.25|TRB:19974:spot:57.3|JASMY:19974:spot:0.01841|RARE:19974:spot:0.1464|AUCTION:19974:spot:12.98 trunc=|INJ:19973:spot:16.02|TRB:19973:spot:56.06|JASMY:19973:spot:0.01821|RARE:19973:spot:0.145|AUCTION:19973:spot:12.87",
+   "diff P_W60_S_M3_X0,34 ref=|INJ:19985:spot:20.45|TRB:19985:spot:67.1|JASMY:19985:spot:0.02111|RARE:19985:spot:0.1325|AUCTION:19985:spot:15.41 trunc=|INJ:19974:spot:16.25|TRB:19974:spot:57.3|JASMY:19974:spot:0.01841|RARE:19974:spot:0.1464|AUCTION:19974:spot:12.98",
+   "diff C_W60_S_M2_X0,13 ref=|JASMY:20138:spot:0.02126|SPELL:20138:spot:0.0008962|ARKM:20138:spot:0.638|SUSHI:20138:spot:0.88|INJ:20138:spot:14.91 trunc=|INJ:19973:spot:16.02|TRB:19973:spot:56.06|JASMY:19973:spot:0.01821|RARE:19973:spot:0.145|AUCTION:19973:spot:12.87",
+   "diff E_W60_S_M2_X0,57 ref=|INJ:19999:spot:19.03|RARE:19999:spot:0.112|TRB:19999:spot:58.67|JASMY:19999:spot:0.01902|SUPER:19999:spot:1.0005 trunc=|INJ:19995:spot:23.25|TRB:19995:spot:74.6|JASMY:19995:spot:0.02368|RARE:19995:spot:0.1447|AUCTION:19995:spot:15.6"
+  ]
+ },
+ "total_mismatches": 15119
+}

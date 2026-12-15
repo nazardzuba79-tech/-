@@ -1,0 +1,135 @@
+//@version=6
+// CSI Сигнал v1.0 — зведений сигнал із трьох трендових правил, які пройшли перевірку на історії BTC:
+//   1 день:    Donchian 20/10
+//   4 години:  Supertrend (ATR 10, множник 3)
+//   4 години:  Donchian 55/20
+// Позиція за правилом = частка правил, які зараз «у ринку»: 0%, 33%, 67% або 100%.
+// Коли ця частка змінюється, на графіку з'являється напис:
+//   КУПИТИ               — позиція була 0 і стала більша
+//   ДОКУПИТИ             — позиція зросла, але була не 0
+//   ЗАФІКСУВАТИ ЧАСТИНУ  — позиція зменшилась, але не до 0
+//   ВИЙТИ                — позиція стала 0
+//
+// Перевірка (BTC, 2016-2026, комісія 0.15% від проданої чи купленої частини, план записано до розрахунку):
+// дохідність 57.9% на рік, найбільша просадка -40.6%. Для порівняння: просте утримання 57.2% і -83.9%,
+// правило 200 днів 57.2% і -68.5%. Плата: близько 77 змін позиції на рік; 2022 рік -26.6%, 2025 рік -2.4%.
+// Три складники вибрані на тій самій історії, тому справжнім доказом буде лише перевірка на нових днях.
+// Подробиці: research/csi/tradingview/RESULTS_ENSEMBLE_UA.md.
+//
+// Стан береться лише із ЗАКРИТИХ барів 4 годин і 1 дня, індикатор не перемальовується.
+// Напис стоїть на першому барі після рішення: саме на його відкритті рахувалась дія в перевірці.
+// Дивитися на графіках від 1 хвилини до 4 годин.
+// Написи це назви кроків правила, а НЕ порада конкретній людині і не обіцянка прибутку.
+// Шортів, плеча і окремих рівнів «тейк-профіту» тут немає: їх ніхто не перевіряв.
+indicator("CSI Сигнал", shorttitle = "CSI Сигнал", overlay = true, max_labels_count = 500)
+
+// ---------- Налаштування ----------
+showLbl  = input.bool(true, "Написи кроків на графіку")
+showSt   = input.bool(true, "Лінія Supertrend (4 години)")
+showExit = input.bool(true, "Рівні виходу двох каналів Donchian")
+showBg   = input.bool(true, "Фон за розміром позиції")
+showTbl  = input.bool(true, "Таблиця")
+tblPos   = input.string("Вгорі праворуч", "Де показувати таблицю", options = ["Вгорі праворуч", "Внизу праворуч", "Вгорі ліворуч", "Внизу ліворуч"])
+
+// Правило Donchian: 1 = у ринку, 0 = поза ринком. Рішення за закриттям бара.
+f_donch(int nIn, int nOut) =>
+    var int on = 0
+    float hh = ta.highest(high, nIn)[1]
+    float ll = ta.lowest(low, nOut)[1]
+    if not na(hh)
+        if on == 0 and close > hh
+            on := 1
+        else if on == 1 and close < ll
+            on := 0
+    on
+
+// ---------- 4 години (лише закриті бари) ----------
+f_h4() =>
+    [stLine, stDir] = ta.supertrend(3, 10)
+    float stOn = stDir < 0 ? 1.0 : 0.0
+    float dOn  = f_donch(55, 20)
+    float lo   = ta.lowest(low, 20)
+    [stOn[1], dOn[1], stLine[1], lo[1]]
+
+// ---------- 1 день (лише закриті дні) ----------
+f_d1() =>
+    float dOn = f_donch(20, 10)
+    float lo  = ta.lowest(low, 10)
+    [dOn[1], lo[1]]
+
+[h4St0, h4D0, h4Line0, h4Lo0] = request.security(syminfo.tickerid, "240", f_h4(), lookahead = barmerge.lookahead_on)
+[d1D0, d1Lo0] = request.security(syminfo.tickerid, "D", f_d1(), lookahead = barmerge.lookahead_on)
+
+bool ok = timeframe.in_seconds() <= 14400
+bool ready = ok and not na(h4St0) and not na(h4D0) and not na(d1D0)
+bool stOn = ready and h4St0 > 0.5
+bool d4On = ready and h4D0 > 0.5
+bool ddOn = ready and d1D0 > 0.5
+int expo = (stOn ? 1 : 0) + (d4On ? 1 : 0) + (ddOn ? 1 : 0)
+int prev = nz(expo[1])
+bool wasReady = ready[1]
+
+// Крок: 1 КУПИТИ, 2 ДОКУПИТИ, 3 ЗАФІКСУВАТИ ЧАСТИНУ, 4 ВИЙТИ
+int step = 0
+if ready and wasReady and expo != prev
+    if expo > prev
+        step := prev == 0 ? 1 : 2
+    else
+        step := expo == 0 ? 4 : 3
+
+// ---------- Малювання ----------
+plot(showSt and ok ? h4Line0 : na, "Supertrend 4 години", color = stOn ? color.green : color.red, linewidth = 2)
+plot(showExit and d4On ? h4Lo0 : na, "Рівень виходу Donchian 4 години", color = color.new(color.purple, 20), style = plot.style_linebr)
+plot(showExit and ddOn ? d1Lo0 : na, "Рівень виходу Donchian 1 день", color = color.new(color.orange, 20), style = plot.style_linebr)
+bgcolor(showBg and expo > 0 ? color.new(color.green, 97 - expo * 5) : na, title = "Фон: позиція за правилом")
+
+string pctTxt = expo == 0 ? "0%" : expo == 1 ? "33%" : expo == 2 ? "67%" : "100%"
+if showLbl and step == 1
+    label.new(bar_index, low, "КУПИТИ\n" + pctTxt, style = label.style_label_up, color = color.new(color.green, 0), textcolor = color.white, size = size.small, yloc = yloc.belowbar)
+if showLbl and step == 2
+    label.new(bar_index, low, "ДОКУПИТИ\n" + pctTxt, style = label.style_label_up, color = color.new(color.teal, 0), textcolor = color.white, size = size.small, yloc = yloc.belowbar)
+if showLbl and step == 3
+    label.new(bar_index, high, "ЗАФІКСУВАТИ\nЧАСТИНУ\n" + pctTxt, style = label.style_label_down, color = color.new(color.orange, 0), textcolor = color.white, size = size.small, yloc = yloc.abovebar)
+if showLbl and step == 4
+    label.new(bar_index, high, "ВИЙТИ\n0%", style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = size.small, yloc = yloc.abovebar)
+
+// Ряди для звірки і для вікна даних
+plot(ready ? expo : na, "Позиція за правилом, третини (0-3)", display = display.data_window)
+plot(ready ? step : na, "Крок (1 купити, 2 докупити, 3 зафіксувати частину, 4 вийти)", display = display.data_window)
+plot(ready ? h4St0 : na, "Стан: Supertrend 4 години", display = display.data_window)
+plot(ready ? h4D0 : na, "Стан: Donchian 55/20, 4 години", display = display.data_window)
+plot(ready ? d1D0 : na, "Стан: Donchian 20/10, 1 день", display = display.data_window)
+
+// ---------- Таблиця ----------
+var int lastStep = 0
+var int lastStepTime = na
+if step != 0
+    lastStep := step
+    lastStepTime := time
+
+f_row(table t, int r, string name, bool on) =>
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(t, 1, r, not ok ? "лише до 4 годин" : not ready ? "мало історії" : on ? "У РИНКУ" : "поза ринком", text_size = size.small, bgcolor = not ready ? color.gray : on ? color.green : color.new(color.red, 20), text_color = color.white)
+
+string tblWhere = tblPos == "Внизу праворуч" ? position.bottom_right : tblPos == "Вгорі ліворуч" ? position.top_left : tblPos == "Внизу ліворуч" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 2, 7, border_width = 1)
+if barstate.islast and showTbl
+    string stepTxt = lastStep == 1 ? "КУПИТИ" : lastStep == 2 ? "ДОКУПИТИ" : lastStep == 3 ? "ЗАФІКСУВАТИ ЧАСТИНУ" : lastStep == 4 ? "ВИЙТИ" : "ще не було"
+    table.cell(tb, 0, 0, "CSI Сигнал · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "за закритими барами", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, "Позиція за правилом", text_halign = text.align_left, text_size = size.normal, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 1, not ready ? "-" : expo == 0 ? "0% · ПОЗА РИНКОМ" : pctTxt + " · У РИНКУ", text_size = size.normal, bgcolor = not ready ? color.gray : expo == 3 ? color.green : expo == 0 ? color.new(color.red, 20) : color.orange, text_color = color.white)
+    f_row(tb, 2, "1 день: Donchian 20/10", ddOn)
+    f_row(tb, 3, "4 години: Supertrend 10/3", stOn)
+    f_row(tb, 4, "4 години: Donchian 55/20", d4On)
+    table.cell(tb, 0, 5, "Останній крок", text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 5, stepTxt + (na(lastStepTime) ? "" : "\n" + str.format_time(lastStepTime, "dd.MM.yyyy HH:mm", "UTC") + " UTC"), text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 0, 6, "Кроки правила, не порада. Прибуток не обіцяно", text_halign = text.align_left, text_size = size.tiny, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 6, "", text_size = size.tiny, bgcolor = chart.bg_color)
+
+// ---------- Сповіщення (ставте «Один раз за бар») ----------
+alertcondition(step == 1, "КУПИТИ", "CSI Сигнал: КУПИТИ. Позиція за правилом зросла з нуля, {{ticker}}")
+alertcondition(step == 2, "ДОКУПИТИ", "CSI Сигнал: ДОКУПИТИ. Позиція за правилом зросла, {{ticker}}")
+alertcondition(step == 3, "ЗАФІКСУВАТИ ЧАСТИНУ", "CSI Сигнал: ЗАФІКСУВАТИ ЧАСТИНУ. Позиція за правилом зменшилась, {{ticker}}")
+alertcondition(step == 4, "ВИЙТИ", "CSI Сигнал: ВИЙТИ. Позиція за правилом стала нуль, {{ticker}}")
+alertcondition(step != 0, "Будь-яка зміна позиції", "CSI Сигнал: позиція за правилом змінилась, {{ticker}}")

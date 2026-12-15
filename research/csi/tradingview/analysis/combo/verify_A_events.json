@@ -1,0 +1,63 @@
+{
+ "coins_considered": 94,
+ "contracts_considered": 95,
+ "contracts_without_decimals": [],
+ "sides_counted": 22388,
+ "sides_no_price_that_day": 15,
+ "org_days_over_threshold_by_org": {
+  "Galaxy Digital +": 31,
+  "Galaxy Digital -": 31,
+  "Jump Trading +": 16,
+  "Jump Trading -": 15
+ },
+ "max_abs_daily_net_by_org": {
+  "Galaxy Digital": 50846030,
+  "Jump Trading": 13206584,
+  "Justin Sun": 22776,
+  "DWF Labs": 41,
+  "Wintermute": 2199,
+  "World Liberty Financial": 3,
+  "Lido DAO": 0,
+  "Ethereum Foundation": 32,
+  "Vitalik Buterin": 332
+ },
+ "compare_with_builder": {
+  "A1": {
+   "mine": 47,
+   "builder": 48,
+   "matched": 47,
+   "only_mine": [],
+   "only_builder": [
+    "liquid-staked-ethereum|2025-08-14 2463265"
+   ],
+   "max_rel_net_diff_matched": 0
+  },
+  "A2": {
+   "mine": 0,
+   "builder": 0,
+   "matched": 0,
+   "only_mine": [],
+   "only_builder": [],
+   "max_rel_net_diff_matched": null
+  },
+  "A3": {
+   "mine": 46,
+   "builder": 47,
+   "matched": 46,
+   "only_mine": [],
+   "only_builder": [
+    "liquid-staked-ethereum|2025-08-19 -2166155"
+   ],
+   "max_rel_net_diff_matched": 0
+  },
+  "A4": {
+   "mine": 0,
+   "builder": 0,
+   "matched": 0,
+   "only_mine": [],
+   "only_builder": [],
+   "max_rel_net_diff_matched": null
+  }
+ },
+ "near_threshold_other_orgs": []
+}

@@ -1,0 +1,47 @@
+{
+ "K": 20543,
+ "iso": "2026-03-31",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/cut_20543/out",
+ "ref": "repo final B outputs",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 173147,
+  "trunc": 173147,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 171611,
+  "trunc": 171611,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 265082,
+  "trunc": 265082,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 13976,
+  "trunc": 13976,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 13915,
+  "trunc": 13915,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "total_mismatches": 0
+}

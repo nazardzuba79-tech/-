@@ -1,0 +1,71 @@
+{
+ "K": 20787,
+ "iso": "2026-11-30",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_link_full/out",
+ "ref": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_clean_full/out",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 135751,
+  "trunc": 135751,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 135398,
+  "trunc": 135398,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 204,
+  "examples": [
+   "diff 30,S,COMP,19838,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51",
+   "diff 30,S,COMP,19839,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51",
+   "diff 30,S,COMP,19840,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51",
+   "diff 30,S,COMP,19841,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51",
+   "diff 30,S,COMP,19842,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51",
+   "diff 30,S,COMP,19843,0xc64c27791b2355b3080721197b89602ac6c92b7b ref=1,,0xc64c27791b2355b3080721197b89602ac6c92b7b,,0xc64c27791b2355b3080721197b89602ac6c92b7b trunc=1,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51,,0x4f3a2bfd91761ac0d82261b82bb5c8ace4644a51"
+  ]
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 224164,
+  "trunc": 222893,
+  "only_ref": 1271,
+  "only_trunc": 0,
+  "different": 709,
+  "examples": [
+   "only_ref C,C_W30_S_M2_X0,COMP,19868 19838,2,1.75546479,-2.76328501",
+   "only_ref C,C_W30_S_M2_X0,COMP,19869 19839,2,2.10487268,-2.9620056",
+   "only_ref C,C_W30_S_M2_X0,COMP,19870 19840,2,2.24271147,-3.21868003",
+   "only_ref C,C_W30_S_M2_X0,COMP,19871 19841,2,2.24271147,-3.28405192",
+   "only_ref C,C_W30_S_M2_X0,COMP,19872 19842,2,2.63459802,-3.46659231",
+   "only_ref C,C_W30_S_M2_X0,COMP,19873 19843,2,2.63459802,-3.82272835"
+  ]
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 10865,
+  "trunc": 10828,
+  "only_ref": 86,
+  "only_trunc": 49,
+  "different": 935,
+  "examples": [
+   "diff P_W30_S_M2_X0,JASMY,19343 ref={\"q\":17,\"d_und\":19313,\"c\":19343,\"e\":19344,\"instrument\":\"spot\",\"P0\":0.003194,\"NO\":3,\"wallets\":3,\"AGG\":0.81819019,\"EXF\":-3.80069836,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"} trunc={\"q\":17,\"d_und\":19313,\"c\":19343,\"e\":19344,\"instrument\":\"spot\",\"P0\":0.003194,\"NO\":2,\"wallets\":3,\"AGG\":0.81819019,\"EXF\":-3.80069836,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,CVX,20441 ref={\"q\":169,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":1.733,\"NO\":2,\"wallets\":2,\"AGG\":1.74092173,\"EXF\":-0.05070556,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":170,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":1.733,\"NO\":2,\"wallets\":2,\"AGG\":1.74092173,\"EXF\":-0.05070556,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,PYR,20441 ref={\"q\":170,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":0.479,\"NO\":2,\"wallets\":2,\"AGG\":0.97420966,\"EXF\":0.60015574,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"} trunc={\"q\":171,\"d_und\":20411,\"c\":20441,\"e\":20442,\"instrument\":\"spot\",\"P0\":0.479,\"NO\":2,\"wallets\":2,\"AGG\":0.97420966,\"EXF\":0.60015574,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M2_X0,GLM,20443 ref={\"q\":171,\"d_und\":20413,\"c\":20443,\"e\":20444,\"instrument\":\"spot\",\"P0\":0.2032,\"NO\":2,\"wallets\":2,\"AGG\":2.39092319,\"EXF\":-0.27359847,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"} trunc={\"q\":172,\"d_und\":20413,\"c\":20443,\"e\":20444,\"instrument\":\"spot\",\"P0\":0.2032,\"NO\":2,\"wallets\":2,\"AGG\":2.39092319,\"EXF\":-0.27359847,\"half\":\"K2\",\"oldnew\":\"OLD\",\"price_context\":\"up\"}"
+  ]
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 10835,
+  "trunc": 10798,
+  "only_ref": 49,
+  "only_trunc": 12,
+  "different": 983,
+  "examples": [
+   "diff P_W30_S_M2_X0,167 ref=|BAT:20430:spot:0.2558|SNX:20430:spot:0.497|MANA:20430:spot:0.1506|LPT:20430:spot:3.815|SUSHI:20430:spot:0.333 trunc=|TRB:20430:spot:21.34|BAT:20430:spot:0.2558|SNX:20430:spot:0.497|MANA:20430:spot:0.1506|LPT:20430:spot:3.815",
+   "diff P_W30_S_M2_X0,168 ref=|SNX:20430:spot:0.497|BAT:20430:spot:0.2558|INJ:20430:spot:5.62|MANA:20430:spot:0.1506|LPT:20430:spot:3.815 trunc=|SNX:20430:spot:0.497|BAT:20430:spot:0.2558|TRB:20430:spot:21.34|INJ:20430:spot:5.62|MANA:20430:spot:0.1506",
+   "diff P_W30_S_M2_X0,169 ref=|GTC:20441:spot:0.127|SYN:20441:spot:0.0493|DIA:20441:spot:0.2758|CTSI:20441:spot:0.0336|OGN:20441:spot:0.0312 trunc=|BAT:20440:spot:0.2137|SNX:20440:spot:0.39|MANA:20440:spot:0.1224|LPT:20440:spot:3.014|INJ:20440:spot:4.434",
+   "diff P_W30_S_M2_X0,170 ref=|T:20441:spot:0.00916|OXT:20441:spot:0.0253|AUDIO:20441:spot:0.0298|RAD:20441:spot:0.261|MDT:20441:spot:0.01379 trunc=|GTC:20441:spot:0.127|SYN:20441:spot:0.0493|DIA:20441:spot:0.2758|CTSI:20441:spot:0.0336|OGN:20441:spot:0.0312"
+  ]
+ },
+ "total_mismatches": 4298
+}

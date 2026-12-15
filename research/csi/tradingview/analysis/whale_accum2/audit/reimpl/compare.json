@@ -1,0 +1,69 @@
+{
+ "tokens": 26,
+ "token_list": [
+  "ACH",
+  "AGLD",
+  "ALCX",
+  "ANKR",
+  "ARKM",
+  "AUCTION",
+  "BNT",
+  "COMP",
+  "CTSI",
+  "HFT",
+  "ILV",
+  "INJ",
+  "JASMY",
+  "LRC",
+  "METIS",
+  "NKN",
+  "OCEAN",
+  "PYR",
+  "RLC",
+  "SKL",
+  "SUPER",
+  "SUSHI",
+  "SYRUP",
+  "TRB",
+  "TURBO",
+  "ZRO"
+ ],
+ "acc_vs_A": {
+  "ref_rows": 62856,
+  "my_rows": 62856,
+  "only_ref": 0,
+  "only_mine": 0,
+  "field_diffs": {},
+  "examples": []
+ },
+ "signals_PDC_vs_A": {
+  "ref_rows": 25504,
+  "my_rows": 25504,
+  "only_ref": 0,
+  "only_mine": 0,
+  "d_und": 0,
+  "NO": 0,
+  "agg": 0,
+  "exf": 0,
+  "examples": []
+ },
+ "acc_vs_B": {
+  "ref_rows": 62856,
+  "my_rows": 62856,
+  "only_ref": 0,
+  "only_mine": 0,
+  "field_diffs": {},
+  "examples": []
+ },
+ "signals_PDC_vs_B": {
+  "ref_rows": 25504,
+  "my_rows": 25504,
+  "only_ref": 0,
+  "only_mine": 0,
+  "d_und": 0,
+  "NO": 0,
+  "agg": 0,
+  "exf": 0,
+  "examples": []
+ }
+}

@@ -1,0 +1,2335 @@
+{
+ "meta": {
+  "csv": "exports/btcusd_bitstamp_3d_20261201_batchB.csv",
+  "bars": 1863,
+  "first": "2011-08-17",
+  "last": "2026-11-27",
+  "window_days": 45
+ },
+ "extremes": [
+  {
+   "type": "top",
+   "date": "2011-08-20",
+   "close": 11.7
+  },
+  {
+   "type": "bottom",
+   "date": "2011-10-19",
+   "close": 2.27
+  },
+  {
+   "type": "top",
+   "date": "2013-04-07",
+   "close": 229
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-13",
+   "close": 74
+  },
+  {
+   "type": "top",
+   "date": "2013-04-22",
+   "close": 149
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-03",
+   "close": 66.93
+  },
+  {
+   "type": "top",
+   "date": "2013-11-27",
+   "close": 1132
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-13",
+   "close": 210.98
+  },
+  {
+   "type": "top",
+   "date": "2017-12-15",
+   "close": 18953
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-12",
+   "close": 3195.75
+  },
+  {
+   "type": "top",
+   "date": "2019-06-24",
+   "close": 12920.54
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-10",
+   "close": 4841.67
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "close": 63239.19
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-18",
+   "close": 29786.58
+  },
+  {
+   "type": "top",
+   "date": "2021-11-06",
+   "close": 67559
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-18",
+   "close": 16256
+  },
+  {
+   "type": "top",
+   "date": "2025-10-04",
+   "close": 124728
+  }
+ ],
+ "marks": {
+  "c9 4h radar | Background Color [bg_colorer]": {
+   "events": 5,
+   "near_extreme": 2,
+   "near_tops": 1,
+   "near_bottoms": 1,
+   "extremes_hit": [
+    "bottom 2018-12-12",
+    "top 2025-10-04"
+   ],
+   "last_event": "2025-11-12",
+   "rows": [
+    {
+     "date": "2014-09-19",
+     "close": 399.55,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -116,
+     "price_vs_extreme_pct": 89.38,
+     "after_365d_pct": -43.4
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2019-11-24",
+     "close": 7159.22,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": -107,
+     "price_vs_extreme_pct": 47.87,
+     "after_365d_pct": 161.65
+    },
+    {
+     "date": "2022-01-19",
+     "close": 36495.46,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 74,
+     "price_vs_extreme_pct": -45.98,
+     "after_365d_pct": -37.57
+    },
+    {
+     "date": "2025-11-12",
+     "close": 94509,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 39,
+     "price_vs_extreme_pct": -24.23,
+     "after_365d_pct": -32.16
+    }
+   ]
+  },
+  "c10 4h radar | Shapes [shapes]": {
+   "events": 5,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2019-06-24"
+   ],
+   "last_event": "2023-10-22",
+   "rows": [
+    {
+     "date": "2013-01-19",
+     "close": 16.52,
+     "nearest": "top",
+     "nearest_date": "2013-04-07",
+     "days_from_extreme": -78,
+     "price_vs_extreme_pct": -92.79,
+     "after_365d_pct": 4893.28
+    },
+    {
+     "date": "2016-05-27",
+     "close": 517.84,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 500,
+     "price_vs_extreme_pct": 145.45,
+     "after_365d_pct": 325.52
+    },
+    {
+     "date": "2019-06-21",
+     "close": 10831.95,
+     "nearest": "top",
+     "nearest_date": "2019-06-24",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -16.16,
+     "after_365d_pct": -10.61
+    },
+    {
+     "date": "2020-10-21",
+     "close": 12941.59,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days_from_extreme": -174,
+     "price_vs_extreme_pct": -79.54,
+     "after_365d_pct": 370.65
+    },
+    {
+     "date": "2023-10-22",
+     "close": 33917,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 338,
+     "price_vs_extreme_pct": 108.64,
+     "after_365d_pct": 96.36
+    }
+   ]
+  },
+  "c11 4h radar | Shapes [shapes]": {
+   "events": 5,
+   "near_extreme": 2,
+   "near_tops": 1,
+   "near_bottoms": 1,
+   "extremes_hit": [
+    "bottom 2018-12-12",
+    "top 2025-10-04"
+   ],
+   "last_event": "2025-11-12",
+   "rows": [
+    {
+     "date": "2014-09-19",
+     "close": 399.55,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -116,
+     "price_vs_extreme_pct": 89.38,
+     "after_365d_pct": -43.4
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2019-11-24",
+     "close": 7159.22,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": -107,
+     "price_vs_extreme_pct": 47.87,
+     "after_365d_pct": 161.65
+    },
+    {
+     "date": "2022-01-19",
+     "close": 36495.46,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 74,
+     "price_vs_extreme_pct": -45.98,
+     "after_365d_pct": -37.57
+    },
+    {
+     "date": "2025-11-12",
+     "close": 94509,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 39,
+     "price_vs_extreme_pct": -24.23,
+     "after_365d_pct": -32.16
+    }
+   ]
+  },
+  "c12 4h radar | Сигнал на покупку [alertcondition]": {
+   "events": 5,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2019-06-24"
+   ],
+   "last_event": "2023-10-22",
+   "rows": [
+    {
+     "date": "2013-01-19",
+     "close": 16.52,
+     "nearest": "top",
+     "nearest_date": "2013-04-07",
+     "days_from_extreme": -78,
+     "price_vs_extreme_pct": -92.79,
+     "after_365d_pct": 4893.28
+    },
+    {
+     "date": "2016-05-27",
+     "close": 517.84,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 500,
+     "price_vs_extreme_pct": 145.45,
+     "after_365d_pct": 325.52
+    },
+    {
+     "date": "2019-06-21",
+     "close": 10831.95,
+     "nearest": "top",
+     "nearest_date": "2019-06-24",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -16.16,
+     "after_365d_pct": -10.61
+    },
+    {
+     "date": "2020-10-21",
+     "close": 12941.59,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days_from_extreme": -174,
+     "price_vs_extreme_pct": -79.54,
+     "after_365d_pct": 370.65
+    },
+    {
+     "date": "2023-10-22",
+     "close": 33917,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 338,
+     "price_vs_extreme_pct": 108.64,
+     "after_365d_pct": 96.36
+    }
+   ]
+  },
+  "c13 4h radar | Сигнал на продажу [alertcondition]": {
+   "events": 5,
+   "near_extreme": 2,
+   "near_tops": 1,
+   "near_bottoms": 1,
+   "extremes_hit": [
+    "bottom 2018-12-12",
+    "top 2025-10-04"
+   ],
+   "last_event": "2025-11-12",
+   "rows": [
+    {
+     "date": "2014-09-19",
+     "close": 399.55,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -116,
+     "price_vs_extreme_pct": 89.38,
+     "after_365d_pct": -43.4
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2019-11-24",
+     "close": 7159.22,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": -107,
+     "price_vs_extreme_pct": 47.87,
+     "after_365d_pct": 161.65
+    },
+    {
+     "date": "2022-01-19",
+     "close": 36495.46,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 74,
+     "price_vs_extreme_pct": -45.98,
+     "after_365d_pct": -37.57
+    },
+    {
+     "date": "2025-11-12",
+     "close": 94509,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 39,
+     "price_vs_extreme_pct": -24.23,
+     "after_365d_pct": -32.16
+    }
+   ]
+  },
+  "c21 forever sma | Shapes [shapes]": {
+   "events": 4,
+   "near_extreme": 2,
+   "near_tops": 0,
+   "near_bottoms": 2,
+   "extremes_hit": [
+    "bottom 2015-01-13",
+    "bottom 2018-12-12"
+   ],
+   "last_event": "2026-02-06",
+   "rows": [
+    {
+     "date": "2015-01-16",
+     "close": 211.85,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 3,
+     "price_vs_extreme_pct": 0.41,
+     "after_365d_pct": 81.96
+    },
+    {
+     "date": "2018-12-15",
+     "close": 3496.73,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": 3,
+     "price_vs_extreme_pct": 9.42,
+     "after_365d_pct": 89.1
+    },
+    {
+     "date": "2022-06-18",
+     "close": 20555.44,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -153,
+     "price_vs_extreme_pct": 26.45,
+     "after_365d_pct": 37.75
+    },
+    {
+     "date": "2026-02-06",
+     "close": 70283,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 125,
+     "price_vs_extreme_pct": -43.65,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c22 forever sma | Shapes [shapes]": {
+   "events": 7,
+   "near_extreme": 4,
+   "near_tops": 3,
+   "near_bottoms": 1,
+   "extremes_hit": [
+    "bottom 2013-04-13",
+    "top 2013-11-27",
+    "top 2017-12-15",
+    "top 2021-04-13"
+   ],
+   "last_event": "2024-03-16",
+   "rows": [
+    {
+     "date": "2013-04-13",
+     "close": 74,
+     "nearest": "bottom",
+     "nearest_date": "2013-04-13",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 604.05
+    },
+    {
+     "date": "2013-12-06",
+     "close": 784.9,
+     "nearest": "top",
+     "nearest_date": "2013-11-27",
+     "days_from_extreme": 9,
+     "price_vs_extreme_pct": -30.66,
+     "after_365d_pct": -53.97
+    },
+    {
+     "date": "2017-06-18",
+     "close": 2740,
+     "nearest": "top",
+     "nearest_date": "2017-12-15",
+     "days_from_extreme": -180,
+     "price_vs_extreme_pct": -85.54,
+     "after_365d_pct": 146.59
+    },
+    {
+     "date": "2017-12-24",
+     "close": 15764.44,
+     "nearest": "top",
+     "nearest_date": "2017-12-15",
+     "days_from_extreme": 9,
+     "price_vs_extreme_pct": -16.82,
+     "after_365d_pct": -75.83
+    },
+    {
+     "date": "2021-01-16",
+     "close": 36616.95,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days_from_extreme": -87,
+     "price_vs_extreme_pct": -42.1,
+     "after_365d_pct": 15.73
+    },
+    {
+     "date": "2021-02-27",
+     "close": 49629.33,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days_from_extreme": -45,
+     "price_vs_extreme_pct": -21.52,
+     "after_365d_pct": -10.45
+    },
+    {
+     "date": "2024-03-16",
+     "close": 67613,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 484,
+     "price_vs_extreme_pct": 315.93,
+     "after_365d_pct": 28.48
+    }
+   ]
+  },
+  "c26 forever sma | plot_12 [colorer]": {
+   "events": 42,
+   "note": "частий сигнал, не позначка вершин і дна"
+  },
+  "c33 Opportunity | plot_5 [colorer]": {
+   "events": 10,
+   "near_extreme": 4,
+   "near_tops": 4,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2013-04-07",
+    "top 2013-04-22",
+    "top 2013-11-27",
+    "top 2017-12-15"
+   ],
+   "last_event": "2025-07-12",
+   "rows": [
+    {
+     "date": "2012-01-07",
+     "close": 6.3,
+     "nearest": "bottom",
+     "nearest_date": "2011-10-19",
+     "days_from_extreme": 80,
+     "price_vs_extreme_pct": 177.53,
+     "after_365d_pct": 115.56
+    },
+    {
+     "date": "2013-03-02",
+     "close": 36.52,
+     "nearest": "top",
+     "nearest_date": "2013-04-07",
+     "days_from_extreme": -36,
+     "price_vs_extreme_pct": -84.05,
+     "after_365d_pct": 1743.59
+    },
+    {
+     "date": "2013-04-19",
+     "close": 118.81,
+     "nearest": "top",
+     "nearest_date": "2013-04-22",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -20.26,
+     "after_365d_pct": 318.1
+    },
+    {
+     "date": "2013-10-25",
+     "close": 194,
+     "nearest": "top",
+     "nearest_date": "2013-11-27",
+     "days_from_extreme": -33,
+     "price_vs_extreme_pct": -82.86,
+     "after_365d_pct": 80.41
+    },
+    {
+     "date": "2017-08-08",
+     "close": 3413.03,
+     "nearest": "top",
+     "nearest_date": "2017-12-15",
+     "days_from_extreme": -129,
+     "price_vs_extreme_pct": -81.99,
+     "after_365d_pct": 79.9
+    },
+    {
+     "date": "2017-12-09",
+     "close": 16470,
+     "nearest": "top",
+     "nearest_date": "2017-12-15",
+     "days_from_extreme": -6,
+     "price_vs_extreme_pct": -13.1,
+     "after_365d_pct": -79.64
+    },
+    {
+     "date": "2021-01-01",
+     "close": 33097.83,
+     "nearest": "top",
+     "nearest_date": "2021-04-13",
+     "days_from_extreme": -102,
+     "price_vs_extreme_pct": -47.66,
+     "after_365d_pct": 40.31
+    },
+    {
+     "date": "2024-03-07",
+     "close": 68463,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 475,
+     "price_vs_extreme_pct": 321.16,
+     "after_365d_pct": 14.75
+    },
+    {
+     "date": "2024-11-20",
+     "close": 99013,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": -318,
+     "price_vs_extreme_pct": -20.62,
+     "after_365d_pct": -12.33
+    },
+    {
+     "date": "2025-07-12",
+     "close": 119879,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": -84,
+     "price_vs_extreme_pct": -3.89,
+     "after_365d_pct": -45.8
+    }
+   ]
+  },
+  "c39 BTC mood temp() [pif] | plot_1 [colorer]": {
+   "events": 1,
+   "near_extreme": 0,
+   "near_tops": 0,
+   "near_bottoms": 0,
+   "extremes_hit": [],
+   "last_event": "2023-08-08",
+   "rows": [
+    {
+     "date": "2023-08-08",
+     "close": 29423,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 263,
+     "price_vs_extreme_pct": 81,
+     "after_365d_pct": 106.84
+    }
+   ]
+  },
+  "c40 DCA pifagor 4.2 | Зона накопления [bg_colorer]": {
+   "events": 17,
+   "near_extreme": 0,
+   "near_tops": 0,
+   "near_bottoms": 0,
+   "extremes_hit": [],
+   "last_event": "2026-10-28",
+   "rows": [
+    {
+     "date": "2022-05-07",
+     "close": 30082,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 182,
+     "price_vs_extreme_pct": -55.47,
+     "after_365d_pct": -8.08
+    },
+    {
+     "date": "2022-05-16",
+     "close": 28681.26,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -186,
+     "price_vs_extreme_pct": 76.43,
+     "after_365d_pct": -6.5
+    },
+    {
+     "date": "2022-06-03",
+     "close": 29888.98,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -168,
+     "price_vs_extreme_pct": 83.86,
+     "after_365d_pct": -13.88
+    },
+    {
+     "date": "2022-06-09",
+     "close": 28390.94,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -162,
+     "price_vs_extreme_pct": 74.65,
+     "after_365d_pct": -8.63
+    },
+    {
+     "date": "2023-05-10",
+     "close": 26811,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 173,
+     "price_vs_extreme_pct": 64.93,
+     "after_365d_pct": 126.83
+    },
+    {
+     "date": "2023-05-16",
+     "close": 26818,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 179,
+     "price_vs_extreme_pct": 64.97,
+     "after_365d_pct": 150.03
+    },
+    {
+     "date": "2023-05-22",
+     "close": 26325,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 185,
+     "price_vs_extreme_pct": 61.94,
+     "after_365d_pct": 158.1
+    },
+    {
+     "date": "2023-05-31",
+     "close": 27251,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 194,
+     "price_vs_extreme_pct": 67.64,
+     "after_365d_pct": 148.52
+    },
+    {
+     "date": "2023-08-17",
+     "close": 26097,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 272,
+     "price_vs_extreme_pct": 60.54,
+     "after_365d_pct": 123.9
+    },
+    {
+     "date": "2026-01-31",
+     "close": 78666,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 119,
+     "price_vs_extreme_pct": -36.93,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-04-19",
+     "close": 76345,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 197,
+     "price_vs_extreme_pct": -38.79,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-04-28",
+     "close": 76310,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 206,
+     "price_vs_extreme_pct": -38.82,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-05-16",
+     "close": 76949,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 224,
+     "price_vs_extreme_pct": -38.31,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-05-22",
+     "close": 76974.88,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 230,
+     "price_vs_extreme_pct": -38.29,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-01",
+     "close": 81265,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 332,
+     "price_vs_extreme_pct": -34.85,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-13",
+     "close": 75577.29,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 344,
+     "price_vs_extreme_pct": -39.41,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-10-28",
+     "close": 77187.27,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 389,
+     "price_vs_extreme_pct": -38.12,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c42 DCA pifagor 4.2 | Сильный сигнал [shapes]": {
+   "events": 2,
+   "near_extreme": 0,
+   "near_tops": 0,
+   "near_bottoms": 0,
+   "extremes_hit": [],
+   "last_event": "2022-06-27",
+   "rows": [
+    {
+     "date": "2022-06-18",
+     "close": 20555.44,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -153,
+     "price_vs_extreme_pct": 26.45,
+     "after_365d_pct": 37.75
+    },
+    {
+     "date": "2022-06-27",
+     "close": 20093.18,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -144,
+     "price_vs_extreme_pct": 23.6,
+     "after_365d_pct": 51.51
+    }
+   ]
+  },
+  "c43 DCA pifagor 4.2 | Слабый сигнал [shapes]": {
+   "events": 7,
+   "near_extreme": 2,
+   "near_tops": 0,
+   "near_bottoms": 2,
+   "extremes_hit": [
+    "bottom 2022-11-18"
+   ],
+   "last_event": "2022-11-12",
+   "rows": [
+    {
+     "date": "2022-06-12",
+     "close": 22097.3,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -159,
+     "price_vs_extreme_pct": 35.93,
+     "after_365d_pct": 13.71
+    },
+    {
+     "date": "2022-06-24",
+     "close": 21028.69,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -147,
+     "price_vs_extreme_pct": 29.36,
+     "after_365d_pct": 43.97
+    },
+    {
+     "date": "2022-07-09",
+     "close": 19949.71,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -132,
+     "price_vs_extreme_pct": 22.72,
+     "after_365d_pct": 53.49
+    },
+    {
+     "date": "2022-08-26",
+     "close": 19557,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -84,
+     "price_vs_extreme_pct": 20.31,
+     "after_365d_pct": 33.47
+    },
+    {
+     "date": "2022-09-13",
+     "close": 19691,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -66,
+     "price_vs_extreme_pct": 21.13,
+     "after_365d_pct": 35.12
+    },
+    {
+     "date": "2022-10-07",
+     "close": 19445,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -42,
+     "price_vs_extreme_pct": 19.62,
+     "after_365d_pct": 41.91
+    },
+    {
+     "date": "2022-11-12",
+     "close": 16589,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -6,
+     "price_vs_extreme_pct": 2.05,
+     "after_365d_pct": 114.38
+    }
+   ]
+  },
+  "c48 DCA pifagor 4.2 | plot_8 [colorer]": {
+   "events": 1,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2011-08-20"
+   ],
+   "last_event": "2011-08-17",
+   "rows": [
+    {
+     "date": "2011-08-17",
+     "close": 11.69,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -0.09,
+     "after_365d_pct": -1.28
+    }
+   ]
+  },
+  "c50 DCA pifagor 4.2 | Сигнал DCA [alertcondition]": {
+   "events": 36,
+   "near_extreme": 6,
+   "near_tops": 2,
+   "near_bottoms": 4,
+   "extremes_hit": [
+    "top 2011-08-20",
+    "bottom 2013-07-03",
+    "bottom 2015-01-13",
+    "bottom 2018-12-12",
+    "bottom 2020-03-10"
+   ],
+   "last_event": "2026-10-28",
+   "rows": [
+    {
+     "date": "2011-08-17",
+     "close": 11.69,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -0.09,
+     "after_365d_pct": -1.28
+    },
+    {
+     "date": "2011-08-29",
+     "close": 8,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": 9,
+     "price_vs_extreme_pct": -31.62,
+     "after_365d_pct": 33.13
+    },
+    {
+     "date": "2012-08-19",
+     "close": 10.18,
+     "nearest": "top",
+     "nearest_date": "2013-04-07",
+     "days_from_extreme": -231,
+     "price_vs_extreme_pct": -95.55,
+     "after_365d_pct": 971.91
+    },
+    {
+     "date": "2013-07-06",
+     "close": 74.4,
+     "nearest": "bottom",
+     "nearest_date": "2013-07-03",
+     "days_from_extreme": 3,
+     "price_vs_extreme_pct": 11.16,
+     "after_365d_pct": 738.68
+    },
+    {
+     "date": "2014-04-10",
+     "close": 423.42,
+     "nearest": "top",
+     "nearest_date": "2013-11-27",
+     "days_from_extreme": 134,
+     "price_vs_extreme_pct": -62.6,
+     "after_365d_pct": -44.15
+    },
+    {
+     "date": "2014-09-28",
+     "close": 391.09,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -107,
+     "price_vs_extreme_pct": 85.37,
+     "after_365d_pct": -39.6
+    },
+    {
+     "date": "2014-10-28",
+     "close": 346.14,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -77,
+     "price_vs_extreme_pct": 64.06,
+     "after_365d_pct": -5.05
+    },
+    {
+     "date": "2014-11-12",
+     "close": 399.98,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -62,
+     "price_vs_extreme_pct": 89.58,
+     "after_365d_pct": -16.75
+    },
+    {
+     "date": "2014-11-24",
+     "close": 368.5,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -50,
+     "price_vs_extreme_pct": 74.66,
+     "after_365d_pct": -4.15
+    },
+    {
+     "date": "2014-12-21",
+     "close": 336.92,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -23,
+     "price_vs_extreme_pct": 59.69,
+     "after_365d_pct": 31.35
+    },
+    {
+     "date": "2015-11-15",
+     "close": 336.08,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 306,
+     "price_vs_extreme_pct": 59.29,
+     "after_365d_pct": 120.1
+    },
+    {
+     "date": "2018-06-21",
+     "close": 6177.38,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -174,
+     "price_vs_extreme_pct": 93.3,
+     "after_365d_pct": 75.35
+    },
+    {
+     "date": "2018-07-09",
+     "close": 6380,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -156,
+     "price_vs_extreme_pct": 99.64,
+     "after_365d_pct": 77.89
+    },
+    {
+     "date": "2018-08-08",
+     "close": 6139.99,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -126,
+     "price_vs_extreme_pct": 92.13,
+     "after_365d_pct": 83.6
+    },
+    {
+     "date": "2018-09-07",
+     "close": 6236.04,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -96,
+     "price_vs_extreme_pct": 95.14,
+     "after_365d_pct": 65.29
+    },
+    {
+     "date": "2018-11-18",
+     "close": 4352,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -24,
+     "price_vs_extreme_pct": 36.18,
+     "after_365d_pct": 85.86
+    },
+    {
+     "date": "2020-03-10",
+     "close": 4841.67,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 1163.31
+    },
+    {
+     "date": "2020-05-18",
+     "close": 9516.51,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 69,
+     "price_vs_extreme_pct": 96.55,
+     "after_365d_pct": 292.32
+    },
+    {
+     "date": "2020-05-24",
+     "close": 8840.91,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 75,
+     "price_vs_extreme_pct": 82.6,
+     "after_365d_pct": 335.51
+    },
+    {
+     "date": "2022-05-07",
+     "close": 30082,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 182,
+     "price_vs_extreme_pct": -55.47,
+     "after_365d_pct": -8.08
+    },
+    {
+     "date": "2022-05-16",
+     "close": 28681.26,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -186,
+     "price_vs_extreme_pct": 76.43,
+     "after_365d_pct": -6.5
+    },
+    {
+     "date": "2022-06-03",
+     "close": 29888.98,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -168,
+     "price_vs_extreme_pct": 83.86,
+     "after_365d_pct": -13.88
+    },
+    {
+     "date": "2022-06-09",
+     "close": 28390.94,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -162,
+     "price_vs_extreme_pct": 74.65,
+     "after_365d_pct": -8.63
+    },
+    {
+     "date": "2023-05-10",
+     "close": 26811,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 173,
+     "price_vs_extreme_pct": 64.93,
+     "after_365d_pct": 126.83
+    },
+    {
+     "date": "2023-05-16",
+     "close": 26818,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 179,
+     "price_vs_extreme_pct": 64.97,
+     "after_365d_pct": 150.03
+    },
+    {
+     "date": "2023-05-22",
+     "close": 26325,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 185,
+     "price_vs_extreme_pct": 61.94,
+     "after_365d_pct": 158.1
+    },
+    {
+     "date": "2023-05-31",
+     "close": 27251,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 194,
+     "price_vs_extreme_pct": 67.64,
+     "after_365d_pct": 148.52
+    },
+    {
+     "date": "2023-08-17",
+     "close": 26097,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": 272,
+     "price_vs_extreme_pct": 60.54,
+     "after_365d_pct": 123.9
+    },
+    {
+     "date": "2026-01-31",
+     "close": 78666,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 119,
+     "price_vs_extreme_pct": -36.93,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-04-19",
+     "close": 76345,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 197,
+     "price_vs_extreme_pct": -38.79,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-04-28",
+     "close": 76310,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 206,
+     "price_vs_extreme_pct": -38.82,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-05-16",
+     "close": 76949,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 224,
+     "price_vs_extreme_pct": -38.31,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-05-22",
+     "close": 76974.88,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 230,
+     "price_vs_extreme_pct": -38.29,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-01",
+     "close": 81265,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 332,
+     "price_vs_extreme_pct": -34.85,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-09-13",
+     "close": 75577.29,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 344,
+     "price_vs_extreme_pct": -39.41,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-10-28",
+     "close": 77187.27,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 389,
+     "price_vs_extreme_pct": -38.12,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c51 DCA pifagor 4.2 | Сильный сигнал DCA [alertcondition]": {
+   "events": 9,
+   "near_extreme": 7,
+   "near_tops": 0,
+   "near_bottoms": 7,
+   "extremes_hit": [
+    "bottom 2015-01-13",
+    "bottom 2018-12-12"
+   ],
+   "last_event": "2022-06-27",
+   "rows": [
+    {
+     "date": "2015-01-13",
+     "close": 210.98,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 70.63
+    },
+    {
+     "date": "2015-02-03",
+     "close": 216.81,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": 21,
+     "price_vs_extreme_pct": 2.76,
+     "after_365d_pct": 77.57
+    },
+    {
+     "date": "2018-11-24",
+     "close": 3727.34,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -18,
+     "price_vs_extreme_pct": 16.63,
+     "after_365d_pct": 92.07
+    },
+    {
+     "date": "2018-12-03",
+     "close": 3696.69,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -9,
+     "price_vs_extreme_pct": 15.68,
+     "after_365d_pct": 99.92
+    },
+    {
+     "date": "2018-12-27",
+     "close": 3725.48,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": 15,
+     "price_vs_extreme_pct": 16.58,
+     "after_365d_pct": 98.24
+    },
+    {
+     "date": "2019-01-13",
+     "close": 3576.93,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": 32,
+     "price_vs_extreme_pct": 11.93,
+     "after_365d_pct": 146.28
+    },
+    {
+     "date": "2019-01-19",
+     "close": 3531.51,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": 38,
+     "price_vs_extreme_pct": 10.51,
+     "after_365d_pct": 146.86
+    },
+    {
+     "date": "2022-06-18",
+     "close": 20555.44,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -153,
+     "price_vs_extreme_pct": 26.45,
+     "after_365d_pct": 37.75
+    },
+    {
+     "date": "2022-06-27",
+     "close": 20093.18,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -144,
+     "price_vs_extreme_pct": 23.6,
+     "after_365d_pct": 51.51
+    }
+   ]
+  },
+  "c53 Pifagor_Warm buy | plot_1 [colorer]": {
+   "events": 1,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2011-08-20"
+   ],
+   "last_event": "2011-08-17",
+   "rows": [
+    {
+     "date": "2011-08-17",
+     "close": 11.69,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -0.09,
+     "after_365d_pct": -1.28
+    }
+   ]
+  },
+  "c55 Pifagor_Warm buy | plot_3 [colorer]": {
+   "events": 1,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2011-08-20"
+   ],
+   "last_event": "2011-08-17",
+   "rows": [
+    {
+     "date": "2011-08-17",
+     "close": 11.69,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -0.09,
+     "after_365d_pct": -1.28
+    }
+   ]
+  },
+  "c56 Pifagor_Warm buy | Background Color [bg_colorer]": {
+   "events": 13,
+   "near_extreme": 2,
+   "near_tops": 0,
+   "near_bottoms": 2,
+   "extremes_hit": [
+    "bottom 2018-12-12",
+    "bottom 2020-03-10"
+   ],
+   "last_event": "2026-06-24",
+   "rows": [
+    {
+     "date": "2014-10-01",
+     "close": 358.74,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -104,
+     "price_vs_extreme_pct": 70.04,
+     "after_365d_pct": -33.39
+    },
+    {
+     "date": "2014-10-22",
+     "close": 358.86,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -83,
+     "price_vs_extreme_pct": 70.09,
+     "after_365d_pct": -21.18
+    },
+    {
+     "date": "2014-11-18",
+     "close": 356.47,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -56,
+     "price_vs_extreme_pct": 68.96,
+     "after_365d_pct": -9.66
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2020-03-10",
+     "close": 4841.67,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 1163.31
+    },
+    {
+     "date": "2022-05-07",
+     "close": 30082,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 182,
+     "price_vs_extreme_pct": -55.47,
+     "after_365d_pct": -8.08
+    },
+    {
+     "date": "2022-05-31",
+     "close": 30437.18,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -171,
+     "price_vs_extreme_pct": 87.24,
+     "after_365d_pct": -10.47
+    },
+    {
+     "date": "2026-02-03",
+     "close": 62795,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 122,
+     "price_vs_extreme_pct": -49.65,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-09",
+     "close": 67053,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 128,
+     "price_vs_extreme_pct": -46.24,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-21",
+     "close": 64630,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 140,
+     "price_vs_extreme_pct": -48.18,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-27",
+     "close": 65771,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 146,
+     "price_vs_extreme_pct": -47.27,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-06-03",
+     "close": 61042.14,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 242,
+     "price_vs_extreme_pct": -51.06,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-06-24",
+     "close": 60019.38,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 263,
+     "price_vs_extreme_pct": -51.88,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c57 Pifagor_Warm buy | Warm buy signal [alertcondition]": {
+   "events": 13,
+   "near_extreme": 2,
+   "near_tops": 0,
+   "near_bottoms": 2,
+   "extremes_hit": [
+    "bottom 2018-12-12",
+    "bottom 2020-03-10"
+   ],
+   "last_event": "2026-06-24",
+   "rows": [
+    {
+     "date": "2014-10-01",
+     "close": 358.74,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -104,
+     "price_vs_extreme_pct": 70.04,
+     "after_365d_pct": -33.39
+    },
+    {
+     "date": "2014-10-22",
+     "close": 358.86,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -83,
+     "price_vs_extreme_pct": 70.09,
+     "after_365d_pct": -21.18
+    },
+    {
+     "date": "2014-11-18",
+     "close": 356.47,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -56,
+     "price_vs_extreme_pct": 68.96,
+     "after_365d_pct": -9.66
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2020-03-10",
+     "close": 4841.67,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 1163.31
+    },
+    {
+     "date": "2022-05-07",
+     "close": 30082,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 182,
+     "price_vs_extreme_pct": -55.47,
+     "after_365d_pct": -8.08
+    },
+    {
+     "date": "2022-05-31",
+     "close": 30437.18,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -171,
+     "price_vs_extreme_pct": 87.24,
+     "after_365d_pct": -10.47
+    },
+    {
+     "date": "2026-02-03",
+     "close": 62795,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 122,
+     "price_vs_extreme_pct": -49.65,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-09",
+     "close": 67053,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 128,
+     "price_vs_extreme_pct": -46.24,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-21",
+     "close": 64630,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 140,
+     "price_vs_extreme_pct": -48.18,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-02-27",
+     "close": 65771,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 146,
+     "price_vs_extreme_pct": -47.27,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-06-03",
+     "close": 61042.14,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 242,
+     "price_vs_extreme_pct": -51.06,
+     "after_365d_pct": null
+    },
+    {
+     "date": "2026-06-24",
+     "close": 60019.38,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 263,
+     "price_vs_extreme_pct": -51.88,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c58 Pifagor_Warm buy | Warm STRONG buy signal [alertcondition]": {
+   "events": 10,
+   "near_extreme": 3,
+   "near_tops": 0,
+   "near_bottoms": 3,
+   "extremes_hit": [
+    "bottom 2015-01-13",
+    "bottom 2018-12-12",
+    "bottom 2020-03-10"
+   ],
+   "last_event": "2026-02-03",
+   "rows": [
+    {
+     "date": "2014-10-04",
+     "close": 328.59,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -101,
+     "price_vs_extreme_pct": 55.74,
+     "after_365d_pct": -24.96
+    },
+    {
+     "date": "2014-10-28",
+     "close": 346.14,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -77,
+     "price_vs_extreme_pct": 64.06,
+     "after_365d_pct": -5.05
+    },
+    {
+     "date": "2014-12-09",
+     "close": 348.9,
+     "nearest": "bottom",
+     "nearest_date": "2015-01-13",
+     "days_from_extreme": -35,
+     "price_vs_extreme_pct": 65.37,
+     "after_365d_pct": 29.85
+    },
+    {
+     "date": "2018-11-12",
+     "close": 5595.91,
+     "nearest": "bottom",
+     "nearest_date": "2018-12-12",
+     "days_from_extreme": -30,
+     "price_vs_extreme_pct": 75.1,
+     "after_365d_pct": 54.34
+    },
+    {
+     "date": "2020-03-10",
+     "close": 4841.67,
+     "nearest": "bottom",
+     "nearest_date": "2020-03-10",
+     "days_from_extreme": 0,
+     "price_vs_extreme_pct": 0,
+     "after_365d_pct": 1163.31
+    },
+    {
+     "date": "2022-05-10",
+     "close": 28896.19,
+     "nearest": "top",
+     "nearest_date": "2021-11-06",
+     "days_from_extreme": 185,
+     "price_vs_extreme_pct": -57.23,
+     "after_365d_pct": -7.22
+    },
+    {
+     "date": "2022-05-16",
+     "close": 28681.26,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -186,
+     "price_vs_extreme_pct": 76.43,
+     "after_365d_pct": -6.5
+    },
+    {
+     "date": "2022-05-25",
+     "close": 28589.48,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -177,
+     "price_vs_extreme_pct": 75.87,
+     "after_365d_pct": -6.01
+    },
+    {
+     "date": "2022-06-12",
+     "close": 22097.3,
+     "nearest": "bottom",
+     "nearest_date": "2022-11-18",
+     "days_from_extreme": -159,
+     "price_vs_extreme_pct": 35.93,
+     "after_365d_pct": 13.71
+    },
+    {
+     "date": "2026-02-03",
+     "close": 62795,
+     "nearest": "top",
+     "nearest_date": "2025-10-04",
+     "days_from_extreme": 122,
+     "price_vs_extreme_pct": -49.65,
+     "after_365d_pct": null
+    }
+   ]
+  },
+  "c60 Pifagor_ALTS_mood | plot_1 [colorer]": {
+   "events": 2,
+   "near_extreme": 1,
+   "near_tops": 1,
+   "near_bottoms": 0,
+   "extremes_hit": [
+    "top 2011-08-20"
+   ],
+   "last_event": "2012-04-03",
+   "rows": [
+    {
+     "date": "2011-08-17",
+     "close": 11.69,
+     "nearest": "top",
+     "nearest_date": "2011-08-20",
+     "days_from_extreme": -3,
+     "price_vs_extreme_pct": -0.09,
+     "after_365d_pct": -1.28
+    },
+    {
+     "date": "2012-04-03",
+     "close": 5,
+     "nearest": "bottom",
+     "nearest_date": "2011-10-19",
+     "days_from_extreme": 167,
+     "price_vs_extreme_pct": 120.26,
+     "after_365d_pct": 2720
+    }
+   ]
+  },
+  "c66 Pifagor histogramm R/S/M [pif] | plot_5 [colorer]": {
+   "events": 42,
+   "note": "частий сигнал, не позначка вершин і дна"
+  }
+ },
+ "lines": {
+  "c15 forever sma | Plot [line]": {
+   "bottoms_with_value": 3,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.65,
+    1.79,
+    0.69
+   ],
+   "tops_with_value": 4,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    2.47,
+    4.58,
+    3.37,
+    3.18
+   ],
+   "today": 1.33
+  },
+  "c16 forever sma | Plot [line]": {
+   "bottoms_with_value": 1,
+   "bottoms_within_15pct": 1,
+   "close_to_line_at_bottoms": [
+    1.03
+   ],
+   "tops_with_value": 1,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    13.15
+   ],
+   "today": null
+  },
+  "c17 forever sma | Plot [line]": {
+   "bottoms_with_value": 3,
+   "bottoms_within_15pct": 1,
+   "close_to_line_at_bottoms": [
+    4.68,
+    2.32,
+    0.91
+   ],
+   "tops_with_value": 3,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    15.48,
+    8.5,
+    18.08
+   ],
+   "today": null
+  },
+  "c28 Opportunity | Plot [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 2,
+   "close_to_line_at_bottoms": [
+    7.57,
+    3.15,
+    0.88,
+    0.83,
+    1.21,
+    2.02,
+    1.06
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    25.63,
+    13.43,
+    18.76,
+    11.57,
+    4.77,
+    5.92,
+    3.33,
+    2.66
+   ],
+   "today": 1.68
+  },
+  "c29 Opportunity | Plot [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 2,
+   "close_to_line_at_bottoms": [
+    7.57,
+    3.15,
+    0.88,
+    0.83,
+    1.21,
+    2.02,
+    1.06
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    25.63,
+    13.43,
+    18.76,
+    11.57,
+    4.77,
+    5.92,
+    3.33,
+    2.66
+   ],
+   "today": 1.68
+  },
+  "c30 Opportunity | Plot [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 2,
+   "close_to_line_at_bottoms": [
+    7.57,
+    3.15,
+    0.88,
+    0.83,
+    1.21,
+    2.02,
+    1.06
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    25.63,
+    13.43,
+    18.76,
+    11.57,
+    4.77,
+    5.92,
+    3.33,
+    2.66
+   ],
+   "today": 1.68
+  },
+  "c31 Opportunity | Plot [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 7,
+   "close_to_line_at_bottoms": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 8,
+   "close_to_line_at_tops": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "today": 1
+  },
+  "c32 Opportunity | Plot [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.53,
+    0.18,
+    0.22,
+    0.19,
+    0.16,
+    0.28,
+    0.28
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    1.69,
+    0.66,
+    1.91,
+    0.82,
+    0.49,
+    0.37,
+    0.41,
+    0.38
+   ],
+   "today": 0.26
+  },
+  "c34 Дно по ATR | sma [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 2,
+   "close_to_line_at_bottoms": [
+    1.34,
+    1.28,
+    0.85,
+    0.78,
+    0.65,
+    1.38,
+    1.09
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    4.37,
+    2.51,
+    4.13,
+    2.49,
+    1.94,
+    1.48,
+    1.58,
+    1.21
+   ],
+   "today": 0.91
+  },
+  "c35 Дно по ATR | ema [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 3,
+   "close_to_line_at_bottoms": [
+    1.2,
+    1.32,
+    0.89,
+    0.88,
+    0.69,
+    1.27,
+    1.11
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    3.57,
+    2.52,
+    3.22,
+    2.22,
+    1.89,
+    1.5,
+    1.51,
+    1.21
+   ],
+   "today": 0.98
+  },
+  "c36 Дно по ATR | sma [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.41,
+    0.14,
+    0.23,
+    0.25,
+    0.24,
+    0.23,
+    0.34
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 1,
+   "close_to_line_at_tops": [
+    1.73,
+    0.57,
+    1.52,
+    0.89,
+    0.76,
+    0.46,
+    0.52,
+    0.63
+   ],
+   "today": 0.43
+  },
+  "c37 Дно по ATR | ema [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.32,
+    0.15,
+    0.24,
+    0.25,
+    0.24,
+    0.24,
+    0.33
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    1.38,
+    0.46,
+    1.19,
+    0.79,
+    0.72,
+    0.47,
+    0.51,
+    0.63
+   ],
+   "today": 0.44
+  },
+  "c38 BTC mood temp() [pif] | Plot [line]": {
+   "bottoms_with_value": 0,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [],
+   "tops_with_value": 1,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    36641.76
+   ],
+   "today": 68003.44
+  },
+  "c44 DCA pifagor 4.2 | Средняя цена (свечение) [line]": {
+   "bottoms_with_value": 1,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.81
+   ],
+   "tops_with_value": 1,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    6.34
+   ],
+   "today": 2.87
+  },
+  "c45 DCA pifagor 4.2 | Средняя цена [line]": {
+   "bottoms_with_value": 1,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    0.81
+   ],
+   "tops_with_value": 1,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    6.34
+   ],
+   "today": 2.87
+  },
+  "c46 DCA pifagor 4.2 | Позиция $ [line]": {
+   "note": "не цінова лінія (осцилятор або лічильник)",
+   "values": 690
+  },
+  "c47 DCA pifagor 4.2 | Потрачено $ [line]": {
+   "note": "не цінова лінія (осцилятор або лічильник)",
+   "values": 690
+  },
+  "c49 DCA pifagor 4.2 | Прибыль % [line]": {
+   "note": "не цінова лінія (осцилятор або лічильник)",
+   "values": 557
+  },
+  "c52 Pifagor_Warm buy | pp [line]": {
+   "bottoms_with_value": 7,
+   "bottoms_within_15pct": 0,
+   "close_to_line_at_bottoms": [
+    10.75,
+    9.73,
+    142.42,
+    1623.96,
+    2256.19,
+    8231.43,
+    15791.91
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    33.28,
+    21.66,
+    164.52,
+    3810.91,
+    6020.9,
+    17475.95,
+    18669.72,
+    73902.24
+   ],
+   "today": 58132.43
+  },
+  "c59 Pifagor_ALTS_mood | Plot [line]": {
+   "bottoms_with_value": 3,
+   "bottoms_within_15pct": 1,
+   "close_to_line_at_bottoms": [
+    0.81,
+    1.08,
+    1022.3
+   ],
+   "tops_with_value": 8,
+   "tops_within_15pct": 0,
+   "close_to_line_at_tops": [
+    2.36,
+    1.56,
+    11.96,
+    211.5,
+    171.49,
+    784.29,
+    1074.27,
+    2182.42
+   ],
+   "today": 1695.44
+  }
+ },
+ "errors_or_empty": [
+  "c14 forever sma | Plot [line]",
+  "c18 forever sma | Plot [line]",
+  "c23 forever sma | Raw Hash Rate [line]",
+  "c24 forever sma | Source for Trailing Williams Lows [line]",
+  "c25 forever sma | Trailing Williams Lows [line]",
+  "c27 forever sma | Trailing ATR of Price for Confirmation [line]",
+  "c41 DCA pifagor 4.2 | Зона риска [bg_colorer]",
+  "c54 Pifagor_Warm buy | ll [line]",
+  "c61 Pifagor histogramm R/S/M [pif] | Plot [line]",
+  "c62 Pifagor histogramm R/S/M [pif] | Plot [line]",
+  "c63 Pifagor histogramm R/S/M [pif] | Plot [line]",
+  "c64 Pifagor histogramm R/S/M [pif] | Plot [line]",
+  "c65 Pifagor histogramm R/S/M [pif] | Plot [line]"
+ ],
+ "coverage": [
+  {
+   "type": "top",
+   "date": "2013-04-07",
+   "close": 229,
+   "marks": [
+    "Opportunity/c33 (-36 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2013-04-13",
+   "close": 74,
+   "marks": [
+    "forever sma/c22 (+0 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2013-04-22",
+   "close": 149,
+   "marks": [
+    "Opportunity/c33 (-3 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2013-07-03",
+   "close": 66.93,
+   "marks": [
+    "DCA pifagor 4.2/c50 (+3 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2013-11-27",
+   "close": 1132,
+   "marks": [
+    "forever sma/c22 (+9 дн.)",
+    "Opportunity/c33 (-33 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2015-01-13",
+   "close": 210.98,
+   "marks": [
+    "forever sma/c21 (+3 дн.)",
+    "DCA pifagor 4.2/c50 (-23 дн.)",
+    "DCA pifagor 4.2/c51 (+0 дн.)",
+    "Pifagor_Warm buy/c58 (-35 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2017-12-15",
+   "close": 18953,
+   "marks": [
+    "forever sma/c22 (+9 дн.)",
+    "Opportunity/c33 (-6 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2018-12-12",
+   "close": 3195.75,
+   "marks": [
+    "4h radar/c9 (-30 дн.)",
+    "4h radar/c11 (-30 дн.)",
+    "4h radar/c13 (-30 дн.)",
+    "forever sma/c21 (+3 дн.)",
+    "DCA pifagor 4.2/c50 (-24 дн.)",
+    "DCA pifagor 4.2/c51 (-9 дн.)",
+    "Pifagor_Warm buy/c56 (-30 дн.)",
+    "Pifagor_Warm buy/c57 (-30 дн.)",
+    "Pifagor_Warm buy/c58 (-30 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2019-06-24",
+   "close": 12920.54,
+   "marks": [
+    "4h radar/c10 (-3 дн.)",
+    "4h radar/c12 (-3 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2020-03-10",
+   "close": 4841.67,
+   "marks": [
+    "DCA pifagor 4.2/c50 (+0 дн.)",
+    "Pifagor_Warm buy/c56 (+0 дн.)",
+    "Pifagor_Warm buy/c57 (+0 дн.)",
+    "Pifagor_Warm buy/c58 (+0 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2021-04-13",
+   "close": 63239.19,
+   "marks": [
+    "forever sma/c22 (-45 дн.)"
+   ]
+  },
+  {
+   "type": "bottom",
+   "date": "2021-07-18",
+   "close": 29786.58,
+   "marks": []
+  },
+  {
+   "type": "top",
+   "date": "2021-11-06",
+   "close": 67559,
+   "marks": []
+  },
+  {
+   "type": "bottom",
+   "date": "2022-11-18",
+   "close": 16256,
+   "marks": [
+    "DCA pifagor 4.2/c43 (-6 дн.)"
+   ]
+  },
+  {
+   "type": "top",
+   "date": "2025-10-04",
+   "close": 124728,
+   "marks": [
+    "4h radar/c9 (+39 дн.)",
+    "4h radar/c11 (+39 дн.)",
+    "4h radar/c13 (+39 дн.)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "CSI Плечо: paper record of the signal with leverage x5 and x10",
+  "version": 1,
+  "plan": "PREREGISTRATION_LEVERAGE.md; history result in RESULTS_LEVERAGE_UA.md (attempts 77-78)",
+  "origin": "the owner trades futures with x5 and x10; history says the signal survives with a margin of 10% of the account per step at x5 and 5% per step at x10, and is destroyed at 20% per step and more; history counts for little, because the signal itself was chosen on history",
+  "data": "Binance public API: USDT-M perpetual BTCUSDT 1-hour bars (4-hour bars are built from them) and the funding rate history",
+  "start_utc": "2026-12-02T00:00:00Z",
+  "start_equity_usd": 10000,
+  "cost_per_trade": 0.0015,
+  "maintenance_margin": 0.005,
+  "signal": "E3 as in CSI Сигнал, computed on the 4-hour bars of the perpetual: step D = Donchian 20/10 on UTC days (decided at the close of the 20:00 bar), step S = Supertrend (Wilder ATR 10, factor 3) on 4-hour bars, step C = Donchian 55/20 on 4-hour bars",
+  "execution": "decision at the close of a 4-hour bar, action at the open of the next bar; each rule is a separate isolated-margin step; a step opens with margin = margin_fraction of the current account and position = leverage x margin, and stays unchanged until its rule exits; funding is charged on the position at the historical rate; if the low of an hour reaches entry x (1 - 1/leverage + maintenance_margin), the margin of that step is lost and the step waits for its rule to exit and enter again",
+  "start_state": "steps whose rule is already in the market at the start are NOT opened; each step waits for the first fresh entry of its rule after the start, as a trader who starts today would wait for the next BUY",
+  "accounts": {
+    "X1": "reference without leverage: leverage 1, margin one third of the account per step",
+    "X5_M10": "leverage 5, margin 10% of the account per step (position of one step = 50% of the account)",
+    "X10_M5": "leverage 10, margin 5% of the account per step (position of one step = 50% of the account)"
+  },
+  "evaluation": {
+    "min_days": 180,
+    "confirmed": "after at least min_days: the leveraged account has a higher result than X1 over the same days and its max drawdown is not deeper than the worst one in the history check (-70.4% for X5_M10, -63.3% for X10_M5)",
+    "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+  },
+  "limits": "paper only; three steps are modelled as separate positions (on an exchange they merge into one); liquidation price is approximate; no slippage, no exchange outages; recomputed from public data each time"
+}

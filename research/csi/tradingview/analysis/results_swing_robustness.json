@@ -1,0 +1,567 @@
+{
+ "note": "post hoc, descriptive only",
+ "d1_donchian_neighbours": {
+  "10/5": {
+   "total_pct": 2913.1,
+   "cagr_pct": 36.6,
+   "maxdd_pct": -70.3,
+   "ratio": 0.52,
+   "changes": 208,
+   "changes_per_year": 19.1,
+   "exposure_pct": 46,
+   "years": 10.91
+  },
+  "15/7": {
+   "total_pct": 11879.1,
+   "cagr_pct": 55.1,
+   "maxdd_pct": -53.8,
+   "ratio": 1.02,
+   "changes": 136,
+   "changes_per_year": 12.5,
+   "exposure_pct": 47,
+   "years": 10.91
+  },
+  "20/10": {
+   "total_pct": 17961.1,
+   "cagr_pct": 61,
+   "maxdd_pct": -52.3,
+   "ratio": 1.17,
+   "changes": 104,
+   "changes_per_year": 9.5,
+   "exposure_pct": 48,
+   "years": 10.91
+  },
+  "25/12": {
+   "total_pct": 19448,
+   "cagr_pct": 62.2,
+   "maxdd_pct": -54,
+   "ratio": 1.15,
+   "changes": 86,
+   "changes_per_year": 7.9,
+   "exposure_pct": 48,
+   "years": 10.91
+  },
+  "30/15": {
+   "total_pct": 8928.6,
+   "cagr_pct": 51.1,
+   "maxdd_pct": -60.6,
+   "ratio": 0.84,
+   "changes": 84,
+   "changes_per_year": 7.7,
+   "exposure_pct": 49,
+   "years": 10.91
+  },
+  "40/20": {
+   "total_pct": 5150.7,
+   "cagr_pct": 43.8,
+   "maxdd_pct": -59.8,
+   "ratio": 0.73,
+   "changes": 66,
+   "changes_per_year": 6,
+   "exposure_pct": 46,
+   "years": 10.91
+  },
+  "55/20": {
+   "total_pct": 3452.9,
+   "cagr_pct": 38.7,
+   "maxdd_pct": -57.5,
+   "ratio": 0.67,
+   "changes": 58,
+   "changes_per_year": 5.3,
+   "exposure_pct": 43,
+   "years": 10.91
+  }
+ },
+ "h4_donchian_neighbours": {
+  "20/10": {
+   "total_pct": 5495.9,
+   "cagr_pct": 44.6,
+   "maxdd_pct": -54.9,
+   "ratio": 0.81,
+   "changes": 618,
+   "changes_per_year": 56.6,
+   "exposure_pct": 43,
+   "years": 10.92
+  },
+  "30/12": {
+   "total_pct": 12745,
+   "cagr_pct": 56,
+   "maxdd_pct": -45.2,
+   "ratio": 1.24,
+   "changes": 468,
+   "changes_per_year": 42.9,
+   "exposure_pct": 39,
+   "years": 10.92
+  },
+  "40/15": {
+   "total_pct": 32059.9,
+   "cagr_pct": 69.7,
+   "maxdd_pct": -36.8,
+   "ratio": 1.9,
+   "changes": 368,
+   "changes_per_year": 33.7,
+   "exposure_pct": 37,
+   "years": 10.92
+  },
+  "55/20": {
+   "total_pct": 8718.7,
+   "cagr_pct": 50.7,
+   "maxdd_pct": -48.1,
+   "ratio": 1.05,
+   "changes": 298,
+   "changes_per_year": 27.3,
+   "exposure_pct": 36,
+   "years": 10.92
+  },
+  "70/25": {
+   "total_pct": 5252.3,
+   "cagr_pct": 44,
+   "maxdd_pct": -48.4,
+   "ratio": 0.91,
+   "changes": 250,
+   "changes_per_year": 22.9,
+   "exposure_pct": 38,
+   "years": 10.92
+  },
+  "90/30": {
+   "total_pct": 2717.7,
+   "cagr_pct": 35.8,
+   "maxdd_pct": -67.8,
+   "ratio": 0.53,
+   "changes": 208,
+   "changes_per_year": 19.1,
+   "exposure_pct": 36,
+   "years": 10.92
+  },
+  "120/60": {
+   "total_pct": 17652.6,
+   "cagr_pct": 60.7,
+   "maxdd_pct": -57,
+   "ratio": 1.06,
+   "changes": 118,
+   "changes_per_year": 10.8,
+   "exposure_pct": 45,
+   "years": 10.92
+  }
+ },
+ "h4_supertrend_neighbours": {
+  "10/2": {
+   "total_pct": 8778,
+   "cagr_pct": 50.8,
+   "maxdd_pct": -61.4,
+   "ratio": 0.83,
+   "changes": 888,
+   "changes_per_year": 81.3,
+   "exposure_pct": 53,
+   "years": 10.92
+  },
+  "10/2.5": {
+   "total_pct": 12803.8,
+   "cagr_pct": 56.1,
+   "maxdd_pct": -52.8,
+   "ratio": 1.06,
+   "changes": 664,
+   "changes_per_year": 60.8,
+   "exposure_pct": 52,
+   "years": 10.92
+  },
+  "10/3": {
+   "total_pct": 10590.3,
+   "cagr_pct": 53.4,
+   "maxdd_pct": -45.4,
+   "ratio": 1.18,
+   "changes": 532,
+   "changes_per_year": 48.7,
+   "exposure_pct": 51,
+   "years": 10.92
+  },
+  "10/3.5": {
+   "total_pct": 8574.6,
+   "cagr_pct": 50.5,
+   "maxdd_pct": -53.7,
+   "ratio": 0.94,
+   "changes": 450,
+   "changes_per_year": 41.2,
+   "exposure_pct": 51,
+   "years": 10.92
+  },
+  "10/4": {
+   "total_pct": 10860.1,
+   "cagr_pct": 53.8,
+   "maxdd_pct": -50.2,
+   "ratio": 1.07,
+   "changes": 350,
+   "changes_per_year": 32.1,
+   "exposure_pct": 50,
+   "years": 10.92
+  },
+  "7/3": {
+   "total_pct": 13498.6,
+   "cagr_pct": 56.8,
+   "maxdd_pct": -49.9,
+   "ratio": 1.14,
+   "changes": 540,
+   "changes_per_year": 49.5,
+   "exposure_pct": 50,
+   "years": 10.92
+  },
+  "14/3": {
+   "total_pct": 7994.6,
+   "cagr_pct": 49.6,
+   "maxdd_pct": -48.2,
+   "ratio": 1.03,
+   "changes": 534,
+   "changes_per_year": 48.9,
+   "exposure_pct": 52,
+   "years": 10.92
+  },
+  "20/3": {
+   "total_pct": 6859.5,
+   "cagr_pct": 47.5,
+   "maxdd_pct": -51.5,
+   "ratio": 0.92,
+   "changes": 542,
+   "changes_per_year": 49.7,
+   "exposure_pct": 53,
+   "years": 10.92
+  }
+ },
+ "double_cost": {
+  "1D Donchian 20/10": {
+   "rule": {
+    "cagr_pct": 58.7,
+    "maxdd_pct": -53.2,
+    "ratio": 1.1,
+    "changes_per_year": 9.5
+   },
+   "trend200": {
+    "cagr_pct": 55.6,
+    "maxdd_pct": -67.7,
+    "ratio": 0.82,
+    "changes_per_year": 6.4
+   }
+  },
+  "4H Donchian 55/20": {
+   "rule": {
+    "cagr_pct": 44.7,
+    "maxdd_pct": -52.2,
+    "ratio": 0.86,
+    "changes_per_year": 27.3
+   },
+   "trend200": {
+    "cagr_pct": 55.6,
+    "maxdd_pct": -68.8,
+    "ratio": 0.81,
+    "changes_per_year": 6.4
+   }
+  },
+  "4H Supertrend 10/3": {
+   "rule": {
+    "cagr_pct": 42.6,
+    "maxdd_pct": -49.3,
+    "ratio": 0.86,
+    "changes_per_year": 48.7
+   },
+   "trend200": {
+    "cagr_pct": 55.6,
+    "maxdd_pct": -68.8,
+    "ratio": 0.81,
+    "changes_per_year": 6.4
+   }
+  }
+ },
+ "binance_4h": {
+  "Просте утримання": {
+   "total_pct": 851.8,
+   "cagr_pct": 30.7,
+   "maxdd_pct": -77,
+   "ratio": 0.4,
+   "changes": 1,
+   "changes_per_year": 0.1,
+   "exposure_pct": 100,
+   "years": 8.42
+  },
+  "Правило 200 днів": {
+   "total_pct": 894.3,
+   "cagr_pct": 31.4,
+   "maxdd_pct": -65.2,
+   "ratio": 0.48,
+   "changes": 62,
+   "changes_per_year": 7.4,
+   "exposure_pct": 54,
+   "years": 8.42
+  },
+  "Donchian 55/20": {
+   "total_pct": 904.8,
+   "cagr_pct": 31.5,
+   "maxdd_pct": -54.8,
+   "ratio": 0.58,
+   "changes": 228,
+   "changes_per_year": 27.1,
+   "exposure_pct": 36,
+   "years": 8.42
+  },
+  "Supertrend 10/3": {
+   "total_pct": 988.5,
+   "cagr_pct": 32.8,
+   "maxdd_pct": -47,
+   "ratio": 0.7,
+   "changes": 412,
+   "changes_per_year": 48.9,
+   "exposure_pct": 51,
+   "years": 8.42
+  },
+  "Donchian 20/10": {
+   "total_pct": 538.2,
+   "cagr_pct": 24.6,
+   "maxdd_pct": -54,
+   "ratio": 0.46,
+   "changes": 486,
+   "changes_per_year": 57.7,
+   "exposure_pct": 41,
+   "years": 8.42
+  }
+ },
+ "per_year": {
+  "1D Donchian 20/10": {
+   "2016": {
+    "rule_total_pct": 119.1,
+    "rule_maxdd_pct": -22.1,
+    "trend200_total_pct": 128.7,
+    "trend200_maxdd_pct": -29.6,
+    "hold_total_pct": 128.7
+   },
+   "2017": {
+    "rule_total_pct": 468.8,
+    "rule_maxdd_pct": -30.2,
+    "trend200_total_pct": 1238.4,
+    "trend200_maxdd_pct": -35.1,
+    "hold_total_pct": 1238.4
+   },
+   "2018": {
+    "rule_total_pct": -16.2,
+    "rule_maxdd_pct": -24.2,
+    "trend200_total_pct": -53.4,
+    "trend200_maxdd_pct": -63.5,
+    "hold_total_pct": -71.5
+   },
+   "2019": {
+    "rule_total_pct": 68.2,
+    "rule_maxdd_pct": -37.1,
+    "trend200_total_pct": 54.6,
+    "trend200_maxdd_pct": -41.3,
+    "hold_total_pct": 87
+   },
+   "2020": {
+    "rule_total_pct": 306.1,
+    "rule_maxdd_pct": -23.4,
+    "trend200_total_pct": 175.3,
+    "trend200_maxdd_pct": -27.1,
+    "hold_total_pct": 308.7
+   },
+   "2021": {
+    "rule_total_pct": 65.1,
+    "rule_maxdd_pct": -34.2,
+    "trend200_total_pct": -23,
+    "trend200_maxdd_pct": -64.4,
+    "hold_total_pct": 61.9
+   },
+   "2022": {
+    "rule_total_pct": -35.8,
+    "rule_maxdd_pct": -36.7,
+    "trend200_total_pct": 0,
+    "trend200_maxdd_pct": 0,
+    "hold_total_pct": -65.3
+   },
+   "2023": {
+    "rule_total_pct": 67.1,
+    "rule_maxdd_pct": -17.4,
+    "trend200_total_pct": 102,
+    "trend200_maxdd_pct": -18.6,
+    "hold_total_pct": 165.1
+   },
+   "2024": {
+    "rule_total_pct": 49.2,
+    "rule_maxdd_pct": -31.2,
+    "trend200_total_pct": 73.4,
+    "trend200_maxdd_pct": -26.3,
+    "hold_total_pct": 113
+   },
+   "2025": {
+    "rule_total_pct": -7.4,
+    "rule_maxdd_pct": -24.8,
+    "trend200_total_pct": -18.8,
+    "trend200_maxdd_pct": -32.1,
+    "hold_total_pct": -6.3
+   },
+   "2026": {
+    "rule_total_pct": 2.1,
+    "rule_maxdd_pct": -17.6,
+    "trend200_total_pct": 2.7,
+    "trend200_maxdd_pct": -17.7,
+    "hold_total_pct": -32.7
+   },
+   "years_better_than_trend200": 5
+  },
+  "4H Donchian 55/20": {
+   "2016": {
+    "rule_total_pct": 81.5,
+    "rule_maxdd_pct": -20.8,
+    "trend200_total_pct": 121,
+    "trend200_maxdd_pct": -30.2,
+    "hold_total_pct": 121
+   },
+   "2017": {
+    "rule_total_pct": 421.4,
+    "rule_maxdd_pct": -28.1,
+    "trend200_total_pct": 1299.2,
+    "trend200_maxdd_pct": -38.6,
+    "hold_total_pct": 1299.2
+   },
+   "2018": {
+    "rule_total_pct": 5.7,
+    "rule_maxdd_pct": -16.6,
+    "trend200_total_pct": -53.7,
+    "trend200_maxdd_pct": -63.5,
+    "hold_total_pct": -72.8
+   },
+   "2019": {
+    "rule_total_pct": 34.1,
+    "rule_maxdd_pct": -38.4,
+    "trend200_total_pct": 54.6,
+    "trend200_maxdd_pct": -45.2,
+    "hold_total_pct": 94.9
+   },
+   "2020": {
+    "rule_total_pct": 195,
+    "rule_maxdd_pct": -22.1,
+    "trend200_total_pct": 174.7,
+    "trend200_maxdd_pct": -27.8,
+    "hold_total_pct": 306.7
+   },
+   "2021": {
+    "rule_total_pct": 11.7,
+    "rule_maxdd_pct": -42.5,
+    "trend200_total_pct": -22.9,
+    "trend200_maxdd_pct": -64.9,
+    "hold_total_pct": 59
+   },
+   "2022": {
+    "rule_total_pct": -22.2,
+    "rule_maxdd_pct": -31.6,
+    "trend200_total_pct": 0,
+    "trend200_maxdd_pct": 0,
+    "hold_total_pct": -64.8
+   },
+   "2023": {
+    "rule_total_pct": 48,
+    "rule_maxdd_pct": -22.7,
+    "trend200_total_pct": 93.5,
+    "trend200_maxdd_pct": -21.1,
+    "hold_total_pct": 155.4
+   },
+   "2024": {
+    "rule_total_pct": 75.7,
+    "rule_maxdd_pct": -21.6,
+    "trend200_total_pct": 79.6,
+    "trend200_maxdd_pct": -27.6,
+    "hold_total_pct": 120.6
+   },
+   "2025": {
+    "rule_total_pct": 4.9,
+    "rule_maxdd_pct": -11.5,
+    "trend200_total_pct": -18.1,
+    "trend200_maxdd_pct": -34.3,
+    "hold_total_pct": -6.6
+   },
+   "2026": {
+    "rule_total_pct": -6.4,
+    "rule_maxdd_pct": -19.5,
+    "trend200_total_pct": 2.7,
+    "trend200_maxdd_pct": -17.8,
+    "hold_total_pct": -31.2
+   },
+   "years_better_than_trend200": 4
+  },
+  "4H Supertrend 10/3": {
+   "2016": {
+    "rule_total_pct": 72.8,
+    "rule_maxdd_pct": -21.9,
+    "trend200_total_pct": 121,
+    "trend200_maxdd_pct": -30.2,
+    "hold_total_pct": 121
+   },
+   "2017": {
+    "rule_total_pct": 461.8,
+    "rule_maxdd_pct": -28.7,
+    "trend200_total_pct": 1299.2,
+    "trend200_maxdd_pct": -38.6,
+    "hold_total_pct": 1299.2
+   },
+   "2018": {
+    "rule_total_pct": -21.4,
+    "rule_maxdd_pct": -43.2,
+    "trend200_total_pct": -53.7,
+    "trend200_maxdd_pct": -63.5,
+    "hold_total_pct": -72.8
+   },
+   "2019": {
+    "rule_total_pct": 84.3,
+    "rule_maxdd_pct": -39.8,
+    "trend200_total_pct": 54.6,
+    "trend200_maxdd_pct": -45.2,
+    "hold_total_pct": 94.9
+   },
+   "2020": {
+    "rule_total_pct": 161,
+    "rule_maxdd_pct": -26.2,
+    "trend200_total_pct": 174.7,
+    "trend200_maxdd_pct": -27.8,
+    "hold_total_pct": 306.7
+   },
+   "2021": {
+    "rule_total_pct": 99.3,
+    "rule_maxdd_pct": -45.4,
+    "trend200_total_pct": -22.9,
+    "trend200_maxdd_pct": -64.9,
+    "hold_total_pct": 59
+   },
+   "2022": {
+    "rule_total_pct": -24.5,
+    "rule_maxdd_pct": -34.8,
+    "trend200_total_pct": 0,
+    "trend200_maxdd_pct": 0,
+    "hold_total_pct": -64.8
+   },
+   "2023": {
+    "rule_total_pct": 85.3,
+    "rule_maxdd_pct": -21,
+    "trend200_total_pct": 93.5,
+    "trend200_maxdd_pct": -21.1,
+    "hold_total_pct": 155.4
+   },
+   "2024": {
+    "rule_total_pct": 55.4,
+    "rule_maxdd_pct": -29.7,
+    "trend200_total_pct": 79.6,
+    "trend200_maxdd_pct": -27.6,
+    "hold_total_pct": 120.6
+   },
+   "2025": {
+    "rule_total_pct": -7.6,
+    "rule_maxdd_pct": -35,
+    "trend200_total_pct": -18.1,
+    "trend200_maxdd_pct": -34.3,
+    "hold_total_pct": -6.6
+   },
+   "2026": {
+    "rule_total_pct": -27.9,
+    "rule_maxdd_pct": -31.5,
+    "trend200_total_pct": 2.7,
+    "trend200_maxdd_pct": -17.8,
+    "hold_total_pct": -31.2
+   },
+   "years_better_than_trend200": 4
+  }
+ }
+}

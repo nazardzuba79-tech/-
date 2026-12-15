@@ -1,7 +1,7 @@
 {
-  "version": 5,
+  "version": 6,
   "agent": "Claude Code — executor; Codex not involved in this run",
-  "updated_at_utc": "2026-11-26T00:00:00+00:00",
+  "updated_at_utc": "2026-12-01T09:44:22.471Z",
   "mode": "A_DATA_OBTAINED",
   "snapshot": {
     "zip_sha256": "afbd0761ca1e8141aef22adae0689da6e0e7292d3889de4473c83941fa1a6ce6",
@@ -24,7 +24,21 @@
     "11_v3_walkforward": "done — no system passes the pre-registered criterion (REGIME OOS IC 2014-2022 -0.02 [-0.13,0.09]; TACTICAL -0.07; CYCLE +0.41 [-0.28,0.77] with N_eff 3)",
     "12_v3_eth_transfer": "done — REGIME confirmed passes on ETH (+0.18 [0.07,0.29]) only via 2016-2022 (+0.26); after 2023 ~0; CYCLE +0.32 insufficient; TACTICAL ~0",
     "13_v3_platform": "done — incremental refresh verified end-to-end; forward ledger started (11 rows, asof 2026-09-22); 4 new Pine v6 scripts syntax-checked offline (not TradingView-compiled) with Python replica backtests",
-    "14_tradingview_handoff": "prepared — cloud session has no browser (app says: browser unavailable in this session); brief for a local session written to research/csi/tradingview/BRIEF_UA.md; owner has a paid TradingView plan and logs in himself"
+    "14_tradingview_handoff": "prepared — cloud session has no browser (app says: browser unavailable in this session); brief for a local session written to research/csi/tradingview/BRIEF_UA.md; owner has a paid TradingView plan and logs in himself",
+    "15_tradingview_stage_A_collection": "done — local session with built-in browser; 39 scripts inventoried (10 own with full source, 1 open LuxAlgo, 1 built-in, 27 closed by Pifagor_trade: 3 protected + 24 invite-only, 2 of them without access); BTCUSD 1D values of 11 studies read from an unsaved chart (5547 bars, 131 columns); owner answers on usage pending; stages B-E not started",
+    "16_tradingview_stage_C_daily_test": "done — pre-registered (571674b); no closed Pifagor_trade signal passes on BTC 1D (walk-forward of 14 level lines: CAGR 52.7%, maxDD -87.1% vs 200D filter 57.2%/-67.4%); lines are long averages times a constant; Trap line looks good in-sample only, repainting unchecked; intraday NOT tested",
+    "17_tradingview_stage_D_own_indicators": "partial — two own Pine v6 scripts compiled and saved in the owner account as new scripts (CSI Режим ринку, CSI Шкала циклу), values verified on 1D and 1h charts; no intraday entry indicator; stage B (four v1 scripts) not compiled",
+    "18_tradingview_1h_test": "done — pre-registered (6bff00a) before data collection; BTCUSDT.P and ETHUSDT.P 1h, 25458 bars from 2024-01-01; none of nine standard hourly entry rules passes with 0.15% cost (seven lose money on BTC); walk-forward -22.5% vs hold -4.1% and daily regime +7.2%; closed indicators give nothing on 1h; no hourly entry indicator was built",
+    "19_tradingview_regime_other_coins": "done — pre-registered (4ad8dff) before data collection; ten Binance spot USDT pairs, daily; own-coin regime passes on 5 of 10 (needed 8), BTC-regime gate on 6, both on 5: NOT confirmed on other coins; evidence for the daily regime remains BTC (and ETH)",
+    "20_independent_audit": "done — three independent auditors reproduced every published number and found no look-ahead; five statements were stronger than the evidence and are corrected (AUDIT_TV_UA.md): Trap line passes Group A on a like-for-like window, 3 of 19 event signals pass under the pre-registered bootstrap, the own Pi-overheating add-on is post hoc and rests on two episodes, H6 beats the regime at zero cost only, ETH is not a separate confirmation",
+    "21_paper_trading": "running — rows from 2026-11-26; rule 55ab30e2…dee33; daily Windows task \"CSI Paper Trading Update\" (10:00 local, start-when-available) now runs from C:Users\nazarVOLTEX-CSI (permanent clone on the owner PC); verified by a manual start of the task from the new folder (result 0, pushed)",
+    "22_open_weekly_averages": "done — pre-registered (72b23ec); main rule WA (weekly close above 20-week SMA) NOT passed vs 200D on BTC 2016-2026 (61.4%/-72.9%/0.842 vs 57.2%/-67.4%/0.849; 2022-2026 ratio 0.22 vs 0.77); bootstrap 90% CI of the annual difference -7.6..+13.6 contains zero; 5 of 10 coins; four of seven secondary rules carry a pass label but are reference only; two independent implementations agree",
+    "23_paper_observation_DA": "started — separate ledger research/csi/tradingview/paper_da (rule dfe77556…0c6d, plan PREREGISTRATION_PAPER_DA.md committed before the first row); start 2026-11-27, 10000 USD paper, cash; judged against 200D-only after >=365 days AND >=6 round trips; the same daily Windows task (paper/auto_update.js) updates and publishes both ledgers; main ledger files and rule unchanged",
+    "24_cycle_tops_bottoms_study": "done — descriptive, BTC 1D Bitstamp, 9 tops / 8 bottoms (zigzag 50%/100%); rare closed Pifagor marks near 2013, 2017, 2021-04 tops and 2015, 2018, 2020, 2022 bottoms; Pi Pi SHORT / LONG3 coincide day for day with public Pi Cycle Top / Bottom; tops 2021-11 and 2025-10 marked by nothing; top readings shrink each cycle; only 8 of 27 closed scripts were in the export; repainting unchecked (one snapshot); independent re-calculation 3157 values, 0 differences (RESULTS_CYCLE_UA.md)",
+    "25_csi_cycle_zones_indicator": "written, NOT compiled in TradingView — pine/CSI_Cycle_Zones.pine (Pine v6), offline parse only (pynescript 0.3.0); definition frozen before the coin check (analysis/CSI_ZONES_SPEC.md); BTC: strong accumulation zone held all four major bottoms since 2015 but started early and its median 1y outcome equals a typical year; neither fixed nor adaptive conditions marked the 2021-11 and 2025-10 tops; ten coins: NOT confirmed; independent re-calculation 8436 values, 0 differences",
+    "26_short_timeframe_test": "done — pre-registered (175febdf) before the program existed; 16 rules on funding, OI, basis, DVOL, positioning, hourly volume/volatility, shorts; fees 0.15% (verdict) and 0.05%; BTC and ETH; no candidate at 0.15%, walk-forward fails at both fees; CSI_Trader.pine unchanged; closest A3 (long/short account ratio, contrarian) passes non-placebo criteria only at 0.05% by 0.703 vs 0.702 — post hoc, not added; 15m not tested (no data); independent re-implementation 838 values, 0 differences (RESULTS_TV_SHORT_UA.md)",
+    "27_local_todo": "written — research/csi/tradingview/TODO_LOCAL_UA.md: remaining 17 accessible Pifagor scripts, second snapshot for repaint check, 3D timeframe, longer-history symbol, compile/verify/save CSI_Trader.pine and CSI_Cycle_Zones.pine as new scripts named 'CSI ...'",
+    "26_tradingview_local_followup": "done 2026-12-01 — CSI Trader and CSI Cycle Zones put on a chart, verified against independent recomputations and saved to the owner account as new scripts; second snapshot shows no repainting of closed marks over five days; all 25 accessible Pifagor_trade indicators exported on BTCUSD 1D and 3D and described in the addendum of RESULTS_CYCLE_UA.md; not done: ETH/BTC indicators on ETHBTC, alerts, a saved layout"
   },
   "database_rows": 607232,
   "series_count": 169,
@@ -99,16 +113,20 @@
       "status": "negative_result",
       "confirmed_components": [],
       "exploratory_dev_ic": -0.072,
-      "holdout_ic": 0.0
+      "holdout_ic": 0
     }
   },
-  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView",
+  "pine": "v3: CSI_Trend_Filter, CSI_Cycle_Gauge (main), CSI_Regime_Premiums_research, CSI_Tactical_DVOL_research; offline syntax check only; not compiled in TradingView; tradingview/pine: CSI_Market_Regime, CSI_Cycle_Scale, CSI_Trader, CSI_Cycle_Zones, CSI_Bottom, CSI_Top the combined panel CSI_System and CSI_Trend (three swing candidates) are all saved in the owner account as new scripts and checked on charts (CSI_Bottom and CSI_Top: 2026-12-01, saved source equals the file by SHA-256; CSI_Top is a negative result kept as an overheating gauge)",
   "ready_for_live_trading": false,
   "unresolved": [
-    "collect the owner's TradingView indicators in a local session with the built-in browser (research/csi/tradingview/BRIEF_UA.md)",
     "compile the 4 Pine scripts in TradingView",
     "forward ledger not updated since 2026-09-23",
-    "trading bot only after a rule passes testing and paper trading"
+    "trading bot only after a rule passes testing and paper trading",
+    "no short-timeframe (1h/15m) rule has passed any test; 15m data absent",
+    "CSI Дно is descriptive only: ten events on BTC since 2013, no trading-rule test; weak on SOL, AVAX, DOGE",
+    "not done: ETH/BTC indicators on ETHBTC",
+    "no reliable open signal for cycle tops: CSI Вершина composite is worse than Pi Pi SHORT and missed 2021-04, 2021-11 and 2025-10; Pi Cycle Top silent since 2021-04",
+    "three swing candidates (1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20) passed the history test of attempt 34; paper forward test starts 2026-12-02 in tradingview/paper_swing (daily automatic update at 10:20 local by the Windows task CSI Paper Swing Update); six CSI Тренд alerts created on 2026-12-01"
   ],
   "systems_v2": {
     "cycle": {
@@ -169,5 +187,442 @@
     "regime": "negative: walk-forward not passed",
     "tactical": "negative: walk-forward not passed",
     "trend200_baseline": "most robust simple rule: lower drawdown than buy&hold in every tested window"
+  },
+  "product_v1": {
+    "date": "2026-12-01",
+    "manual": "research/csi/tradingview/MANUAL_UA.md",
+    "layout": "CSI Індикатори",
+    "scripts": [
+      "CSI Система",
+      "CSI Тренд",
+      "CSI Режим ринку",
+      "CSI Шкала циклу",
+      "CSI Трейдер",
+      "CSI Зони циклу",
+      "CSI Дно",
+      "CSI Вершина"
+    ],
+    "tested_rule": "daily close above the 200-day SMA on BTC (paper trading in progress)",
+    "no_tested_edge": [
+      "1h/15m entries",
+      "cycle tops",
+      "altcoins"
+    ],
+    "alerts": "13 alerts on BITSTAMP:BTCUSD created 2026-12-01 with the owner's consent: seven from CSI Система (1D) and six from CSI Тренд (4H); once per bar, open-ended; bound to script versions 1.0",
+    "candidates": "1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20: same return as the 200-day rule with smaller drawdown on history; candidates only",
+    "layout_charts": "1D CSI Система; 4H CSI Тренд; 1h CSI Трейдер",
+    "paper": "paper/ and paper_da/ updated daily at 10:00 by the task CSI Paper Trading Update; paper_swing/ updated daily at 10:20 by the task CSI Paper Swing Update",
+    "combined_signal": {
+      "updated_utc": "2026-12-01T12:27:21.864Z",
+      "name": "CSI Сигнал (E3)",
+      "status": "candidate: passed the pre-registered history check (attempt 35); forward paper record paper_signal/ starts 2026-12-02",
+      "history_2016_2026": {
+        "total_pct": 14531.6,
+        "cagr_pct": 57.9,
+        "maxdd_pct": -40.6,
+        "ratio": 1.43,
+        "changes": 844,
+        "changes_per_year": 77.3,
+        "turnover_per_year": 28.5,
+        "avg_exposure_pct": 45,
+        "steps": {
+          "buy": 164,
+          "add": 278,
+          "reduce": 238,
+          "exit": 164
+        }
+      },
+      "tradingview": {
+        "script": "CSI Сигнал v1.0",
+        "script_id": "USER;28aee51df60142c3b51a3d306c96addb",
+        "layout": "CSI Індикатори: chart 4h BITSTAMP:BTCUSD (CSI Тренд removed from the chart, script and its 6 alerts kept), chart 1h BINANCE:BTCUSDT.P (table off)",
+        "alerts": "4 alerts created 2026-12-01 after the owner's yes: КУПИТИ, ДОКУПИТИ, ЗАФІКСУВАТИ ЧАСТИНУ, ВИЙТИ on BITSTAMP:BTCUSD 4H, once per bar, open-ended, app + pop-up + sound, no email or webhook; account total 17"
+      },
+      "atas": {
+        "script": "CSI Сигнал (ATAS Script)",
+        "script_id": "f5e0d048-257a-433f-9a8d-007d8a12ed22",
+        "tab": "CSI BTC: 4H (400 days, signal + position panel), 1H (120 days, signal + flow), 15m (flow)",
+        "templates": [
+          "CSI Сигнал 4H",
+          "CSI Потік 1H",
+          "CSI Потік 15m"
+        ],
+        "not_checked": "no screenshot check: ATAS was minimised; values and labels were read as numbers"
+      },
+      "order_flow_test": "attempts 36-40, none passed (RESULTS_ORDERFLOW_UA.md)",
+      "experiments_attempts_used": 40,
+      "paper_record": "paper_signal/, daily task \"CSI Paper Signal Update\" 10:25"
+    },
+    "bot": {
+      "updated_utc": "2026-12-01T12:51:59.794Z",
+      "authorised": "owner on 2026-12-01: build the bot, decide yourself, stop asking",
+      "dir": "research/csi/tradingview/bot",
+      "rule": "CSI Сигнал (E3), signal from Bitstamp closed 4h bars, execution Bybit spot BTCUSDT",
+      "mode_now": "paper (virtual 10000 USDT), Windows task \"CSI Bot\" every 15 minutes",
+      "replay_check": {
+        "2026": {
+          "total_pct": -11,
+          "maxdd_pct": -18.8
+        },
+        "2016-2026": {
+          "cagr_pct": 57.8,
+          "maxdd_pct": -40.9,
+          "trades": 844
+        }
+      },
+      "gates": "live needs i_understand_real_money=true in config.json (owner only), keys in keys.local.json (owner only), and a passed testnet selftest",
+      "not_verified": "Bybit private API path (signing, order create, executions) was never run: no keys; only public endpoints were called",
+      "never": "Claude does not enter keys, does not switch to live, does not place orders"
+    },
+    "spec_portfolio": {
+      "updated_utc": "2026-12-01T13:23:25.780Z",
+      "report": "research/csi/tradingview/RESULTS_SPEC_PORTFOLIO_UA.md",
+      "shorts": "A1-A3 failed (attempts 41-43)",
+      "intraday": "B1-B5 failed, all negative even at 0.05% cost except one asset (attempts 44-48)",
+      "altcoin_portfolio": "P2 passed (attempt 50): coin held only while its daily Donchian 20/10 is in the market; 2018-2026 22.8%/yr, max drawdown -57.5%; 2022-2026 -5%/yr",
+      "accumulation": "D2 (buy only when BTC is 50% or more below its high) slightly better than plain monthly buying; descriptive",
+      "tradingview_script": {
+        "name": "CSI Портфель v1.0",
+        "id": "USER;a87c1a9bc2cc42238a4e86c653a270ba",
+        "file": "pine/CSI_Portfolio.pine",
+        "on_layout": false,
+        "alerts": "none"
+      },
+      "scanner": "portfolio/ (frozen rule, paper record from 2026-12-02), Windows task \"CSI Portfolio Scan\" daily 10:35",
+      "experiments_attempts_used": 56,
+      "validation": "independent validator: P2 reproduced (22.81%/yr, -57.53%), criterion holds under delay, doubled cost, zero-value delistings, basket 20/50, start 2020; PASS on the criterion with caveats: Donchian 20/10 on BTC alone gives 33.8%/yr, -54.3% (better than P2 on every measure); P2 under water since 2021-09-06; beats BTC ratio in 26 of 72 start months, none from 2021-04; without the 10 best coins 5.9%/yr; code defects D1 (rebalance order) and D2 (three stablecoins not excluded) found, no change of conclusion, fixed in the scanner before its start; report validation/VALIDATION_PORTFOLIO.md"
+    },
+    "backup": {
+      "made_utc": "2026-12-01T13:23:25.780Z",
+      "github_tag": "csi-backup-20261201",
+      "local_archive": "C:\\Users\\nazar\\Downloads\\CSI TradingView — зібрані дані\\CSI резервна копія 2026-12-01.zip",
+      "guide": "research/csi/START_HERE.md"
+    },
+    "hedge_carry": {
+      "updated_utc": "2026-12-01T13:47:13.846Z",
+      "report": "research/csi/tradingview/RESULTS_HEDGE_CARRY_UA.md",
+      "K1": "passed on BTC and ETH, failed on SOL (attempt 57)",
+      "K2": "passed on BTC and ETH, lost on SOL (attempt 58)",
+      "K3": "failed (attempt 59)",
+      "V1": "failed (attempt 60)",
+      "btc_main": {
+        "S1": {
+          "total_pct": 585.2,
+          "cagr_pct": 33.5,
+          "maxdd_pct": -45.5,
+          "ratio": 0.74,
+          "sharpe": 1.04,
+          "sortino": 1.53,
+          "changes_per_year": 80,
+          "turnover_per_year": 29.1,
+          "by_year_pct": {
+            "2020": 180.1,
+            "2021": 46.3,
+            "2022": -29.9,
+            "2023": 68.5,
+            "2024": 66.8,
+            "2025": -4.9,
+            "2026": -10.8
+          }
+        },
+        "K1": {
+          "total_pct": 785.4,
+          "cagr_pct": 38.8,
+          "maxdd_pct": -41.6,
+          "ratio": 0.93,
+          "sharpe": 1.15,
+          "sortino": 1.71,
+          "changes_per_year": 80,
+          "turnover_per_year": 29.2,
+          "by_year_pct": {
+            "2020": 186.6,
+            "2021": 59.7,
+            "2022": -28.3,
+            "2023": 73.5,
+            "2024": 74.5,
+            "2025": -2,
+            "2026": -8.9
+          }
+        },
+        "K2": {
+          "total_pct": 108.7,
+          "cagr_pct": 11.7,
+          "maxdd_pct": -2,
+          "ratio": 5.87,
+          "sharpe": 4.89,
+          "sortino": 7.51,
+          "changes_per_year": 0,
+          "turnover_per_year": 0,
+          "by_year_pct": {
+            "2020": 11.8,
+            "2021": 35.9,
+            "2022": 4.3,
+            "2023": 7.9,
+            "2024": 12.8,
+            "2025": 5.3,
+            "2026": 3.2
+          }
+        }
+      },
+      "paper_record": "paper_hedge/, Windows task \"CSI Paper Hedge Update\" daily 10:30, start 2026-12-02",
+      "validation": "independent validator: reproduced within 0.16 pp, no defect; PASS for K1 and K2 on BTC on condition that the short is collateralised by spot or by about 50% margin; main weakness: the edge equals funding on the hedged part (7.0%/yr whole, 3.7-4.9% in 2025-2026) and vanishes if idle cash earns about 5-7%/yr; report validation/VALIDATION_HEDGE_CARRY.md",
+      "programme": "research/csi/RESEARCH_PROGRAM_UA.md",
+      "experiments_attempts_used": 60
+    },
+    "stages_2_7": {
+      "updated_utc": "2026-12-01T14:14:42.088Z",
+      "report": "research/csi/tradingview/RESULTS_STAGES_2_7_UA.md",
+      "stage2": "C1, C2 failed: carry on many coins worse than BTC alone (attempts 61-62)",
+      "stage3": "W1, W2 failed (63-64)",
+      "stage4": "no stable hour-of-day pattern; T1 failed (65)",
+      "stage5": "steady weak mean reversion in 1h features (rank IC 0.03-0.06); walk-forward ridge model failed after costs (66)",
+      "stage7": "Z1, Z2 failed the criterion (67-68)",
+      "not_done": "tick-level trade data (argued in the report), order-book recording (needs an always-on machine)",
+      "today_page": "today/TODAY_UA.md, Windows task \"CSI Today Page\" daily 10:45",
+      "experiments_attempts_used": 68
+    },
+    "atas_scan": {
+      "updated_utc": "2026-12-01T17:59:59.591Z",
+      "report": "research/csi/tradingview/RESULTS_ATAS_SCAN_UA.md",
+      "plan": "research/csi/tradingview/PREREGISTRATION_ATAS_SCAN.md",
+      "coverage": "237 of 297 built-in classes eligible; 172 gave numeric series, 53 gave none on history, 2 throw (FCV, RTIndicator), 10 not run on purpose (MarketPower, MarketFacilitation, SpeedOfTape, SpeedOfTapeT, StackedImbalance, Absorption, AdaptiveBigTrades, OrderFlowRhythm, DynamicLevels, DynamicLevelsChannel)",
+      "finding": "informative series are almost all short-horizon mean reversion; look-ahead series excluded by hand: Fractals, Ichimoku.3, HRanges",
+      "kept_4h": "ATRN.1, SyntheticVix.1, StdErrBands.1, BollingerBands.2, HVR.1, WoodiesCCI.7, SPVO.1, GreatestSwing.1",
+      "kept_1h": "StdDevBands.1, CotHigh.1, SqueezeMomentum.1, ChaikinOscillator.1, BlockMA.1, ParabolicSAR.1, HVR.1, WAD.1",
+      "verdict": "composite strategy FAILED on the holdout on both charts (attempts 69-72): 4H IC 0.078 -> -0.026, LS -62.3%, LO -42.1%, hold -48.2%; 1H IC 0.070 -> 0.007, LS -79.6%, LO -52.9%, hold -22.7%; negative even at zero cost",
+      "product": "ATAS script \"CSI Зведений (ATAS)\" (id ec0db237-e5a0-4d10-a4bc-52cef24738b7, source atas/CSI_Composite.cs): state gauge without buy/sell labels, on the 1H and 4H charts of tab \"CSI BTC\"; chart templates \"CSI Сигнал 4H\", \"CSI Зведений 1H\", \"CSI Потік 15m\"",
+      "incidents": "ATAS hung once (three parallel previews) and crashed once (stack overflow in a tick-data indicator) during the scan; after a crash ATAS needs the owner to sign in",
+      "validation": "none: nothing passed"
+    },
+    "atas_trend": {
+      "updated_utc": "2026-12-01T18:18:46.914Z",
+      "report": "research/csi/tradingview/RESULTS_ATAS_TREND_UA.md",
+      "plans": [
+        "research/csi/tradingview/PREREGISTRATION_ATAS_TREND.md",
+        "research/csi/tradingview/PREREGISTRATION_MOMENTUM_FAMILY.md"
+      ],
+      "trend_rules": "attempts 73-74 FAILED: D1 composite of the eight best research rules -24.1% on the holdout vs hold -18.2% and Donchian 20/10 -10.9%; 4H has no candidates (research part is one bull market)",
+      "momentum_family": "attempt 75: MOM5 real on unseen 2016-2020 (ratio 2.23 vs hold 1.57) but weaker than E3 (3.10); attempt 76 FAILED: E8 = half E3 + half MOM5 is worse than E3 on 2016-2026 and in both halves (1.19 vs 1.43; 2.92 vs 3.10; 0.42 vs 0.47), 133 changes a year",
+      "conclusion": "no rule built from ATAS built-in indicators beats or improves E3; nothing changes in the product"
+    },
+    "leverage": {
+      "updated_utc": "2026-12-01T18:57:38.431Z",
+      "report": "research/csi/tradingview/RESULTS_LEVERAGE_UA.md",
+      "plan": "research/csi/tradingview/PREREGISTRATION_LEVERAGE.md",
+      "owner_leverage": "x5 and x10 (said 2026-12-01)",
+      "result_real_perp_2019_12_to_2026_11": "no leverage 22.4%/yr dd -51.7%; isolated x5 with 10% of the account as margin per step 26.1%/yr dd -70.4%, 4 liquidations; isolated x10 with 5% per step 21.9%/yr dd -63.3%, 24 liquidations; 20% and more per step ends near -90..-100%; cross x5 -20.5%/yr dd -99.5%; cross x10 wiped on 2020-06-02",
+      "indicator": "ATAS script \"CSI Плече\" (id 094b545c-d8f8-40eb-8119-cf285af5b9ef, source atas/CSI_Plecho.atas.pine): E3 steps plus entry, liquidation price and rule exit level for each step, position size; ATAS tab \"CSI Плече\" with two 1H charts (x5 margin 10%, x10 margin 5%), templates \"CSI Плече x5 1H\" and \"CSI Плече x10 1H\"",
+      "not_done": "no paper record with leverage, no independent validation; the bot still trades without leverage in paper mode; TradingView \"CSI Сигнал\" labels not changed",
+      "tradingview": "script \"CSI Плечо\" id USER;39753b844ed4437faad49f4c21a58410, version 2.0 (file pine/CSI_Plecho.pine v1.1, sha256 67441d97c229bb6102236d5cdfc36fcc9a25889cb40df450cc1e06c4d702d05c; saved source equal except CRLF); on layout \"CSI Індикатори\" chart 2 (BINANCE:BTCUSDT.P 1h) with table at bottom left, where it replaced the \"CSI Сигнал\" instance; 0 mismatches of the position series against \"CSI Сигнал\" on 400 bars; 4 alerts on BINANCE:BTCUSDT.P 1h (BUY, BUY добавить, TAKE, TAKE 100%), once per bar, open-ended; 21 alerts in the account",
+      "labels": "owner asked 2026-12-01: short English step labels (BUY 33%, TAKE 100%, LIQ x5), Russian tables and settings; applied in ATAS \"CSI Плечо\" and \"CSI Сигнал\" and in TradingView \"CSI Плечо\"; TradingView \"CSI Сигнал\" and its alerts still use the Ukrainian step names"
+    },
+    "research_batch1": {
+      "updated_utc": "2026-12-02T08:19:48.360Z",
+      "report": "research/csi/tradingview/RESULTS_RESEARCH_BATCH1_UA.md",
+      "survey": "research/csi/tradingview/analysis/research_synthesis_20261202.json",
+      "passed_weak": [
+        "R1 leverage cap (x5/x10 destroy the account; up to x2 reasonable)",
+        "R6 extreme negative funding (t=1.17, fading)"
+      ],
+      "failed": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "orderflow_patterns": "96 rules on 5m/15m all fail after costs (attempts 79-80)"
+    },
+    "combinations": {
+      "updated_utc": "2026-12-02T11:12:10.683Z",
+      "plan": "research/csi/tradingview/PREREGISTRATION_COMBINATIONS.md",
+      "report": "research/csi/tradingview/RESULTS_COMBINATIONS_UA.md",
+      "attempts": "89-93",
+      "passed": [],
+      "failed": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B 5400-rule scan"
+      ],
+      "note": "Whale part effectively tests only Galaxy Digital and Jump Trading; ETH/SOL OI archive starts 2021-12"
+    }
+  },
+  "atas_kb": {
+    "date": "2026-12-02",
+    "dir": "research/csi/tradingview/atas_kb",
+    "pages_unique": 1341,
+    "on_topic": 676,
+    "reads": 763,
+    "items": 783,
+    "status": {
+      "tested_no_edge": 227,
+      "in_csi": 3,
+      "testable_bars": 61,
+      "testable_ticks": 54,
+      "untestable": 313,
+      "not_a_rule": 125
+    },
+    "new_backtests": 0,
+    "next": "done: top-15 tested (atas_top15), all failed"
+  },
+  "atas_top15": {
+    "date": "2026-12-02",
+    "plan": "PREREGISTRATION_ATAS_TOP15.md",
+    "plan_commit": "e0a9aee",
+    "report": "RESULTS_ATAS_TOP15_UA.md",
+    "variants": 55,
+    "trades": 96526,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.108,
+    "attempt": 94,
+    "verdict": "FAIL"
+  },
+  "clusters": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_CLUSTERS.md",
+    "plan_commit": "daa5c73",
+    "report": "RESULTS_CLUSTERS_UA.md",
+    "data": "Bybit trade archives BTC+ETH 2026-02-18..2026-12-02 (exports/big/clusters, git-ignored)",
+    "variants": 80,
+    "trades": 71550,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.101,
+    "attempt": 95,
+    "atas_indicator": "CSI Кластерні патерни on tab CSI Кластери (BTCUSDT@Bybit 15m)",
+    "verdict": "FAIL"
+  },
+  "trend_delta": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_TREND_DELTA_SEARCH.md",
+    "plan_commit": "75de7da",
+    "report": "RESULTS_TREND_DELTA_UA.md",
+    "variants_per_coin": 6536,
+    "null_replicates": 100,
+    "trades_simulated": 28687674,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "min_p": 0.0004,
+    "primary_S4_real": 0,
+    "attempt": 96,
+    "verdict": "FAIL"
+  },
+  "wyckoff": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_WYCKOFF.md",
+    "plan_commit": "bd1dacd",
+    "report": "RESULTS_WYCKOFF_UA.md",
+    "notes": "wyckoff/NOTES_UA.md",
+    "coins": 649,
+    "delisted_coins": 145,
+    "big_moves": 487038,
+    "part1_tests": 1956,
+    "part1_robust": 247,
+    "part2_variants": 780,
+    "null_replicates": 100,
+    "trades_simulated": 17075384,
+    "bh_significant": 0,
+    "pass_strict": 0,
+    "pass_lenient": 2,
+    "min_p": 0.00019,
+    "primary_S4_real": 1,
+    "primary_S4_null_p": 0.0198,
+    "best_candidate": "S_T7R3_X4 (swing short, not PASS)",
+    "attempt": 97,
+    "verdict": "FAIL"
+  },
+  "confluence": {
+    "date": "2026-12-03",
+    "plan": "PREREGISTRATION_CONFLUENCE.md",
+    "plan_commit": "98cb0f9",
+    "report": "RESULTS_CONFLUENCE_UA.md",
+    "coins": 649,
+    "oi_coins": 80,
+    "anchor_events": 189384,
+    "variants": 1536,
+    "primary_ladder_tests": 8,
+    "ladder_confirmed": 0,
+    "ladder_null_p": 0.218,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "adding_helps": "1 of 744; OI 0 of 768",
+    "forward_candidate": "M_S_B_00_Z6 = S_T7R3_X4 (anchor only, not PASS)",
+    "holdout_clean": false,
+    "attempt": 98,
+    "verdict": "FAIL"
+  },
+  "paper_forward_confluence": {
+    "started": "2026-12-03",
+    "plan": "PREREGISTRATION_FORWARD_CONFLUENCE.md",
+    "plan_commit": "5e540c5",
+    "folder": "research/csi/tradingview/paper_forward_confluence",
+    "rule": "S_T7R3_X4 (Wyckoff breakdown short, 14-day box, 7-day exit), all Binance USDT perps",
+    "forward_entries_from": "2026-12-01T00:00Z",
+    "cohort_end": "2027-05-25",
+    "evaluation_from": "2027-06-01",
+    "success": "n>=100, mean net_015>0, two-way clustered t>=2",
+    "history_selfcheck": "4825 of 4825 trades reproduced exactly",
+    "scheduled_task": "CSI Paper Forward Confluence Update (daily)",
+    "verdict": "ще рано"
+  },
+  "alt_base": {
+    "date": "2026-12-04",
+    "plan": "PREREGISTRATION_ALT_BASE.md",
+    "plan_commit": "6c20a23",
+    "report": "RESULTS_ALT_BASE_UA.md",
+    "spot_coins": 594,
+    "spot_delisted": 196,
+    "perp_coins": 650,
+    "variants": 32,
+    "null_portfolios": 100,
+    "pass_strict": 0,
+    "pass_lenient": 0,
+    "part1_bh": 0,
+    "part1_min_p": 0.073,
+    "h_cagr_range": "-42.3%..-22.6%",
+    "attempt": 99,
+    "verdict": "FAIL"
+  },
+  "whale_accum": {
+    "date": "2026-12-04",
+    "plan": "PREREGISTRATION_WHALE_ACCUM.md",
+    "plan_commit": "ffaab03",
+    "report": "RESULTS_WHALE_ACCUM_UA.md",
+    "tokens": 105,
+    "tokens_delisted": 39,
+    "transfers": 46713512,
+    "events": 884,
+    "variants": 16,
+    "null_replicates": 100,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "attempt": 100,
+    "verdict": "FAIL"
+  },
+  "whale_accum2": {
+    "date": "2026-12-11",
+    "plan": "PREREGISTRATION_WHALE_ACCUM_2.md",
+    "plan_commit": "39fe682",
+    "report": "RESULTS_WHALE_ACCUM_2_UA.md",
+    "tokens": 255,
+    "tokens_new": 150,
+    "transfers": 122521712,
+    "events": 684,
+    "variants": 16,
+    "null_replicates": 100,
+    "pass_strict": 0,
+    "bh_significant": 0,
+    "new_token_confirmation": 0,
+    "purity_gate_passed": false,
+    "purity_returned90_share": 0.442,
+    "attempt": 101,
+    "verdict": "FAIL"
   }
 }

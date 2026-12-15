@@ -1,0 +1,167 @@
+{
+ "plan": "PREREGISTRATION_STAGES_2_7.md",
+ "days": 2430,
+ "from": "2020-04-06",
+ "to": "2026-11-30",
+ "split": "2023-08-04",
+ "results": {
+  "BTC_hold": {
+   "main": {
+    "cagr_pct": 38.1,
+    "maxdd_pct": -76.6,
+    "ratio": 0.5,
+    "sharpe": 0.85
+   },
+   "half1": {
+    "cagr_pct": 55.1,
+    "maxdd_pct": -76.6,
+    "ratio": 0.72,
+    "sharpe": 1
+   },
+   "half2": {
+    "cagr_pct": 23,
+    "maxdd_pct": -53.4,
+    "ratio": 0.43,
+    "sharpe": 0.68
+   }
+  },
+  "S1": {
+   "main": {
+    "cagr_pct": 33.6,
+    "maxdd_pct": -45.3,
+    "ratio": 0.74,
+    "sharpe": 1.02
+   },
+   "half1": {
+    "cagr_pct": 53.5,
+    "maxdd_pct": -45.3,
+    "ratio": 1.18,
+    "sharpe": 1.26
+   },
+   "half2": {
+    "cagr_pct": 16.2,
+    "maxdd_pct": -29.8,
+    "ratio": 0.55,
+    "sharpe": 0.71
+   }
+  },
+  "K1": {
+   "main": {
+    "cagr_pct": 38.9,
+    "maxdd_pct": -40.8,
+    "ratio": 0.95,
+    "sharpe": 1.14
+   },
+   "half1": {
+    "cagr_pct": 60.6,
+    "maxdd_pct": -40.8,
+    "ratio": 1.49,
+    "sharpe": 1.37
+   },
+   "half2": {
+    "cagr_pct": 20.1,
+    "maxdd_pct": -28.2,
+    "ratio": 0.71,
+    "sharpe": 0.84
+   }
+  },
+  "K2": {
+   "main": {
+    "cagr_pct": 11.7,
+    "maxdd_pct": -0.5,
+    "ratio": 25.75,
+    "sharpe": 9.45
+   },
+   "half1": {
+    "cagr_pct": 16.3,
+    "maxdd_pct": -0.5,
+    "ratio": 35.64,
+    "sharpe": 9.83
+   },
+   "half2": {
+    "cagr_pct": 7.4,
+    "maxdd_pct": -0.4,
+    "ratio": 17.9,
+    "sharpe": 12.48
+   }
+  },
+  "P2": {
+   "main": {
+    "cagr_pct": 28.8,
+    "maxdd_pct": -57.5,
+    "ratio": 0.5,
+    "sharpe": 0.82
+   },
+   "half1": {
+    "cagr_pct": 59.2,
+    "maxdd_pct": -55.8,
+    "ratio": 1.06,
+    "sharpe": 1.19
+   },
+   "half2": {
+    "cagr_pct": 4.2,
+    "maxdd_pct": -53.2,
+    "ratio": 0.08,
+    "sharpe": 0.29
+   }
+  },
+  "Z1": {
+   "main": {
+    "cagr_pct": 36.4,
+    "maxdd_pct": -44.7,
+    "ratio": 0.81,
+    "sharpe": 1.09
+   },
+   "half1": {
+    "cagr_pct": 64.9,
+    "maxdd_pct": -44.7,
+    "ratio": 1.45,
+    "sharpe": 1.46
+   },
+   "half2": {
+    "cagr_pct": 12.9,
+    "maxdd_pct": -33.9,
+    "ratio": 0.38,
+    "sharpe": 0.6
+   }
+  },
+  "Z2": {
+   "main": {
+    "cagr_pct": 27.8,
+    "maxdd_pct": -31,
+    "ratio": 0.9,
+    "sharpe": 1.18
+   },
+   "half1": {
+    "cagr_pct": 47.6,
+    "maxdd_pct": -31,
+    "ratio": 1.54,
+    "sharpe": 1.56
+   },
+   "half2": {
+    "cagr_pct": 10.8,
+    "maxdd_pct": -23.2,
+    "ratio": 0.46,
+    "sharpe": 0.67
+   }
+  }
+ },
+ "correlation_of_daily_returns": {
+  "S1~P2": 0.55,
+  "K1~P2": 0.55,
+  "S1~K2": -0.03,
+  "P2~K2": 0.06
+ },
+ "verdict": {
+  "Z1": {
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "Z2": {
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  }
+ }
+}

@@ -1,0 +1,4914 @@
+{
+ "bench": {
+  "R": {
+   "start": "2022-04-01",
+   "end": "2024-09-30",
+   "tokens": 105,
+   "EW": {
+    "final_equity": 0.42585465,
+    "CAGR": -0.28903778,
+    "maxDD": -0.77734074,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.75044383,
+     "2023": 1.00692453,
+     "2024": -0.14971985
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   },
+   "BTC": {
+    "final_equity": 1.38941139,
+    "CAGR": 0.14045367,
+    "maxDD": -0.66120401,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.63705868,
+     "2023": 1.55607288,
+     "2024": 0.49768752
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   }
+  },
+  "H": {
+   "start": "2024-10-01",
+   "end": "2026-11-30",
+   "tokens": 105,
+   "EW": {
+    "final_equity": 0.25366572,
+    "CAGR": -0.46922123,
+    "maxDD": -0.86911527,
+    "positions": 0,
+    "calendar_years": {
+     "2024": 0.27615738,
+     "2025": -0.73671207,
+     "2026": -0.2450354
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   },
+   "BTC": {
+    "final_equity": 0.93992731,
+    "CAGR": -0.02820182,
+    "maxDD": -0.52971766,
+    "positions": 0,
+    "calendar_years": {
+     "2024": 0.47543308,
+     "2025": -0.06334723,
+     "2026": -0.31986343
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   }
+  },
+  "K1": {
+   "start": "2022-04-01",
+   "end": "2026-11-30",
+   "tokens": 53,
+   "EW": {
+    "final_equity": 0.10214277,
+    "CAGR": -0.38659175,
+    "maxDD": -0.91372112,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.75786756,
+     "2023": 0.99680411,
+     "2024": 0.14542875,
+     "2025": -0.74538737,
+     "2026": -0.27561214
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   },
+   "BTC": {
+    "final_equity": 1.30790778,
+    "CAGR": 0.05918906,
+    "maxDD": -0.66120401,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.63705868,
+     "2023": 1.55607288,
+     "2024": 1.21305765,
+     "2025": -0.06334723,
+     "2026": -0.31986343
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   }
+  },
+  "K2": {
+   "start": "2022-04-01",
+   "end": "2026-11-30",
+   "tokens": 52,
+   "EW": {
+    "final_equity": 0.10697,
+    "CAGR": -0.38049371,
+    "maxDD": -0.92580209,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.74535526,
+     "2023": 1.00502961,
+     "2024": 0.02799142,
+     "2025": -0.72973895,
+     "2026": -0.24589196
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   },
+   "BTC": {
+    "final_equity": 1.30790778,
+    "CAGR": 0.05918906,
+    "maxDD": -0.66120401,
+    "positions": 0,
+    "calendar_years": {
+     "2022": -0.63705868,
+     "2023": 1.55607288,
+     "2024": 1.21305765,
+     "2025": -0.06334723,
+     "2026": -0.31986343
+    },
+    "mean_open_positions": null,
+    "mean_invested_share": null,
+    "pct_winning": null,
+    "mean_ret": null,
+    "median_ret": null,
+    "max_ret": null,
+    "top5_pnl_share": null,
+    "top5_pnl_sum": 0,
+    "all_pnl_sum": 0,
+    "exits_by_reason": {}
+   }
+  }
+ },
+ "variants": {
+  "W30_S_M2_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.19270358,
+     "CAGR": -0.48211927,
+     "maxDD": -0.84290674,
+     "positions": 81,
+     "calendar_years": {
+      "2022": -0.73470338,
+      "2023": 0.220254,
+      "2024": -0.40473847
+     },
+     "mean_open_positions": 7.5940919,
+     "mean_invested_share": 0.76533397,
+     "pct_winning": 0.30864198,
+     "mean_ret": -0.13657459,
+     "median_ret": -0.18638417,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.13119308,
+     "all_pnl_sum": -0.8075569,
+     "exits_by_reason": {
+      "hold": {
+       "n": 71,
+       "mean_ret": -0.15715321
+      },
+      "period_end": {
+       "n": 9,
+       "mean_ret": 0.02413949
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.12191936
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.17052486,
+     "CAGR": -0.50681569,
+     "maxDD": -0.86245406,
+     "positions": 80,
+     "calendar_years": {
+      "2022": -0.73470338,
+      "2023": 0.220254,
+      "2024": -0.47324856
+     },
+     "mean_open_positions": 7.5404814,
+     "mean_invested_share": 0.76770759,
+     "pct_winning": 0.3,
+     "mean_ret": -0.15109066,
+     "median_ret": -0.19652662,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.13119308,
+     "all_pnl_sum": -0.82970182,
+     "exits_by_reason": {
+      "hold": {
+       "n": 71,
+       "mean_ret": -0.15715321
+      },
+      "period_end": {
+       "n": 8,
+       "mean_ret": 0.00882814
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.28742602,
+     "CAGR": -0.39239998,
+     "maxDD": -0.78314421,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.36667914,
+     "CAGR": -0.37077497,
+     "maxDD": -0.80586981,
+     "positions": 63,
+     "calendar_years": {
+      "2024": 0.2141408,
+      "2025": -0.55076248,
+      "2026": -0.32773402
+     },
+     "mean_open_positions": 6.66750948,
+     "mean_invested_share": 0.62798728,
+     "pct_winning": 0.23809524,
+     "mean_ret": -0.14100161,
+     "median_ret": -0.16013923,
+     "max_ret": 1.7727372,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.30612854,
+     "all_pnl_sum": -0.63356038,
+     "exits_by_reason": {
+      "hold": {
+       "n": 55,
+       "mean_ret": -0.11849512
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -0.18289579
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.36343647
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.25387121,
+     "CAGR": -0.46902273,
+     "maxDD": -0.85031607,
+     "positions": 63,
+     "calendar_years": {
+      "2024": 0.09366027,
+      "2025": -0.65255432,
+      "2026": -0.33189597
+     },
+     "mean_open_positions": 6.55878635,
+     "mean_invested_share": 0.63823575,
+     "pct_winning": 0.25396825,
+     "mean_ret": -0.18424992,
+     "median_ret": -0.16013923,
+     "max_ret": 1.7727372,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.29194065,
+     "all_pnl_sum": -0.74629463,
+     "exits_by_reason": {
+      "hold": {
+       "n": 54,
+       "mean_ret": -0.106992
+      },
+      "delisted": {
+       "n": 4,
+       "mean_ret": -1.00324853
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.36343647
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.43384168,
+     "CAGR": -0.31995903,
+     "maxDD": -0.74389128,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.09990638,
+     "CAGR": -0.38949394,
+     "maxDD": -0.90154303,
+     "positions": 116,
+     "calendar_years": {
+      "2022": -0.65845436,
+      "2023": 0.24815245,
+      "2024": -0.19219688,
+      "2025": -0.67920446,
+      "2026": -0.09563661
+     },
+     "mean_open_positions": 5.86979472,
+     "mean_invested_share": 0.57480023,
+     "pct_winning": 0.28448276,
+     "mean_ret": -0.14331336,
+     "median_ret": -0.18043783,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.17307777,
+     "all_pnl_sum": -0.90012833,
+     "exits_by_reason": {
+      "hold": {
+       "n": 109,
+       "mean_ret": -0.13861223
+      },
+      "delisted": {
+       "n": 4,
+       "mean_ret": -0.16765168
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.28167002
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.06395451,
+     "CAGR": -0.44513122,
+     "maxDD": -0.93697332,
+     "positions": 116,
+     "calendar_years": {
+      "2022": -0.65845436,
+      "2023": 0.24815245,
+      "2024": -0.37744564,
+      "2025": -0.73272539,
+      "2026": -0.09838773
+     },
+     "mean_open_positions": 5.86979472,
+     "mean_invested_share": 0.58281199,
+     "pct_winning": 0.27586207,
+     "mean_ret": -0.17538518,
+     "median_ret": -0.22640862,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.16993028,
+     "all_pnl_sum": -0.93606771,
+     "exits_by_reason": {
+      "hold": {
+       "n": 109,
+       "mean_ret": -0.14234241
+      },
+      "delisted": {
+       "n": 4,
+       "mean_ret": -0.99608714
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.28167002
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.15805666,
+     "CAGR": -0.32645382,
+     "maxDD": -0.84790416,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.12316926,
+     "CAGR": -0.36149427,
+     "maxDD": -0.87856035,
+     "positions": 103,
+     "calendar_years": {
+      "2022": -0.49031103,
+      "2023": -0.07221752,
+      "2024": -0.10101284,
+      "2025": -0.60473643,
+      "2026": -0.26698872
+     },
+     "mean_open_positions": 5.35777126,
+     "mean_invested_share": 0.50795138,
+     "pct_winning": 0.26213592,
+     "mean_ret": -0.15494558,
+     "median_ret": -0.19612488,
+     "max_ret": 1.7727372,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20280228,
+     "all_pnl_sum": -0.87685576,
+     "exits_by_reason": {
+      "hold": {
+       "n": 100,
+       "mean_ret": -0.15188489
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.48608615
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.1043642,
+     "CAGR": -0.38375801,
+     "maxDD": -0.89710134,
+     "positions": 103,
+     "calendar_years": {
+      "2022": -0.49031103,
+      "2023": -0.07221752,
+      "2024": -0.10101284,
+      "2025": -0.66527806,
+      "2026": -0.26656359
+     },
+     "mean_open_positions": 5.35777126,
+     "mean_invested_share": 0.51079956,
+     "pct_winning": 0.25242718,
+     "mean_ret": -0.16688647,
+     "median_ret": -0.20521058,
+     "max_ret": 1.7727372,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20280228,
+     "all_pnl_sum": -0.89565701,
+     "exits_by_reason": {
+      "hold": {
+       "n": 100,
+       "mean_ret": -0.15188489
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.48608615
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.23800176,
+     "CAGR": -0.26472599,
+     "maxDD": -0.76793018,
+     "positions": 0
+    }
+   }
+  },
+  "W30_S_M2_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.18947979,
+     "CAGR": -0.485599,
+     "maxDD": -0.84341268,
+     "positions": 79,
+     "calendar_years": {
+      "2022": -0.68532588,
+      "2023": -0.05706706,
+      "2024": -0.36141155
+     },
+     "mean_open_positions": 7.40919037,
+     "mean_invested_share": 0.74140147,
+     "pct_winning": 0.27848101,
+     "mean_ret": -0.15137017,
+     "median_ret": -0.18377288,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11816382,
+     "all_pnl_sum": -0.81074155,
+     "exits_by_reason": {
+      "hold": {
+       "n": 70,
+       "mean_ret": -0.16646819
+      },
+      "period_end": {
+       "n": 8,
+       "mean_ret": -0.02294388
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.12191936
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.16804731,
+     "CAGR": -0.50969172,
+     "maxDD": -0.8601206,
+     "positions": 78,
+     "calendar_years": {
+      "2022": -0.68532588,
+      "2023": -0.05706706,
+      "2024": -0.43364372
+     },
+     "mean_open_positions": 7.36105033,
+     "mean_invested_share": 0.74337732,
+     "pct_winning": 0.26923077,
+     "mean_ret": -0.1656805,
+     "median_ret": -0.18821957,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11816382,
+     "all_pnl_sum": -0.83213891,
+     "exits_by_reason": {
+      "hold": {
+       "n": 70,
+       "mean_ret": -0.16646819
+      },
+      "period_end": {
+       "n": 7,
+       "mean_ret": -0.03861509
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.28950248,
+     "CAGR": -0.39064965,
+     "maxDD": -0.77214308,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.27616217,
+     "CAGR": -0.44798167,
+     "maxDD": -0.86013777,
+     "positions": 54,
+     "calendar_years": {
+      "2024": 0.27854577,
+      "2025": -0.72750852,
+      "2026": -0.20732532
+     },
+     "mean_open_positions": 6.00505689,
+     "mean_invested_share": 0.58012618,
+     "pct_winning": 0.2037037,
+     "mean_ret": -0.18253149,
+     "median_ret": -0.19309447,
+     "max_ret": 1.05085112,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22396219,
+     "all_pnl_sum": -0.72393887,
+     "exits_by_reason": {
+      "hold": {
+       "n": 51,
+       "mean_ret": -0.17713723
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.27423382
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.27616217,
+     "CAGR": -0.44798167,
+     "maxDD": -0.86013777,
+     "positions": 54,
+     "calendar_years": {
+      "2024": 0.27854577,
+      "2025": -0.72750852,
+      "2026": -0.20732532
+     },
+     "mean_open_positions": 6.00505689,
+     "mean_invested_share": 0.58012618,
+     "pct_winning": 0.2037037,
+     "mean_ret": -0.18253149,
+     "median_ret": -0.19309447,
+     "max_ret": 1.05085112,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22396219,
+     "all_pnl_sum": -0.72393887,
+     "exits_by_reason": {
+      "hold": {
+       "n": 51,
+       "mean_ret": -0.17713723
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.27423382
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.39004176,
+     "CAGR": -0.35257035,
+     "maxDD": -0.76947587,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.09712549,
+     "CAGR": -0.3931748,
+     "maxDD": -0.90442238,
+     "positions": 105,
+     "calendar_years": {
+      "2022": -0.62565484,
+      "2023": 0.10205725,
+      "2024": -0.11278092,
+      "2025": -0.72209642,
+      "2026": -0.0451573
+     },
+     "mean_open_positions": 5.39882698,
+     "mean_invested_share": 0.52492015,
+     "pct_winning": 0.23809524,
+     "mean_ret": -0.16760406,
+     "median_ret": -0.20809988,
+     "max_ret": 1.21036,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.18253636,
+     "all_pnl_sum": -0.90289815,
+     "exits_by_reason": {
+      "hold": {
+       "n": 101,
+       "mean_ret": -0.16437592
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.28327411
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.21495539
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.07987797,
+     "CAGR": -0.41806462,
+     "maxDD": -0.92139503,
+     "positions": 105,
+     "calendar_years": {
+      "2022": -0.62565484,
+      "2023": 0.10205725,
+      "2024": -0.20634377,
+      "2025": -0.74474675,
+      "2026": -0.04424422
+     },
+     "mean_open_positions": 5.39882698,
+     "mean_invested_share": 0.52883313,
+     "pct_winning": 0.23809524,
+     "mean_ret": -0.18125599,
+     "median_ret": -0.20862357,
+     "max_ret": 1.21036,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.18253636,
+     "all_pnl_sum": -0.92014147,
+     "exits_by_reason": {
+      "hold": {
+       "n": 101,
+       "mean_ret": -0.16437592
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.21495539
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.17761198,
+     "CAGR": -0.30941079,
+     "maxDD": -0.82816348,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.22249147,
+     "CAGR": -0.2752644,
+     "maxDD": -0.78200242,
+     "positions": 87,
+     "calendar_years": {
+      "2022": -0.41963552,
+      "2023": -0.13995105,
+      "2024": 0.11201188,
+      "2025": -0.52883152,
+      "2026": -0.14924654
+     },
+     "mean_open_positions": 4.52903226,
+     "mean_invested_share": 0.42483572,
+     "pct_winning": 0.31034483,
+     "mean_ret": -0.1359571,
+     "median_ret": -0.1730665,
+     "max_ret": 1.05085112,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.16180715,
+     "all_pnl_sum": -0.77753096,
+     "exits_by_reason": {
+      "hold": {
+       "n": 85,
+       "mean_ret": -0.13690286
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.39279068
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.19000834,
+     "CAGR": -0.29935729,
+     "maxDD": -0.81382946,
+     "positions": 87,
+     "calendar_years": {
+      "2022": -0.41963552,
+      "2023": -0.13995105,
+      "2024": 0.11201188,
+      "2025": -0.59781795,
+      "2026": -0.14882953
+     },
+     "mean_open_positions": 4.52903226,
+     "mean_invested_share": 0.4269209,
+     "pct_winning": 0.29885057,
+     "mean_ret": -0.15009402,
+     "median_ret": -0.17677601,
+     "max_ret": 1.05085112,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.16180715,
+     "all_pnl_sum": -0.81001082,
+     "exits_by_reason": {
+      "hold": {
+       "n": 85,
+       "mean_ret": -0.13690286
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.39279068
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.32770757,
+     "CAGR": -0.21258058,
+     "maxDD": -0.69237499,
+     "positions": 0
+    }
+   }
+  },
+  "W30_S_M3_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.4343448,
+     "CAGR": -0.28340704,
+     "maxDD": -0.60377992,
+     "positions": 59,
+     "calendar_years": {
+      "2022": -0.53320137,
+      "2023": 0.31768977,
+      "2024": -0.29385826
+     },
+     "mean_open_positions": 5.30962801,
+     "mean_invested_share": 0.49723445,
+     "pct_winning": 0.28813559,
+     "mean_ret": -0.10064996,
+     "median_ret": -0.16111002,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.21342761,
+     "all_pnl_sum": -0.56623237,
+     "exits_by_reason": {
+      "hold": {
+       "n": 49,
+       "mean_ret": -0.10996211
+      },
+      "period_end": {
+       "n": 9,
+       "mean_ret": -0.05288323
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.39005596,
+     "CAGR": -0.31355248,
+     "maxDD": -0.64543322,
+     "positions": 59,
+     "calendar_years": {
+      "2022": -0.53320137,
+      "2023": 0.31768977,
+      "2024": -0.36586141
+     },
+     "mean_open_positions": 5.30962801,
+     "mean_invested_share": 0.50085887,
+     "pct_winning": 0.28813559,
+     "mean_ret": -0.11634055,
+     "median_ret": -0.16943809,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.21342761,
+     "all_pnl_sum": -0.61048377,
+     "exits_by_reason": {
+      "hold": {
+       "n": 49,
+       "mean_ret": -0.10996211
+      },
+      "period_end": {
+       "n": 9,
+       "mean_ret": -0.05288323
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.73948142,
+     "CAGR": -0.11361765,
+     "maxDD": -0.53146886,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.38096539,
+     "CAGR": -0.35957122,
+     "maxDD": -0.7521358,
+     "positions": 43,
+     "calendar_years": {
+      "2024": -0.03015283,
+      "2025": -0.57339626,
+      "2026": -0.07921643
+     },
+     "mean_open_positions": 4.7193426,
+     "mean_invested_share": 0.44812926,
+     "pct_winning": 0.25581395,
+     "mean_ret": -0.17990853,
+     "median_ret": -0.19662792,
+     "max_ret": 1.06315758,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.21252242,
+     "all_pnl_sum": -0.61907041,
+     "exits_by_reason": {
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.13619412
+      },
+      "hold": {
+       "n": 41,
+       "mean_ret": -0.181882
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41509928
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.35156356,
+     "CAGR": -0.38288802,
+     "maxDD": -0.74306009,
+     "positions": 43,
+     "calendar_years": {
+      "2024": -0.1195235,
+      "2025": -0.56636081,
+      "2026": -0.07921643
+     },
+     "mean_open_positions": 4.7193426,
+     "mean_invested_share": 0.44876275,
+     "pct_winning": 0.23255814,
+     "mean_ret": -0.19951727,
+     "median_ret": -0.23996797,
+     "max_ret": 1.06315758,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.19239816,
+     "all_pnl_sum": -0.64846947,
+     "exits_by_reason": {
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "hold": {
+       "n": 41,
+       "mean_ret": -0.1747352
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41509928
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.44171364,
+     "CAGR": -0.31428888,
+     "maxDD": -0.6952956,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.35485153,
+     "CAGR": -0.19904207,
+     "maxDD": -0.69007772,
+     "positions": 63,
+     "calendar_years": {
+      "2022": -0.26164648,
+      "2023": 0.13142185,
+      "2024": -0.24515303,
+      "2025": -0.45879234,
+      "2026": 0.03976434
+     },
+     "mean_open_positions": 3.15307918,
+     "mean_invested_share": 0.2935462,
+     "pct_winning": 0.3015873,
+     "mean_ret": -0.13408481,
+     "median_ret": -0.16470991,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.23310406,
+     "all_pnl_sum": -0.645181,
+     "exits_by_reason": {
+      "hold": {
+       "n": 59,
+       "mean_ret": -0.13075177
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -0.10596307
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41509928
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.26177698,
+     "CAGR": -0.24957447,
+     "maxDD": -0.77274178,
+     "positions": 63,
+     "calendar_years": {
+      "2022": -0.26164648,
+      "2023": 0.13142185,
+      "2024": -0.39338086,
+      "2025": -0.50484609,
+      "2026": 0.04324476
+     },
+     "mean_open_positions": 3.15307918,
+     "mean_invested_share": 0.29787504,
+     "pct_winning": 0.28571429,
+     "mean_ret": -0.17640956,
+     "median_ret": -0.19662792,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22586007,
+     "all_pnl_sum": -0.73824702,
+     "exits_by_reason": {
+      "hold": {
+       "n": 59,
+       "mean_ret": -0.13075177
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -0.99478285
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41509928
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.54277985,
+     "CAGR": -0.12269555,
+     "maxDD": -0.6751395,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.36996619,
+     "CAGR": -0.19185288,
+     "maxDD": -0.64243341,
+     "positions": 53,
+     "calendar_years": {
+      "2022": -0.32155059,
+      "2023": 0.20868374,
+      "2024": -0.06331487,
+      "2025": -0.45720113,
+      "2026": -0.11264106
+     },
+     "mean_open_positions": 2.79765396,
+     "mean_invested_share": 0.25677465,
+     "pct_winning": 0.28301887,
+     "mean_ret": -0.14977759,
+     "median_ret": -0.29197941,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.27525524,
+     "all_pnl_sum": -0.63003381,
+     "exits_by_reason": {
+      "hold": {
+       "n": 53,
+       "mean_ret": -0.14977759
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.36996619,
+     "CAGR": -0.19185288,
+     "maxDD": -0.64243341,
+     "positions": 53,
+     "calendar_years": {
+      "2022": -0.32155059,
+      "2023": 0.20868374,
+      "2024": -0.06331487,
+      "2025": -0.45720113,
+      "2026": -0.11264106
+     },
+     "mean_open_positions": 2.79765396,
+     "mean_invested_share": 0.25677465,
+     "pct_winning": 0.28301887,
+     "mean_ret": -0.14977759,
+     "median_ret": -0.29197941,
+     "max_ret": 1.16794957,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.27525524,
+     "all_pnl_sum": -0.63003381,
+     "exits_by_reason": {
+      "hold": {
+       "n": 53,
+       "mean_ret": -0.14977759
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.46310023,
+     "CAGR": -0.15203108,
+     "maxDD": -0.5504842,
+     "positions": 0
+    }
+   }
+  },
+  "W30_S_M3_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.54255326,
+     "CAGR": -0.21678925,
+     "maxDD": -0.48686025,
+     "positions": 46,
+     "calendar_years": {
+      "2022": -0.40596229,
+      "2023": 0.12460685,
+      "2024": -0.1878661
+     },
+     "mean_open_positions": 4.19693654,
+     "mean_invested_share": 0.38806242,
+     "pct_winning": 0.30434783,
+     "mean_ret": -0.10315237,
+     "median_ret": -0.15144845,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20437401,
+     "all_pnl_sum": -0.45783542,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.10908191
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.06149547
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.48802101,
+     "CAGR": -0.24925108,
+     "maxDD": -0.54009634,
+     "positions": 46,
+     "calendar_years": {
+      "2022": -0.40596229,
+      "2023": 0.12460685,
+      "2024": -0.269494
+     },
+     "mean_open_positions": 4.19693654,
+     "mean_invested_share": 0.39014789,
+     "pct_winning": 0.30434783,
+     "mean_ret": -0.12327726,
+     "median_ret": -0.16930144,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20437401,
+     "all_pnl_sum": -0.51234398,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.10908191
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.06149547
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.71773649,
+     "CAGR": -0.12412694,
+     "maxDD": -0.44291149,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.29528732,
+     "CAGR": -0.43064691,
+     "maxDD": -0.75321615,
+     "positions": 33,
+     "calendar_years": {
+      "2024": -0.16702947,
+      "2025": -0.62389182,
+      "2026": -0.05745437
+     },
+     "mean_open_positions": 3.66624526,
+     "mean_invested_share": 0.34167006,
+     "pct_winning": 0.12121212,
+     "mean_ret": -0.2931872,
+     "median_ret": -0.3526409,
+     "max_ret": 0.84445416,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.05137522,
+     "all_pnl_sum": -0.70471268,
+     "exits_by_reason": {
+      "hold": {
+       "n": 32,
+       "mean_ret": -0.29047967
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.37982818
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.27187178,
+     "CAGR": -0.4519584,
+     "maxDD": -0.77278549,
+     "positions": 33,
+     "calendar_years": {
+      "2024": -0.16702947,
+      "2025": -0.6552541,
+      "2026": -0.05324986
+     },
+     "mean_open_positions": 3.66624526,
+     "mean_invested_share": 0.34537181,
+     "pct_winning": 0.12121212,
+     "mean_ret": -0.311506,
+     "median_ret": -0.3526409,
+     "max_ret": 0.84445416,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.05105817,
+     "all_pnl_sum": -0.72812822,
+     "exits_by_reason": {
+      "hold": {
+       "n": 32,
+       "mean_ret": -0.29047967
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.98434855
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.46395952,
+     "CAGR": -0.29855317,
+     "maxDD": -0.6613786,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.36765185,
+     "CAGR": -0.19293853,
+     "maxDD": -0.72126158,
+     "positions": 48,
+     "calendar_years": {
+      "2022": -0.20013099,
+      "2023": 0.14810071,
+      "2024": -0.23461636,
+      "2025": -0.49975556,
+      "2026": 0.04562619
+     },
+     "mean_open_positions": 2.44164223,
+     "mean_invested_share": 0.22992458,
+     "pct_winning": 0.25,
+     "mean_ret": -0.16675896,
+     "median_ret": -0.20262575,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.25506175,
+     "all_pnl_sum": -0.63234815,
+     "exits_by_reason": {
+      "hold": {
+       "n": 46,
+       "mean_ret": -0.16413797
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.22704166
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.30685942,
+     "CAGR": -0.22359076,
+     "maxDD": -0.76818066,
+     "positions": 48,
+     "calendar_years": {
+      "2022": -0.20013099,
+      "2023": 0.14810071,
+      "2024": -0.30829152,
+      "2025": -0.53925491,
+      "2026": 0.04847189
+     },
+     "mean_open_positions": 2.44164223,
+     "mean_invested_share": 0.23198343,
+     "pct_winning": 0.25,
+     "mean_ret": -0.19863948,
+     "median_ret": -0.22125811,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.25246809,
+     "all_pnl_sum": -0.69314058,
+     "exits_by_reason": {
+      "hold": {
+       "n": 46,
+       "mean_ret": -0.16413797
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.99217428
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.52309433,
+     "CAGR": -0.12961098,
+     "maxDD": -0.6545035,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.40478443,
+     "CAGR": -0.17613064,
+     "maxDD": -0.59614231,
+     "positions": 38,
+     "calendar_years": {
+      "2022": -0.23807597,
+      "2023": -0.00358685,
+      "2024": -0.10432898,
+      "2025": -0.32912548,
+      "2026": -0.11267471
+     },
+     "mean_open_positions": 2.0058651,
+     "mean_invested_share": 0.17463627,
+     "pct_winning": 0.26315789,
+     "mean_ret": -0.20841033,
+     "median_ret": -0.34261249,
+     "max_ret": 0.84445416,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.18172925,
+     "all_pnl_sum": -0.59521557,
+     "exits_by_reason": {
+      "hold": {
+       "n": 38,
+       "mean_ret": -0.20841033
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.40478443,
+     "CAGR": -0.17613064,
+     "maxDD": -0.59614231,
+     "positions": 38,
+     "calendar_years": {
+      "2022": -0.23807597,
+      "2023": -0.00358685,
+      "2024": -0.10432898,
+      "2025": -0.32912548,
+      "2026": -0.11267471
+     },
+     "mean_open_positions": 2.0058651,
+     "mean_invested_share": 0.17463627,
+     "pct_winning": 0.26315789,
+     "mean_ret": -0.20841033,
+     "median_ret": -0.34261249,
+     "max_ret": 0.84445416,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.18172925,
+     "all_pnl_sum": -0.59521557,
+     "exits_by_reason": {
+      "hold": {
+       "n": 38,
+       "mean_ret": -0.20841033
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.55863184,
+     "CAGR": -0.11726868,
+     "maxDD": -0.45872732,
+     "positions": 0
+    }
+   }
+  },
+  "W30_L_M2_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.24271666,
+     "CAGR": -0.43209551,
+     "maxDD": -0.77480326,
+     "positions": 61,
+     "calendar_years": {
+      "2022": -0.65590413,
+      "2023": 0.03680548,
+      "2024": -0.31966494
+     },
+     "mean_open_positions": 5.64551422,
+     "mean_invested_share": 0.54788772,
+     "pct_winning": 0.31147541,
+     "mean_ret": -0.15865,
+     "median_ret": -0.16966986,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11598925,
+     "all_pnl_sum": -0.75749987,
+     "exits_by_reason": {
+      "hold": {
+       "n": 54,
+       "mean_ret": -0.17836412
+      },
+      "period_end": {
+       "n": 6,
+       "mean_ret": 0.00471128
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.21919039,
+     "CAGR": -0.45476839,
+     "maxDD": -0.79701278,
+     "positions": 61,
+     "calendar_years": {
+      "2022": -0.65590413,
+      "2023": 0.03680548,
+      "2024": -0.38560912
+     },
+     "mean_open_positions": 5.64551422,
+     "mean_invested_share": 0.54979805,
+     "pct_winning": 0.31147541,
+     "mean_ret": -0.17382614,
+     "median_ret": -0.20623717,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11598925,
+     "all_pnl_sum": -0.7810124,
+     "exits_by_reason": {
+      "hold": {
+       "n": 54,
+       "mean_ret": -0.17836412
+      },
+      "period_end": {
+       "n": 6,
+       "mean_ret": 0.00471128
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.45756464,
+     "CAGR": -0.26833715,
+     "maxDD": -0.68945992,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.33950231,
+     "CAGR": -0.39275601,
+     "maxDD": -0.79343924,
+     "positions": 45,
+     "calendar_years": {
+      "2024": 0.17731396,
+      "2025": -0.70612394,
+      "2026": -0.01873515
+     },
+     "mean_open_positions": 4.83438685,
+     "mean_invested_share": 0.46227226,
+     "pct_winning": 0.24444444,
+     "mean_ret": -0.19297644,
+     "median_ret": -0.25249101,
+     "max_ret": 1.06315758,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22682562,
+     "all_pnl_sum": -0.66049769,
+     "exits_by_reason": {
+      "hold": {
+       "n": 42,
+       "mean_ret": -0.20753207
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": 0.01080244
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.24408724,
+     "CAGR": -0.47857183,
+     "maxDD": -0.83488894,
+     "positions": 44,
+     "calendar_years": {
+      "2024": 0.04069848,
+      "2025": -0.76114899,
+      "2026": -0.01804162
+     },
+     "mean_open_positions": 4.72060683,
+     "mean_invested_share": 0.46776399,
+     "pct_winning": 0.20454545,
+     "mean_ret": -0.25109931,
+     "median_ret": -0.29300953,
+     "max_ret": 1.06315758,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20107233,
+     "all_pnl_sum": -0.75591276,
+     "exits_by_reason": {
+      "hold": {
+       "n": 41,
+       "mean_ret": -0.19560303
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -1.00954852
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.46496279,
+     "CAGR": -0.29785317,
+     "maxDD": -0.69767923,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.33678037,
+     "CAGR": -0.20796045,
+     "maxDD": -0.71752132,
+     "positions": 72,
+     "calendar_years": {
+      "2022": -0.3809151,
+      "2023": 0.19040171,
+      "2024": 0.07502549,
+      "2025": -0.5966698,
+      "2026": 0.05395852
+     },
+     "mean_open_positions": 3.62639296,
+     "mean_invested_share": 0.34131663,
+     "pct_winning": 0.30555556,
+     "mean_ret": -0.10457458,
+     "median_ret": -0.16267742,
+     "max_ret": 1.35623715,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.34133612,
+     "all_pnl_sum": -0.66321963,
+     "exits_by_reason": {
+      "hold": {
+       "n": 68,
+       "mean_ret": -0.10156511
+      },
+      "delisted": {
+       "n": 4,
+       "mean_ret": -0.15573563
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.22999034,
+     "CAGR": -0.27009961,
+     "maxDD": -0.80827147,
+     "positions": 72,
+     "calendar_years": {
+      "2022": -0.3809151,
+      "2023": 0.19040171,
+      "2024": -0.12836557,
+      "2025": -0.66125537,
+      "2026": 0.05696121
+     },
+     "mean_open_positions": 3.62639296,
+     "mean_invested_share": 0.34518206,
+     "pct_winning": 0.29166667,
+     "mean_ret": -0.15126078,
+     "median_ret": -0.19957818,
+     "max_ret": 1.35623715,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.33389245,
+     "all_pnl_sum": -0.77000966,
+     "exits_by_reason": {
+      "hold": {
+       "n": 68,
+       "mean_ret": -0.10156511
+      },
+      "delisted": {
+       "n": 4,
+       "mean_ret": -0.99608714
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.44067736,
+     "CAGR": -0.16099892,
+     "maxDD": -0.64648722,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.24988197,
+     "CAGR": -0.25701329,
+     "maxDD": -0.75224416,
+     "positions": 63,
+     "calendar_years": {
+      "2022": -0.31261438,
+      "2023": -0.08833117,
+      "2024": -0.10720374,
+      "2025": -0.51088557,
+      "2026": -0.08686597
+     },
+     "mean_open_positions": 3.27507331,
+     "mean_invested_share": 0.30713998,
+     "pct_winning": 0.25396825,
+     "mean_ret": -0.17893629,
+     "median_ret": -0.28058859,
+     "max_ret": 1.18791126,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.17179999,
+     "all_pnl_sum": -0.75011803,
+     "exits_by_reason": {
+      "hold": {
+       "n": 62,
+       "mean_ret": -0.18506859
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.21782103,
+     "CAGR": -0.27855066,
+     "maxDD": -0.78403231,
+     "positions": 63,
+     "calendar_years": {
+      "2022": -0.31261438,
+      "2023": -0.08833117,
+      "2024": -0.10720374,
+      "2025": -0.57364609,
+      "2026": -0.08685523
+     },
+     "mean_open_positions": 3.27507331,
+     "mean_invested_share": 0.30769665,
+     "pct_winning": 0.23809524,
+     "mean_ret": -0.19845871,
+     "median_ret": -0.28950593,
+     "max_ret": 1.18791126,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.17179999,
+     "all_pnl_sum": -0.78217897,
+     "exits_by_reason": {
+      "hold": {
+       "n": 62,
+       "mean_ret": -0.18506859
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.42837657,
+     "CAGR": -0.16607183,
+     "maxDD": -0.61798192,
+     "positions": 0
+    }
+   }
+  },
+  "W30_L_M2_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.35724066,
+     "CAGR": -0.33724115,
+     "maxDD": -0.66329649,
+     "positions": 53,
+     "calendar_years": {
+      "2022": -0.5233839,
+      "2023": -0.04963185,
+      "2024": -0.21132095
+     },
+     "mean_open_positions": 5.04157549,
+     "mean_invested_share": 0.47000798,
+     "pct_winning": 0.32075472,
+     "mean_ret": -0.14109037,
+     "median_ret": -0.16943809,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.14514911,
+     "all_pnl_sum": -0.64287148,
+     "exits_by_reason": {
+      "hold": {
+       "n": 50,
+       "mean_ret": -0.15137223
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": 0.0825384
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.32379471,
+     "CAGR": -0.36277114,
+     "maxDD": -0.69425336,
+     "positions": 53,
+     "calendar_years": {
+      "2022": -0.5233839,
+      "2023": -0.04963185,
+      "2024": -0.28515946
+     },
+     "mean_open_positions": 5.04157549,
+     "mean_invested_share": 0.47097422,
+     "pct_winning": 0.32075472,
+     "mean_ret": -0.15855726,
+     "median_ret": -0.16966986,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.14514911,
+     "all_pnl_sum": -0.6763116,
+     "exits_by_reason": {
+      "hold": {
+       "n": 50,
+       "mean_ret": -0.15137223
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": 0.0825384
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.61204726,
+     "CAGR": -0.17814419,
+     "maxDD": -0.5801881,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.3586116,
+     "CAGR": -0.37720582,
+     "maxDD": -0.76654377,
+     "positions": 39,
+     "calendar_years": {
+      "2024": 0.1745747,
+      "2025": -0.68092247,
+      "2026": -0.04314204
+     },
+     "mean_open_positions": 4.24020228,
+     "mean_invested_share": 0.41196548,
+     "pct_winning": 0.17948718,
+     "mean_ret": -0.22087188,
+     "median_ret": -0.23353581,
+     "max_ret": 0.56696606,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.10047945,
+     "all_pnl_sum": -0.6413884,
+     "exits_by_reason": {
+      "hold": {
+       "n": 37,
+       "mean_ret": -0.22798491
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.08928083
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.27660501,
+     "CAGR": -0.4475731,
+     "maxDD": -0.81993007,
+     "positions": 39,
+     "calendar_years": {
+      "2024": 0.1745747,
+      "2025": -0.7548297,
+      "2026": -0.03946865
+     },
+     "mean_open_positions": 4.24020228,
+     "mean_invested_share": 0.4225449,
+     "pct_winning": 0.15384615,
+     "mean_ret": -0.26790861,
+     "median_ret": -0.24311551,
+     "max_ret": 0.56696606,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.09234357,
+     "all_pnl_sum": -0.72339499,
+     "exits_by_reason": {
+      "hold": {
+       "n": 37,
+       "mean_ret": -0.22798491
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.00649706
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.42456802,
+     "CAGR": -0.32671033,
+     "maxDD": -0.7178948,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.34097246,
+     "CAGR": -0.20585869,
+     "maxDD": -0.69541993,
+     "positions": 56,
+     "calendar_years": {
+      "2022": -0.32151356,
+      "2023": 0.07754822,
+      "2024": -0.04278329,
+      "2025": -0.52896348,
+      "2026": 0.03437154
+     },
+     "mean_open_positions": 2.86392962,
+     "mean_invested_share": 0.26491213,
+     "pct_winning": 0.25,
+     "mean_ret": -0.15376595,
+     "median_ret": -0.2170748,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26424051,
+     "all_pnl_sum": -0.65902754,
+     "exits_by_reason": {
+      "hold": {
+       "n": 54,
+       "mean_ret": -0.15105204
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.22704166
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.28344723,
+     "CAGR": -0.23667933,
+     "maxDD": -0.74761993,
+     "positions": 56,
+     "calendar_years": {
+      "2022": -0.32151356,
+      "2023": 0.07754822,
+      "2024": -0.13392673,
+      "2025": -0.5680984,
+      "2026": 0.03646558
+     },
+     "mean_open_positions": 2.86392962,
+     "mean_invested_share": 0.26710449,
+     "pct_winning": 0.25,
+     "mean_ret": -0.18109212,
+     "median_ret": -0.22979276,
+     "max_ret": 1.15593062,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.25765144,
+     "all_pnl_sum": -0.71655277,
+     "exits_by_reason": {
+      "hold": {
+       "n": 54,
+       "mean_ret": -0.15105204
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.99217428
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.48696138,
+     "CAGR": -0.14285523,
+     "maxDD": -0.5893786,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.30884105,
+     "CAGR": -0.22251939,
+     "maxDD": -0.69628489,
+     "positions": 49,
+     "calendar_years": {
+      "2022": -0.24085727,
+      "2023": -0.10271472,
+      "2024": 0.00570207,
+      "2025": -0.50618044,
+      "2026": -0.08705754
+     },
+     "mean_open_positions": 2.53607038,
+     "mean_invested_share": 0.2378159,
+     "pct_winning": 0.30612245,
+     "mean_ret": -0.19350785,
+     "median_ret": -0.17864291,
+     "max_ret": 0.56696606,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.12482411,
+     "all_pnl_sum": -0.69115895,
+     "exits_by_reason": {
+      "hold": {
+       "n": 48,
+       "mean_ret": -0.20173231
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.26881225,
+     "CAGR": -0.24529898,
+     "maxDD": -0.73564932,
+     "positions": 49,
+     "calendar_years": {
+      "2022": -0.24085727,
+      "2023": -0.10271472,
+      "2024": 0.00570207,
+      "2025": -0.57018396,
+      "2026": -0.08705816
+     },
+     "mean_open_positions": 2.53607038,
+     "mean_invested_share": 0.23841853,
+     "pct_winning": 0.28571429,
+     "mean_ret": -0.21860809,
+     "median_ret": -0.29914121,
+     "max_ret": 0.56696606,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.12482411,
+     "all_pnl_sum": -0.73118775,
+     "exits_by_reason": {
+      "hold": {
+       "n": 48,
+       "mean_ret": -0.20173231
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.45691022,
+     "CAGR": -0.154472,
+     "maxDD": -0.61146757,
+     "positions": 0
+    }
+   }
+  },
+  "W30_L_M3_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.52593347,
+     "CAGR": -0.22646639,
+     "maxDD": -0.48205578,
+     "positions": 30,
+     "calendar_years": {
+      "2022": -0.28406609,
+      "2023": 0.04958826,
+      "2024": -0.3000953
+     },
+     "mean_open_positions": 2.85010941,
+     "mean_invested_share": 0.26128598,
+     "pct_winning": 0.23333333,
+     "mean_ret": -0.18636979,
+     "median_ret": -0.21316705,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.12877705,
+     "all_pnl_sum": -0.47420652,
+     "exits_by_reason": {
+      "hold": {
+       "n": 27,
+       "mean_ret": -0.18888501
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.13340769
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.48095142,
+     "CAGR": -0.25361618,
+     "maxDD": -0.52635452,
+     "positions": 30,
+     "calendar_years": {
+      "2022": -0.3452985,
+      "2023": 0.04958826,
+      "2024": -0.3000953
+     },
+     "mean_open_positions": 2.85010941,
+     "mean_invested_share": 0.26143549,
+     "pct_winning": 0.23333333,
+     "mean_ret": -0.21222369,
+     "median_ret": -0.21495783,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11776301,
+     "all_pnl_sum": -0.5191766,
+     "exits_by_reason": {
+      "hold": {
+       "n": 27,
+       "mean_ret": -0.18888501
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.13340769
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.81015362,
+     "CAGR": -0.08069004,
+     "maxDD": -0.41547636,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.61299917,
+     "CAGR": -0.20226608,
+     "maxDD": -0.57475913,
+     "positions": 26,
+     "calendar_years": {
+      "2024": 0.17037129,
+      "2025": -0.44141709,
+      "2026": -0.0623331
+     },
+     "mean_open_positions": 2.84702908,
+     "mean_invested_share": 0.27494351,
+     "pct_winning": 0.34615385,
+     "mean_ret": -0.14164857,
+     "median_ret": -0.21138117,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.24172787,
+     "all_pnl_sum": -0.38700083,
+     "exits_by_reason": {
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.13619412
+      },
+      "hold": {
+       "n": 25,
+       "mean_ret": -0.15276228
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.54293348,
+     "CAGR": -0.24574652,
+     "maxDD": -0.57696401,
+     "positions": 26,
+     "calendar_years": {
+      "2024": 0.03792699,
+      "2025": -0.44213228,
+      "2026": -0.0623331
+     },
+     "mean_open_positions": 2.84702908,
+     "mean_invested_share": 0.27637748,
+     "pct_winning": 0.30769231,
+     "mean_ret": -0.18534834,
+     "median_ret": -0.24829457,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20951257,
+     "all_pnl_sum": -0.45706652,
+     "exits_by_reason": {
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "hold": {
+       "n": 25,
+       "mean_ret": -0.15276228
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.63480096,
+     "CAGR": -0.18928825,
+     "maxDD": -0.5105811,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.53738444,
+     "CAGR": -0.12457107,
+     "maxDD": -0.5119019,
+     "positions": 33,
+     "calendar_years": {
+      "2022": -0.14630679,
+      "2023": -0.02655014,
+      "2024": -0.21885808,
+      "2025": -0.18198789,
+      "2026": 0.01199879
+     },
+     "mean_open_positions": 1.69032258,
+     "mean_invested_share": 0.15623396,
+     "pct_winning": 0.3030303,
+     "mean_ret": -0.16827057,
+     "median_ret": -0.19662792,
+     "max_ret": 0.572857,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11640381,
+     "all_pnl_sum": -0.46261556,
+     "exits_by_reason": {
+      "hold": {
+       "n": 32,
+       "mean_ret": -0.17778509
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.13619412
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.47715973,
+     "CAGR": -0.14658075,
+     "maxDD": -0.56660308,
+     "positions": 33,
+     "calendar_years": {
+      "2022": -0.14630679,
+      "2023": -0.02655014,
+      "2024": -0.30593126,
+      "2025": -0.18254116,
+      "2026": 0.01199879
+     },
+     "mean_open_positions": 1.69032258,
+     "mean_invested_share": 0.1571497,
+     "pct_winning": 0.27272727,
+     "mean_ret": -0.20270069,
+     "median_ret": -0.20195111,
+     "max_ret": 0.572857,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.10826099,
+     "all_pnl_sum": -0.52284027,
+     "exits_by_reason": {
+      "hold": {
+       "n": 32,
+       "mean_ret": -0.17778509
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.75818177,
+     "CAGR": -0.05757956,
+     "maxDD": -0.46097448,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.64747788,
+     "CAGR": -0.08891255,
+     "maxDD": -0.42278986,
+     "positions": 23,
+     "calendar_years": {
+      "2022": -0.15458263,
+      "2023": 0.07843007,
+      "2024": 0.06378324,
+      "2025": -0.27986949,
+      "2026": -0.07296224
+     },
+     "mean_open_positions": 1.21290323,
+     "mean_invested_share": 0.11069078,
+     "pct_winning": 0.26086957,
+     "mean_ret": -0.16034134,
+     "median_ret": -0.27045472,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22666256,
+     "all_pnl_sum": -0.35252212,
+     "exits_by_reason": {
+      "hold": {
+       "n": 22,
+       "mean_ret": -0.15743036
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.5962219,
+     "CAGR": -0.10486767,
+     "maxDD": -0.42278986,
+     "positions": 23,
+     "calendar_years": {
+      "2022": -0.22150799,
+      "2023": 0.07843007,
+      "2024": 0.06378324,
+      "2025": -0.27986949,
+      "2026": -0.07296224
+     },
+     "mean_open_positions": 1.21290323,
+     "mean_invested_share": 0.11069078,
+     "pct_winning": 0.26086957,
+     "mean_ret": -0.19406382,
+     "median_ret": -0.37980074,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20871939,
+     "all_pnl_sum": -0.4037781,
+     "exits_by_reason": {
+      "hold": {
+       "n": 22,
+       "mean_ret": -0.15743036
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.71446923,
+     "CAGR": -0.06949238,
+     "maxDD": -0.33294736,
+     "positions": 0
+    }
+   }
+  },
+  "W30_L_M3_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.74132217,
+     "CAGR": -0.11273658,
+     "maxDD": -0.32109554,
+     "positions": 19,
+     "calendar_years": {
+      "2022": -0.18445561,
+      "2023": -0.00043436,
+      "2024": -0.09061441
+     },
+     "mean_open_positions": 1.86870897,
+     "mean_invested_share": 0.17026394,
+     "pct_winning": 0.36842105,
+     "mean_ret": -0.13519635,
+     "median_ret": -0.19120243,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.14858159,
+     "all_pnl_sum": -0.25867783,
+     "exits_by_reason": {
+      "hold": {
+       "n": 18,
+       "mean_ret": -0.13024154
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.6771957,
+     "CAGR": -0.14424292,
+     "maxDD": -0.33361221,
+     "positions": 19,
+     "calendar_years": {
+      "2022": -0.25500252,
+      "2023": -0.00043436,
+      "2024": -0.09061441
+     },
+     "mean_open_positions": 1.86870897,
+     "mean_invested_share": 0.17041657,
+     "pct_winning": 0.36842105,
+     "mean_ret": -0.1760183,
+     "median_ret": -0.19120243,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.13572886,
+     "all_pnl_sum": -0.3228043,
+     "exits_by_reason": {
+      "hold": {
+       "n": 18,
+       "mean_ret": -0.13024154
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.92555016,
+     "CAGR": -0.03044411,
+     "maxDD": -0.2680755,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.61441995,
+     "CAGR": -0.20141285,
+     "maxDD": -0.41050013,
+     "positions": 16,
+     "calendar_years": {
+      "2024": -0.03967052,
+      "2025": -0.30906932,
+      "2026": -0.07400088
+     },
+     "mean_open_positions": 1.8204804,
+     "mean_invested_share": 0.16164287,
+     "pct_winning": 0.1875,
+     "mean_ret": -0.27903942,
+     "median_ret": -0.25678511,
+     "max_ret": 0.12430595,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.00577411,
+     "all_pnl_sum": -0.38558005,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": -0.27903942
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.61441995,
+     "CAGR": -0.20141285,
+     "maxDD": -0.41050013,
+     "positions": 16,
+     "calendar_years": {
+      "2024": -0.03967052,
+      "2025": -0.30906932,
+      "2026": -0.07400088
+     },
+     "mean_open_positions": 1.8204804,
+     "mean_invested_share": 0.16164287,
+     "pct_winning": 0.1875,
+     "mean_ret": -0.27903942,
+     "median_ret": -0.25678511,
+     "max_ret": 0.12430595,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.00577411,
+     "all_pnl_sum": -0.38558005,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": -0.27903942
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.73013374,
+     "CAGR": -0.13518129,
+     "maxDD": -0.34377429,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.65597931,
+     "CAGR": -0.086363,
+     "maxDD": -0.41395347,
+     "positions": 19,
+     "calendar_years": {
+      "2022": -0.07904616,
+      "2023": -0.01977249,
+      "2024": -0.1159449,
+      "2025": -0.17913367,
+      "2026": 0.00132168
+     },
+     "mean_open_positions": 1.00293255,
+     "mean_invested_share": 0.09268509,
+     "pct_winning": 0.26315789,
+     "mean_ret": -0.21033542,
+     "median_ret": -0.19662792,
+     "max_ret": 0.28848464,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.06008108,
+     "all_pnl_sum": -0.34402069,
+     "exits_by_reason": {
+      "hold": {
+       "n": 19,
+       "mean_ret": -0.21033542
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.65597931,
+     "CAGR": -0.086363,
+     "maxDD": -0.41395347,
+     "positions": 19,
+     "calendar_years": {
+      "2022": -0.07904616,
+      "2023": -0.01977249,
+      "2024": -0.1159449,
+      "2025": -0.17913367,
+      "2026": 0.00132168
+     },
+     "mean_open_positions": 1.00293255,
+     "mean_invested_share": 0.09268509,
+     "pct_winning": 0.26315789,
+     "mean_ret": -0.21033542,
+     "median_ret": -0.19662792,
+     "max_ret": 0.28848464,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.06008108,
+     "all_pnl_sum": -0.34402069,
+     "exits_by_reason": {
+      "hold": {
+       "n": 19,
+       "mean_ret": -0.21033542
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.81303276,
+     "CAGR": -0.043372,
+     "maxDD": -0.34443199,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.72029564,
+     "CAGR": -0.06787201,
+     "maxDD": -0.28771001,
+     "positions": 16,
+     "calendar_years": {
+      "2022": -0.11265724,
+      "2023": 0.0194114,
+      "2024": 0.00404296,
+      "2025": -0.14286296,
+      "2026": -0.07473245
+     },
+     "mean_open_positions": 0.84340176,
+     "mean_invested_share": 0.07133695,
+     "pct_winning": 0.3125,
+     "mean_ret": -0.18981177,
+     "median_ret": -0.24741885,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.12633599,
+     "all_pnl_sum": -0.27970436,
+     "exits_by_reason": {
+      "hold": {
+       "n": 15,
+       "mean_ret": -0.18750702
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.66266125,
+     "CAGR": -0.08437727,
+     "maxDD": -0.34470383,
+     "positions": 16,
+     "calendar_years": {
+      "2022": -0.18365789,
+      "2023": 0.0194114,
+      "2024": 0.00404296,
+      "2025": -0.14286296,
+      "2026": -0.07473245
+     },
+     "mean_open_positions": 0.84340176,
+     "mean_invested_share": 0.07133695,
+     "pct_winning": 0.3125,
+     "mean_ret": -0.23828783,
+     "median_ret": -0.34953295,
+     "max_ret": 0.53894466,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11622723,
+     "all_pnl_sum": -0.33733875,
+     "exits_by_reason": {
+      "hold": {
+       "n": 15,
+       "mean_ret": -0.18750702
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.83031455,
+     "CAGR": -0.03905191,
+     "maxDD": -0.23475166,
+     "positions": 0
+    }
+   }
+  },
+  "W60_S_M2_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.30683102,
+     "CAGR": -0.37632808,
+     "maxDD": -0.73338054,
+     "positions": 77,
+     "calendar_years": {
+      "2022": -0.69490601,
+      "2023": 0.25003588,
+      "2024": -0.19546834
+     },
+     "mean_open_positions": 7.11269147,
+     "mean_invested_share": 0.68828594,
+     "pct_winning": 0.32467532,
+     "mean_ret": -0.07920806,
+     "median_ret": -0.17417679,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22106981,
+     "all_pnl_sum": -0.69352799,
+     "exits_by_reason": {
+      "hold": {
+       "n": 68,
+       "mean_ret": -0.08924209
+      },
+      "period_end": {
+       "n": 8,
+       "mean_ret": 0.00546216
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.27535368,
+     "CAGR": -0.40272981,
+     "maxDD": -0.76098916,
+     "positions": 77,
+     "calendar_years": {
+      "2022": -0.69490601,
+      "2023": 0.25003588,
+      "2024": -0.27800405
+     },
+     "mean_open_positions": 7.11269147,
+     "mean_invested_share": 0.69046932,
+     "pct_winning": 0.32467532,
+     "mean_ret": -0.09123072,
+     "median_ret": -0.17677601,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22106981,
+     "all_pnl_sum": -0.72495812,
+     "exits_by_reason": {
+      "hold": {
+       "n": 68,
+       "mean_ret": -0.08924209
+      },
+      "period_end": {
+       "n": 8,
+       "mean_ret": 0.00546216
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.371436,
+     "CAGR": -0.32684,
+     "maxDD": -0.72515667,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.27492296,
+     "CAGR": -0.44912684,
+     "maxDD": -0.87104627,
+     "positions": 61,
+     "calendar_years": {
+      "2024": 0.32978625,
+      "2025": -0.698113,
+      "2026": -0.31516687
+     },
+     "mean_open_positions": 6.35777497,
+     "mean_invested_share": 0.59285733,
+     "pct_winning": 0.24590164,
+     "mean_ret": -0.1810179,
+     "median_ret": -0.22614553,
+     "max_ret": 1.22743193,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.32110862,
+     "all_pnl_sum": -0.7253303,
+     "exits_by_reason": {
+      "hold": {
+       "n": 52,
+       "mean_ret": -0.16775263
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.06685811
+      },
+      "period_end": {
+       "n": 7,
+       "mean_ret": -0.31217694
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.21386896,
+     "CAGR": -0.50944144,
+     "maxDD": -0.89968389,
+     "positions": 61,
+     "calendar_years": {
+      "2024": 0.32978625,
+      "2025": -0.76549134,
+      "2026": -0.31418492
+     },
+     "mean_open_positions": 6.35777497,
+     "mean_invested_share": 0.60043323,
+     "pct_winning": 0.2295082,
+     "mean_ret": -0.21208231,
+     "median_ret": -0.22776972,
+     "max_ret": 1.22743193,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.3148924,
+     "all_pnl_sum": -0.78632806,
+     "exits_by_reason": {
+      "hold": {
+       "n": 52,
+       "mean_ret": -0.16775263
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.01432278
+      },
+      "period_end": {
+       "n": 7,
+       "mean_ret": -0.31217694
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.39944467,
+     "CAGR": -0.34540949,
+     "maxDD": -0.76513996,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.17185207,
+     "CAGR": -0.31427078,
+     "maxDD": -0.83027724,
+     "positions": 95,
+     "calendar_years": {
+      "2022": -0.40056798,
+      "2023": 0.08620349,
+      "2024": -0.06048247,
+      "2025": -0.71225531,
+      "2026": -0.02368172
+     },
+     "mean_open_positions": 4.81818182,
+     "mean_invested_share": 0.45589766,
+     "pct_winning": 0.27368421,
+     "mean_ret": -0.14106795,
+     "median_ret": -0.17232146,
+     "max_ret": 0.98200848,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22713738,
+     "all_pnl_sum": -0.8282124,
+     "exits_by_reason": {
+      "hold": {
+       "n": 89,
+       "mean_ret": -0.14030808
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -0.11082515
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.1938534
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.13046172,
+     "CAGR": -0.35357782,
+     "maxDD": -0.87115474,
+     "positions": 95,
+     "calendar_years": {
+      "2022": -0.40056798,
+      "2023": 0.08620349,
+      "2024": -0.23148298,
+      "2025": -0.73295335,
+      "2026": -0.02368188
+     },
+     "mean_open_positions": 4.81818182,
+     "mean_invested_share": 0.45910557,
+     "pct_winning": 0.26315789,
+     "mean_ret": -0.16914715,
+     "median_ret": -0.18483604,
+     "max_ret": 0.98200848,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.21326389,
+     "all_pnl_sum": -0.86958722,
+     "exits_by_reason": {
+      "hold": {
+       "n": 89,
+       "mean_ret": -0.14030808
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.1938534
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.24271287,
+     "CAGR": -0.26163209,
+     "maxDD": -0.77963474,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.16171414,
+     "CAGR": -0.32314487,
+     "maxDD": -0.84792676,
+     "positions": 97,
+     "calendar_years": {
+      "2022": -0.47720027,
+      "2023": 0.2086481,
+      "2024": -0.07044029,
+      "2025": -0.58775327,
+      "2026": -0.33215103
+     },
+     "mean_open_positions": 4.98357771,
+     "mean_invested_share": 0.46711206,
+     "pct_winning": 0.22680412,
+     "mean_ret": -0.13921041,
+     "median_ret": -0.24393996,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.4322614,
+     "all_pnl_sum": -0.83835927,
+     "exits_by_reason": {
+      "hold": {
+       "n": 92,
+       "mean_ret": -0.13153259
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      },
+      "period_end": {
+       "n": 4,
+       "mean_ret": -0.40091959
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.13833637,
+     "CAGR": -0.34541068,
+     "maxDD": -0.86991083,
+     "positions": 97,
+     "calendar_years": {
+      "2022": -0.47720027,
+      "2023": 0.2086481,
+      "2024": -0.07044029,
+      "2025": -0.64731526,
+      "2026": -0.33221421
+     },
+     "mean_open_positions": 4.98357771,
+     "mean_invested_share": 0.46812558,
+     "pct_winning": 0.21649485,
+     "mean_ret": -0.15188992,
+     "median_ret": -0.26097517,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.4322614,
+     "all_pnl_sum": -0.86172643,
+     "exits_by_reason": {
+      "hold": {
+       "n": 92,
+       "mean_ret": -0.13153259
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      },
+      "period_end": {
+       "n": 4,
+       "mean_ret": -0.40091959
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.28361905,
+     "CAGR": -0.23658023,
+     "maxDD": -0.72197968,
+     "positions": 0
+    }
+   }
+  },
+  "W60_S_M2_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.61873069,
+     "CAGR": -0.17456952,
+     "maxDD": -0.54378507,
+     "positions": 65,
+     "calendar_years": {
+      "2022": -0.51220609,
+      "2023": 0.39919081,
+      "2024": -0.09345714
+     },
+     "mean_open_positions": 6.1214442,
+     "mean_invested_share": 0.59648491,
+     "pct_winning": 0.33846154,
+     "mean_ret": -0.00872884,
+     "median_ret": -0.14771233,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.40949894,
+     "all_pnl_sum": -0.38154919,
+     "exits_by_reason": {
+      "hold": {
+       "n": 60,
+       "mean_ret": -0.00652931
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.12109148
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": 0.02218904
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.49898194,
+     "CAGR": -0.24255772,
+     "maxDD": -0.57706849,
+     "positions": 65,
+     "calendar_years": {
+      "2022": -0.56614483,
+      "2023": 0.40206823,
+      "2024": -0.17970343
+     },
+     "mean_open_positions": 6.1214442,
+     "mean_invested_share": 0.59854772,
+     "pct_winning": 0.33846154,
+     "mean_ret": -0.03577218,
+     "median_ret": -0.16406202,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.36462644,
+     "all_pnl_sum": -0.50124364,
+     "exits_by_reason": {
+      "hold": {
+       "n": 60,
+       "mean_ret": -0.00652931
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": 0.02218904
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.62355753,
+     "CAGR": -0.17200225,
+     "maxDD": -0.57513578,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.24426078,
+     "CAGR": -0.47840068,
+     "maxDD": -0.85392721,
+     "positions": 54,
+     "calendar_years": {
+      "2024": 0.07769683,
+      "2025": -0.72602773,
+      "2026": -0.17272379
+     },
+     "mean_open_positions": 5.67509482,
+     "mean_invested_share": 0.53407121,
+     "pct_winning": 0.18518519,
+     "mean_ret": -0.22619146,
+     "median_ret": -0.25719744,
+     "max_ret": 0.79263853,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.16082772,
+     "all_pnl_sum": -0.75586253,
+     "exits_by_reason": {
+      "hold": {
+       "n": 48,
+       "mean_ret": -0.22987216
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.06685811
+      },
+      "period_end": {
+       "n": 4,
+       "mean_ret": -0.26168975
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.19337288,
+     "CAGR": -0.53173902,
+     "maxDD": -0.88435918,
+     "positions": 54,
+     "calendar_years": {
+      "2024": 0.07769683,
+      "2025": -0.78327356,
+      "2026": -0.17208246
+     },
+     "mean_open_positions": 5.67509482,
+     "mean_invested_share": 0.54105113,
+     "pct_winning": 0.16666667,
+     "mean_ret": -0.26128275,
+     "median_ret": -0.27398339,
+     "max_ret": 0.79263853,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.1528657,
+     "all_pnl_sum": -0.80672473,
+     "exits_by_reason": {
+      "hold": {
+       "n": 48,
+       "mean_ret": -0.22987216
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.01432278
+      },
+      "period_end": {
+       "n": 4,
+       "mean_ret": -0.26168975
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.45771186,
+     "CAGR": -0.30293069,
+     "maxDD": -0.71895207,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.21001319,
+     "CAGR": -0.2841703,
+     "maxDD": -0.83588927,
+     "positions": 74,
+     "calendar_years": {
+      "2022": -0.30998052,
+      "2023": 0.27117399,
+      "2024": -0.17496498,
+      "2025": -0.71900261,
+      "2026": 0.0327746
+     },
+     "mean_open_positions": 3.74193548,
+     "mean_invested_share": 0.35686643,
+     "pct_winning": 0.22972973,
+     "mean_ret": -0.15859753,
+     "median_ret": -0.22414318,
+     "max_ret": 1.79383351,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.35353731,
+     "all_pnl_sum": -0.79004258,
+     "exits_by_reason": {
+      "hold": {
+       "n": 70,
+       "mean_ret": -0.15801717
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.20461895
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.13288871
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.1743222,
+     "CAGR": -0.31217114,
+     "maxDD": -0.8637793,
+     "positions": 74,
+     "calendar_years": {
+      "2022": -0.30998052,
+      "2023": 0.27117399,
+      "2024": -0.25585269,
+      "2025": -0.74140395,
+      "2026": 0.0327746
+     },
+     "mean_open_positions": 3.74193548,
+     "mean_invested_share": 0.35964425,
+     "pct_winning": 0.22972973,
+     "mean_ret": -0.18009432,
+     "median_ret": -0.23714174,
+     "max_ret": 1.79383351,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.34894905,
+     "all_pnl_sum": -0.82572409,
+     "exits_by_reason": {
+      "hold": {
+       "n": 70,
+       "mean_ret": -0.15801717
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.13288871
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.32626615,
+     "CAGR": -0.21332382,
+     "maxDD": -0.73191868,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.21215345,
+     "CAGR": -0.28261375,
+     "maxDD": -0.83654643,
+     "positions": 77,
+     "calendar_years": {
+      "2022": -0.25476186,
+      "2023": 0.16003652,
+      "2024": -0.15163618,
+      "2025": -0.62312644,
+      "2026": -0.23245197
+     },
+     "mean_open_positions": 3.95953079,
+     "mean_invested_share": 0.38124775,
+     "pct_winning": 0.24675325,
+     "mean_ret": -0.15756077,
+     "median_ret": -0.26113037,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.46566282,
+     "all_pnl_sum": -0.78789157,
+     "exits_by_reason": {
+      "hold": {
+       "n": 73,
+       "mean_ret": -0.15595255
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": 0.01666935
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.39049079
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.16504114,
+     "CAGR": -0.3201856,
+     "maxDD": -0.85960849,
+     "positions": 77,
+     "calendar_years": {
+      "2022": -0.3263324,
+      "2023": 0.16229602,
+      "2024": -0.15163618,
+      "2025": -0.67634573,
+      "2026": -0.23234457
+     },
+     "mean_open_positions": 3.95953079,
+     "mean_invested_share": 0.38286683,
+     "pct_winning": 0.23376623,
+     "mean_ret": -0.18433979,
+     "median_ret": -0.27929233,
+     "max_ret": 2.00170165,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.42150177,
+     "all_pnl_sum": -0.83499388,
+     "exits_by_reason": {
+      "hold": {
+       "n": 73,
+       "mean_ret": -0.15595255
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.01432278
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.39049079
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.3239587,
+     "CAGR": -0.214519,
+     "maxDD": -0.7470129,
+     "positions": 0
+    }
+   }
+  },
+  "W60_S_M3_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.43651812,
+     "CAGR": -0.28197632,
+     "maxDD": -0.5801018,
+     "positions": 47,
+     "calendar_years": {
+      "2022": -0.48115168,
+      "2023": 0.12416837,
+      "2024": -0.25160565
+     },
+     "mean_open_positions": 4.26914661,
+     "mean_invested_share": 0.39142158,
+     "pct_winning": 0.27659574,
+     "mean_ret": -0.142891,
+     "median_ret": -0.15624238,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.15808773,
+     "all_pnl_sum": -0.56378817,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.15209103
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.14931907
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.06671957
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.36015091,
+     "CAGR": -0.33508881,
+     "maxDD": -0.65266818,
+     "positions": 47,
+     "calendar_years": {
+      "2022": -0.52988081,
+      "2023": 0.13431753,
+      "2024": -0.3246298
+     },
+     "mean_open_positions": 4.26914661,
+     "mean_invested_share": 0.39325894,
+     "pct_winning": 0.27659574,
+     "mean_ret": -0.17909019,
+     "median_ret": -0.19120243,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.14725659,
+     "all_pnl_sum": -0.64010708,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.15209103
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 5,
+       "mean_ret": -0.06671957
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.62291842,
+     "CAGR": -0.17234149,
+     "maxDD": -0.48626852,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.30021703,
+     "CAGR": -0.4262774,
+     "maxDD": -0.82203043,
+     "positions": 41,
+     "calendar_years": {
+      "2024": 0.0624905,
+      "2025": -0.64361684,
+      "2026": -0.20714623
+     },
+     "mean_open_positions": 4.62958281,
+     "mean_invested_share": 0.43562363,
+     "pct_winning": 0.12195122,
+     "mean_ret": -0.2523939,
+     "median_ret": -0.29197941,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.1511993,
+     "all_pnl_sum": -0.69981297,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.24842618
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41110271
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.30021703,
+     "CAGR": -0.4262774,
+     "maxDD": -0.82203043,
+     "positions": 41,
+     "calendar_years": {
+      "2024": 0.0624905,
+      "2025": -0.64361684,
+      "2026": -0.20714623
+     },
+     "mean_open_positions": 4.62958281,
+     "mean_invested_share": 0.43562363,
+     "pct_winning": 0.12195122,
+     "mean_ret": -0.2523939,
+     "median_ret": -0.29197941,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.1511993,
+     "all_pnl_sum": -0.69981297,
+     "exits_by_reason": {
+      "hold": {
+       "n": 40,
+       "mean_ret": -0.24842618
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41110271
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.41997518,
+     "CAGR": -0.33008335,
+     "maxDD": -0.69765098,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.2862449,
+     "CAGR": -0.23507157,
+     "maxDD": -0.71590711,
+     "positions": 48,
+     "calendar_years": {
+      "2022": -0.32052785,
+      "2023": 0.11364248,
+      "2024": -0.22956981,
+      "2025": -0.49924034,
+      "2026": -0.01947723
+     },
+     "mean_open_positions": 2.48269795,
+     "mean_invested_share": 0.22753733,
+     "pct_winning": 0.1875,
+     "mean_ret": -0.21978003,
+     "median_ret": -0.30301218,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.19928871,
+     "all_pnl_sum": -0.7137551,
+     "exits_by_reason": {
+      "hold": {
+       "n": 47,
+       "mean_ret": -0.2228763
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.25842837,
+     "CAGR": -0.25164128,
+     "maxDD": -0.74351452,
+     "positions": 48,
+     "calendar_years": {
+      "2022": -0.32052785,
+      "2023": 0.11364248,
+      "2024": -0.30443821,
+      "2025": -0.49924034,
+      "2026": -0.01947723
+     },
+     "mean_open_positions": 2.48269795,
+     "mean_invested_share": 0.22780276,
+     "pct_winning": 0.1875,
+     "mean_ret": -0.23906638,
+     "median_ret": -0.3106576,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.19742088,
+     "all_pnl_sum": -0.74157163,
+     "exits_by_reason": {
+      "hold": {
+       "n": 47,
+       "mean_ret": -0.2228763
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.33858108,
+     "CAGR": -0.20705514,
+     "maxDD": -0.67402188,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.3520078,
+     "CAGR": -0.20042147,
+     "maxDD": -0.67201205,
+     "positions": 49,
+     "calendar_years": {
+      "2022": -0.20350807,
+      "2023": 0.00786558,
+      "2024": -0.00758352,
+      "2025": -0.45582886,
+      "2026": -0.18803219
+     },
+     "mean_open_positions": 2.56891496,
+     "mean_invested_share": 0.23330194,
+     "pct_winning": 0.2244898,
+     "mean_ret": -0.18916941,
+     "median_ret": -0.29197941,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.23415634,
+     "all_pnl_sum": -0.64802738,
+     "exits_by_reason": {
+      "hold": {
+       "n": 47,
+       "mean_ret": -0.1836982
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41110271
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.32296897,
+     "CAGR": -0.21503369,
+     "maxDD": -0.67926558,
+     "positions": 49,
+     "calendar_years": {
+      "2022": -0.26921453,
+      "2023": 0.00786558,
+      "2024": -0.00758352,
+      "2025": -0.45582886,
+      "2026": -0.18803219
+     },
+     "mean_open_positions": 2.56891496,
+     "mean_invested_share": 0.2333159,
+     "pct_winning": 0.2244898,
+     "mean_ret": -0.20499833,
+     "median_ret": -0.29372889,
+     "max_ret": 1.33839996,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.21483966,
+     "all_pnl_sum": -0.67706329,
+     "exits_by_reason": {
+      "hold": {
+       "n": 47,
+       "mean_ret": -0.1836982
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.41110271
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.61189667,
+     "CAGR": -0.0998776,
+     "maxDD": -0.45314954,
+     "positions": 0
+    }
+   }
+  },
+  "W60_S_M3_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.68060315,
+     "CAGR": -0.14252479,
+     "maxDD": -0.45110194,
+     "positions": 33,
+     "calendar_years": {
+      "2022": -0.25080832,
+      "2023": 0.16050595,
+      "2024": -0.21719492
+     },
+     "mean_open_positions": 3.10175055,
+     "mean_invested_share": 0.29578629,
+     "pct_winning": 0.36363636,
+     "mean_ret": -0.08473865,
+     "median_ret": -0.14619081,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22457823,
+     "all_pnl_sum": -0.31948327,
+     "exits_by_reason": {
+      "hold": {
+       "n": 30,
+       "mean_ret": -0.07838488
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.14931907
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.14619081
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.56134494,
+     "CAGR": -0.20605951,
+     "maxDD": -0.49969598,
+     "positions": 33,
+     "calendar_years": {
+      "2022": -0.31625593,
+      "2023": 0.16050595,
+      "2024": -0.29256122
+     },
+     "mean_open_positions": 3.10175055,
+     "mean_invested_share": 0.29664131,
+     "pct_winning": 0.36363636,
+     "mean_ret": -0.13629507,
+     "median_ret": -0.1735283,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.2049596,
+     "all_pnl_sum": -0.43872614,
+     "exits_by_reason": {
+      "hold": {
+       "n": 30,
+       "mean_ret": -0.07838488
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.14619081
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.77738135,
+     "CAGR": -0.09573541,
+     "maxDD": -0.41519787,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.38884825,
+     "CAGR": -0.3534859,
+     "maxDD": -0.66954244,
+     "positions": 31,
+     "calendar_years": {
+      "2024": -0.10348827,
+      "2025": -0.50863414,
+      "2026": -0.11728767
+     },
+     "mean_open_positions": 3.48546144,
+     "mean_invested_share": 0.33154748,
+     "pct_winning": 0.19354839,
+     "mean_ret": -0.26317595,
+     "median_ret": -0.24197956,
+     "max_ret": 0.34493963,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.049593,
+     "all_pnl_sum": -0.61118411,
+     "exits_by_reason": {
+      "hold": {
+       "n": 30,
+       "mean_ret": -0.25400543
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.53829154
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.38884825,
+     "CAGR": -0.3534859,
+     "maxDD": -0.66954244,
+     "positions": 31,
+     "calendar_years": {
+      "2024": -0.10348827,
+      "2025": -0.50863414,
+      "2026": -0.11728767
+     },
+     "mean_open_positions": 3.48546144,
+     "mean_invested_share": 0.33154748,
+     "pct_winning": 0.19354839,
+     "mean_ret": -0.26317595,
+     "median_ret": -0.24197956,
+     "max_ret": 0.34493963,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.049593,
+     "all_pnl_sum": -0.61118411,
+     "exits_by_reason": {
+      "hold": {
+       "n": 30,
+       "mean_ret": -0.25400543
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.53829154
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.44032877,
+     "CAGR": -0.31528244,
+     "maxDD": -0.63779423,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.55676999,
+     "CAGR": -0.11789975,
+     "maxDD": -0.57971945,
+     "positions": 35,
+     "calendar_years": {
+      "2022": -0.10308442,
+      "2023": 0.08093422,
+      "2024": -0.15085226,
+      "2025": -0.32908742,
+      "2026": 0.00803542
+     },
+     "mean_open_positions": 1.79648094,
+     "mean_invested_share": 0.17248888,
+     "pct_winning": 0.25714286,
+     "mean_ret": -0.1390142,
+     "median_ret": -0.19662792,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26116844,
+     "all_pnl_sum": -0.44323001,
+     "exits_by_reason": {
+      "hold": {
+       "n": 34,
+       "mean_ret": -0.14091887
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.07425515
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.50508614,
+     "CAGR": -0.13611866,
+     "maxDD": -0.61873326,
+     "positions": 35,
+     "calendar_years": {
+      "2022": -0.10308442,
+      "2023": 0.08093422,
+      "2024": -0.22967695,
+      "2025": -0.32908742,
+      "2026": 0.00803542
+     },
+     "mean_open_positions": 1.79648094,
+     "mean_invested_share": 0.17269575,
+     "pct_winning": 0.25714286,
+     "mean_ret": -0.16546405,
+     "median_ret": -0.19688251,
+     "max_ret": 1.16362344,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.25790546,
+     "all_pnl_sum": -0.49491386,
+     "exits_by_reason": {
+      "hold": {
+       "n": 34,
+       "mean_ret": -0.14091887
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.52387026,
+     "CAGR": -0.12933456,
+     "maxDD": -0.60562601,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.52862839,
+     "CAGR": -0.12764652,
+     "maxDD": -0.49475454,
+     "positions": 31,
+     "calendar_years": {
+      "2022": -0.15833259,
+      "2023": 0.07605044,
+      "2024": -0.14990121,
+      "2025": -0.21340585,
+      "2026": -0.1271146
+     },
+     "mean_open_positions": 1.61583578,
+     "mean_invested_share": 0.14802377,
+     "pct_winning": 0.32258065,
+     "mean_ret": -0.1914952,
+     "median_ret": -0.22438298,
+     "max_ret": 0.33617851,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.1110469,
+     "all_pnl_sum": -0.47141561,
+     "exits_by_reason": {
+      "hold": {
+       "n": 29,
+       "mean_ret": -0.17840264
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.22438298
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.53829154
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.48501928,
+     "CAGR": -0.1435887,
+     "maxDD": -0.51817842,
+     "positions": 31,
+     "calendar_years": {
+      "2022": -0.22776579,
+      "2023": 0.07605044,
+      "2024": -0.14990121,
+      "2025": -0.21340585,
+      "2026": -0.1271146
+     },
+     "mean_open_positions": 1.61583578,
+     "mean_invested_share": 0.14803773,
+     "pct_winning": 0.32258065,
+     "mean_ret": -0.2165151,
+     "median_ret": -0.29197941,
+     "max_ret": 0.33617851,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.1018861,
+     "all_pnl_sum": -0.51502108,
+     "exits_by_reason": {
+      "hold": {
+       "n": 29,
+       "mean_ret": -0.17840264
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.53829154
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.74102365,
+     "CAGR": -0.06218958,
+     "maxDD": -0.29627909,
+     "positions": 0
+    }
+   }
+  },
+  "W60_L_M2_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.44924362,
+     "CAGR": -0.27368361,
+     "maxDD": -0.59194434,
+     "positions": 60,
+     "calendar_years": {
+      "2022": -0.54560301,
+      "2023": 0.19340155,
+      "2024": -0.17156226
+     },
+     "mean_open_positions": 5.40700219,
+     "mean_invested_share": 0.51584088,
+     "pct_winning": 0.35,
+     "mean_ret": -0.07972245,
+     "median_ret": -0.13251335,
+     "max_ret": 1.41379492,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.23873445,
+     "all_pnl_sum": -0.55122425,
+     "exits_by_reason": {
+      "hold": {
+       "n": 51,
+       "mean_ret": -0.09007248
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.17038486
+      },
+      "period_end": {
+       "n": 7,
+       "mean_ret": 0.02158848
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.3742018,
+     "CAGR": -0.32484138,
+     "maxDD": -0.66049811,
+     "positions": 60,
+     "calendar_years": {
+      "2022": -0.58532917,
+      "2023": 0.20452301,
+      "2024": -0.25081809
+     },
+     "mean_open_positions": 5.40700219,
+     "mean_invested_share": 0.51865509,
+     "pct_winning": 0.35,
+     "mean_ret": -0.10737629,
+     "median_ret": -0.14496896,
+     "max_ret": 1.41379492,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22454063,
+     "all_pnl_sum": -0.62618751,
+     "exits_by_reason": {
+      "hold": {
+       "n": 51,
+       "mean_ret": -0.09007248
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 7,
+       "mean_ret": 0.02158848
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.61754998,
+     "CAGR": -0.17519934,
+     "maxDD": -0.58792129,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.29316623,
+     "CAGR": -0.43253904,
+     "maxDD": -0.77390591,
+     "positions": 45,
+     "calendar_years": {
+      "2024": 0.0486058,
+      "2025": -0.67429219,
+      "2026": -0.14163201
+     },
+     "mean_open_positions": 4.79140329,
+     "mean_invested_share": 0.46766348,
+     "pct_winning": 0.22222222,
+     "mean_ret": -0.22352717,
+     "median_ret": -0.29042551,
+     "max_ret": 0.57390927,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.12271515,
+     "all_pnl_sum": -0.70694531,
+     "exits_by_reason": {
+      "hold": {
+       "n": 41,
+       "mean_ret": -0.23346078
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.2293658
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.25357216,
+     "CAGR": -0.46931163,
+     "maxDD": -0.80444144,
+     "positions": 45,
+     "calendar_years": {
+      "2024": 0.0486058,
+      "2025": -0.71832583,
+      "2026": -0.14149606
+     },
+     "mean_open_positions": 4.79140329,
+     "mean_invested_share": 0.47001158,
+     "pct_winning": 0.2,
+     "mean_ret": -0.25085855,
+     "median_ret": -0.29541813,
+     "max_ret": 0.57390927,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.11744945,
+     "all_pnl_sum": -0.74652431,
+     "exits_by_reason": {
+      "hold": {
+       "n": 41,
+       "mean_ret": -0.23346078
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      },
+      "period_end": {
+       "n": 3,
+       "mean_ret": -0.2293658
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.36969436,
+     "CAGR": -0.36839104,
+     "maxDD": -0.70290985,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.42122063,
+     "CAGR": -0.16907587,
+     "maxDD": -0.68167296,
+     "positions": 64,
+     "calendar_years": {
+      "2022": -0.19051918,
+      "2023": 0.24531718,
+      "2024": -0.11653426,
+      "2025": -0.52285076,
+      "2026": -0.00875927
+     },
+     "mean_open_positions": 3.20175953,
+     "mean_invested_share": 0.30788094,
+     "pct_winning": 0.328125,
+     "mean_ret": -0.10246272,
+     "median_ret": -0.18392035,
+     "max_ret": 1.41379492,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.3822398,
+     "all_pnl_sum": -0.57888835,
+     "exits_by_reason": {
+      "hold": {
+       "n": 59,
+       "mean_ret": -0.10018347
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -0.11082515
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.3117075,
+     "CAGR": -0.22097915,
+     "maxDD": -0.76443478,
+     "positions": 64,
+     "calendar_years": {
+      "2022": -0.19051918,
+      "2023": 0.24531718,
+      "2024": -0.28783515,
+      "2025": -0.56197285,
+      "2026": -0.00875927
+     },
+     "mean_open_positions": 3.20175953,
+     "mean_invested_share": 0.31085226,
+     "pct_winning": 0.3125,
+     "mean_ret": -0.14414279,
+     "median_ret": -0.25046989,
+     "max_ret": 1.41379492,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.37250539,
+     "all_pnl_sum": -0.68837314,
+     "exits_by_reason": {
+      "hold": {
+       "n": 59,
+       "mean_ret": -0.10018347
+      },
+      "delisted": {
+       "n": 3,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.40127917,
+     "CAGR": -0.1776642,
+     "maxDD": -0.66553358,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.26742743,
+     "CAGR": -0.24613356,
+     "maxDD": -0.7374403,
+     "positions": 65,
+     "calendar_years": {
+      "2022": -0.32841007,
+      "2023": -0.03662742,
+      "2024": 0.06988179,
+      "2025": -0.53177106,
+      "2026": -0.17488696
+     },
+     "mean_open_positions": 3.35249267,
+     "mean_invested_share": 0.307391,
+     "pct_winning": 0.23076923,
+     "mean_ret": -0.16076051,
+     "median_ret": -0.32179121,
+     "max_ret": 2.55807847,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.33353328,
+     "all_pnl_sum": -0.73260033,
+     "exits_by_reason": {
+      "hold": {
+       "n": 62,
+       "mean_ret": -0.16145809
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.03262402
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.3737836
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.2101486,
+     "CAGR": -0.28407145,
+     "maxDD": -0.79367654,
+     "positions": 65,
+     "calendar_years": {
+      "2022": -0.38393367,
+      "2023": -0.03470251,
+      "2024": 0.06988179,
+      "2025": -0.59969234,
+      "2026": -0.17489701
+     },
+     "mean_open_positions": 3.35249267,
+     "mean_invested_share": 0.30920796,
+     "pct_winning": 0.21538462,
+     "mean_ret": -0.19096663,
+     "median_ret": -0.33361987,
+     "max_ret": 2.55807847,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.3065698,
+     "all_pnl_sum": -0.78987321,
+     "exits_by_reason": {
+      "hold": {
+       "n": 62,
+       "mean_ret": -0.16145809
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.01432278
+      },
+      "period_end": {
+       "n": 1,
+       "mean_ret": -0.3737836
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.37257098,
+     "CAGR": -0.19063734,
+     "maxDD": -0.62824871,
+     "positions": 0
+    }
+   }
+  },
+  "W60_L_M2_X1": {
+   "R": {
+    "main": {
+     "final_equity": 0.6174399,
+     "CAGR": -0.17525809,
+     "maxDD": -0.51756645,
+     "positions": 41,
+     "calendar_years": {
+      "2022": -0.32449059,
+      "2023": 0.12662212,
+      "2024": -0.18869339
+     },
+     "mean_open_positions": 3.93873085,
+     "mean_invested_share": 0.37131683,
+     "pct_winning": 0.34146341,
+     "mean_ret": -0.06817585,
+     "median_ret": -0.17559785,
+     "max_ret": 1.28859234,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.29424853,
+     "all_pnl_sum": -0.3825601,
+     "exits_by_reason": {
+      "hold": {
+       "n": 39,
+       "mean_ret": -0.06293436
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.17038486
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.5085301,
+     "CAGR": -0.23679865,
+     "maxDD": -0.56697335,
+     "positions": 41,
+     "calendar_years": {
+      "2022": -0.38332774,
+      "2023": 0.12897269,
+      "2024": -0.26956964
+     },
+     "mean_open_positions": 3.93873085,
+     "mean_invested_share": 0.37258777,
+     "pct_winning": 0.34146341,
+     "mean_ret": -0.10864488,
+     "median_ret": -0.19135187,
+     "max_ret": 1.28859234,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26916584,
+     "all_pnl_sum": -0.4914699,
+     "exits_by_reason": {
+      "hold": {
+       "n": 39,
+       "mean_ret": -0.06293436
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.72140449,
+     "CAGR": -0.12234093,
+     "maxDD": -0.46723767,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.32477666,
+     "CAGR": -0.40506333,
+     "maxDD": -0.78206995,
+     "positions": 41,
+     "calendar_years": {
+      "2024": 0.15874082,
+      "2025": -0.67128794,
+      "2026": -0.14732629
+     },
+     "mean_open_positions": 4.3931732,
+     "mean_invested_share": 0.43460984,
+     "pct_winning": 0.24390244,
+     "mean_ret": -0.22858686,
+     "median_ret": -0.24197956,
+     "max_ret": 0.35757864,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.08843647,
+     "all_pnl_sum": -0.67531119,
+     "exits_by_reason": {
+      "hold": {
+       "n": 38,
+       "mean_ret": -0.24365826
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": 0.20126652
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.2809725,
+     "CAGR": -0.44356234,
+     "maxDD": -0.8114632,
+     "positions": 41,
+     "calendar_years": {
+      "2024": 0.15874082,
+      "2025": -0.7156397,
+      "2026": -0.14727586
+     },
+     "mean_open_positions": 4.3931732,
+     "mean_invested_share": 0.43696365,
+     "pct_winning": 0.2195122,
+     "mean_ret": -0.25858471,
+     "median_ret": -0.27136142,
+     "max_ret": 0.35757864,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.08196683,
+     "all_pnl_sum": -0.7191035,
+     "exits_by_reason": {
+      "hold": {
+       "n": 38,
+       "mean_ret": -0.24365826
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1.02864557
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.33992321,
+     "CAGR": -0.3924085,
+     "maxDD": -0.73623084,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.55699004,
+     "CAGR": -0.11782508,
+     "maxDD": -0.58701627,
+     "positions": 43,
+     "calendar_years": {
+      "2022": -0.15388528,
+      "2023": 0.10895939,
+      "2024": -0.03501485,
+      "2025": -0.37299968,
+      "2026": -0.01889806
+     },
+     "mean_open_positions": 2.10498534,
+     "mean_invested_share": 0.20497622,
+     "pct_winning": 0.3255814,
+     "mean_ret": -0.10658093,
+     "median_ret": -0.1735283,
+     "max_ret": 0.86206564,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26140475,
+     "all_pnl_sum": -0.44315406,
+     "exits_by_reason": {
+      "hold": {
+       "n": 39,
+       "mean_ret": -0.0989597
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.20461895
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.46657729,
+     "CAGR": -0.15067118,
+     "maxDD": -0.65405336,
+     "positions": 43,
+     "calendar_years": {
+      "2022": -0.15388528,
+      "2023": 0.10895939,
+      "2024": -0.12658936,
+      "2025": -0.41970866,
+      "2026": -0.01889806
+     },
+     "mean_open_positions": 2.10498534,
+     "mean_invested_share": 0.20635472,
+     "pct_winning": 0.3255814,
+     "mean_ret": -0.1435754,
+     "median_ret": -0.19551924,
+     "max_ret": 0.86206564,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26140475,
+     "all_pnl_sum": -0.53354341,
+     "exits_by_reason": {
+      "hold": {
+       "n": 39,
+       "mean_ret": -0.0989597
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.1571569
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.51309909,
+     "CAGR": -0.13320085,
+     "maxDD": -0.6128854,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.39252591,
+     "CAGR": -0.18154029,
+     "maxDD": -0.63817195,
+     "positions": 44,
+     "calendar_years": {
+      "2022": -0.19086543,
+      "2023": 0.01798629,
+      "2024": 0.03635194,
+      "2025": -0.46117838,
+      "2026": -0.14659857
+     },
+     "mean_open_positions": 2.27038123,
+     "mean_invested_share": 0.21076417,
+     "pct_winning": 0.25,
+     "mean_ret": -0.1910462,
+     "median_ret": -0.24714214,
+     "max_ret": 1.28859234,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.19676489,
+     "all_pnl_sum": -0.60747409,
+     "exits_by_reason": {
+      "hold": {
+       "n": 42,
+       "mean_ret": -0.19859011
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -0.03262402
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.31259351,
+     "CAGR": -0.22050532,
+     "maxDD": -0.68753357,
+     "positions": 44,
+     "calendar_years": {
+      "2022": -0.25761327,
+      "2023": 0.02001431,
+      "2024": 0.03635194,
+      "2025": -0.5332492,
+      "2026": -0.14660291
+     },
+     "mean_open_positions": 2.27038123,
+     "mean_invested_share": 0.21205102,
+     "pct_winning": 0.22727273,
+     "mean_ret": -0.23566887,
+     "median_ret": -0.28762404,
+     "max_ret": 1.28859234,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.17829617,
+     "all_pnl_sum": -0.68740649,
+     "exits_by_reason": {
+      "hold": {
+       "n": 42,
+       "mean_ret": -0.19859011
+      },
+      "delisted": {
+       "n": 2,
+       "mean_ret": -1.01432278
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.49454809,
+     "CAGR": -0.14001184,
+     "maxDD": -0.57220747,
+     "positions": 0
+    }
+   }
+  },
+  "W60_L_M3_X0": {
+   "R": {
+    "main": {
+     "final_equity": 0.88545389,
+     "CAGR": -0.04745256,
+     "maxDD": -0.28679313,
+     "positions": 24,
+     "calendar_years": {
+      "2022": -0.26124815,
+      "2023": 0.15966723,
+      "2024": 0.03355593
+     },
+     "mean_open_positions": 2.23851204,
+     "mean_invested_share": 0.2152194,
+     "pct_winning": 0.41666667,
+     "mean_ret": -0.02988757,
+     "median_ret": -0.07987858,
+     "max_ret": 1.29741282,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.24117821,
+     "all_pnl_sum": -0.11478954,
+     "exits_by_reason": {
+      "hold": {
+       "n": 21,
+       "mean_ret": -0.01368515
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.24019995
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.09485687
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.81282488,
+     "CAGR": -0.07947993,
+     "maxDD": -0.3404755,
+     "positions": 24,
+     "calendar_years": {
+      "2022": -0.32184399,
+      "2023": 0.15966723,
+      "2024": 0.03355593
+     },
+     "mean_open_positions": 2.23851204,
+     "mean_invested_share": 0.21529679,
+     "pct_winning": 0.41666667,
+     "mean_ret": -0.06154591,
+     "median_ret": -0.07987858,
+     "max_ret": 1.29741282,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.22139566,
+     "all_pnl_sum": -0.18739859,
+     "exits_by_reason": {
+      "hold": {
+       "n": 21,
+       "mean_ret": -0.01368515
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      },
+      "period_end": {
+       "n": 2,
+       "mean_ret": -0.09485687
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 1.01134813,
+     "CAGR": 0.00451955,
+     "maxDD": -0.28126718,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.69579116,
+     "CAGR": -0.15420816,
+     "maxDD": -0.53200253,
+     "positions": 24,
+     "calendar_years": {
+      "2024": 0.1731255,
+      "2025": -0.34925156,
+      "2026": -0.08857424
+     },
+     "mean_open_positions": 2.73072061,
+     "mean_invested_share": 0.27305302,
+     "pct_winning": 0.25,
+     "mean_ret": -0.12253995,
+     "median_ret": -0.23013534,
+     "max_ret": 1.21012886,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26128771,
+     "all_pnl_sum": -0.30420884,
+     "exits_by_reason": {
+      "hold": {
+       "n": 24,
+       "mean_ret": -0.12253995
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.69579116,
+     "CAGR": -0.15420816,
+     "maxDD": -0.53200253,
+     "positions": 24,
+     "calendar_years": {
+      "2024": 0.1731255,
+      "2025": -0.34925156,
+      "2026": -0.08857424
+     },
+     "mean_open_positions": 2.73072061,
+     "mean_invested_share": 0.27305302,
+     "pct_winning": 0.25,
+     "mean_ret": -0.12253995,
+     "median_ret": -0.23013534,
+     "max_ret": 1.21012886,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.26128771,
+     "all_pnl_sum": -0.30420884,
+     "exits_by_reason": {
+      "hold": {
+       "n": 24,
+       "mean_ret": -0.12253995
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.60507328,
+     "CAGR": -0.20704554,
+     "maxDD": -0.53282823,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 0.84672331,
+     "CAGR": -0.03501496,
+     "maxDD": -0.3864022,
+     "positions": 29,
+     "calendar_years": {
+      "2022": -0.15348045,
+      "2023": 0.08974094,
+      "2024": 0.07763279,
+      "2025": -0.13902428,
+      "2026": -0.01071925
+     },
+     "mean_open_positions": 1.53079179,
+     "mean_invested_share": 0.149591,
+     "pct_winning": 0.4137931,
+     "mean_ret": -0.04169581,
+     "median_ret": -0.11110643,
+     "max_ret": 1.29741282,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.28447615,
+     "all_pnl_sum": -0.15327669,
+     "exits_by_reason": {
+      "hold": {
+       "n": 29,
+       "mean_ret": -0.04169581
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.84672331,
+     "CAGR": -0.03501496,
+     "maxDD": -0.3864022,
+     "positions": 29,
+     "calendar_years": {
+      "2022": -0.15348045,
+      "2023": 0.08974094,
+      "2024": 0.07763279,
+      "2025": -0.13902428,
+      "2026": -0.01071925
+     },
+     "mean_open_positions": 1.53079179,
+     "mean_invested_share": 0.149591,
+     "pct_winning": 0.4137931,
+     "mean_ret": -0.04169581,
+     "median_ret": -0.11110643,
+     "max_ret": 1.29741282,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.28447615,
+     "all_pnl_sum": -0.15327669,
+     "exits_by_reason": {
+      "hold": {
+       "n": 29,
+       "mean_ret": -0.04169581
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.74927897,
+     "CAGR": -0.0599612,
+     "maxDD": -0.45904198,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.77226772,
+     "CAGR": -0.05385584,
+     "maxDD": -0.38434361,
+     "positions": 20,
+     "calendar_years": {
+      "2022": -0.11968739,
+      "2023": 0.06585242,
+      "2024": 0.15038674,
+      "2025": -0.22465807,
+      "2026": -0.07722303
+     },
+     "mean_open_positions": 1.05102639,
+     "mean_invested_share": 0.10116144,
+     "pct_winning": 0.25,
+     "mean_ret": -0.1139542,
+     "median_ret": -0.20553866,
+     "max_ret": 1.21012886,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.20738229,
+     "all_pnl_sum": -0.22773228,
+     "exits_by_reason": {
+      "hold": {
+       "n": 19,
+       "mean_ret": -0.10730968
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.24019995
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.7101082,
+     "CAGR": -0.07071203,
+     "maxDD": -0.38434361,
+     "positions": 20,
+     "calendar_years": {
+      "2022": -0.1905434,
+      "2023": 0.06585242,
+      "2024": 0.15038674,
+      "2025": -0.22465807,
+      "2026": -0.07722303
+     },
+     "mean_open_positions": 1.05102639,
+     "mean_invested_share": 0.10117499,
+     "pct_winning": 0.25,
+     "mean_ret": -0.1519442,
+     "median_ret": -0.20553866,
+     "max_ret": 1.21012886,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.19069017,
+     "all_pnl_sum": -0.2898918,
+     "exits_by_reason": {
+      "hold": {
+       "n": 19,
+       "mean_ret": -0.10730968
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.90092278,
+     "CAGR": -0.02210316,
+     "maxDD": -0.22072166,
+     "positions": 0
+    }
+   }
+  },
+  "W60_L_M3_X1": {
+   "R": {
+    "main": {
+     "final_equity": 1.16146778,
+     "CAGR": 0.06164171,
+     "maxDD": -0.13745122,
+     "positions": 12,
+     "calendar_years": {
+      "2022": -0.10541421,
+      "2023": 0.16986652,
+      "2024": 0.10981057
+     },
+     "mean_open_positions": 1.17286652,
+     "mean_invested_share": 0.12589588,
+     "pct_winning": 0.5,
+     "mean_ret": 0.14962422,
+     "median_ret": 0.01389878,
+     "max_ret": 1.70645614,
+     "top5_pnl_share": 2.01621639,
+     "top5_pnl_sum": 0.32555398,
+     "all_pnl_sum": 0.16146778,
+     "exits_by_reason": {
+      "hold": {
+       "n": 11,
+       "mean_ret": 0.18506278
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.24019995
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 1.06619883,
+     "CAGR": 0.02594628,
+     "maxDD": -0.20177331,
+     "positions": 12,
+     "calendar_years": {
+      "2022": -0.17879227,
+      "2023": 0.16986652,
+      "2024": 0.10981057
+     },
+     "mean_open_positions": 1.17286652,
+     "mean_invested_share": 0.12597327,
+     "pct_winning": 0.5,
+     "mean_ret": 0.08630755,
+     "median_ret": 0.01389878,
+     "max_ret": 1.70645614,
+     "top5_pnl_share": 4.51443857,
+     "top5_pnl_sum": 0.29885054,
+     "all_pnl_sum": 0.06619883,
+     "exits_by_reason": {
+      "hold": {
+       "n": 11,
+       "mean_ret": 0.18506278
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 1.17740948,
+     "CAGR": 0.06744093,
+     "maxDD": -0.12288486,
+     "positions": 0
+    }
+   },
+   "H": {
+    "main": {
+     "final_equity": 0.66669673,
+     "CAGR": -0.17072681,
+     "maxDD": -0.4654082,
+     "positions": 16,
+     "calendar_years": {
+      "2024": -0.01160401,
+      "2025": -0.25931518,
+      "2026": -0.08932396
+     },
+     "mean_open_positions": 1.8204804,
+     "mean_invested_share": 0.16794771,
+     "pct_winning": 0.125,
+     "mean_ret": -0.24002425,
+     "median_ret": -0.28170521,
+     "max_ret": 0.50081789,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.04648877,
+     "all_pnl_sum": -0.33330327,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": -0.24002425
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.66669673,
+     "CAGR": -0.17072681,
+     "maxDD": -0.4654082,
+     "positions": 16,
+     "calendar_years": {
+      "2024": -0.01160401,
+      "2025": -0.25931518,
+      "2026": -0.08932396
+     },
+     "mean_open_positions": 1.8204804,
+     "mean_invested_share": 0.16794771,
+     "pct_winning": 0.125,
+     "mean_ret": -0.24002425,
+     "median_ret": -0.28170521,
+     "max_ret": 0.50081789,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.04648877,
+     "all_pnl_sum": -0.33330327,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": -0.24002425
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.69022139,
+     "CAGR": -0.15734126,
+     "maxDD": -0.38454967,
+     "positions": 0
+    }
+   },
+   "K1": {
+    "main": {
+     "final_equity": 1.03528711,
+     "CAGR": 0.00745665,
+     "maxDD": -0.35770999,
+     "positions": 16,
+     "calendar_years": {
+      "2022": -0.04596217,
+      "2023": 0.08865585,
+      "2024": 0.09702771,
+      "2025": -0.07713261,
+      "2026": -0.0154275
+     },
+     "mean_open_positions": 0.84457478,
+     "mean_invested_share": 0.08949092,
+     "pct_winning": 0.375,
+     "mean_ret": 0.03839855,
+     "median_ret": -0.19391518,
+     "max_ret": 1.70645614,
+     "top5_pnl_share": 9.96270507,
+     "top5_pnl_sum": 0.3515551,
+     "all_pnl_sum": 0.03528711,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": 0.03839855
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 1.03528711,
+     "CAGR": 0.00745665,
+     "maxDD": -0.35770999,
+     "positions": 16,
+     "calendar_years": {
+      "2022": -0.04596217,
+      "2023": 0.08865585,
+      "2024": 0.09702771,
+      "2025": -0.07713261,
+      "2026": -0.0154275
+     },
+     "mean_open_positions": 0.84457478,
+     "mean_invested_share": 0.08949092,
+     "pct_winning": 0.375,
+     "mean_ret": 0.03839855,
+     "median_ret": -0.19391518,
+     "max_ret": 1.70645614,
+     "top5_pnl_share": 9.96270507,
+     "top5_pnl_sum": 0.3515551,
+     "all_pnl_sum": 0.03528711,
+     "exits_by_reason": {
+      "hold": {
+       "n": 16,
+       "mean_ret": 0.03839855
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.88583565,
+     "CAGR": -0.02563463,
+     "maxDD": -0.3288746,
+     "positions": 0
+    }
+   },
+   "K2": {
+    "main": {
+     "final_equity": 0.75694234,
+     "CAGR": -0.0579098,
+     "maxDD": -0.26339164,
+     "positions": 12,
+     "calendar_years": {
+      "2022": -0.06109702,
+      "2023": 0.0753183,
+      "2024": 0,
+      "2025": -0.19069783,
+      "2026": -0.07360897
+     },
+     "mean_open_positions": 0.628739,
+     "mean_invested_share": 0.05432965,
+     "pct_winning": 0.16666667,
+     "mean_ret": -0.22160618,
+     "median_ret": -0.26917377,
+     "max_ret": 0.41691774,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.0359751,
+     "all_pnl_sum": -0.24305766,
+     "exits_by_reason": {
+      "hold": {
+       "n": 11,
+       "mean_ret": -0.21991584
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -0.24019995
+      }
+     }
+    },
+    "stressed": {
+     "final_equity": 0.69601635,
+     "CAGR": -0.07469377,
+     "maxDD": -0.30647182,
+     "positions": 12,
+     "calendar_years": {
+      "2022": -0.13666895,
+      "2023": 0.0753183,
+      "2024": 0,
+      "2025": -0.19069783,
+      "2026": -0.07360897
+     },
+     "mean_open_positions": 0.628739,
+     "mean_invested_share": 0.0543432,
+     "pct_winning": 0.16666667,
+     "mean_ret": -0.28492285,
+     "median_ret": -0.33510399,
+     "max_ret": 0.41691774,
+     "top5_pnl_share": null,
+     "top5_pnl_sum": 0.03307948,
+     "all_pnl_sum": -0.30398365,
+     "exits_by_reason": {
+      "hold": {
+       "n": 11,
+       "mean_ret": -0.21991584
+      },
+      "delisted": {
+       "n": 1,
+       "mean_ret": -1
+      }
+     }
+    },
+    "EW_x": {
+     "final_equity": 0.96994843,
+     "CAGR": -0.00651513,
+     "maxDD": -0.11605639,
+     "positions": 0
+    }
+   }
+  }
+ }
+}

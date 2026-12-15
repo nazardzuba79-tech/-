@@ -1,0 +1,2421 @@
+{
+ "plan": "PREREGISTRATION_STAGES_2_7.md",
+ "features": [
+  "ret_1h",
+  "ret_4h",
+  "ret_24h",
+  "flow_1h",
+  "flow_24h",
+  "volume_z",
+  "vol_ratio",
+  "range_pos",
+  "basis_z",
+  "funding",
+  "other_ret_1h",
+  "hour_sin",
+  "hour_cos"
+ ],
+ "lambda": 10,
+ "theta": 0.003,
+ "assets": {
+  "btcusdt": {
+   "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "ic": {
+    "1": {
+     "ret_1h": {
+      "mean_ic": -0.0638,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.117,
+       -0.083,
+       -0.009,
+       -0.063,
+       -0.092,
+       -0.081,
+       -0.031,
+       -0.034
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0514,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.031,
+       -0.043,
+       -0.066,
+       -0.059,
+       -0.085,
+       -0.062,
+       -0.023,
+       -0.042
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0333,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.034,
+       -0.018,
+       -0.041,
+       -0.028,
+       -0.044,
+       -0.041,
+       -0.05,
+       -0.009
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0429,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.109,
+       -0.039,
+       0.01,
+       -0.053,
+       -0.077,
+       -0.049,
+       -0.01,
+       -0.016
+      ],
+      "ok": true
+     },
+     "flow_24h": {
+      "mean_ic": -0.0151,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.027,
+       0.011,
+       -0.014,
+       -0.012,
+       -0.023,
+       -0.027,
+       -0.016,
+       -0.013
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.0123,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.023,
+       0.019,
+       0.024,
+       -0.013,
+       0.019,
+       0.01,
+       0.014,
+       0.002
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0087,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       0.008,
+       0.008,
+       0.018,
+       -0.002,
+       0.026,
+       0.016,
+       0.007,
+       -0.011
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0495,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.058,
+       -0.048,
+       -0.047,
+       -0.052,
+       -0.07,
+       -0.052,
+       -0.05,
+       -0.021
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.012,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       -0.012,
+       -0.015,
+       -0.037,
+       -0.03,
+       -0.017,
+       0.01,
+       -0.003,
+       0.006
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0086,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.027,
+       -0.014,
+       -0.006,
+       -0.014,
+       -0.002,
+       0.006,
+       -0.008,
+       -0.003
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0507,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.068,
+       -0.069,
+       -0.003,
+       -0.05,
+       -0.087,
+       -0.074,
+       -0.022,
+       -0.033
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": -0.0125,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.049,
+       -0.029,
+       -0.004,
+       0.025,
+       -0.027,
+       -0.005,
+       -0.004,
+       -0.008
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": -0.0066,
+      "same_sign_years": 3,
+      "years": 8,
+      "by_year": [
+       -0.044,
+       -0.016,
+       0.001,
+       0.004,
+       0.006,
+       -0.01,
+       0.006,
+       0
+      ],
+      "ok": false
+     }
+    },
+    "4": {
+     "ret_1h": {
+      "mean_ic": -0.0317,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.013,
+       -0.034,
+       -0.027,
+       -0.019,
+       -0.06,
+       -0.048,
+       -0.017,
+       -0.034
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0478,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.011,
+       -0.067,
+       -0.051,
+       -0.044,
+       -0.091,
+       -0.049,
+       -0.013,
+       -0.056
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0465,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.066,
+       -0.028,
+       -0.058,
+       -0.032,
+       -0.068,
+       -0.047,
+       -0.065,
+       -0.008
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0183,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.033,
+       0.004,
+       -0.011,
+       -0.021,
+       -0.039,
+       -0.022,
+       -0.009,
+       -0.015
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": -0.0154,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       -0.05,
+       0.026,
+       -0.014,
+       0.003,
+       -0.035,
+       -0.027,
+       -0.005,
+       -0.022
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.0112,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.004,
+       0.035,
+       0.009,
+       -0.019,
+       0.023,
+       0.013,
+       0.021,
+       0.005
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0108,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.001,
+       0.006,
+       0.025,
+       0.013,
+       0.021,
+       0.03,
+       0.003,
+       -0.013
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0474,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.06,
+       -0.04,
+       -0.046,
+       -0.04,
+       -0.08,
+       -0.041,
+       -0.069,
+       -0.004
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0222,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       -0.025,
+       -0.03,
+       -0.04,
+       -0.06,
+       -0.027,
+       0.007,
+       -0.017,
+       0.014
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0196,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.034,
+       -0.031,
+       -0.013,
+       -0.038,
+       -0.023,
+       -0.004,
+       -0.016,
+       0.002
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0244,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.001,
+       -0.028,
+       -0.029,
+       -0.014,
+       -0.057,
+       -0.036,
+       -0.007,
+       -0.024
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": -0.0137,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       -0.031,
+       -0.056,
+       -0.005,
+       0.024,
+       -0.029,
+       0.004,
+       -0.013,
+       -0.002
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": -0.0152,
+      "same_sign_years": 4,
+      "years": 8,
+      "by_year": [
+       -0.093,
+       -0.052,
+       -0.01,
+       0.012,
+       0.003,
+       0.002,
+       0.025,
+       -0.008
+      ],
+      "ok": false
+     }
+    },
+    "24": {
+     "ret_1h": {
+      "mean_ic": -0.0095,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       0.005,
+       -0.012,
+       -0.009,
+       -0.005,
+       -0.017,
+       -0.015,
+       -0.024,
+       0.002
+      ],
+      "ok": false
+     },
+     "ret_4h": {
+      "mean_ic": -0.0214,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.024,
+       -0.026,
+       -0.035,
+       -0.019,
+       -0.024,
+       -0.019,
+       -0.029,
+       0.004
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.051,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.11,
+       -0.049,
+       -0.055,
+       -0.051,
+       -0.065,
+       -0.036,
+       -0.043,
+       0.001
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0042,
+      "same_sign_years": 5,
+      "years": 8,
+      "by_year": [
+       -0.057,
+       0.03,
+       0.019,
+       0.007,
+       -0.008,
+       -0.005,
+       -0.015,
+       -0.004
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": 0.0068,
+      "same_sign_years": 5,
+      "years": 8,
+      "by_year": [
+       -0.078,
+       0.062,
+       0.005,
+       0.019,
+       -0.009,
+       0.016,
+       0.065,
+       -0.026
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.0151,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.044,
+       0.021,
+       0.016,
+       0.008,
+       0.01,
+       0.039,
+       0.018,
+       -0.037
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0296,
+      "same_sign_years": 5,
+      "years": 8,
+      "by_year": [
+       0.126,
+       -0.005,
+       0.039,
+       -0.013,
+       0.071,
+       0.064,
+       0.029,
+       -0.074
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0467,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       -0.101,
+       -0.053,
+       -0.054,
+       -0.042,
+       -0.066,
+       -0.031,
+       -0.046,
+       0.019
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0434,
+      "same_sign_years": 6,
+      "years": 8,
+      "by_year": [
+       -0.052,
+       -0.062,
+       -0.044,
+       -0.101,
+       -0.075,
+       0.006,
+       -0.025,
+       0.006
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0624,
+      "same_sign_years": 8,
+      "years": 8,
+      "by_year": [
+       -0.106,
+       -0.102,
+       -0.051,
+       -0.114,
+       -0.071,
+       -0.007,
+       -0.026,
+       -0.022
+      ],
+      "ok": true
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.013,
+      "same_sign_years": 7,
+      "years": 8,
+      "by_year": [
+       0.001,
+       -0.018,
+       -0.025,
+       -0.003,
+       -0.013,
+       -0.017,
+       -0.028,
+       -0.002
+      ],
+      "ok": false
+     },
+     "hour_sin": {
+      "mean_ic": -0.0036,
+      "same_sign_years": 3,
+      "years": 8,
+      "by_year": [
+       -0.037,
+       0.008,
+       0,
+       -0.005,
+       -0.003,
+       0.004,
+       0.003,
+       0
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": -0.0045,
+      "same_sign_years": 4,
+      "years": 8,
+      "by_year": [
+       -0.016,
+       0.001,
+       -0.008,
+       0.006,
+       0.007,
+       -0.014,
+       -0.013,
+       0.001
+      ],
+      "ok": false
+     }
+    }
+   },
+   "model": {
+    "out_of_sample_rank_ic_4h": -0.0055,
+    "prediction_std_pct": 0.092,
+    "coefficients_bp_per_std_by_year": {
+     "2022": [
+      -3.5,
+      -5.55,
+      -8.24,
+      -0.54,
+      6.28,
+      0.34,
+      1.35,
+      9.69,
+      -5.4,
+      -1.21,
+      1.53,
+      -2.78,
+      -3.79
+     ],
+     "2023": [
+      -2.99,
+      -4.69,
+      -6.36,
+      -0.35,
+      5.1,
+      -1.2,
+      0.17,
+      7.78,
+      -6.65,
+      -0.26,
+      1.14,
+      -1.16,
+      -2.95
+     ],
+     "2024": [
+      -1.99,
+      -3.6,
+      -4.33,
+      -0.32,
+      4.93,
+      -0.36,
+      1.49,
+      5.63,
+      -6.24,
+      -0.93,
+      0.58,
+      -1.37,
+      -2.11
+     ],
+     "2025": [
+      -1.83,
+      -3.16,
+      -5,
+      -0.32,
+      5.09,
+      -0.22,
+      1.87,
+      5.1,
+      -4.38,
+      -1.28,
+      0.47,
+      -0.88,
+      -1.66
+     ],
+     "2026": [
+      -2,
+      -2,
+      -5.31,
+      -0.27,
+      5.4,
+      -0.04,
+      1.47,
+      3.63,
+      -4.14,
+      -0.92,
+      0.98,
+      -0.65,
+      -1.12
+     ]
+    },
+    "cost_0_15": {
+     "main": {
+      "total_pct": -24.1,
+      "cagr_pct": -5.5,
+      "maxdd_pct": -34.1,
+      "ratio": -0.16,
+      "changes_per_year": 43,
+      "active_pct": 0
+     },
+     "half1": {
+      "total_pct": -27.8,
+      "cagr_pct": -15,
+      "maxdd_pct": -34.1,
+      "ratio": -0.44,
+      "changes_per_year": 86,
+      "active_pct": 1
+     },
+     "half2": {
+      "total_pct": 5.1,
+      "cagr_pct": 1.7,
+      "maxdd_pct": -2.4,
+      "ratio": 0.73,
+      "changes_per_year": 13,
+      "active_pct": 0
+     }
+    },
+    "cost_0_05": {
+     "main": {
+      "total_pct": -6.3,
+      "cagr_pct": -1.3,
+      "maxdd_pct": -25.6,
+      "ratio": -0.05,
+      "changes_per_year": 43,
+      "active_pct": 0
+     },
+     "half1": {
+      "total_pct": -14.2,
+      "cagr_pct": -7.4,
+      "maxdd_pct": -25.6,
+      "ratio": -0.29,
+      "changes_per_year": 86,
+      "active_pct": 1
+     },
+     "half2": {
+      "total_pct": 9.2,
+      "cagr_pct": 3.1,
+      "maxdd_pct": -1.7,
+      "ratio": 1.84,
+      "changes_per_year": 13,
+      "active_pct": 0
+     }
+    },
+    "no_cost": {
+     "main": {
+      "total_pct": 4,
+      "cagr_pct": 0.8,
+      "maxdd_pct": -22.6,
+      "ratio": 0.04,
+      "changes_per_year": 43,
+      "active_pct": 0
+     },
+     "half1": {
+      "total_pct": -6.5,
+      "cagr_pct": -3.3,
+      "maxdd_pct": -22.6,
+      "ratio": -0.15,
+      "changes_per_year": 86,
+      "active_pct": 1
+     },
+     "half2": {
+      "total_pct": 11.3,
+      "cagr_pct": 3.7,
+      "maxdd_pct": -1.5,
+      "ratio": 2.46,
+      "changes_per_year": 13,
+      "active_pct": 0
+     }
+    },
+    "long_only_E3": {
+     "main": {
+      "total_pct": 32.9,
+      "cagr_pct": 6,
+      "maxdd_pct": -38,
+      "ratio": 0.16,
+      "changes_per_year": 82,
+      "active_pct": 69
+     },
+     "half1": {
+      "total_pct": 6.4,
+      "cagr_pct": 3.1,
+      "maxdd_pct": -38,
+      "ratio": 0.08,
+      "changes_per_year": 79,
+      "active_pct": 67
+     },
+     "half2": {
+      "total_pct": 24.8,
+      "cagr_pct": 7.9,
+      "maxdd_pct": -31,
+      "ratio": 0.25,
+      "changes_per_year": 84,
+      "active_pct": 70
+     }
+    }
+   }
+  },
+  "ethusdt": {
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "ic": {
+    "1": {
+     "ret_1h": {
+      "mean_ic": -0.051,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.084,
+       -0.005,
+       -0.047,
+       -0.084,
+       -0.075,
+       -0.03,
+       -0.033
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0476,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.044,
+       -0.046,
+       -0.048,
+       -0.082,
+       -0.061,
+       -0.014,
+       -0.038
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0358,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.023,
+       -0.032,
+       -0.011,
+       -0.068,
+       -0.05,
+       -0.053,
+       -0.015
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0337,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.04,
+       0.001,
+       -0.052,
+       -0.074,
+       -0.043,
+       -0.015,
+       -0.013
+      ],
+      "ok": true
+     },
+     "flow_24h": {
+      "mean_ic": -0.0237,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.006,
+       -0.024,
+       -0.001,
+       -0.05,
+       -0.032,
+       -0.036,
+       -0.016
+      ],
+      "ok": true
+     },
+     "volume_z": {
+      "mean_ic": 0.0121,
+      "same_sign_years": 5,
+      "years": 7,
+      "by_year": [
+       0.015,
+       0.035,
+       -0.003,
+       0.011,
+       0.013,
+       0.015,
+       -0.002
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0107,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       0.015,
+       0.033,
+       0.002,
+       0.014,
+       0.024,
+       0.008,
+       -0.021
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0448,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.044,
+       -0.035,
+       -0.028,
+       -0.076,
+       -0.06,
+       -0.044,
+       -0.026
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0176,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.007,
+       -0.032,
+       -0.034,
+       -0.045,
+       0.004,
+       -0.003,
+       -0.007
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0045,
+      "same_sign_years": 5,
+      "years": 7,
+      "by_year": [
+       -0.009,
+       0.008,
+       -0.005,
+       -0.011,
+       0.007,
+       -0.009,
+       -0.012
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.051,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.076,
+       -0.011,
+       -0.053,
+       -0.086,
+       -0.079,
+       -0.026,
+       -0.026
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": -0.0069,
+      "same_sign_years": 5,
+      "years": 7,
+      "by_year": [
+       -0.033,
+       -0.009,
+       0.019,
+       -0.016,
+       0.001,
+       -0.001,
+       -0.008
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": 0.0043,
+      "same_sign_years": 3,
+      "years": 7,
+      "by_year": [
+       -0.011,
+       -0.006,
+       -0.005,
+       0.019,
+       0.015,
+       0.019,
+       -0.001
+      ],
+      "ok": false
+     }
+    },
+    "4": {
+     "ret_1h": {
+      "mean_ic": -0.0271,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.029,
+       -0.027,
+       -0.018,
+       -0.044,
+       -0.042,
+       -0.006,
+       -0.024
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0399,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.058,
+       -0.036,
+       -0.031,
+       -0.071,
+       -0.032,
+       0.005,
+       -0.056
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0479,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.037,
+       -0.045,
+       -0.007,
+       -0.099,
+       -0.053,
+       -0.069,
+       -0.025
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0115,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       0.013,
+       -0.014,
+       -0.016,
+       -0.027,
+       -0.034,
+       -0.001,
+       -0.001
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": -0.0261,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.002,
+       -0.032,
+       0.016,
+       -0.073,
+       -0.031,
+       -0.036,
+       -0.026
+      ],
+      "ok": true
+     },
+     "volume_z": {
+      "mean_ic": 0.0193,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       0.027,
+       0.038,
+       -0.003,
+       0.022,
+       0.033,
+       0.009,
+       0.009
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0199,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       0.029,
+       0.051,
+       0.026,
+       0.014,
+       0.044,
+       0.009,
+       -0.033
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0346,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.025,
+       -0.034,
+       -0.003,
+       -0.079,
+       -0.034,
+       -0.054,
+       -0.015
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0203,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.022,
+       -0.028,
+       -0.045,
+       -0.041,
+       0.013,
+       -0.015,
+       -0.005
+      ],
+      "ok": true
+     },
+     "funding": {
+      "mean_ic": -0.0114,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.016,
+       0.02,
+       -0.009,
+       -0.027,
+       -0.002,
+       -0.012,
+       -0.034
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0291,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.025,
+       -0.034,
+       -0.015,
+       -0.047,
+       -0.047,
+       -0.008,
+       -0.028
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": -0.0134,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.058,
+       -0.013,
+       0.022,
+       -0.016,
+       -0.008,
+       -0.014,
+       -0.006
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": 0.0045,
+      "same_sign_years": 3,
+      "years": 7,
+      "by_year": [
+       -0.048,
+       -0.031,
+       -0.003,
+       0.025,
+       0.045,
+       0.055,
+       -0.012
+      ],
+      "ok": false
+     }
+    },
+    "24": {
+     "ret_1h": {
+      "mean_ic": -0.0103,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.01,
+       -0.009,
+       0.003,
+       -0.013,
+       -0.017,
+       -0.023,
+       -0.002
+      ],
+      "ok": false
+     },
+     "ret_4h": {
+      "mean_ic": -0.0215,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.029,
+       -0.024,
+       0.009,
+       -0.043,
+       -0.026,
+       -0.026,
+       -0.012
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0341,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.017,
+       -0.025,
+       -0.027,
+       -0.097,
+       -0.018,
+       -0.041,
+       -0.015
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0028,
+      "same_sign_years": 4,
+      "years": 7,
+      "by_year": [
+       0.008,
+       0.005,
+       0.008,
+       -0.009,
+       -0.012,
+       -0.018,
+       -0.001
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": -0.0004,
+      "same_sign_years": 3,
+      "years": 7,
+      "by_year": [
+       0.051,
+       -0.026,
+       0.013,
+       -0.047,
+       0.011,
+       0.016,
+       -0.021
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.0182,
+      "same_sign_years": 5,
+      "years": 7,
+      "by_year": [
+       0.027,
+       0.066,
+       0.037,
+       0.01,
+       0.048,
+       -0.011,
+       -0.05
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0189,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       0.047,
+       0.088,
+       0.018,
+       0.028,
+       0.055,
+       0.005,
+       -0.109
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0309,
+      "same_sign_years": 7,
+      "years": 7,
+      "by_year": [
+       -0.022,
+       -0.025,
+       -0.022,
+       -0.089,
+       -0.011,
+       -0.041,
+       -0.008
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0315,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.018,
+       -0.018,
+       -0.046,
+       -0.106,
+       0.007,
+       -0.015,
+       -0.024
+      ],
+      "ok": true
+     },
+     "funding": {
+      "mean_ic": -0.042,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.021,
+       0.003,
+       -0.082,
+       -0.068,
+       -0.025,
+       -0.023,
+       -0.078
+      ],
+      "ok": true
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0095,
+      "same_sign_years": 6,
+      "years": 7,
+      "by_year": [
+       -0.014,
+       -0.007,
+       -0.002,
+       -0.019,
+       -0.016,
+       -0.014,
+       0.005
+      ],
+      "ok": false
+     },
+     "hour_sin": {
+      "mean_ic": -0.0011,
+      "same_sign_years": 4,
+      "years": 7,
+      "by_year": [
+       0.01,
+       -0.002,
+       -0.008,
+       -0.019,
+       0.007,
+       0.006,
+       -0.001
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": -0.0024,
+      "same_sign_years": 4,
+      "years": 7,
+      "by_year": [
+       0.001,
+       -0.006,
+       0,
+       0.01,
+       -0.009,
+       -0.016,
+       0.004
+      ],
+      "ok": false
+     }
+    }
+   },
+   "model": {
+    "out_of_sample_rank_ic_4h": -0.0068,
+    "prediction_std_pct": 0.128,
+    "coefficients_bp_per_std_by_year": {
+     "2022": [
+      -0.67,
+      -9.79,
+      -9.1,
+      5.02,
+      5.36,
+      0.39,
+      5.03,
+      13.38,
+      -6.91,
+      6.68,
+      -7.11,
+      -5.21,
+      -5.49
+     ],
+     "2023": [
+      -0.55,
+      -9.67,
+      -7.89,
+      3.46,
+      4,
+      -0.92,
+      1.57,
+      13.91,
+      -7.41,
+      8.15,
+      -5.18,
+      -2.85,
+      -4.95
+     ],
+     "2024": [
+      -0.66,
+      -7.08,
+      -5.92,
+      2.9,
+      3.19,
+      0.13,
+      1.5,
+      10.47,
+      -6.92,
+      6.5,
+      -4.03,
+      -2.48,
+      -3.1
+     ],
+     "2025": [
+      -0.78,
+      -5.57,
+      -5.73,
+      2,
+      3.68,
+      0.35,
+      2.93,
+      8.72,
+      -4.88,
+      5.15,
+      -3.29,
+      -1.66,
+      -1.42
+     ],
+     "2026": [
+      0.15,
+      -3.12,
+      -7.23,
+      1.69,
+      4.32,
+      0.19,
+      2.76,
+      7.56,
+      -4.1,
+      5.34,
+      -3.55,
+      -1.15,
+      -0.45
+     ]
+    },
+    "cost_0_15": {
+     "main": {
+      "total_pct": -78.3,
+      "cagr_pct": -26.7,
+      "maxdd_pct": -82.3,
+      "ratio": -0.32,
+      "changes_per_year": 240,
+      "active_pct": 2
+     },
+     "half1": {
+      "total_pct": -73.5,
+      "cagr_pct": -48.5,
+      "maxdd_pct": -74.6,
+      "ratio": -0.65,
+      "changes_per_year": 454,
+      "active_pct": 4
+     },
+     "half2": {
+      "total_pct": -18.2,
+      "cagr_pct": -6.7,
+      "maxdd_pct": -30.7,
+      "ratio": -0.22,
+      "changes_per_year": 94,
+      "active_pct": 1
+     }
+    },
+    "cost_0_05": {
+     "main": {
+      "total_pct": -29.2,
+      "cagr_pct": -6.8,
+      "maxdd_pct": -53.6,
+      "ratio": -0.13,
+      "changes_per_year": 240,
+      "active_pct": 2
+     },
+     "half1": {
+      "total_pct": -34.2,
+      "cagr_pct": -18.9,
+      "maxdd_pct": -49.2,
+      "ratio": -0.38,
+      "changes_per_year": 454,
+      "active_pct": 4
+     },
+     "half2": {
+      "total_pct": 7.6,
+      "cagr_pct": 2.5,
+      "maxdd_pct": -23.4,
+      "ratio": 0.11,
+      "changes_per_year": 94,
+      "active_pct": 1
+     }
+    },
+    "no_cost": {
+     "main": {
+      "total_pct": 27.8,
+      "cagr_pct": 5.1,
+      "maxdd_pct": -34.4,
+      "ratio": 0.15,
+      "changes_per_year": 240,
+      "active_pct": 2
+     },
+     "half1": {
+      "total_pct": 3.6,
+      "cagr_pct": 1.8,
+      "maxdd_pct": -34.4,
+      "ratio": 0.05,
+      "changes_per_year": 454,
+      "active_pct": 4
+     },
+     "half2": {
+      "total_pct": 23.4,
+      "cagr_pct": 7.5,
+      "maxdd_pct": -20.5,
+      "ratio": 0.37,
+      "changes_per_year": 94,
+      "active_pct": 1
+     }
+    },
+    "long_only_E3": {
+     "main": {
+      "total_pct": -26.2,
+      "cagr_pct": -6,
+      "maxdd_pct": -49.7,
+      "ratio": -0.12,
+      "changes_per_year": 81,
+      "active_pct": 63
+     },
+     "half1": {
+      "total_pct": -14.5,
+      "cagr_pct": -7.5,
+      "maxdd_pct": -40,
+      "ratio": -0.19,
+      "changes_per_year": 82,
+      "active_pct": 63
+     },
+     "half2": {
+      "total_pct": -13.9,
+      "cagr_pct": -5,
+      "maxdd_pct": -49.7,
+      "ratio": -0.1,
+      "changes_per_year": 81,
+      "active_pct": 62
+     }
+    }
+   }
+  },
+  "solusdt": {
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "ic": {
+    "1": {
+     "ret_1h": {
+      "mean_ic": -0.0338,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.011,
+       -0.029,
+       -0.055,
+       -0.056,
+       -0.02,
+       -0.03
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0346,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.028,
+       -0.026,
+       -0.046,
+       -0.065,
+       -0.015,
+       -0.028
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0253,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.025,
+       -0.019,
+       -0.032,
+       -0.028,
+       -0.034,
+       -0.014
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0277,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.019,
+       -0.004,
+       -0.046,
+       -0.043,
+       -0.019,
+       -0.035
+      ],
+      "ok": true
+     },
+     "flow_24h": {
+      "mean_ic": -0.0163,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.02,
+       -0.008,
+       -0.015,
+       -0.023,
+       -0.012,
+       -0.02
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.009,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.03,
+       -0.023,
+       0.014,
+       0.01,
+       0.007,
+       0.017
+      ],
+      "ok": false
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0109,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       0.026,
+       -0.001,
+       0.02,
+       0.018,
+       0.007,
+       -0.005
+      ],
+      "ok": false
+     },
+     "range_pos": {
+      "mean_ic": -0.0296,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.016,
+       -0.027,
+       -0.047,
+       -0.041,
+       -0.029,
+       -0.018
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": 0.0027,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       -0.003,
+       0.004,
+       0.01,
+       0.013,
+       0.005,
+       -0.012
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0026,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.019,
+       -0.003,
+       -0.014,
+       -0.007,
+       -0.006,
+       -0.005
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0364,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.019,
+       -0.046,
+       -0.055,
+       -0.059,
+       -0.018,
+       -0.021
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": 0.0046,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       0.007,
+       0.032,
+       -0.005,
+       0.003,
+       0.004,
+       -0.013
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": 0.0063,
+      "same_sign_years": 3,
+      "years": 6,
+      "by_year": [
+       -0.014,
+       -0.005,
+       0.026,
+       0.012,
+       0.024,
+       -0.004
+      ],
+      "ok": false
+     }
+    },
+    "4": {
+     "ret_1h": {
+      "mean_ic": -0.0214,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.022,
+       -0.01,
+       -0.024,
+       -0.049,
+       -0.003,
+       -0.02
+      ],
+      "ok": true
+     },
+     "ret_4h": {
+      "mean_ic": -0.0292,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.034,
+       -0.024,
+       -0.047,
+       -0.048,
+       0.008,
+       -0.03
+      ],
+      "ok": true
+     },
+     "ret_24h": {
+      "mean_ic": -0.0337,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.047,
+       -0.023,
+       -0.042,
+       -0.035,
+       -0.039,
+       -0.017
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": -0.0134,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.017,
+       0.008,
+       -0.008,
+       -0.034,
+       -0.007,
+       -0.021
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": -0.0113,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       -0.022,
+       0.003,
+       -0.004,
+       -0.031,
+       0.009,
+       -0.023
+      ],
+      "ok": false
+     },
+     "volume_z": {
+      "mean_ic": 0.0212,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.059,
+       -0.034,
+       0.036,
+       0.024,
+       0.018,
+       0.025
+      ],
+      "ok": true
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0235,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.055,
+       0.017,
+       0.032,
+       0.042,
+       0.008,
+       -0.012
+      ],
+      "ok": true
+     },
+     "range_pos": {
+      "mean_ic": -0.0226,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.015,
+       -0.023,
+       -0.038,
+       -0.023,
+       -0.036,
+       0
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": -0.0017,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       -0.006,
+       0.009,
+       -0.005,
+       -0.001,
+       -0.014,
+       0.007
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0046,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.028,
+       -0.006,
+       -0.028,
+       -0.018,
+       -0.002,
+       -0.001
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0265,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.038,
+       -0.022,
+       -0.028,
+       -0.051,
+       -0.001,
+       -0.019
+      ],
+      "ok": true
+     },
+     "hour_sin": {
+      "mean_ic": 0.0062,
+      "same_sign_years": 2,
+      "years": 6,
+      "by_year": [
+       0.018,
+       0.048,
+       -0.01,
+       -0.004,
+       -0.002,
+       -0.012
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": 0.0187,
+      "same_sign_years": 4,
+      "years": 6,
+      "by_year": [
+       -0.032,
+       0.004,
+       0.05,
+       0.041,
+       0.062,
+       -0.012
+      ],
+      "ok": false
+     }
+    },
+    "24": {
+     "ret_1h": {
+      "mean_ic": -0.0102,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.016,
+       -0.006,
+       -0.011,
+       -0.017,
+       -0.017,
+       0.006
+      ],
+      "ok": false
+     },
+     "ret_4h": {
+      "mean_ic": -0.0144,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.043,
+       -0.012,
+       -0.009,
+       -0.016,
+       -0.016,
+       0.009
+      ],
+      "ok": false
+     },
+     "ret_24h": {
+      "mean_ic": -0.0321,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       -0.077,
+       -0.025,
+       -0.01,
+       -0.04,
+       -0.014,
+       -0.027
+      ],
+      "ok": true
+     },
+     "flow_1h": {
+      "mean_ic": 0.0023,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.005,
+       0.007,
+       0.011,
+       -0.021,
+       0.005,
+       0.007
+      ],
+      "ok": false
+     },
+     "flow_24h": {
+      "mean_ic": 0.0209,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.045,
+       0.046,
+       0.062,
+       0.002,
+       0.051,
+       0.01
+      ],
+      "ok": true
+     },
+     "volume_z": {
+      "mean_ic": 0.0373,
+      "same_sign_years": 6,
+      "years": 6,
+      "by_year": [
+       0.081,
+       0.011,
+       0.047,
+       0.06,
+       0.022,
+       0.003
+      ],
+      "ok": true
+     },
+     "vol_ratio": {
+      "mean_ic": 0.0405,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.113,
+       0.032,
+       0.047,
+       0.09,
+       0.021,
+       -0.06
+      ],
+      "ok": true
+     },
+     "range_pos": {
+      "mean_ic": -0.0244,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.069,
+       -0.036,
+       -0.029,
+       -0.001,
+       -0.019,
+       0.007
+      ],
+      "ok": true
+     },
+     "basis_z": {
+      "mean_ic": 0.0155,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       0.044,
+       0.017,
+       0.009,
+       0.006,
+       -0.01,
+       0.027
+      ],
+      "ok": false
+     },
+     "funding": {
+      "mean_ic": -0.0013,
+      "same_sign_years": 3,
+      "years": 6,
+      "by_year": [
+       0.054,
+       -0.014,
+       -0.054,
+       -0.037,
+       0.032,
+       0.009
+      ],
+      "ok": false
+     },
+     "other_ret_1h": {
+      "mean_ic": -0.0111,
+      "same_sign_years": 5,
+      "years": 6,
+      "by_year": [
+       -0.026,
+       -0.01,
+       -0.005,
+       -0.017,
+       -0.013,
+       0.005
+      ],
+      "ok": false
+     },
+     "hour_sin": {
+      "mean_ic": -0.0017,
+      "same_sign_years": 3,
+      "years": 6,
+      "by_year": [
+       -0.002,
+       0.001,
+       -0.016,
+       0,
+       0.003,
+       0.004
+      ],
+      "ok": false
+     },
+     "hour_cos": {
+      "mean_ic": 0.0004,
+      "same_sign_years": 2,
+      "years": 6,
+      "by_year": [
+       0.012,
+       0.001,
+       -0.002,
+       -0.001,
+       -0.007,
+       -0.001
+      ],
+      "ok": false
+     }
+    }
+   },
+   "model": {
+    "out_of_sample_rank_ic_4h": 0.0077,
+    "prediction_std_pct": 0.309,
+    "coefficients_bp_per_std_by_year": {
+     "2022": [
+      5.04,
+      -16.67,
+      -43.45,
+      -5.85,
+      20.14,
+      16.53,
+      22.48,
+      32.65,
+      -16.13,
+      37.41,
+      -15.13,
+      4.09,
+      -8.63
+     ],
+     "2023": [
+      7.73,
+      -15.55,
+      -17.92,
+      -0.73,
+      8.28,
+      6.14,
+      7.26,
+      20.44,
+      -2.13,
+      30.47,
+      -15.02,
+      7.4,
+      -5.32
+     ],
+     "2024": [
+      6.27,
+      -12.4,
+      -12.84,
+      -0.02,
+      7.26,
+      7.23,
+      4.72,
+      15.92,
+      -0.76,
+      19.82,
+      -11.89,
+      5.26,
+      -0.77
+     ],
+     "2025": [
+      4.95,
+      -11.72,
+      -11.17,
+      -0.19,
+      5.95,
+      5.82,
+      6.41,
+      13.73,
+      -0.33,
+      16.48,
+      -10.39,
+      4.62,
+      1.55
+     ],
+     "2026": [
+      3.79,
+      -8.3,
+      -10.32,
+      -0.76,
+      6.69,
+      5.89,
+      4.52,
+      10.49,
+      -1.17,
+      15.39,
+      -8.22,
+      4.56,
+      2.46
+     ]
+    },
+    "cost_0_15": {
+     "main": {
+      "total_pct": -99.8,
+      "cagr_pct": -72.7,
+      "maxdd_pct": -99.8,
+      "ratio": -0.73,
+      "changes_per_year": 1059,
+      "active_pct": 17
+     },
+     "half1": {
+      "total_pct": -99.2,
+      "cagr_pct": -90.9,
+      "maxdd_pct": -99.2,
+      "ratio": -0.92,
+      "changes_per_year": 1670,
+      "active_pct": 33
+     },
+     "half2": {
+      "total_pct": -79.6,
+      "cagr_pct": -42,
+      "maxdd_pct": -83.6,
+      "ratio": -0.5,
+      "changes_per_year": 641,
+      "active_pct": 7
+     }
+    },
+    "cost_0_05": {
+     "main": {
+      "total_pct": -67.6,
+      "cagr_pct": -20.5,
+      "maxdd_pct": -89.6,
+      "ratio": -0.23,
+      "changes_per_year": 1059,
+      "active_pct": 17
+     },
+     "half1": {
+      "total_pct": -75.5,
+      "cagr_pct": -50.5,
+      "maxdd_pct": -89.6,
+      "ratio": -0.56,
+      "changes_per_year": 1670,
+      "active_pct": 33
+     },
+     "half2": {
+      "total_pct": 32.5,
+      "cagr_pct": 10.1,
+      "maxdd_pct": -34.1,
+      "ratio": 0.3,
+      "changes_per_year": 641,
+      "active_pct": 7
+     }
+    },
+    "no_cost": {
+     "main": {
+      "total_pct": 346.4,
+      "cagr_pct": 35.6,
+      "maxdd_pct": -74.7,
+      "ratio": 0.48,
+      "changes_per_year": 1059,
+      "active_pct": 17
+     },
+     "half1": {
+      "total_pct": 32.2,
+      "cagr_pct": 15,
+      "maxdd_pct": -74.7,
+      "ratio": 0.2,
+      "changes_per_year": 1670,
+      "active_pct": 33
+     },
+     "half2": {
+      "total_pct": 237.6,
+      "cagr_pct": 51.8,
+      "maxdd_pct": -28.9,
+      "ratio": 1.79,
+      "changes_per_year": 641,
+      "active_pct": 7
+     }
+    },
+    "long_only_E3": {
+     "main": {
+      "total_pct": 132.5,
+      "cagr_pct": 18.7,
+      "maxdd_pct": -58.9,
+      "ratio": 0.32,
+      "changes_per_year": 80,
+      "active_pct": 61
+     },
+     "half1": {
+      "total_pct": 161.3,
+      "cagr_pct": 61.7,
+      "maxdd_pct": -58.9,
+      "ratio": 1.05,
+      "changes_per_year": 78,
+      "active_pct": 59
+     },
+     "half2": {
+      "total_pct": -11.1,
+      "cagr_pct": -4,
+      "maxdd_pct": -49,
+      "ratio": -0.08,
+      "changes_per_year": 82,
+      "active_pct": 63
+     }
+    }
+   }
+  }
+ },
+ "informative": {
+  "1": [
+   "ret_1h",
+   "ret_4h",
+   "ret_24h",
+   "flow_1h",
+   "range_pos",
+   "other_ret_1h"
+  ],
+  "4": [
+   "ret_1h",
+   "ret_4h",
+   "ret_24h",
+   "range_pos",
+   "other_ret_1h"
+  ],
+  "24": [
+   "ret_4h",
+   "ret_24h",
+   "range_pos",
+   "funding"
+  ]
+ },
+ "verdict": {
+  "M1": {
+   "positive_main": false,
+   "positive_both_halves": false,
+   "ratio_better_than_long_only_E3": false,
+   "repeats": false,
+   "passed": false
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "schema": "whale-alerts/1",
+ "is_trade_signal": false,
+ "disclaimer": "Information only. The 18-month test found no profitable whale rule; tokens that market makers received in size on average fell vs BTC over 7 days in the held-back part (-5.43%, 20 cases; the earlier part, 28 cases, was +1.05%). Not a buy or sell instruction.",
+ "generated_at": "2026-12-14T08:00:01Z",
+ "thresholds": {
+  "Q": 0.99,
+  "W1_FLOOR": 250000,
+  "W2_FLOOR": 250000,
+  "W3_FLOOR": 100000,
+  "W4_FLOOR": 1000000,
+  "W5_FLOOR": 250000,
+  "ACTIVE_MIN": 1000,
+  "MIN_HISTORY_DAYS": 90,
+  "W4_MIN_DAYS": 30,
+  "NATIVE_MIN_DAYS": 30,
+  "SCAN_HOURS": 2,
+  "BUCKET_KEEP_H": 74,
+  "NATIVE_MAX_GAP_H": 3,
+  "DAY_MIN_HOURS": 20,
+  "FINALIZE_AFTER_H": 3,
+  "COOLDOWN_H": {
+   "W1": 24,
+   "W2": 72,
+   "W3": 24,
+   "W4": 24,
+   "W5": 24
+  },
+  "KEEP_FIRED_DAYS": 30,
+  "HISTORY_CAP_DAYS": 400,
+  "LIST_MAX": 50,
+  "MAX_NOTIFY": 5,
+  "NATIVE_JUMP_SHARE": 0.5,
+  "NATIVE_GUARD_MIN": 2,
+  "LOCK_STALE_MIN": 20
+ },
+ "last_check": {
+  "at": "2026-12-14T08:00:01Z",
+  "chains": {
+   "ethereum": {
+    "ok": true,
+    "error": null,
+    "from_block": 26626580,
+    "to_block": 26627177,
+    "from_time": "2026-12-14T05:59:35.000Z",
+    "to_time": "2026-12-14T07:59:35.000Z",
+    "transfers": 2894
+   },
+   "arbitrum": {
+    "ok": true,
+    "error": null,
+    "from_block": 533152116,
+    "to_block": 533176206,
+    "from_time": "2026-12-14T05:59:56.000Z",
+    "to_time": "2026-12-14T07:59:56.000Z",
+    "transfers": 154
+   },
+   "base": {
+    "ok": true,
+    "error": null,
+    "from_block": 70188107,
+    "to_block": 70224110,
+    "from_time": "2026-12-14T05:59:57.000Z",
+    "to_time": "2026-12-14T07:59:57.000Z",
+    "transfers": 0
+   }
+  },
+  "new_transfers": 1532,
+  "counted_sides": 842,
+  "native_checked": 43,
+  "native_moves": 4,
+  "eth_usd": 1486.19,
+  "btc_usd": 47333.36,
+  "native_failed": 0,
+  "native_suspect_skipped": 0,
+  "native_chains_skipped": [],
+  "w4": {
+   "history_days": 60,
+   "needed": 30,
+   "active": true
+  },
+  "native_history_days": 60,
+  "token_history_days": 548,
+  "baseline": {
+   "built_at": "2026-12-02T14:45:25Z",
+   "backfill": "2025-06-01..2026-11-30"
+  },
+  "fresh_state": false,
+  "days_added_to_history": [],
+  "duration_s": 31,
+  "prices": {
+   "source": "cache 2026-12-13T11:00:16Z",
+   "exchanges": {
+    "binance": true,
+    "bybit": true,
+    "okx": true,
+    "coinbase": true
+   }
+  },
+  "delivery": {
+   "skipped": true
+  }
+ },
+ "alerts": [
+  {
+   "key": "W4|Coinbase|grp:btc|in",
+   "type": "W4",
+   "at": "2026-12-05T16:00:01Z",
+   "entity": "Coinbase",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:btc",
+   "symbol": "grp:btc",
+   "direction": "in",
+   "usd": 9218488,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/tx/0xb9274f6469dddcf8662fc203bacd674828e713b07d474f6995151cd0ae05b3e2",
+   "text": "Біржа: на відстежувані гаманці Coinbase за 24 год надійшло на 9,2 млн $ обгорнутого BTC (WBTC, cbBTC) більше, ніж виведено — більше, ніж будь-коли за час спостереження (днів: 60). Надходження на біржу часто готують до продажу, але показник грубий: ми бачимо лише кілька гаманців біржі. Це інформація, не сигнал. https://etherscan.io/tx/0xb9274f6469dddcf8662fc203bacd674828e713b07d474f6995151cd0ae05b3e2"
+  },
+  {
+   "key": "W4|Coinbase|grp:eth|out",
+   "type": "W4",
+   "at": "2026-12-05T12:00:02Z",
+   "entity": "Coinbase",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:eth",
+   "symbol": "grp:eth",
+   "direction": "out",
+   "usd": -97470277,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+   "text": "Біржа: з відстежуваних гаманців Coinbase за 24 год виведено на 97,5 млн $ ETH (разом з WETH) більше, ніж надійшло — більше, ніж будь-коли за час спостереження (днів: 60). Показник грубий: це можуть бути перекази між власними гаманцями біржі. Це інформація, не сигнал. https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b"
+  },
+  {
+   "key": "W4|Coinbase|grp:eth|in",
+   "type": "W4",
+   "at": "2026-12-04T12:00:01Z",
+   "entity": "Coinbase",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:eth",
+   "symbol": "grp:eth",
+   "direction": "in",
+   "usd": 95681891,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+   "text": "Біржа: на відстежувані гаманці Coinbase за 24 год надійшло на 95,7 млн $ ETH (разом з WETH) більше, ніж виведено — більше, ніж будь-коли за час спостереження (днів: 60). Надходження на біржу часто готують до продажу, але показник грубий: ми бачимо лише кілька гаманців біржі. Це інформація, не сигнал. https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b"
+  },
+  {
+   "key": "W4|Binance|grp:eth|in",
+   "type": "W4",
+   "at": "2026-12-04T08:00:01Z",
+   "entity": "Binance",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:eth",
+   "symbol": "grp:eth",
+   "direction": "in",
+   "usd": 1030155328,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/address/0xf977814e90da44bfa03b6295a0616a897441acec",
+   "text": "Біржа: на відстежувані гаманці Binance за 24 год надійшло на 1,03 млрд $ ETH (разом з WETH) більше, ніж виведено — більше, ніж будь-коли за час спостереження (днів: 60). Надходження на біржу часто готують до продажу, але показник грубий: ми бачимо лише кілька гаманців біржі. Це інформація, не сигнал. https://etherscan.io/address/0xf977814e90da44bfa03b6295a0616a897441acec"
+  },
+  {
+   "key": "W4|Binance|grp:stable|in",
+   "type": "W4",
+   "at": "2026-12-04T07:00:01Z",
+   "entity": "Binance",
+   "category": "exchange",
+   "entities": null,
+   "token": "grp:stable",
+   "symbol": "grp:stable",
+   "direction": "in",
+   "usd": 2663048316,
+   "reason": null,
+   "exchanges": [],
+   "link": "https://etherscan.io/tx/0xcb1a1cce2d986dcb7bc361fb7262d6167baebe061e4b7577015ab9003ff3e937",
+   "text": "Біржа: на відстежувані гаманці Binance за 24 год надійшло на 2,66 млрд $ стейблкоїнів (USDT, USDC тощо) більше, ніж виведено — більше, ніж будь-коли за час спостереження (днів: 60). Стейблкоїни на біржу заводять і для купівлі, і для інших цілей; показник грубий: ми бачимо лише кілька гаманців біржі. Це інформація, не сигнал. https://etherscan.io/tx/0xcb1a1cce2d986dcb7bc361fb7262d6167baebe061e4b7577015ab9003ff3e937"
+  }
+ ]
+}

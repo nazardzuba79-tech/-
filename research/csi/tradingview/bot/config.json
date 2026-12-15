@@ -1,0 +1,14 @@
+{
+  "mode": "paper",
+  "capital_usdt": 10000,
+  "signal": {
+    "source": "Bitstamp BTCUSD, closed 4-hour bars (the market the rule was tested on)",
+    "endpoint": "https://www.bitstamp.net/api/v2/ohlc/btcusd/",
+    "ticker": "https://www.bitstamp.net/api/v2/ticker/btcusd/"
+  },
+  "exchange": { "name": "bybit", "category": "spot", "symbol": "BTCUSDT" },
+  "paper_cost": 0.0015,
+  "min_trade_usdt": 10,
+  "max_order_usdt": 5000,
+  "i_understand_real_money": false
+}

@@ -1,0 +1,48 @@
+{
+ "A": {
+  "variant_ids": 119,
+  "sig_token_series": 7141,
+  "episodes": 16519,
+  "cooldown_skipped": 2009,
+  "events_rebuilt": 14510,
+  "events_reported": 14510,
+  "ids_with_count_mismatch": 0,
+  "event_day_or_token_mismatch": 0,
+  "entry_not_c_plus_1": 0,
+  "examples": [],
+  "T_star_recomputed": "2024-07-01",
+  "union_P_events_entry_le_20698": 678,
+  "period_label_mismatch": 0,
+  "positions": {
+   "n": 19938,
+   "without_matching_event": 0,
+   "entry_px_not_event_P0": 0,
+   "hold_exit_before_90_days": 0,
+   "max_open_at_any_entry_day": 10,
+   "overlapping_positions_same_token": 0
+  }
+ },
+ "B": {
+  "variant_ids": 119,
+  "sig_token_series": 7141,
+  "episodes": 16519,
+  "cooldown_skipped": 2009,
+  "events_rebuilt": 14510,
+  "events_reported": 14510,
+  "ids_with_count_mismatch": 0,
+  "event_day_or_token_mismatch": 0,
+  "entry_not_c_plus_1": 0,
+  "examples": [],
+  "T_star_recomputed": "2024-07-01",
+  "union_P_events_entry_le_20698": 678,
+  "period_label_mismatch": 0,
+  "positions": {
+   "n": 19938,
+   "without_matching_event": 0,
+   "entry_px_not_event_P0": 0,
+   "hold_exit_before_90_days": 0,
+   "max_open_at_any_entry_day": 10,
+   "overlapping_positions_same_token": 0
+  }
+ }
+}

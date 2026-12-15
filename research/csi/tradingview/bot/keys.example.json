@@ -1,0 +1,4 @@
+{
+  "testnet": { "key": "", "secret": "" },
+  "live": { "key": "", "secret": "" }
+}

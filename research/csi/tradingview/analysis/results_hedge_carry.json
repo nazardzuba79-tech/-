@@ -1,0 +1,1164 @@
+{
+ "plan": "PREREGISTRATION_HEDGE_CARRY.md",
+ "cost": 0.0015,
+ "assets": {
+  "btcusdt": {
+   "eval_from": "2020-04-05T16:00Z",
+   "eval_to": "2026-11-30T20:00Z",
+   "bars": 15841,
+   "results": {
+    "S0": {
+     "main": {
+      "total_pct": 754.1,
+      "cagr_pct": 38,
+      "maxdd_pct": -77,
+      "ratio": 0.49,
+      "sharpe": 0.85,
+      "sortino": 1.22,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 325.8,
+       "2021": 59.8,
+       "2022": -64.2,
+       "2023": 155.6,
+       "2024": 121.3,
+       "2025": -6.3,
+       "2026": -33.7
+      }
+     },
+     "half1": {
+      "total_pct": 329.2,
+      "cagr_pct": 54.9,
+      "maxdd_pct": -77,
+      "ratio": 0.71,
+      "sharpe": 0.99,
+      "sortino": 1.42,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 325.8,
+       "2021": 59.8,
+       "2022": -64.2,
+       "2023": 76.5
+      }
+     },
+     "half2": {
+      "total_pct": 98.7,
+      "cagr_pct": 22.9,
+      "maxdd_pct": -54.8,
+      "ratio": 0.42,
+      "sharpe": 0.68,
+      "sortino": 0.98,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2023": 44.8,
+       "2024": 121.3,
+       "2025": -6.3,
+       "2026": -33.7
+      }
+     }
+    },
+    "S1": {
+     "main": {
+      "total_pct": 585.2,
+      "cagr_pct": 33.5,
+      "maxdd_pct": -45.5,
+      "ratio": 0.74,
+      "sharpe": 1.04,
+      "sortino": 1.53,
+      "changes_per_year": 80,
+      "turnover_per_year": 29.1,
+      "by_year_pct": {
+       "2020": 180.1,
+       "2021": 46.3,
+       "2022": -29.9,
+       "2023": 68.5,
+       "2024": 66.8,
+       "2025": -4.9,
+       "2026": -10.8
+      }
+     },
+     "half1": {
+      "total_pct": 315.3,
+      "cagr_pct": 53.4,
+      "maxdd_pct": -45.5,
+      "ratio": 1.17,
+      "sharpe": 1.27,
+      "sortino": 1.88,
+      "changes_per_year": 75,
+      "turnover_per_year": 28,
+      "by_year_pct": {
+       "2020": 180.1,
+       "2021": 46.3,
+       "2022": -29.9,
+       "2023": 44.6
+      }
+     },
+     "half2": {
+      "total_pct": 64.9,
+      "cagr_pct": 16.2,
+      "maxdd_pct": -31.4,
+      "ratio": 0.52,
+      "sharpe": 0.73,
+      "sortino": 1.08,
+      "changes_per_year": 85,
+      "turnover_per_year": 30.4,
+      "by_year_pct": {
+       "2023": 16.5,
+       "2024": 66.8,
+       "2025": -4.9,
+       "2026": -10.8
+      }
+     }
+    },
+    "K1": {
+     "main": {
+      "total_pct": 785.4,
+      "cagr_pct": 38.8,
+      "maxdd_pct": -41.6,
+      "ratio": 0.93,
+      "sharpe": 1.15,
+      "sortino": 1.71,
+      "changes_per_year": 80,
+      "turnover_per_year": 29.2,
+      "by_year_pct": {
+       "2020": 186.6,
+       "2021": 59.7,
+       "2022": -28.3,
+       "2023": 73.5,
+       "2024": 74.5,
+       "2025": -2,
+       "2026": -8.9
+      }
+     },
+     "half1": {
+      "total_pct": 382,
+      "cagr_pct": 60.4,
+      "maxdd_pct": -41.6,
+      "ratio": 1.45,
+      "sharpe": 1.39,
+      "sortino": 2.05,
+      "changes_per_year": 75,
+      "turnover_per_year": 28.1,
+      "by_year_pct": {
+       "2020": 186.6,
+       "2021": 59.7,
+       "2022": -28.3,
+       "2023": 47.1
+      }
+     },
+     "half2": {
+      "total_pct": 83.2,
+      "cagr_pct": 20,
+      "maxdd_pct": -30,
+      "ratio": 0.67,
+      "sharpe": 0.86,
+      "sortino": 1.28,
+      "changes_per_year": 85,
+      "turnover_per_year": 30.5,
+      "by_year_pct": {
+       "2023": 17.8,
+       "2024": 74.5,
+       "2025": -2,
+       "2026": -8.9
+      }
+     }
+    },
+    "K1_cost05": {
+     "main": {
+      "total_pct": 975.1,
+      "cagr_pct": 42.9,
+      "maxdd_pct": -39.5,
+      "ratio": 1.09,
+      "sharpe": 1.24,
+      "sortino": 1.84,
+      "changes_per_year": 80,
+      "turnover_per_year": 29.2,
+      "by_year_pct": {
+       "2020": 192.3,
+       "2021": 64.3,
+       "2022": -26.2,
+       "2023": 78.5,
+       "2024": 80,
+       "2025": 0.9,
+       "2026": -6.3
+      }
+     },
+     "half1": {
+      "total_pct": 429.2,
+      "cagr_pct": 65,
+      "maxdd_pct": -39.5,
+      "ratio": 1.65,
+      "sharpe": 1.46,
+      "sortino": 2.15,
+      "changes_per_year": 75,
+      "turnover_per_year": 28.1,
+      "by_year_pct": {
+       "2020": 192.3,
+       "2021": 64.3,
+       "2022": -26.2,
+       "2023": 49.4
+      }
+     },
+     "half2": {
+      "total_pct": 102.8,
+      "cagr_pct": 23.7,
+      "maxdd_pct": -28.5,
+      "ratio": 0.83,
+      "sharpe": 0.98,
+      "sortino": 1.46,
+      "changes_per_year": 85,
+      "turnover_per_year": 30.5,
+      "by_year_pct": {
+       "2023": 19.4,
+       "2024": 80,
+       "2025": 0.9,
+       "2026": -6.3
+      }
+     }
+    },
+    "K2": {
+     "main": {
+      "total_pct": 108.7,
+      "cagr_pct": 11.7,
+      "maxdd_pct": -2,
+      "ratio": 5.87,
+      "sharpe": 4.89,
+      "sortino": 7.51,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 11.8,
+       "2021": 35.9,
+       "2022": 4.3,
+       "2023": 7.9,
+       "2024": 12.8,
+       "2025": 5.3,
+       "2026": 3.2
+      }
+     },
+     "half1": {
+      "total_pct": 64.5,
+      "cagr_pct": 16.1,
+      "maxdd_pct": -2,
+      "ratio": 8.11,
+      "sharpe": 4.85,
+      "sortino": 7.38,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 11.8,
+       "2021": 35.9,
+       "2022": 4.3,
+       "2023": 4.2
+      }
+     },
+     "half2": {
+      "total_pct": 26.5,
+      "cagr_pct": 7.3,
+      "maxdd_pct": -0.4,
+      "ratio": 16.81,
+      "sharpe": 8.84,
+      "sortino": 15.9,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2023": 3.6,
+       "2024": 12.8,
+       "2025": 5.3,
+       "2026": 3.2
+      }
+     }
+    },
+    "K3": {
+     "main": {
+      "total_pct": 71.1,
+      "cagr_pct": 8.4,
+      "maxdd_pct": -4.4,
+      "ratio": 1.93,
+      "sharpe": 3.31,
+      "sortino": 4.63,
+      "changes_per_year": 11,
+      "turnover_per_year": 21.3,
+      "by_year_pct": {
+       "2020": 9,
+       "2021": 32.1,
+       "2022": -1.5,
+       "2023": 6,
+       "2024": 11.5,
+       "2025": 3.4,
+       "2026": -1.3
+      }
+     },
+     "half1": {
+      "total_pct": 47.9,
+      "cagr_pct": 12.5,
+      "maxdd_pct": -3.2,
+      "ratio": 3.94,
+      "sharpe": 3.65,
+      "sortino": 5.25,
+      "changes_per_year": 12,
+      "turnover_per_year": 23.4,
+      "by_year_pct": {
+       "2020": 9,
+       "2021": 32.1,
+       "2022": -1.5,
+       "2023": 4.2
+      }
+     },
+     "half2": {
+      "total_pct": 15.4,
+      "cagr_pct": 4.4,
+      "maxdd_pct": -4.4,
+      "ratio": 1.01,
+      "sharpe": 3.49,
+      "sortino": 4.15,
+      "changes_per_year": 10,
+      "turnover_per_year": 19.8,
+      "by_year_pct": {
+       "2023": 1.4,
+       "2024": 11.5,
+       "2025": 3.4,
+       "2026": -1.3
+      }
+     }
+    }
+   },
+   "funding": {
+    "sum_pct": 74.3,
+    "per_year_pct": {
+     "2020": 11.5,
+     "2021": 30.6,
+     "2022": 4.2,
+     "2023": 7.9,
+     "2024": 12,
+     "2025": 5.1,
+     "2026": 3.1
+    },
+    "share_negative_pct": 14
+   },
+   "basis_now_pct": -0.056
+  },
+  "ethusdt": {
+   "eval_from": "2020-06-24T04:00Z",
+   "eval_to": "2026-11-30T20:00Z",
+   "bars": 15364,
+   "results": {
+    "S0": {
+     "main": {
+      "total_pct": 568.5,
+      "cagr_pct": 34.3,
+      "maxdd_pct": -81.1,
+      "ratio": 0.42,
+      "sharpe": 0.77,
+      "sortino": 1.09,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 203.8,
+       "2021": 399.2,
+       "2022": -67.5,
+       "2023": 90.8,
+       "2024": 46.3,
+       "2025": -11,
+       "2026": -45.4
+      }
+     },
+     "half1": {
+      "total_pct": 558.5,
+      "cagr_pct": 79.6,
+      "maxdd_pct": -81.1,
+      "ratio": 0.98,
+      "sharpe": 1.11,
+      "sortino": 1.6,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 203.8,
+       "2021": 399.2,
+       "2022": -67.5,
+       "2023": 33.6
+      }
+     },
+     "half2": {
+      "total_pct": 1.4,
+      "cagr_pct": 0.4,
+      "maxdd_pct": -68,
+      "ratio": 0.01,
+      "sharpe": 0.32,
+      "sortino": 0.45,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2023": 42.7,
+       "2024": 46.3,
+       "2025": -11,
+       "2026": -45.4
+      }
+     }
+    },
+    "S1": {
+     "main": {
+      "total_pct": 304,
+      "cagr_pct": 24.2,
+      "maxdd_pct": -49.6,
+      "ratio": 0.49,
+      "sharpe": 0.73,
+      "sortino": 1.06,
+      "changes_per_year": 84,
+      "turnover_per_year": 31,
+      "by_year_pct": {
+       "2020": 75.7,
+       "2021": 163.2,
+       "2022": -18.6,
+       "2023": 14.2,
+       "2024": 26.1,
+       "2025": 0.4,
+       "2026": -25.8
+      }
+     },
+     "half1": {
+      "total_pct": 281.1,
+      "cagr_pct": 51.6,
+      "maxdd_pct": -40.9,
+      "ratio": 1.26,
+      "sharpe": 1.09,
+      "sortino": 1.58,
+      "changes_per_year": 85,
+      "turnover_per_year": 31.4,
+      "by_year_pct": {
+       "2020": 75.7,
+       "2021": 163.2,
+       "2022": -18.6,
+       "2023": 1.2
+      }
+     },
+     "half2": {
+      "total_pct": 6,
+      "cagr_pct": 1.8,
+      "maxdd_pct": -49.6,
+      "ratio": 0.04,
+      "sharpe": 0.22,
+      "sortino": 0.31,
+      "changes_per_year": 83,
+      "turnover_per_year": 30.7,
+      "by_year_pct": {
+       "2023": 12.8,
+       "2024": 26.1,
+       "2025": 0.4,
+       "2026": -25.8
+      }
+     }
+    },
+    "K1": {
+     "main": {
+      "total_pct": 398.9,
+      "cagr_pct": 28.4,
+      "maxdd_pct": -48.8,
+      "ratio": 0.58,
+      "sharpe": 0.81,
+      "sortino": 1.17,
+      "changes_per_year": 83,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2020": 80.4,
+       "2021": 184.1,
+       "2022": -18.8,
+       "2023": 17.2,
+       "2024": 33.1,
+       "2025": 2.9,
+       "2026": -25.2
+      }
+     },
+     "half1": {
+      "total_pct": 327.5,
+      "cagr_pct": 57.1,
+      "maxdd_pct": -40.5,
+      "ratio": 1.41,
+      "sharpe": 1.17,
+      "sortino": 1.69,
+      "changes_per_year": 85,
+      "turnover_per_year": 31.1,
+      "by_year_pct": {
+       "2020": 80.4,
+       "2021": 184.1,
+       "2022": -18.8,
+       "2023": 2.9
+      }
+     },
+     "half2": {
+      "total_pct": 16.4,
+      "cagr_pct": 4.8,
+      "maxdd_pct": -48.8,
+      "ratio": 0.1,
+      "sharpe": 0.31,
+      "sortino": 0.45,
+      "changes_per_year": 83,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2023": 13.8,
+       "2024": 33.1,
+       "2025": 2.9,
+       "2026": -25.2
+      }
+     }
+    },
+    "K1_cost05": {
+     "main": {
+      "total_pct": 508.3,
+      "cagr_pct": 32.4,
+      "maxdd_pct": -46.7,
+      "ratio": 0.69,
+      "sharpe": 0.88,
+      "sortino": 1.28,
+      "changes_per_year": 83,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2020": 83.4,
+       "2021": 193,
+       "2022": -16.4,
+       "2023": 21,
+       "2024": 37.2,
+       "2025": 6,
+       "2026": -23
+      }
+     },
+     "half1": {
+      "total_pct": 372.4,
+      "cagr_pct": 62,
+      "maxdd_pct": -38.3,
+      "ratio": 1.62,
+      "sharpe": 1.23,
+      "sortino": 1.78,
+      "changes_per_year": 85,
+      "turnover_per_year": 31.1,
+      "by_year_pct": {
+       "2020": 83.4,
+       "2021": 193,
+       "2022": -16.4,
+       "2023": 5.3
+      }
+     },
+     "half2": {
+      "total_pct": 28.5,
+      "cagr_pct": 8.1,
+      "maxdd_pct": -46.7,
+      "ratio": 0.17,
+      "sharpe": 0.4,
+      "sortino": 0.58,
+      "changes_per_year": 83,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2023": 14.9,
+       "2024": 37.2,
+       "2025": 6,
+       "2026": -23
+      }
+     }
+    },
+    "K2": {
+     "main": {
+      "total_pct": 123.3,
+      "cagr_pct": 13.3,
+      "maxdd_pct": -2.5,
+      "ratio": 5.3,
+      "sharpe": 4.96,
+      "sortino": 7.9,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 16.2,
+       "2021": 45.1,
+       "2022": 0.6,
+       "2023": 8.3,
+       "2024": 13.9,
+       "2025": 5,
+       "2026": 2
+      }
+     },
+     "half1": {
+      "total_pct": 76.8,
+      "cagr_pct": 19.4,
+      "maxdd_pct": -2.5,
+      "ratio": 7.72,
+      "sharpe": 5.14,
+      "sortino": 8.13,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2020": 16.2,
+       "2021": 45.1,
+       "2022": 0.6,
+       "2023": 4.5
+      }
+     },
+     "half2": {
+      "total_pct": 25.9,
+      "cagr_pct": 7.4,
+      "maxdd_pct": -0.6,
+      "ratio": 11.43,
+      "sharpe": 8.54,
+      "sortino": 15.13,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2023": 3.6,
+       "2024": 13.9,
+       "2025": 5,
+       "2026": 2
+      }
+     }
+    },
+    "K3": {
+     "main": {
+      "total_pct": 87.2,
+      "cagr_pct": 10.2,
+      "maxdd_pct": -4.4,
+      "ratio": 2.3,
+      "sharpe": 3.68,
+      "sortino": 5.46,
+      "changes_per_year": 11,
+      "turnover_per_year": 21.4,
+      "by_year_pct": {
+       "2020": 15.8,
+       "2021": 40.9,
+       "2022": -3,
+       "2023": 7.6,
+       "2024": 11.8,
+       "2025": 1.8,
+       "2026": -3.5
+      }
+     },
+     "half1": {
+      "total_pct": 64.5,
+      "cagr_pct": 16.7,
+      "maxdd_pct": -4.3,
+      "ratio": 3.89,
+      "sharpe": 4.42,
+      "sortino": 6.81,
+      "changes_per_year": 10,
+      "turnover_per_year": 20.5,
+      "by_year_pct": {
+       "2020": 15.8,
+       "2021": 40.9,
+       "2022": -3,
+       "2023": 3.9
+      }
+     },
+     "half2": {
+      "total_pct": 13.5,
+      "cagr_pct": 4,
+      "maxdd_pct": -4.4,
+      "ratio": 0.9,
+      "sharpe": 2.99,
+      "sortino": 3.54,
+      "changes_per_year": 12,
+      "turnover_per_year": 23,
+      "by_year_pct": {
+       "2023": 3.3,
+       "2024": 11.8,
+       "2025": 1.8,
+       "2026": -3.5
+      }
+     }
+    }
+   },
+   "funding": {
+    "sum_pct": 81.9,
+    "per_year_pct": {
+     "2020": 15.4,
+     "2021": 37.5,
+     "2022": 0.8,
+     "2023": 8.3,
+     "2024": 13,
+     "2025": 4.9,
+     "2026": 2
+    },
+    "share_negative_pct": 15
+   },
+   "basis_now_pct": -0.043
+  },
+  "solusdt": {
+   "eval_from": "2021-04-12T04:00Z",
+   "eval_to": "2026-11-30T20:00Z",
+   "bars": 13613,
+   "results": {
+    "S0": {
+     "main": {
+      "total_pct": 148.2,
+      "cagr_pct": 17.5,
+      "maxdd_pct": -96.6,
+      "ratio": 0.18,
+      "sharpe": 0.67,
+      "sortino": 0.99,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2021": 500.8,
+       "2022": -94.1,
+       "2023": 920.3,
+       "2024": 86.1,
+       "2025": -34.2,
+       "2026": -43.6
+      }
+     },
+     "half1": {
+      "total_pct": 238.5,
+      "cagr_pct": 54.1,
+      "maxdd_pct": -96.6,
+      "ratio": 0.56,
+      "sharpe": 0.97,
+      "sortino": 1.45,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2021": 500.8,
+       "2022": -94.1,
+       "2023": 920.3,
+       "2024": -5.7
+      }
+     },
+     "half2": {
+      "total_pct": -26.8,
+      "cagr_pct": -10.5,
+      "maxdd_pct": -78.5,
+      "ratio": -0.13,
+      "sharpe": 0.25,
+      "sortino": 0.36,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2024": 97.3,
+       "2025": -34.2,
+       "2026": -43.6
+      }
+     }
+    },
+    "S1": {
+     "main": {
+      "total_pct": 755.3,
+      "cagr_pct": 46.4,
+      "maxdd_pct": -60.5,
+      "ratio": 0.77,
+      "sharpe": 0.93,
+      "sortino": 1.43,
+      "changes_per_year": 81,
+      "turnover_per_year": 29.3,
+      "by_year_pct": {
+       "2021": 218.5,
+       "2022": -45.3,
+       "2023": 421.2,
+       "2024": 22.2,
+       "2025": -9.6,
+       "2026": -14.7
+      }
+     },
+     "half1": {
+      "total_pct": 699.5,
+      "cagr_pct": 109.1,
+      "maxdd_pct": -60.5,
+      "ratio": 1.8,
+      "sharpe": 1.37,
+      "sortino": 2.14,
+      "changes_per_year": 79,
+      "turnover_per_year": 28,
+      "by_year_pct": {
+       "2021": 218.5,
+       "2022": -45.3,
+       "2023": 421.2,
+       "2024": -11.9
+      }
+     },
+     "half2": {
+      "total_pct": 6.9,
+      "cagr_pct": 2.4,
+      "maxdd_pct": -49.9,
+      "ratio": 0.05,
+      "sharpe": 0.27,
+      "sortino": 0.38,
+      "changes_per_year": 84,
+      "turnover_per_year": 30.6,
+      "by_year_pct": {
+       "2024": 38.7,
+       "2025": -9.6,
+       "2026": -14.7
+      }
+     }
+    },
+    "K1": {
+     "main": {
+      "total_pct": 479.4,
+      "cagr_pct": 36.6,
+      "maxdd_pct": -74.4,
+      "ratio": 0.49,
+      "sharpe": 0.82,
+      "sortino": 1.24,
+      "changes_per_year": 81,
+      "turnover_per_year": 29.1,
+      "by_year_pct": {
+       "2021": 235.6,
+       "2022": -65.6,
+       "2023": 419.9,
+       "2024": 28.7,
+       "2025": -10.8,
+       "2026": -15.8
+      }
+     },
+     "half1": {
+      "total_pct": 432.8,
+      "cagr_pct": 81.1,
+      "maxdd_pct": -74.4,
+      "ratio": 1.09,
+      "sharpe": 1.16,
+      "sortino": 1.8,
+      "changes_per_year": 78,
+      "turnover_per_year": 27.7,
+      "by_year_pct": {
+       "2021": 235.6,
+       "2022": -65.6,
+       "2023": 419.9,
+       "2024": -11.2
+      }
+     },
+     "half2": {
+      "total_pct": 8.5,
+      "cagr_pct": 2.9,
+      "maxdd_pct": -51.5,
+      "ratio": 0.06,
+      "sharpe": 0.28,
+      "sortino": 0.4,
+      "changes_per_year": 84,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2024": 44.7,
+       "2025": -10.8,
+       "2026": -15.8
+      }
+     }
+    },
+    "K1_cost05": {
+     "main": {
+      "total_pct": 582.7,
+      "cagr_pct": 40.6,
+      "maxdd_pct": -73.5,
+      "ratio": 0.55,
+      "sharpe": 0.86,
+      "sortino": 1.31,
+      "changes_per_year": 81,
+      "turnover_per_year": 29.1,
+      "by_year_pct": {
+       "2021": 242.5,
+       "2022": -64.6,
+       "2023": 434.4,
+       "2024": 32.7,
+       "2025": -8.1,
+       "2026": -13.5
+      }
+     },
+     "half1": {
+      "total_pct": 476.1,
+      "cagr_pct": 86.1,
+      "maxdd_pct": -73.5,
+      "ratio": 1.17,
+      "sharpe": 1.2,
+      "sortino": 1.85,
+      "changes_per_year": 78,
+      "turnover_per_year": 27.7,
+      "by_year_pct": {
+       "2021": 242.5,
+       "2022": -64.6,
+       "2023": 434.4,
+       "2024": -10.9
+      }
+     },
+     "half2": {
+      "total_pct": 18.3,
+      "cagr_pct": 6.1,
+      "maxdd_pct": -49.3,
+      "ratio": 0.12,
+      "sharpe": 0.35,
+      "sortino": 0.51,
+      "changes_per_year": 84,
+      "turnover_per_year": 30.8,
+      "by_year_pct": {
+       "2024": 49,
+       "2025": -8.1,
+       "2026": -13.5
+      }
+     }
+    },
+    "K2": {
+     "main": {
+      "total_pct": -13.1,
+      "cagr_pct": -2.5,
+      "maxdd_pct": -48.3,
+      "ratio": -0.05,
+      "sharpe": -0.19,
+      "sortino": -0.22,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2021": 17.6,
+       "2022": -36.1,
+       "2023": 1.4,
+       "2024": 14.7,
+       "2025": 0.2,
+       "2026": -0.4
+      }
+     },
+     "half1": {
+      "total_pct": -23,
+      "cagr_pct": -8.9,
+      "maxdd_pct": -48.3,
+      "ratio": -0.18,
+      "sharpe": -0.57,
+      "sortino": -0.65,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2021": 17.6,
+       "2022": -36.1,
+       "2023": 1.4,
+       "2024": 1.4
+      }
+     },
+     "half2": {
+      "total_pct": 12.6,
+      "cagr_pct": 4.3,
+      "maxdd_pct": -2.8,
+      "ratio": 1.55,
+      "sharpe": 3.59,
+      "sortino": 5.41,
+      "changes_per_year": 0,
+      "turnover_per_year": 0,
+      "by_year_pct": {
+       "2024": 13.1,
+       "2025": 0.2,
+       "2026": -0.4
+      }
+     }
+    },
+    "K3": {
+     "main": {
+      "total_pct": 5.2,
+      "cagr_pct": 0.9,
+      "maxdd_pct": -18,
+      "ratio": 0.05,
+      "sharpe": 0.37,
+      "sortino": 0.48,
+      "changes_per_year": 23,
+      "turnover_per_year": 45.1,
+      "by_year_pct": {
+       "2021": 15.4,
+       "2022": -3.2,
+       "2023": 1.8,
+       "2024": 11.9,
+       "2025": -12.6,
+       "2026": -5.3
+      }
+     },
+     "half1": {
+      "total_pct": 15.3,
+      "cagr_pct": 5.2,
+      "maxdd_pct": -5.6,
+      "ratio": 0.93,
+      "sharpe": 1.68,
+      "sortino": 2.33,
+      "changes_per_year": 15,
+      "turnover_per_year": 30.5,
+      "by_year_pct": {
+       "2021": 15.4,
+       "2022": -3.2,
+       "2023": 1.8,
+       "2024": 1.4
+      }
+     },
+     "half2": {
+      "total_pct": -9,
+      "cagr_pct": -3.3,
+      "maxdd_pct": -18,
+      "ratio": -0.18,
+      "sharpe": -1.72,
+      "sortino": -1.91,
+      "changes_per_year": 30,
+      "turnover_per_year": 60.4,
+      "by_year_pct": {
+       "2024": 10,
+       "2025": -12.6,
+       "2026": -5.3
+      }
+     }
+    }
+   },
+   "funding": {
+    "sum_pct": -7.6,
+    "per_year_pct": {
+     "2021": 15.4,
+     "2022": -38,
+     "2023": 1.3,
+     "2024": 13.7,
+     "2025": 0.4,
+     "2026": -0.3
+    },
+    "share_negative_pct": 30
+   },
+   "basis_now_pct": -0.043
+  }
+ },
+ "verdict": {
+  "K1": {
+   "cagr_higher_main": true,
+   "cagr_higher_both_halves": true,
+   "drawdown_not_worse_by_2pp": true,
+   "repeats": true,
+   "passed": true
+  },
+  "K2": {
+   "btc": true,
+   "repeats": true,
+   "passed": true
+  },
+  "K3": {
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  },
+  "V1": {
+   "drawdown_smaller": true,
+   "ratio_better_main": false,
+   "ratio_better_both_halves": false,
+   "passed": false
+  }
+ },
+ "vol_sizing": {
+  "data": "exports/btcusd_bitstamp_4h_20261201.csv",
+  "results": {
+   "E3": {
+    "main": {
+     "total_pct": 14531.6,
+     "cagr_pct": 57.9,
+     "maxdd_pct": -40.6,
+     "ratio": 1.43,
+     "sharpe": 1.42,
+     "sortino": 2.08,
+     "changes_per_year": 77,
+     "turnover_per_year": 28.5,
+     "by_year_pct": {
+      "2016": 89.9,
+      "2017": 478.7,
+      "2018": -9,
+      "2019": 64,
+      "2020": 216.6,
+      "2021": 62.9,
+      "2022": -26.6,
+      "2023": 65.5,
+      "2024": 63.8,
+      "2025": -2.3,
+      "2026": -11
+     }
+    },
+    "half1": {
+     "total_pct": 5157.3,
+     "cagr_pct": 120.8,
+     "maxdd_pct": -39,
+     "ratio": 3.1,
+     "sharpe": 2.07,
+     "sortino": 3.01,
+     "changes_per_year": 71,
+     "turnover_per_year": 26.9,
+     "by_year_pct": {
+      "2016": 89.9,
+      "2017": 478.7,
+      "2018": -9,
+      "2019": 64,
+      "2020": 216.6,
+      "2021": 1.2
+     }
+    },
+    "half2": {
+     "total_pct": 177.9,
+     "cagr_pct": 18.9,
+     "maxdd_pct": -40.6,
+     "ratio": 0.47,
+     "sharpe": 0.71,
+     "sortino": 1.05,
+     "changes_per_year": 83,
+     "turnover_per_year": 30.1,
+     "by_year_pct": {
+      "2021": 60.7,
+      "2022": -26.6,
+      "2023": 65.5,
+      "2024": 63.8,
+      "2025": -2.3,
+      "2026": -11
+     }
+    }
+   },
+   "V1": {
+    "main": {
+     "total_pct": 6233.7,
+     "cagr_pct": 46.2,
+     "maxdd_pct": -34.8,
+     "ratio": 1.33,
+     "sharpe": 1.48,
+     "sortino": 2.18,
+     "changes_per_year": 79,
+     "turnover_per_year": 24.1,
+     "by_year_pct": {
+      "2016": 99.2,
+      "2017": 211.6,
+      "2018": -12.9,
+      "2019": 74.6,
+      "2020": 188.9,
+      "2021": 28.6,
+      "2022": -23.9,
+      "2023": 59.3,
+      "2024": 68.2,
+      "2025": -1.8,
+      "2026": -9.8
+     }
+    },
+    "half1": {
+     "total_pct": 2654.2,
+     "cagr_pct": 94,
+     "maxdd_pct": -28.4,
+     "ratio": 3.31,
+     "sharpe": 2.24,
+     "sortino": 3.3,
+     "changes_per_year": 74,
+     "turnover_per_year": 21.2,
+     "by_year_pct": {
+      "2016": 99.2,
+      "2017": 211.6,
+      "2018": -12.9,
+      "2019": 74.6,
+      "2020": 188.9,
+      "2021": 1
+     }
+    },
+    "half2": {
+     "total_pct": 124.3,
+     "cagr_pct": 14.6,
+     "maxdd_pct": -34.8,
+     "ratio": 0.42,
+     "sharpe": 0.67,
+     "sortino": 0.98,
+     "changes_per_year": 84,
+     "turnover_per_year": 26.8,
+     "by_year_pct": {
+      "2021": 24.1,
+      "2022": -23.9,
+      "2023": 59.3,
+      "2024": 68.2,
+      "2025": -1.8,
+      "2026": -9.8
+     }
+    }
+   }
+  },
+  "vol_now": 0.53,
+  "vol_median": 0.57
+ }
+}

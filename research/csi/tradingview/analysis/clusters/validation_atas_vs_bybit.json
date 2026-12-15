@@ -1,0 +1,1956 @@
+{
+ "generated": "2026-12-03T07:09:50.948Z",
+ "atasSource": "ATAS X, tab 'CSI Кластери', chart BTCUSDT@Bybit 15m, read-only chart_get_bars footprint=true format=table on 2026-12-03; data source 'Bybit Only Market Data'; timesAreUtc=true; chartTimeZoneOffset=+02:00",
+ "barsRead": 45,
+ "barsWithLevels": 43,
+ "barsCompared": 45,
+ "barsMissingInDataset": [],
+ "sampleSpan": [
+  "2026-08-16T02:00:00",
+  "2026-12-02T12:00:00"
+ ],
+ "atasSampleSelfConsistency": {
+  "allOk": true,
+  "problems": []
+ },
+ "timeConvention": {
+  "open time UTC (0)": {
+   "compared": 45,
+   "volumeAndTicksExact": 44
+  },
+  "-15m": {
+   "compared": 45,
+   "volumeAndTicksExact": 0
+  },
+  "+15m": {
+   "compared": 45,
+   "volumeAndTicksExact": 0
+  },
+  "+2h (chart tz)": {
+   "compared": 45,
+   "volumeAndTicksExact": 0
+  },
+  "-2h": {
+   "compared": 45,
+   "volumeAndTicksExact": 0
+  }
+ },
+ "barFields": {
+  "volume": {
+   "n": 45,
+   "exact": 44,
+   "within0_1pct": 44,
+   "maxDiff": 0.21446755733495795
+  },
+  "bidVsSell": {
+   "n": 45,
+   "exact": 44,
+   "within0_1pct": 44,
+   "maxDiff": 0.2574374744325797
+  },
+  "askVsBuy": {
+   "n": 45,
+   "exact": 44,
+   "within0_1pct": 44,
+   "maxDiff": 0.06958382877526742
+  },
+  "delta": {
+   "n": 45,
+   "exact": 44,
+   "within0_1pct": 44,
+   "maxDiff": 16.787
+  },
+  "ticksVsTrades": {
+   "n": 45,
+   "exact": 44,
+   "within0_1pct": 44,
+   "maxDiff": 1
+  },
+  "bidVsBuy_swapped": {
+   "n": 45,
+   "exact": 0,
+   "within0_1pct": 0,
+   "maxDiff": 0.8888287880200909
+  }
+ },
+ "ohlcRoundedTo10": {
+  "floor": {
+   "o": 3,
+   "h": 5,
+   "l": 8,
+   "c": 1
+  },
+  "nearest": {
+   "o": 20,
+   "h": 28,
+   "l": 26,
+   "c": 22
+  },
+  "ceil": {
+   "o": 45,
+   "h": 45,
+   "l": 45,
+   "c": 45
+  }
+ },
+ "levels10usd": {
+  "ceil10": {
+   "bars": 43,
+   "levelCells": 901,
+   "bidExact": 899,
+   "askExact": 899,
+   "bidWithin0_1pct": 899,
+   "askWithin0_1pct": 899,
+   "barsWithSameLevelSet": 43,
+   "mismatchVolumeShare": 0.000476
+  },
+  "floor10": {
+   "bars": 43,
+   "levelCells": 936,
+   "bidExact": 6,
+   "askExact": 6,
+   "bidWithin0_1pct": 7,
+   "askWithin0_1pct": 6,
+   "barsWithSameLevelSet": 2,
+   "mismatchVolumeShare": 0.303068
+  },
+  "nearest10": {
+   "bars": 43,
+   "levelCells": 920,
+   "bidExact": 12,
+   "askExact": 7,
+   "bidWithin0_1pct": 14,
+   "askWithin0_1pct": 8,
+   "barsWithSameLevelSet": 13,
+   "mismatchVolumeShare": 0.185887
+  }
+ },
+ "conclusions": [
+  "Time: ATAS bar time = bar OPEN time in UTC (timesAreUtc true); offsets -15m/+15m/+-2h match 0 bars.",
+  "Sides: ATAS bidVolume = Bybit taker Sell volume, askVolume = taker Buy volume, delta = buy - sell, ticks = number of trades. Swapped sides match 0 bars.",
+  "Prices: ATAS shows OHLC and levels at a 10 USD step using CEIL (price rounded UP): 45/45 bars for all four OHLC fields; nearest and floor fail.",
+  "Levels: dataset ceil levels aggregated to 10 USD match ATAS bid and ask exactly in all cells except those of one bar; floor/nearest buckets do not (30% / 19% of volume misplaced).",
+  "One bar differs: 2026-08-16 02:00 UTC, ATAS has 2035 trades / 72.203 BTC vs Bybit archive 2451 / 91.916 BTC (ATAS is short of 19.713 BTC in that bar; its other fields are consistent with a partial bar). Treated as an ATAS history gap.",
+  "ETH was not compared with ATAS (only the BTC chart was read). RPI-flagged volume is 0 in the whole dataset."
+ ],
+ "firstRunOnFloorDatasetV1": {
+  "note": "builder v1 stored floor 1-USD levels; against the same 43 ATAS bars the 10-USD level mismatch share was floor 30.3%, nearest 18.6%, ceil-approximation 7.3% (only 128/906 bid cells exact); OHLC rounded to 10 matched ceil 45/45 vs nearest ~20-28/45. Raw trades of 2026-11-26 bucketed with pure ceil matched all 82 ATAS levels of 4 bars exactly; trades exactly at a multiple of 10 were 10-32% of bar volume. Hence v2 (ceil levels + at-price volumes) was built."
+ },
+ "perBar": [
+  {
+   "time": "2026-08-16T02:00:00",
+   "my": {
+    "o": 63052.2,
+    "h": 63052.2,
+    "l": 62990,
+    "c": 62996.4,
+    "v": 91.916,
+    "sell": 70.891,
+    "buy": 21.025,
+    "d": -49.866,
+    "n": 2451,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 63060,
+    "h": 63060,
+    "l": 62990,
+    "c": 63000,
+    "v": 72.203,
+    "bid": 52.641,
+    "ask": 19.562,
+    "d": -33.079,
+    "ticks": 2035
+   },
+   "levelMismatchVolume_ceil10": 19.713,
+   "levels_ceil10": {
+    "mine": 8,
+    "atas": 8
+   },
+   "levelMismatchVolume_floor10": 105.225,
+   "levels_floor10": {
+    "mine": 7,
+    "atas": 8
+   },
+   "levelMismatchVolume_nearest10": 60.297,
+   "levels_nearest10": {
+    "mine": 7,
+    "atas": 8
+   }
+  },
+  {
+   "time": "2026-08-16T02:15:00",
+   "my": {
+    "o": 62996.5,
+    "h": 63094.6,
+    "l": 62993.9,
+    "c": 63085.7,
+    "v": 417.017,
+    "sell": 41.722,
+    "buy": 375.295,
+    "d": 333.573,
+    "n": 4855,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 63000,
+    "h": 63100,
+    "l": 63000,
+    "c": 63090,
+    "v": 417.017,
+    "bid": 41.722,
+    "ask": 375.295,
+    "d": 333.573,
+    "ticks": 4855
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 11,
+    "atas": 11
+   },
+   "levelMismatchVolume_floor10": 267.738,
+   "levels_floor10": {
+    "mine": 11,
+    "atas": 11
+   },
+   "levelMismatchVolume_nearest10": 142.784,
+   "levels_nearest10": {
+    "mine": 11,
+    "atas": 11
+   }
+  },
+  {
+   "time": "2026-08-16T02:30:00",
+   "my": {
+    "o": 63085.6,
+    "h": 63126.3,
+    "l": 63080.4,
+    "c": 63122,
+    "v": 102.752,
+    "sell": 39.92,
+    "buy": 62.832,
+    "d": 22.912,
+    "n": 2769,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 63090,
+    "h": 63130,
+    "l": 63090,
+    "c": 63130,
+    "v": 102.752,
+    "bid": 39.92,
+    "ask": 62.832,
+    "d": 22.912,
+    "ticks": 2769
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 5,
+    "atas": 5
+   },
+   "levelMismatchVolume_floor10": 139.81,
+   "levels_floor10": {
+    "mine": 5,
+    "atas": 5
+   },
+   "levelMismatchVolume_nearest10": 81.8,
+   "levels_nearest10": {
+    "mine": 6,
+    "atas": 5
+   }
+  },
+  {
+   "time": "2026-08-16T02:45:00",
+   "my": {
+    "o": 63122,
+    "h": 63123.8,
+    "l": 63080.7,
+    "c": 63094,
+    "v": 145.494,
+    "sell": 99.74,
+    "buy": 45.754,
+    "d": -53.986,
+    "n": 2461,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 63130,
+    "h": 63130,
+    "l": 63090,
+    "c": 63100,
+    "v": 145.494,
+    "bid": 99.74,
+    "ask": 45.754,
+    "d": -53.986,
+    "ticks": 2461
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 5,
+    "atas": 5
+   },
+   "levelMismatchVolume_floor10": 215.308,
+   "levels_floor10": {
+    "mine": 5,
+    "atas": 5
+   },
+   "levelMismatchVolume_nearest10": 73.752,
+   "levels_nearest10": {
+    "mine": 5,
+    "atas": 5
+   }
+  },
+  {
+   "time": "2026-08-16T03:00:00",
+   "my": {
+    "o": 63094,
+    "h": 63097.6,
+    "l": 63087.9,
+    "c": 63092.2,
+    "v": 32.339,
+    "sell": 17.534,
+    "buy": 14.805,
+    "d": -2.729,
+    "n": 1336,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 63100,
+    "h": 63100,
+    "l": 63090,
+    "c": 63100,
+    "v": 32.339,
+    "bid": 17.534,
+    "ask": 14.805,
+    "d": -2.729,
+    "ticks": 1336
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 2,
+    "atas": 2
+   },
+   "levelMismatchVolume_floor10": 51.778,
+   "levels_floor10": {
+    "mine": 2,
+    "atas": 2
+   },
+   "levelMismatchVolume_nearest10": 16.998,
+   "levels_nearest10": {
+    "mine": 2,
+    "atas": 2
+   }
+  },
+  {
+   "time": "2026-08-22T22:00:00",
+   "my": {
+    "o": 76853.5,
+    "h": 77166.3,
+    "l": 76755.8,
+    "c": 77103.9,
+    "v": 761.614,
+    "sell": 352.959,
+    "buy": 408.655,
+    "d": 55.696,
+    "n": 29626,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 76860,
+    "h": 77170,
+    "l": 76760,
+    "c": 77110,
+    "v": 761.614,
+    "bid": 352.959,
+    "ask": 408.655,
+    "d": 55.696,
+    "ticks": 29626
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 42,
+    "atas": 42
+   },
+   "levelMismatchVolume_floor10": 465.8,
+   "levels_floor10": {
+    "mine": 42,
+    "atas": 42
+   },
+   "levelMismatchVolume_nearest10": 327.558,
+   "levels_nearest10": {
+    "mine": 42,
+    "atas": 42
+   }
+  },
+  {
+   "time": "2026-08-22T22:15:00",
+   "my": {
+    "o": 77103.9,
+    "h": 77169.8,
+    "l": 77040.1,
+    "c": 77044.3,
+    "v": 190.871,
+    "sell": 108.827,
+    "buy": 82.044,
+    "d": -26.783,
+    "n": 13082,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77110,
+    "h": 77170,
+    "l": 77050,
+    "c": 77050,
+    "v": 190.871,
+    "bid": 108.827,
+    "ask": 82.044,
+    "d": -26.783,
+    "ticks": 13082
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 13,
+    "atas": 13
+   },
+   "levelMismatchVolume_floor10": 116.488,
+   "levels_floor10": {
+    "mine": 13,
+    "atas": 13
+   },
+   "levelMismatchVolume_nearest10": 51.58,
+   "levels_nearest10": {
+    "mine": 14,
+    "atas": 13
+   }
+  },
+  {
+   "time": "2026-08-22T22:30:00",
+   "my": {
+    "o": 77044.4,
+    "h": 77086,
+    "l": 76857,
+    "c": 77055.2,
+    "v": 381.362,
+    "sell": 198.401,
+    "buy": 182.961,
+    "d": -15.44,
+    "n": 15592,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77050,
+    "h": 77090,
+    "l": 76860,
+    "c": 77060,
+    "v": 381.362,
+    "bid": 198.401,
+    "ask": 182.961,
+    "d": -15.44,
+    "ticks": 15592
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 24,
+    "atas": 24
+   },
+   "levelMismatchVolume_floor10": 257.668,
+   "levels_floor10": {
+    "mine": 24,
+    "atas": 24
+   },
+   "levelMismatchVolume_nearest10": 156.016,
+   "levels_nearest10": {
+    "mine": 24,
+    "atas": 24
+   }
+  },
+  {
+   "time": "2026-08-22T22:45:00",
+   "my": {
+    "o": 77056.5,
+    "h": 77141.8,
+    "l": 76955,
+    "c": 77000.4,
+    "v": 297.602,
+    "sell": 154.37,
+    "buy": 143.232,
+    "d": -11.138,
+    "n": 11616,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77060,
+    "h": 77150,
+    "l": 76960,
+    "c": 77010,
+    "v": 297.602,
+    "bid": 154.37,
+    "ask": 143.232,
+    "d": -11.138,
+    "ticks": 11616
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 20,
+    "atas": 20
+   },
+   "levelMismatchVolume_floor10": 194.76,
+   "levels_floor10": {
+    "mine": 20,
+    "atas": 20
+   },
+   "levelMismatchVolume_nearest10": 151.566,
+   "levels_nearest10": {
+    "mine": 19,
+    "atas": 20
+   }
+  },
+  {
+   "time": "2026-08-29T13:30:00",
+   "my": {
+    "o": 77613.1,
+    "h": 77686.7,
+    "l": 77601,
+    "c": 77633.7,
+    "v": 84.215,
+    "sell": 35.56,
+    "buy": 48.655,
+    "d": 13.095,
+    "n": 3598,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77620,
+    "h": 77690,
+    "l": 77610,
+    "c": 77640,
+    "v": 84.215,
+    "bid": 35.56,
+    "ask": 48.655,
+    "d": 13.095,
+    "ticks": 3598
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 9,
+    "atas": 9
+   },
+   "levelMismatchVolume_floor10": 74.138,
+   "levels_floor10": {
+    "mine": 9,
+    "atas": 9
+   },
+   "levelMismatchVolume_nearest10": 52.06,
+   "levels_nearest10": {
+    "mine": 10,
+    "atas": 9
+   }
+  },
+  {
+   "time": "2026-08-29T13:45:00",
+   "my": {
+    "o": 77633.7,
+    "h": 77689.3,
+    "l": 77622.6,
+    "c": 77663.7,
+    "v": 64.036,
+    "sell": 31.906,
+    "buy": 32.13,
+    "d": 0.224,
+    "n": 3002,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77640,
+    "h": 77690,
+    "l": 77630,
+    "c": 77670,
+    "v": 64.036,
+    "bid": 31.906,
+    "ask": 32.13,
+    "d": 0.224,
+    "ticks": 3002
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 7,
+    "atas": 7
+   },
+   "levelMismatchVolume_floor10": 51.264,
+   "levels_floor10": {
+    "mine": 7,
+    "atas": 7
+   },
+   "levelMismatchVolume_nearest10": 33.21,
+   "levels_nearest10": {
+    "mine": 8,
+    "atas": 7
+   }
+  },
+  {
+   "time": "2026-08-29T14:00:00",
+   "my": {
+    "o": 77663.6,
+    "h": 77689,
+    "l": 77622,
+    "c": 77650,
+    "v": 106.959,
+    "sell": 50.612,
+    "buy": 56.347,
+    "d": 5.735,
+    "n": 4059,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77670,
+    "h": 77690,
+    "l": 77630,
+    "c": 77650,
+    "v": 106.959,
+    "bid": 50.612,
+    "ask": 56.347,
+    "d": 5.735,
+    "ticks": 4059
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 7,
+    "atas": 7
+   },
+   "levelMismatchVolume_floor10": 95.684,
+   "levels_floor10": {
+    "mine": 7,
+    "atas": 7
+   },
+   "levelMismatchVolume_nearest10": 69.494,
+   "levels_nearest10": {
+    "mine": 8,
+    "atas": 7
+   }
+  },
+  {
+   "time": "2026-08-29T14:15:00",
+   "my": {
+    "o": 77650.1,
+    "h": 77715.9,
+    "l": 77634.2,
+    "c": 77663.5,
+    "v": 161.793,
+    "sell": 88.539,
+    "buy": 73.254,
+    "d": -15.285,
+    "n": 5336,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77660,
+    "h": 77720,
+    "l": 77640,
+    "c": 77670,
+    "v": 161.793,
+    "bid": 88.539,
+    "ask": 73.254,
+    "d": -15.285,
+    "ticks": 5336
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 9,
+    "atas": 9
+   },
+   "levelMismatchVolume_floor10": 83.432,
+   "levels_floor10": {
+    "mine": 9,
+    "atas": 9
+   },
+   "levelMismatchVolume_nearest10": 67.694,
+   "levels_nearest10": {
+    "mine": 10,
+    "atas": 9
+   }
+  },
+  {
+   "time": "2026-08-29T14:30:00",
+   "my": {
+    "o": 77663.5,
+    "h": 78000,
+    "l": 77654.6,
+    "c": 77882.4,
+    "v": 1237.332,
+    "sell": 400.122,
+    "buy": 837.21,
+    "d": 437.088,
+    "n": 25018,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 77670,
+    "h": 78000,
+    "l": 77660,
+    "c": 77890,
+    "v": 1237.332,
+    "bid": 400.122,
+    "ask": 837.21,
+    "d": 437.088,
+    "ticks": 25018
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 35,
+    "atas": 35
+   },
+   "levelMismatchVolume_floor10": 779.142,
+   "levels_floor10": {
+    "mine": 36,
+    "atas": 35
+   },
+   "levelMismatchVolume_nearest10": 424.854,
+   "levels_nearest10": {
+    "mine": 36,
+    "atas": 35
+   }
+  },
+  {
+   "time": "2026-09-10T08:00:00",
+   "my": {
+    "o": 78062.2,
+    "h": 78129.5,
+    "l": 78016.8,
+    "c": 78042.3,
+    "v": 410.907,
+    "sell": 202.186,
+    "buy": 208.721,
+    "d": 6.535,
+    "n": 16383,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 78070,
+    "h": 78130,
+    "l": 78020,
+    "c": 78050,
+    "v": 410.907,
+    "bid": 202.186,
+    "ask": 208.721,
+    "d": 6.535,
+    "ticks": 16383
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 12,
+    "atas": 12
+   },
+   "levelMismatchVolume_floor10": 206.386,
+   "levels_floor10": {
+    "mine": 12,
+    "atas": 12
+   },
+   "levelMismatchVolume_nearest10": 115.992,
+   "levels_nearest10": {
+    "mine": 12,
+    "atas": 12
+   }
+  },
+  {
+   "time": "2026-09-10T08:15:00",
+   "my": {
+    "o": 78042.2,
+    "h": 78139.8,
+    "l": 78000,
+    "c": 78133.1,
+    "v": 330.483,
+    "sell": 154.73,
+    "buy": 175.753,
+    "d": 21.023,
+    "n": 11375,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 78050,
+    "h": 78140,
+    "l": 78000,
+    "c": 78140,
+    "v": 330.483,
+    "bid": 154.73,
+    "ask": 175.753,
+    "d": 21.023,
+    "ticks": 11375
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 15,
+    "atas": 15
+   },
+   "levelMismatchVolume_floor10": 163.248,
+   "levels_floor10": {
+    "mine": 14,
+    "atas": 15
+   },
+   "levelMismatchVolume_nearest10": 116.338,
+   "levels_nearest10": {
+    "mine": 15,
+    "atas": 15
+   }
+  },
+  {
+   "time": "2026-09-10T08:30:00",
+   "my": {
+    "o": 78133.1,
+    "h": 78133.1,
+    "l": 77995,
+    "c": 78074,
+    "v": 349.085,
+    "sell": 171.478,
+    "buy": 177.607,
+    "d": 6.129,
+    "n": 12807,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 78140,
+    "h": 78140,
+    "l": 78000,
+    "c": 78080,
+    "v": 349.085,
+    "bid": 171.478,
+    "ask": 177.607,
+    "d": 6.129,
+    "ticks": 12807
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 15,
+    "atas": 15
+   },
+   "levelMismatchVolume_floor10": 224.306,
+   "levels_floor10": {
+    "mine": 15,
+    "atas": 15
+   },
+   "levelMismatchVolume_nearest10": 186.788,
+   "levels_nearest10": {
+    "mine": 14,
+    "atas": 15
+   }
+  },
+  {
+   "time": "2026-09-10T08:45:00",
+   "my": {
+    "o": 78074,
+    "h": 78147.3,
+    "l": 78052.6,
+    "c": 78069.7,
+    "v": 180.63,
+    "sell": 69.639,
+    "buy": 110.991,
+    "d": 41.352,
+    "n": 8659,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 78080,
+    "h": 78150,
+    "l": 78060,
+    "c": 78070,
+    "v": 180.63,
+    "bid": 69.639,
+    "ask": 110.991,
+    "d": 41.352,
+    "ticks": 8659
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 10,
+    "atas": 10
+   },
+   "levelMismatchVolume_floor10": 116.776,
+   "levels_floor10": {
+    "mine": 10,
+    "atas": 10
+   },
+   "levelMismatchVolume_nearest10": 68.862,
+   "levels_nearest10": {
+    "mine": 11,
+    "atas": 10
+   }
+  },
+  {
+   "time": "2026-09-24T20:00:00",
+   "my": {
+    "o": 84388.8,
+    "h": 84407.2,
+    "l": 84200.1,
+    "c": 84212,
+    "v": 478.532,
+    "sell": 316.422,
+    "buy": 162.11,
+    "d": -154.312,
+    "n": 18029,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 84390,
+    "h": 84410,
+    "l": 84210,
+    "c": 84220,
+    "v": 478.532,
+    "bid": 316.422,
+    "ask": 162.11,
+    "d": -154.312,
+    "ticks": 18029
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 21,
+    "atas": 21
+   },
+   "levelMismatchVolume_floor10": 247.306,
+   "levels_floor10": {
+    "mine": 21,
+    "atas": 21
+   },
+   "levelMismatchVolume_nearest10": 164.518,
+   "levels_nearest10": {
+    "mine": 22,
+    "atas": 21
+   }
+  },
+  {
+   "time": "2026-09-24T20:15:00",
+   "my": {
+    "o": 84212.1,
+    "h": 84287.7,
+    "l": 84124,
+    "c": 84239.5,
+    "v": 352.277,
+    "sell": 175.038,
+    "buy": 177.239,
+    "d": 2.201,
+    "n": 13460,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 84220,
+    "h": 84290,
+    "l": 84130,
+    "c": 84240,
+    "v": 352.277,
+    "bid": 175.038,
+    "ask": 177.239,
+    "d": 2.201,
+    "ticks": 13460
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 17,
+    "atas": 17
+   },
+   "levelMismatchVolume_floor10": 187.878,
+   "levels_floor10": {
+    "mine": 17,
+    "atas": 17
+   },
+   "levelMismatchVolume_nearest10": 116.914,
+   "levels_nearest10": {
+    "mine": 18,
+    "atas": 17
+   }
+  },
+  {
+   "time": "2026-09-24T20:30:00",
+   "my": {
+    "o": 84239.2,
+    "h": 84382.1,
+    "l": 84163.2,
+    "c": 84347.6,
+    "v": 218.273,
+    "sell": 130.085,
+    "buy": 88.188,
+    "d": -41.897,
+    "n": 9119,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 84240,
+    "h": 84390,
+    "l": 84170,
+    "c": 84350,
+    "v": 218.273,
+    "bid": 130.085,
+    "ask": 88.188,
+    "d": -41.897,
+    "ticks": 9119
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 23,
+    "atas": 23
+   },
+   "levelMismatchVolume_floor10": 175.134,
+   "levels_floor10": {
+    "mine": 23,
+    "atas": 23
+   },
+   "levelMismatchVolume_nearest10": 124.054,
+   "levels_nearest10": {
+    "mine": 23,
+    "atas": 23
+   }
+  },
+  {
+   "time": "2026-09-24T20:45:00",
+   "my": {
+    "o": 84347.7,
+    "h": 84446.3,
+    "l": 84226.4,
+    "c": 84327.6,
+    "v": 594.644,
+    "sell": 295.545,
+    "buy": 299.099,
+    "d": 3.554,
+    "n": 13545,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 84350,
+    "h": 84450,
+    "l": 84230,
+    "c": 84330,
+    "v": 594.644,
+    "bid": 295.545,
+    "ask": 299.099,
+    "d": 3.554,
+    "ticks": 13545
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 23,
+    "atas": 23
+   },
+   "levelMismatchVolume_floor10": 381.044,
+   "levels_floor10": {
+    "mine": 23,
+    "atas": 23
+   },
+   "levelMismatchVolume_nearest10": 226.852,
+   "levels_nearest10": {
+    "mine": 23,
+    "atas": 23
+   }
+  },
+  {
+   "time": "2026-10-07T15:00:00",
+   "my": {
+    "o": 82977.5,
+    "h": 83120,
+    "l": 82771.1,
+    "c": 83035.8,
+    "v": 1245.359,
+    "sell": 625.888,
+    "buy": 619.471,
+    "d": -6.417,
+    "n": 30342,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 82980,
+    "h": 83120,
+    "l": 82780,
+    "c": 83040,
+    "v": 1245.359,
+    "bid": 625.888,
+    "ask": 619.471,
+    "d": -6.417,
+    "ticks": 30342
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 35,
+    "atas": 35
+   },
+   "levelMismatchVolume_floor10": 718.974,
+   "levels_floor10": {
+    "mine": 36,
+    "atas": 35
+   },
+   "levelMismatchVolume_nearest10": 398.204,
+   "levels_nearest10": {
+    "mine": 36,
+    "atas": 35
+   }
+  },
+  {
+   "time": "2026-10-07T15:15:00",
+   "my": {
+    "o": 83035.9,
+    "h": 83137.6,
+    "l": 82858.6,
+    "c": 83030.4,
+    "v": 682.127,
+    "sell": 279.393,
+    "buy": 402.734,
+    "d": 123.341,
+    "n": 19684,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 83040,
+    "h": 83140,
+    "l": 82860,
+    "c": 83040,
+    "v": 682.127,
+    "bid": 279.393,
+    "ask": 402.734,
+    "d": 123.341,
+    "ticks": 19684
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_floor10": 395.236,
+   "levels_floor10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_nearest10": 297.556,
+   "levels_nearest10": {
+    "mine": 29,
+    "atas": 29
+   }
+  },
+  {
+   "time": "2026-10-07T15:30:00",
+   "my": {
+    "o": 83030.4,
+    "h": 83321.1,
+    "l": 83025.3,
+    "c": 83276.9,
+    "v": 921.397,
+    "sell": 422.987,
+    "buy": 498.41,
+    "d": 75.423,
+    "n": 19557,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 83040,
+    "h": 83330,
+    "l": 83030,
+    "c": 83280,
+    "v": 921.397,
+    "bid": 422.987,
+    "ask": 498.41,
+    "d": 75.423,
+    "ticks": 19557
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_floor10": 657.828,
+   "levels_floor10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_nearest10": 323.64,
+   "levels_nearest10": {
+    "mine": 30,
+    "atas": 31
+   }
+  },
+  {
+   "time": "2026-10-07T15:45:00",
+   "my": {
+    "o": 83277,
+    "h": 83425,
+    "l": 83257.8,
+    "c": 83422.8,
+    "v": 630.202,
+    "sell": 239.935,
+    "buy": 390.267,
+    "d": 150.332,
+    "n": 13837,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 83280,
+    "h": 83430,
+    "l": 83260,
+    "c": 83430,
+    "v": 630.202,
+    "bid": 239.935,
+    "ask": 390.267,
+    "d": 150.332,
+    "ticks": 13837
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 18,
+    "atas": 18
+   },
+   "levelMismatchVolume_floor10": 356.362,
+   "levels_floor10": {
+    "mine": 18,
+    "atas": 18
+   },
+   "levelMismatchVolume_nearest10": 222.326,
+   "levels_nearest10": {
+    "mine": 18,
+    "atas": 18
+   }
+  },
+  {
+   "time": "2026-10-20T01:00:00",
+   "my": {
+    "o": 81694.1,
+    "h": 81702.3,
+    "l": 81150,
+    "c": 81232.1,
+    "v": 1226.749,
+    "sell": 801.096,
+    "buy": 425.653,
+    "d": -375.443,
+    "n": 34068,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 81700,
+    "h": 81710,
+    "l": 81150,
+    "c": 81240,
+    "v": 1226.749,
+    "bid": 801.096,
+    "ask": 425.653,
+    "d": -375.443,
+    "ticks": 34068
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 57,
+    "atas": 57
+   },
+   "levelMismatchVolume_floor10": 745.848,
+   "levels_floor10": {
+    "mine": 56,
+    "atas": 57
+   },
+   "levelMismatchVolume_nearest10": 417.52,
+   "levels_nearest10": {
+    "mine": 56,
+    "atas": 57
+   }
+  },
+  {
+   "time": "2026-10-20T01:15:00",
+   "my": {
+    "o": 81232.1,
+    "h": 81477,
+    "l": 81174.1,
+    "c": 81426.1,
+    "v": 616.708,
+    "sell": 236.934,
+    "buy": 379.774,
+    "d": 142.84,
+    "n": 20440,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 81240,
+    "h": 81480,
+    "l": 81180,
+    "c": 81430,
+    "v": 616.708,
+    "bid": 236.934,
+    "ask": 379.774,
+    "d": 142.84,
+    "ticks": 20440
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_floor10": 433.488,
+   "levels_floor10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_nearest10": 188.132,
+   "levels_nearest10": {
+    "mine": 32,
+    "atas": 31
+   }
+  },
+  {
+   "time": "2026-10-20T01:30:00",
+   "my": {
+    "o": 81426.1,
+    "h": 81668.3,
+    "l": 81399.8,
+    "c": 81662.1,
+    "v": 461.743,
+    "sell": 196.06,
+    "buy": 265.683,
+    "d": 69.623,
+    "n": 15290,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 81430,
+    "h": 81670,
+    "l": 81400,
+    "c": 81670,
+    "v": 461.743,
+    "bid": 196.06,
+    "ask": 265.683,
+    "d": 69.623,
+    "ticks": 15290
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 28,
+    "atas": 28
+   },
+   "levelMismatchVolume_floor10": 333.592,
+   "levels_floor10": {
+    "mine": 28,
+    "atas": 28
+   },
+   "levelMismatchVolume_nearest10": 180.304,
+   "levels_nearest10": {
+    "mine": 28,
+    "atas": 28
+   }
+  },
+  {
+   "time": "2026-10-20T01:45:00",
+   "my": {
+    "o": 81661.9,
+    "h": 81820,
+    "l": 81624.9,
+    "c": 81763.4,
+    "v": 369.924,
+    "sell": 173.609,
+    "buy": 196.315,
+    "d": 22.706,
+    "n": 12788,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 81670,
+    "h": 81820,
+    "l": 81630,
+    "c": 81770,
+    "v": 369.924,
+    "bid": 173.609,
+    "ask": 196.315,
+    "d": 22.706,
+    "ticks": 12788
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 20,
+    "atas": 20
+   },
+   "levelMismatchVolume_floor10": 186.89,
+   "levels_floor10": {
+    "mine": 21,
+    "atas": 20
+   },
+   "levelMismatchVolume_nearest10": 117.732,
+   "levels_nearest10": {
+    "mine": 21,
+    "atas": 20
+   }
+  },
+  {
+   "time": "2026-11-03T06:00:00",
+   "my": {
+    "o": 76620.1,
+    "h": 76631.6,
+    "l": 76346,
+    "c": 76417.6,
+    "v": 1073.737,
+    "sell": 713.037,
+    "buy": 360.7,
+    "d": -352.337,
+    "n": 26889,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 76630,
+    "h": 76640,
+    "l": 76350,
+    "c": 76420,
+    "v": 1073.737,
+    "bid": 713.037,
+    "ask": 360.7,
+    "d": -352.337,
+    "ticks": 26889
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 30,
+    "atas": 30
+   },
+   "levelMismatchVolume_floor10": 767.894,
+   "levels_floor10": {
+    "mine": 30,
+    "atas": 30
+   },
+   "levelMismatchVolume_nearest10": 448.934,
+   "levels_nearest10": {
+    "mine": 29,
+    "atas": 30
+   }
+  },
+  {
+   "time": "2026-11-03T06:15:00",
+   "my": {
+    "o": 76417.6,
+    "h": 76690.7,
+    "l": 76417.6,
+    "c": 76690.7,
+    "v": 509.685,
+    "sell": 168.297,
+    "buy": 341.388,
+    "d": 173.091,
+    "n": 14268,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 76420,
+    "h": 76700,
+    "l": 76420,
+    "c": 76700,
+    "v": 509.685,
+    "bid": 168.297,
+    "ask": 341.388,
+    "d": 173.091,
+    "ticks": 14268
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_floor10": 264.654,
+   "levels_floor10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_nearest10": 180.332,
+   "levels_nearest10": {
+    "mine": 28,
+    "atas": 29
+   }
+  },
+  {
+   "time": "2026-11-03T06:30:00",
+   "my": {
+    "o": 76690.7,
+    "h": 76810.5,
+    "l": 76630.6,
+    "c": 76631.7,
+    "v": 576.144,
+    "sell": 252.722,
+    "buy": 323.422,
+    "d": 70.7,
+    "n": 17677,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 76700,
+    "h": 76820,
+    "l": 76640,
+    "c": 76640,
+    "v": 576.144,
+    "bid": 252.722,
+    "ask": 323.422,
+    "d": 70.7,
+    "ticks": 17677
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 19,
+    "atas": 19
+   },
+   "levelMismatchVolume_floor10": 385.698,
+   "levels_floor10": {
+    "mine": 19,
+    "atas": 19
+   },
+   "levelMismatchVolume_nearest10": 304.162,
+   "levels_nearest10": {
+    "mine": 19,
+    "atas": 19
+   }
+  },
+  {
+   "time": "2026-11-03T06:45:00",
+   "my": {
+    "o": 76631.7,
+    "h": 76653.7,
+    "l": 76460.4,
+    "c": 76556.1,
+    "v": 392.599,
+    "sell": 175.442,
+    "buy": 217.157,
+    "d": 41.715,
+    "n": 13274,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 76640,
+    "h": 76660,
+    "l": 76470,
+    "c": 76560,
+    "v": 392.599,
+    "bid": 175.442,
+    "ask": 217.157,
+    "d": 41.715,
+    "ticks": 13274
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 20,
+    "atas": 20
+   },
+   "levelMismatchVolume_floor10": 250.282,
+   "levels_floor10": {
+    "mine": 20,
+    "atas": 20
+   },
+   "levelMismatchVolume_nearest10": 191.668,
+   "levels_nearest10": {
+    "mine": 20,
+    "atas": 20
+   }
+  },
+  {
+   "time": "2026-11-15T04:00:00",
+   "my": {
+    "o": 64788.8,
+    "h": 64894.5,
+    "l": 64616.4,
+    "c": 64875,
+    "v": 751.383,
+    "sell": 365.035,
+    "buy": 386.348,
+    "d": 21.313,
+    "n": 33919,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 64790,
+    "h": 64900,
+    "l": 64620,
+    "c": 64880,
+    "v": 751.383,
+    "bid": 365.035,
+    "ask": 386.348,
+    "d": 21.313,
+    "ticks": 33919
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_floor10": 295.298,
+   "levels_floor10": {
+    "mine": 29,
+    "atas": 29
+   },
+   "levelMismatchVolume_nearest10": 217.5,
+   "levels_nearest10": {
+    "mine": 28,
+    "atas": 29
+   }
+  },
+  {
+   "time": "2026-11-15T04:15:00",
+   "my": {
+    "o": 64875.1,
+    "h": 64970.7,
+    "l": 64750,
+    "c": 64890.4,
+    "v": 385.181,
+    "sell": 183.605,
+    "buy": 201.576,
+    "d": 17.971,
+    "n": 25015,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 64880,
+    "h": 64980,
+    "l": 64750,
+    "c": 64900,
+    "v": 385.181,
+    "bid": 183.605,
+    "ask": 201.576,
+    "d": 17.971,
+    "ticks": 25015
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 24,
+    "atas": 24
+   },
+   "levelMismatchVolume_floor10": 180.344,
+   "levels_floor10": {
+    "mine": 23,
+    "atas": 24
+   },
+   "levelMismatchVolume_nearest10": 88.788,
+   "levels_nearest10": {
+    "mine": 23,
+    "atas": 24
+   }
+  },
+  {
+   "time": "2026-11-15T04:30:00",
+   "my": {
+    "o": 64890.4,
+    "h": 65006.2,
+    "l": 64705.8,
+    "c": 64790.7,
+    "v": 589.88,
+    "sell": 341.134,
+    "buy": 248.746,
+    "d": -92.388,
+    "n": 29828,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 64900,
+    "h": 65010,
+    "l": 64710,
+    "c": 64800,
+    "v": 589.88,
+    "bid": 341.134,
+    "ask": 248.746,
+    "d": -92.388,
+    "ticks": 29828
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_floor10": 381.878,
+   "levels_floor10": {
+    "mine": 31,
+    "atas": 31
+   },
+   "levelMismatchVolume_nearest10": 264.198,
+   "levels_nearest10": {
+    "mine": 31,
+    "atas": 31
+   }
+  },
+  {
+   "time": "2026-11-15T04:45:00",
+   "my": {
+    "o": 64790.1,
+    "h": 65141.6,
+    "l": 64740,
+    "c": 64899.3,
+    "v": 737.598,
+    "sell": 255.968,
+    "buy": 481.63,
+    "d": 225.662,
+    "n": 29528,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 64800,
+    "h": 65150,
+    "l": 64740,
+    "c": 64900,
+    "v": 737.598,
+    "bid": 255.968,
+    "ask": 481.63,
+    "d": 225.662,
+    "ticks": 29528
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 42,
+    "atas": 42
+   },
+   "levelMismatchVolume_floor10": 373.972,
+   "levels_floor10": {
+    "mine": 41,
+    "atas": 42
+   },
+   "levelMismatchVolume_nearest10": 211.768,
+   "levels_nearest10": {
+    "mine": 41,
+    "atas": 42
+   }
+  },
+  {
+   "time": "2026-11-26T10:00:00",
+   "my": {
+    "o": 60910,
+    "h": 60990,
+    "l": 60830,
+    "c": 60938.7,
+    "v": 343.888,
+    "sell": 196.128,
+    "buy": 147.76,
+    "d": -48.368,
+    "n": 10652,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 60910,
+    "h": 60990,
+    "l": 60830,
+    "c": 60940,
+    "v": 343.888,
+    "bid": 196.128,
+    "ask": 147.76,
+    "d": -48.368,
+    "ticks": 10652
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 17,
+    "atas": 17
+   },
+   "levelMismatchVolume_floor10": 179.442,
+   "levels_floor10": {
+    "mine": 17,
+    "atas": 17
+   },
+   "levelMismatchVolume_nearest10": 122.888,
+   "levels_nearest10": {
+    "mine": 17,
+    "atas": 17
+   }
+  },
+  {
+   "time": "2026-11-26T10:15:00",
+   "my": {
+    "o": 60938.9,
+    "h": 60943,
+    "l": 60772.8,
+    "c": 60799.9,
+    "v": 332.665,
+    "sell": 166.894,
+    "buy": 165.771,
+    "d": -1.123,
+    "n": 11568,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 60940,
+    "h": 60950,
+    "l": 60780,
+    "c": 60800,
+    "v": 332.665,
+    "bid": 166.894,
+    "ask": 165.771,
+    "d": -1.123,
+    "ticks": 11568
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 18,
+    "atas": 18
+   },
+   "levelMismatchVolume_floor10": 226.638,
+   "levels_floor10": {
+    "mine": 18,
+    "atas": 18
+   },
+   "levelMismatchVolume_nearest10": 155.056,
+   "levels_nearest10": {
+    "mine": 18,
+    "atas": 18
+   }
+  },
+  {
+   "time": "2026-11-26T10:30:00",
+   "my": {
+    "o": 60800,
+    "h": 60830,
+    "l": 60470,
+    "c": 60516.7,
+    "v": 984.235,
+    "sell": 689.452,
+    "buy": 294.783,
+    "d": -394.669,
+    "n": 19834,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 60800,
+    "h": 60830,
+    "l": 60470,
+    "c": 60520,
+    "v": 984.235,
+    "bid": 689.452,
+    "ask": 294.783,
+    "d": -394.669,
+    "ticks": 19834
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 37,
+    "atas": 37
+   },
+   "levelMismatchVolume_floor10": 467.548,
+   "levels_floor10": {
+    "mine": 37,
+    "atas": 37
+   },
+   "levelMismatchVolume_nearest10": 279.67,
+   "levels_nearest10": {
+    "mine": 37,
+    "atas": 37
+   }
+  },
+  {
+   "time": "2026-11-26T10:45:00",
+   "my": {
+    "o": 60516.8,
+    "h": 60520.1,
+    "l": 60436.9,
+    "c": 60488.9,
+    "v": 488.052,
+    "sell": 284.473,
+    "buy": 203.579,
+    "d": -80.894,
+    "n": 15268,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 60520,
+    "h": 60530,
+    "l": 60440,
+    "c": 60490,
+    "v": 488.052,
+    "bid": 284.473,
+    "ask": 203.579,
+    "d": -80.894,
+    "ticks": 15268
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 10,
+    "atas": 10
+   },
+   "levelMismatchVolume_floor10": 179.638,
+   "levels_floor10": {
+    "mine": 10,
+    "atas": 10
+   },
+   "levelMismatchVolume_nearest10": 111.856,
+   "levels_nearest10": {
+    "mine": 9,
+    "atas": 10
+   }
+  },
+  {
+   "time": "2026-12-02T11:30:00",
+   "my": {
+    "o": 59835.6,
+    "h": 59877.1,
+    "l": 59778.1,
+    "c": 59867.5,
+    "v": 429.368,
+    "sell": 216.913,
+    "buy": 212.455,
+    "d": -4.458,
+    "n": 10969,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 59840,
+    "h": 59880,
+    "l": 59780,
+    "c": 59870,
+    "v": 429.368,
+    "bid": 216.913,
+    "ask": 212.455,
+    "d": -4.458,
+    "ticks": 10969
+   }
+  },
+  {
+   "time": "2026-12-02T11:45:00",
+   "my": {
+    "o": 59867.5,
+    "h": 60087,
+    "l": 59867.5,
+    "c": 59999.9,
+    "v": 839.248,
+    "sell": 380.517,
+    "buy": 458.731,
+    "d": 78.214,
+    "n": 23451,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 59870,
+    "h": 60090,
+    "l": 59870,
+    "c": 60000,
+    "v": 839.248,
+    "bid": 380.517,
+    "ask": 458.731,
+    "d": 78.214,
+    "ticks": 23451
+   }
+  },
+  {
+   "time": "2026-12-02T12:00:00",
+   "my": {
+    "o": 60000,
+    "h": 60069.1,
+    "l": 59950,
+    "c": 60038.5,
+    "v": 429.437,
+    "sell": 220.146,
+    "buy": 209.291,
+    "d": -10.855,
+    "n": 14179,
+    "rpiVol": 0
+   },
+   "atas": {
+    "o": 60000,
+    "h": 60070,
+    "l": 59950,
+    "c": 60040,
+    "v": 429.437,
+    "bid": 220.146,
+    "ask": 209.291,
+    "d": -10.855,
+    "ticks": 14179
+   },
+   "levelMismatchVolume_ceil10": 0,
+   "levels_ceil10": {
+    "mine": 13,
+    "atas": 13
+   },
+   "levelMismatchVolume_floor10": 176.798,
+   "levels_floor10": {
+    "mine": 12,
+    "atas": 13
+   },
+   "levelMismatchVolume_nearest10": 150.598,
+   "levels_nearest10": {
+    "mine": 13,
+    "atas": 13
+   }
+  }
+ ]
+}

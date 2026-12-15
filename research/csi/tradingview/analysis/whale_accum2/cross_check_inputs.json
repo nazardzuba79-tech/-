@@ -1,0 +1,34 @@
+{
+ "seed": 20261211,
+ "acc": {
+  "A": {
+   "distinct_addresses_in_acc": 3420,
+   "sampled_addresses": 40,
+   "acc_rows_checked": 1633,
+   "rows_without_addr_day_row": 0,
+   "GT_or_GC_mismatches": 0,
+   "examples": []
+  },
+  "B": {
+   "distinct_addresses_in_acc": 3420,
+   "sampled_addresses": 40,
+   "acc_rows_checked": 1633,
+   "rows_without_addr_day_row": 0,
+   "GT_or_GC_mismatches": 0,
+   "examples": []
+  }
+ },
+ "first_funder": {
+  "A": {
+   "token_address_pairs_checked": 28,
+   "mismatches": 0,
+   "examples": []
+  },
+  "B": {
+   "token_address_pairs_checked": 28,
+   "mismatches": 0,
+   "examples": []
+  }
+ },
+ "ok": true
+}

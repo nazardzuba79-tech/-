@@ -1,0 +1,457 @@
+{
+ "test": "R5 CTREND-lite",
+ "plan": "research/csi/tradingview/PREREGISTRATION_RESEARCH_BATCH1.md section R5",
+ "data": "binance_spot_usdt_all_1d_20261130.json.gz",
+ "data_end": "2026-12-01T00:00:00Z",
+ "cost_per_side": 0.0015,
+ "parts": {
+  "development": {
+   "from": "2019-01-06",
+   "to": "2022-05-31"
+  },
+  "holdout": {
+   "from": "2022-06-05",
+   "to": "2026-11-30"
+  }
+ },
+ "choices_where_plan_is_ambiguous": [
+  "Exclusions \"the same as R4\": stablecoins/fiat, wrapped/staked (WBTC, WBETH, BETH, BNSOL), gold tokens (PAXG, XAUT), leveraged tokens (UP/DOWN/BULL/BEAR); list from portfolio_backtest.js plus FRAX, USDSOLD, RWUSD, KGST, USDEB; BTC is kept as a coin. The R4 365-day age rule is not an exclusion and is not applied.",
+  "A coin needs at least 200 daily bars up to Saturday (otherwise the 200-day indicators of the plan cannot be computed); the 100 coins are chosen among such coins, so the strategy and the equal-weight benchmark use the same 100. Before 2021 fewer than 100 coins qualify; then all qualifying coins are used and 20% = round(0.2 N).",
+  "Median volume = median of the 28 daily quote volumes (USDT) Monday..Saturday of the 4 weeks before the Sunday.",
+  "28 indicators: RSI14 (Wilder), stochastic %K14, %D3, stochRSI14, CCI20, close/SMA(3,5,10,20,50,100,200), MACD(12,26)/close, (MACD - signal9)/close, volume/SMA volume (3,5,10,20,50,100,200), volume MACD (EMA12-EMA26)/EMA26 of quote volume, its minus signal9, Chaikin money flow 20, Bollinger(20,2) lower/close, middle/close, upper/close, width (upper-lower)/middle. Price- and volume-level indicators are divided by price / volume so that cross-coin ranks are scale-free.",
+  "Every indicator is ranked ascending (higher value = higher rank, no sign learned), ties get the average rank, mapped to [-0.5, 0.5]; missing value would get 0 (none occurred).",
+  "Trade at the open of the Sunday daily bar (= decision at the Saturday close); weekly hold to the next Sunday open; coins that stop trading are sold at their last close with cost.",
+  "Benchmark \"3-week result\" = close(Sat)/close(Sat-21 days) - 1; EW100 = equal weights in all coins of the universe, rebalanced weekly with the same costs; BTC = BTCUSDT spot buy and hold with one entry and one exit cost.",
+  "\"Better than\" = higher total return over the holdout part; benchmarks must be beaten both net of their costs and gross (stricter of the two). Each part starts from cash; entry and final exit costs are charged.",
+  "Development 2019-01-06 (first Sunday) .. 2022-05-31; holdout 2022-06-05 (first Sunday of June) .. 2026-11-30 (last bar; final week is 2 days)."
+ ],
+ "indicators": [
+  "rsi14",
+  "stoch_k14",
+  "stoch_d3",
+  "stoch_rsi14",
+  "cci20",
+  "close_over_sma3",
+  "close_over_sma5",
+  "close_over_sma10",
+  "close_over_sma20",
+  "close_over_sma50",
+  "close_over_sma100",
+  "close_over_sma200",
+  "macd_12_26_over_close",
+  "macd_minus_signal9_over_close",
+  "vol_over_volsma3",
+  "vol_over_volsma5",
+  "vol_over_volsma10",
+  "vol_over_volsma20",
+  "vol_over_volsma50",
+  "vol_over_volsma100",
+  "vol_over_volsma200",
+  "vol_macd_12_26_over_volema26",
+  "vol_macd_minus_signal9",
+  "cmf20",
+  "bb20_lower_over_close",
+  "bb20_middle_over_close",
+  "bb20_upper_over_close",
+  "bb20_width"
+ ],
+ "instruments": 710,
+ "redenominations_adjusted": [
+  [
+   "COCOSUSDT",
+   "2021-01-23",
+   1000
+  ],
+  [
+   "DREPUSDT",
+   "2021-04-02",
+   100
+  ],
+  [
+   "SUNUSDT",
+   "2021-06-18",
+   0.001
+  ],
+  [
+   "BTCSTUSDT",
+   "2021-03-19",
+   0.1
+  ],
+  [
+   "QUICKUSDT",
+   "2023-07-21",
+   0.001
+  ]
+ ],
+ "results": {
+  "development": {
+   "CTREND": {
+    "total_pct": 1122.9,
+    "cagr_pct": 108.8,
+    "maxdd_pct": -87.5,
+    "cagr_over_maxdd": 1.24,
+    "turnover_per_year": 69.8,
+    "rebalances": 178,
+    "avg_coins_held": 14.1,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": 34.1,
+     "2020": 238.9,
+     "2021": 977.1,
+     "2022": -75
+    },
+    "weekly_mean_pct": 2.622,
+    "weekly_sd_pct": 15.57,
+    "weeks": 178
+   },
+   "CTREND_gross": {
+    "total_pct": 1649.3,
+    "cagr_pct": 132,
+    "maxdd_pct": -85.9,
+    "cagr_over_maxdd": 1.54,
+    "turnover_per_year": 69.9,
+    "rebalances": 178,
+    "avg_coins_held": 14.1,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": 48,
+     "2020": 275.4,
+     "2021": 1101.1,
+     "2022": -73.8
+    },
+    "weekly_mean_pct": 2.826,
+    "weekly_sd_pct": 15.59,
+    "weeks": 178
+   },
+   "MOM3W": {
+    "total_pct": 2062.7,
+    "cagr_pct": 146.9,
+    "maxdd_pct": -81.5,
+    "cagr_over_maxdd": 1.8,
+    "turnover_per_year": 46.3,
+    "rebalances": 178,
+    "avg_coins_held": 14.1,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": 13.4,
+     "2020": 364.7,
+     "2021": 1310.9,
+     "2022": -70.9
+    },
+    "weekly_mean_pct": 2.911,
+    "weekly_sd_pct": 15.27,
+    "weeks": 178
+   },
+   "MOM3W_gross": {
+    "total_pct": 2643.2,
+    "cagr_pct": 164.8,
+    "maxdd_pct": -80.8,
+    "cagr_over_maxdd": 2.04,
+    "turnover_per_year": 46.3,
+    "rebalances": 178,
+    "avg_coins_held": 14.1,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": 21,
+     "2020": 397.3,
+     "2021": 1417.5,
+     "2022": -70
+    },
+    "weekly_mean_pct": 3.046,
+    "weekly_sd_pct": 15.28,
+    "weeks": 178
+   },
+   "EW100": {
+    "total_pct": 789.4,
+    "cagr_pct": 90.2,
+    "maxdd_pct": -78.3,
+    "cagr_over_maxdd": 1.15,
+    "turnover_per_year": 7,
+    "rebalances": 178,
+    "avg_coins_held": 70.4,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": -3.4,
+     "2020": 196.6,
+     "2021": 735.1,
+     "2022": -62.8
+    },
+    "weekly_mean_pct": 2.189,
+    "weekly_sd_pct": 13.73,
+    "weeks": 178
+   },
+   "EW100_gross": {
+    "total_pct": 822.9,
+    "cagr_pct": 92.2,
+    "maxdd_pct": -78.2,
+    "cagr_over_maxdd": 1.18,
+    "turnover_per_year": 7,
+    "rebalances": 178,
+    "avg_coins_held": 70.4,
+    "avg_universe": 70.4,
+    "per_year_pct": {
+     "2019": -2.6,
+     "2020": 198.9,
+     "2021": 747.9,
+     "2022": -62.6
+    },
+    "weekly_mean_pct": 2.21,
+    "weekly_sd_pct": 13.73,
+    "weeks": 178
+   },
+   "BTC": {
+    "total_pct": 740.8,
+    "cagr_pct": 87,
+    "maxdd_pct": -63.3,
+    "cagr_over_maxdd": 1.37,
+    "per_year_pct": {
+     "2019": 90.5,
+     "2020": 302,
+     "2021": 59.8,
+     "2022": -31.3
+    }
+   },
+   "BTC_gross": {
+    "total_pct": 743.3,
+    "cagr_pct": 87.2,
+    "maxdd_pct": -63.3,
+    "cagr_over_maxdd": 1.38,
+    "per_year_pct": {
+     "2019": 90.8,
+     "2020": 302,
+     "2021": 59.8,
+     "2022": -31.2
+    }
+   },
+   "CTREND_minus_EW100_weekly": {
+    "mean_pct": 0.433,
+    "t_stat": 0.85,
+    "weeks": 178
+   }
+  },
+  "holdout": {
+   "CTREND": {
+    "total_pct": -93.9,
+    "cagr_pct": -46.3,
+    "maxdd_pct": -95.6,
+    "cagr_over_maxdd": -0.48,
+    "turnover_per_year": 70.9,
+    "rebalances": 235,
+    "avg_coins_held": 20,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -53,
+     "2023": 46.3,
+     "2024": -3.4,
+     "2025": -70.8,
+     "2026": -68.3
+    },
+    "weekly_mean_pct": -0.641,
+    "weekly_sd_pct": 10.35,
+    "weeks": 235
+   },
+   "CTREND_gross": {
+    "total_pct": -90.1,
+    "cagr_pct": -40.2,
+    "maxdd_pct": -94.2,
+    "cagr_over_maxdd": -0.43,
+    "turnover_per_year": 70.9,
+    "rebalances": 235,
+    "avg_coins_held": 20,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -50.1,
+     "2023": 63,
+     "2024": 7.5,
+     "2025": -67.6,
+     "2026": -64.9
+    },
+    "weekly_mean_pct": -0.439,
+    "weekly_sd_pct": 10.37,
+    "weeks": 235
+   },
+   "MOM3W": {
+    "total_pct": -92.8,
+    "cagr_pct": -44.3,
+    "maxdd_pct": -96.5,
+    "cagr_over_maxdd": -0.46,
+    "turnover_per_year": 50.9,
+    "rebalances": 235,
+    "avg_coins_held": 20,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -53.8,
+     "2023": 114,
+     "2024": -6.3,
+     "2025": -66.1,
+     "2026": -77
+    },
+    "weekly_mean_pct": -0.56,
+    "weekly_sd_pct": 10.57,
+    "weeks": 235
+   },
+   "MOM3W_gross": {
+    "total_pct": -89.8,
+    "cagr_pct": -39.8,
+    "maxdd_pct": -95.7,
+    "cagr_over_maxdd": -0.42,
+    "turnover_per_year": 50.9,
+    "rebalances": 235,
+    "avg_coins_held": 20,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -51.7,
+     "2023": 131.5,
+     "2024": 0.8,
+     "2025": -63.6,
+     "2026": -75.1
+    },
+    "weekly_mean_pct": -0.415,
+    "weekly_sd_pct": 10.58,
+    "weeks": 235
+   },
+   "EW100": {
+    "total_pct": -88.6,
+    "cagr_pct": -38.3,
+    "maxdd_pct": -93.1,
+    "cagr_over_maxdd": -0.41,
+    "turnover_per_year": 9.8,
+    "rebalances": 235,
+    "avg_coins_held": 100,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -50.2,
+     "2023": 99.1,
+     "2024": 1.5,
+     "2025": -75.4,
+     "2026": -53.9
+    },
+    "weekly_mean_pct": -0.399,
+    "weekly_sd_pct": 10.16,
+    "weeks": 235
+   },
+   "EW100_gross": {
+    "total_pct": -87.8,
+    "cagr_pct": -37.4,
+    "maxdd_pct": -92.9,
+    "cagr_over_maxdd": -0.4,
+    "turnover_per_year": 9.8,
+    "rebalances": 235,
+    "avg_coins_held": 100,
+    "avg_universe": 100,
+    "per_year_pct": {
+     "2022": -49.7,
+     "2023": 101.9,
+     "2024": 3.1,
+     "2025": -75.1,
+     "2026": -53.2
+    },
+    "weekly_mean_pct": -0.371,
+    "weekly_sd_pct": 10.16,
+    "weeks": 235
+   },
+   "BTC": {
+    "total_pct": 99,
+    "cagr_pct": 16.6,
+    "maxdd_pct": -53,
+    "cagr_over_maxdd": 0.31,
+    "per_year_pct": {
+     "2022": -44.7,
+     "2023": 155.6,
+     "2024": 121.3,
+     "2025": -6.3,
+     "2026": -32.1
+    }
+   },
+   "BTC_gross": {
+    "total_pct": 99.6,
+    "cagr_pct": 16.6,
+    "maxdd_pct": -53,
+    "cagr_over_maxdd": 0.31,
+    "per_year_pct": {
+     "2022": -44.6,
+     "2023": 155.6,
+     "2024": 121.3,
+     "2025": -6.3,
+     "2026": -32
+    }
+   },
+   "CTREND_minus_EW100_weekly": {
+    "mean_pct": -0.242,
+    "t_stat": -1.05,
+    "weeks": 235
+   }
+  }
+ },
+ "verdict": {
+  "rule": "holdout: CTREND basket total return after costs > 0, and > equal-weight basket of all 100 coins, and > BTC; benchmarks must be beaten both after their costs and gross (conservative)",
+  "ctrend_holdout_total_pct": -93.9,
+  "ew100_holdout_total_pct_net": -88.6,
+  "ew100_holdout_total_pct_gross": -87.8,
+  "btc_holdout_total_pct_net": 99,
+  "btc_holdout_total_pct_gross": 99.6,
+  "positive": false,
+  "beats_ew100": false,
+  "beats_btc": false,
+  "passed": false
+ },
+ "universe_size_first_sunday_of_year": {
+  "2019": 15,
+  "2020": 41,
+  "2021": 100,
+  "2022": 100,
+  "2023": 100,
+  "2024": 100,
+  "2025": 100,
+  "2026": 100
+ },
+ "missing_indicator_cells_pct": 0,
+ "coins_in_universe_later_gone": 164,
+ "last_week": {
+  "sunday": "2026-11-29",
+  "ctrend_pick": [
+   "SENTUSDT",
+   "NIGHTUSDT",
+   "PARTIUSDT",
+   "DODOUSDT",
+   "WIFUSDT",
+   "LTCUSDT",
+   "JSTUSDT",
+   "STXUSDT",
+   "BCHUSDT",
+   "LUNCUSDT",
+   "KITEUSDT",
+   "FETUSDT",
+   "RENDERUSDT",
+   "SEIUSDT",
+   "SKYUSDT",
+   "KAVAUSDT",
+   "RUNEUSDT",
+   "BNBUSDT",
+   "SHIBUSDT",
+   "LDOUSDT"
+  ],
+  "mom3w_pick": [
+   "DODOUSDT",
+   "SENTUSDT",
+   "NIGHTUSDT",
+   "KITEUSDT",
+   "LUNCUSDT",
+   "JSTUSDT",
+   "MMTUSDT",
+   "JUPUSDT",
+   "RUNEUSDT",
+   "TRXUSDT",
+   "ERAUSDT",
+   "PARTIUSDT",
+   "PROMUSDT",
+   "FETUSDT",
+   "ATOMUSDT",
+   "币安人生USDT",
+   "BCHUSDT",
+   "RENDERUSDT",
+   "BLURUSDT",
+   "LTCUSDT"
+  ]
+ }
+}

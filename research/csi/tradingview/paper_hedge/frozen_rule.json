@@ -1,0 +1,25 @@
+{
+  "name": "CSI hedge and carry (K1, K2)",
+  "version": 1,
+  "plan": "PREREGISTRATION_HEDGE_CARRY.md; history result in RESULTS_HEDGE_CARRY_UA.md",
+  "origin": "K1 and K2 passed the pre-registered history check (attempts 57-58); the overall sign of the funding effect was already known before that check, so history counts for little here",
+  "data": "Binance public API: spot BTCUSDT 4-hour bars (signal and spot leg), USDT-M perpetual BTCUSDT 4-hour bars (hedge leg), funding rate history of the perpetual",
+  "start_utc": "2026-12-02T00:00:00Z",
+  "start_equity_usd": 10000,
+  "cost_per_change": 0.0015,
+  "execution": "decision at the close of 4-hour bar t, held from the open of bar t+1 to the open of bar t+2; only bars that open at or after start_utc are decision bars; shares are treated as constant between decisions",
+  "accounts": {
+    "S0": "benchmark: spot bought at the start and held (cost 0.15% once)",
+    "S1": "benchmark: CSI Сигнал (E3) on spot, the idle part in cash; cost 0.15% per unit of change",
+    "K1": "spot 100% always (cost 0.15% once); short on the perpetual sized (1 - E3 exposure); the short receives or pays funding; cost 0.15% per unit of change of the short",
+    "K2": "spot 100% and short 100% always (cost 0.3% once); price-neutral, earns or pays funding"
+  },
+  "e3": "exposure = (D + S + C) / 3 on spot bars: D = Donchian 20/10 on UTC days built from the 4-hour bars (decided at the close of the 20:00 bar), S = Supertrend (Wilder ATR 10, factor 3), C = Donchian 55/20 on 4-hour bars",
+  "evaluation": {
+    "min_days": 365,
+    "K1_confirmed": "annualised return higher than S1 and max drawdown not worse than S1 by more than 2 percentage points over the same days",
+    "K2_confirmed": "positive result and max drawdown under 10% over the same days",
+    "verdicts": ["confirmed on new days", "not confirmed", "too early"]
+  },
+  "limits": "paper only; no margin or liquidation model for the short leg; no exchange risk; no slippage; recomputed from public data each time"
+}

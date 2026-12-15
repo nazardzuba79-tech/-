@@ -3447,6 +3447,542 @@ withdrawal was placed.
 - No tests were run in this step (documentation only).
 - Unresolved: everything in the brief; forward ledger stale since 2026-09-23.
 
+### 2026-11-26 — Claude — CSI: TradingView stage A (inventory of the owner's indicators), local session with the built-in browser
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/tradingview/`, `research/csi/RUN_STATE.json` and this entry changed. No production file touched.
+- Owner signed in to TradingView himself in the desktop app's browser (Premium plan). Nothing was changed in his account: no script or layout edited, saved, deleted or published; indicators were added only to an unsaved temporary chart.
+- Inventory: 39 scripts — 10 own (full source saved, SHA-256 checked against the browser), 1 open-source (LuxAlgo, CC BY-NC-SA 4.0), 1 built-in, 27 closed scripts by Pifagor_trade (3 protected, 24 invite-only, 2 of those without access). Per-script `meta.md` / `settings.json` / `source.pine` in `research/csi/tradingview/indicators/`; summary in `INVENTORY.md`; raw collected JSON in `raw/`.
+- Chart data: `exports/btcusd_bitstamp_1d_20261126.csv`, BITSTAMP:BTCUSD 1D, 5547 bars, 131 columns, 11 studies with default inputs. TradingView's own "Export chart data" needs a saved layout, so values were read from the chart instead (see `exports/README.md`). Nazar V1 refuses to run on this symbol (empty columns).
+- Not done / not verified: source of closed scripts is unavailable by design; line counts were not compared inside the Pine Editor script by script; no export for other symbols or timeframes; repainting of closed indicators not checked. No tests or backtests were run in this step.
+- Preserved from other agents: everything (files added under `research/csi/tradingview/` only).
+- Next: owner's answers (which indicators he uses, symbols, timeframes, entry/exit rules) go into `INVENTORY.md`; stages B–E of `BRIEF_UA.md` wait for his explicit go-ahead.
+- Commit: `b97b228`.
+
+### 2026-11-26 — Claude — CSI: TradingView stages C (daily test) and D (two own indicators), local session
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- Owner's decision: he uses none of the collected indicators yet; the ten "own" scripts were written by an earlier assistant session. He first asked for exact copies of the closed Pifagor_trade scripts; that was declined (closed third-party product), and he agreed: build better own indicators on open formulas instead.
+- Protocol `research/csi/tradingview/PREREGISTRATION_TV.md` committed (`571674b`) before any return calculation. Engine: `analysis/tv_backtest.js` in Node, because the owner's PC has no Python, so `v1/csi/backtest.py` was NOT run.
+- Result (`RESULTS_TV_UA.md`, `analysis/results_btc_1d.json`): no closed signal passes on BTC 1D. The level lines are long moving averages times a constant; price is above them 96–100% of days. Trap line looks good in-sample only and its repainting is unchecked. Own rule "200D trend and no Pi overheating" beats the 200D filter in all three windows, but on four overheating episodes only.
+- Two Pine v6 scripts written, compiled without errors and saved as NEW scripts in the owner's TradingView account: "CSI Режим ринку", "CSI Шкала циклу" (sources in `research/csi/tradingview/pine/`). Values checked on the chart on 1D and 1h. Nothing published; no existing script or layout edited.
+- Not done / not verified: no intraday (1h, 15m) data or test; no repaint check of closed indicators (needs a second snapshot); no other coins; stage B scripts from `v1/platform/pine/` not compiled; no bot work.
+- Preserved from other agents: everything.
+
+### 2026-11-26 — Claude — CSI: TradingView 1h test (negative result), local session
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- Protocol `research/csi/tradingview/PREREGISTRATION_TV_1H.md` committed (`6bff00a`) before the hourly data existed. Data read from the owner's TradingView chart: BINANCE:BTCUSDT.P and ETHUSDT.P, 1h, 25,458 closed bars from 2024-01-01 (`exports/*.csv.gz`). Engine: Node (`analysis/tv_backtest_1h.js`); Python is not installed on the owner's PC.
+- Result (`RESULTS_TV_1H_UA.md`): none of nine standard hourly entry rules passes with 0.15% cost per side; seven lose money on BTC, eight on ETH. Walk-forward −22.5% vs hold −4.1% and daily regime +7.2%. Zero-cost and 0.05% runs (description only) show the hourly rules at best match the daily regime. Closed Pifagor_trade indicators show nothing on 1h. Funding is not included; 15m and shorts were not tested.
+- Consequence: no hourly entry indicator was written. The two saved scripts ("CSI Режим ринку", "CSI Шкала циклу") stay as daily-context tools.
+- Nothing was changed in the owner's TradingView account in this step; indicators stayed on an unsaved temporary chart.
+- Preserved from other agents: everything.
+
+### 2026-11-26 — Claude — CSI: daily regime on ten other coins (not confirmed), local session
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- Protocol `research/csi/tradingview/PREREGISTRATION_TV_COINS.md` committed (`4ad8dff`) before data collection. Data read from the owner's TradingView chart: Binance spot USDT pairs, 1D, full history, for ETH, BNB, SOL, XRP, DOGE, ADA, LTC, LINK, AVAX, TRX (`exports/coins_binance_spot_1d_20261126.json.gz`). Engine: Node (`analysis/tv_backtest_coins.js`).
+- Result (`RESULTS_TV_COINS_UA.md`): with BTC parameters unchanged and 0.15% cost per side, the own-coin regime passes on 5 of 10 coins (pre-registered threshold 8), the BTC-regime gate on 6, both together on 5. Drawdown is smaller on 7 of 10, but return per drawdown is often worse than buy-and-hold. The daily regime is therefore supported on BTC (and ETH) only.
+- Nothing was changed in the owner's TradingView account; the temporary chart stayed unsaved. No new Pine script in this step.
+- Not done: 15m, shorts, funding, repaint check of closed indicators (needs a second snapshot), forward (paper) test, any bot work.
+- Preserved from other agents: everything.
+
+### 2026-11-26 — Claude — CSI: independent audit of the TradingView tests, corrections, and BTC paper trading started (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched. Work was done by a nine-agent workflow (one builder, three reviewers, three auditors, one fixer, one verifier) and then re-checked in the main session.
+- Audit (`research/csi/tradingview/AUDIT_TV_UA.md`, `analysis/audit_checks.js`): every published number in the three RESULTS documents was reproduced by independently written code; no look-ahead, execution or cost error. Five statements were stronger than the evidence and are corrected in place with a dated note: (1) the Trap line passes the Group A criterion when the 14 lines are compared over a common period (it was scored as flat for 20 months before it has values) but loses to the 200D filter in 2022–2026; (2) the event test used a placebo instead of the pre-registered block bootstrap — under the pre-registered method 3 of 19 signals formally pass, about 4 are expected by chance; (3) the own rule "200D and no Pi overheating" was not pre-registered, the log-trend rule was never run, and the add-on rests on two episodes in 2016–2026 (one 11-day episode since 2019); (4) 1h rule H6 beats the daily regime at zero cost and stops passing at 0.02% per side; (5) ETH is not a separate confirmation of the regime. Median helper in `tv_backtest_coins.js` fixed (JSON only).
+- Paper trading (`research/csi/tradingview/paper/`, plan `PREREGISTRATION_PAPER.md`): frozen rule hash `55ab30e2…dee33`, Bitstamp BTCUSD daily, start 2026-11-26 with 10,000 USD on paper in cash, 0.15% per position change, hash-chained append-only ledger, benchmarks buy-and-hold and 200D-only. 32/32 tests pass (run by the builder, the fixer, the verifier and the main session). A reviewer found one critical gap (a re-hashed ledger with prices nudged inside the tolerance could flip a decision unnoticed); fixed with a test. An independent recomputation matched 30 of 30 replayed rows.
+- NOT done / not verified: the real ledger has no rows yet (the first day closes 2026-11-27T00:00Z), so a real append from live data has not happened; `update.cmd` was not tested by an actual double-click; nobody is scheduled to run the update; the earlier phrase "about 10 trades a year" was wrong — the replay shows about 7 position changes (3–4 round trips) a year, so the 12-month/6-round-trip evaluation will likely take about two years.
+- Suggested next step: pre-register and test open weekly moving averages (for example 20-week SMA, 21-week EMA) against the 200D filter.
+- Preserved from other agents: everything.
+
+### 2026-11-27 — Claude — CSI: paper trading runs daily on the owner's PC (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- First paper row recorded from live Bitstamp data: 2026-11-26, close 60,492.37 below SMA200 71,919.78 → regime down, cash, no trade, equity 10,000.00.
+- Added `research/csi/tradingview/paper/auto_update.js` (unattended run: update, then commit and push the three paper files only if the update succeeded; never forces; skips git when the branch is different or other changes are staged) and a guide `research/csi/tradingview/README_UA.md`.
+- A Windows scheduled task "CSI Paper Trading Update" was created on the owner's PC at his request (daily 10:00 local, start when available, headless). It was started once by hand through the scheduler: result 0, commit pushed. Automated commits "Paper trading: automatic ledger update …" on this branch come from that task.
+- Not done: the cloud routine was not created (missed days are caught up automatically, so it is not needed); the weekly-average test suggested by the audit has not been started; the task's path still points to the session folder until the move to a permanent folder is confirmed.
+- Preserved from other agents: everything.
+
+### 2026-11-27 — Claude — CSI: permanent folder on the owner's PC; open weekly moving averages tested (main rule not passed)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- The session moved to `C:\Users\nazar\VOLTEX-CSI`, a fresh sparse clone of this branch (the app did not copy the session files). The Windows task "CSI Paper Trading Update" now runs `research/csi/tradingview/paper/auto_update.js` from that folder; one manual start through the scheduler returned 0 and pushed.
+- Weekly averages: protocol `research/csi/tradingview/PREREGISTRATION_TV_WEEKLY.md` committed (`72b23ec`) before any calculation. Run by a five-agent workflow: reference script `analysis/tv_backtest_weekly.js`, an independent replica written from the protocol text only (all rule numbers, verdicts and coin results agree; the only difference was which formula to print in the per-year table, resolved in favour of the protocol's formula), a protocol-compliance and look-ahead reviewer (no critical or major deviation, self-check 20/20), and an interpretation skeptic. The main session re-ran the script (byte-identical output).
+- Result (`RESULTS_TV_WEEKLY_UA.md`): main rule WA (weekly close above the 20-week SMA) does NOT pass against the 200D filter on BTC 2016–2026 (61.4% / −72.9% / 0.842 vs 57.2% / −67.4% / 0.849), is clearly worse in 2022–2026 (ratio 0.22 vs 0.77), the bootstrap interval of the annual difference (−7.6 … +13.6) contains zero, and it passes on 5 of 10 coins (8 needed). Four of seven secondary rules carry a pass label (WD; DA, DC, DD steadily) but are reference only: post hoc selection among eight related rules on already-seen data is excluded by the protocol.
+- Not done: no new Pine script; the daily-decision observation (DA) was not turned into a paper ledger because the protocol reserves that for a steady pass of the main rule; the log-trend rule from the first protocol is still not computed.
+- Preserved from other agents: everything.
+
+### 2026-11-27 — Claude — CSI: second paper ledger for the post hoc "DA" hypothesis (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- At the owner's request a second, separate paper ledger was added in `research/csi/tradingview/paper_da/` for rule DA (daily close above the 20-week SMA of the last completed week). Plan `PREREGISTRATION_PAPER_DA.md` states up front that the rule was picked after the fact as the best-looking of eight related rules on already-seen data and that history does not count; verdict is taken once, against the 200D-only benchmark, on the first day with at least 365 recorded days and 6 completed round trips. Rule hash `dfe77556…0c6d`. Start 2026-11-27, 10,000 USD on paper, cash; no row exists yet (first day closes 2026-11-28T00:00Z).
+- Built and checked by a six-agent workflow (builder, three reviewers, fixer, verifier), then re-run in the main session: `paper_da` 45/45 tests, main `paper` suite 32/32 unchanged; `paper/paper_trade.js`, `paper/frozen_rule.json` and the main ledger rows are byte-identical to before. Replay of the export from 2016 equals the DA signal of `analysis/tv_backtest_weekly.js` day for day; an independent recomputation matched 60 of 60 replayed rows.
+- `paper/auto_update.js` now updates both ledgers in one scheduled run and publishes a ledger only if its own update succeeded and its plan, frozen rule and program are already in git.
+- Not verified: a real appended row in the second ledger (none can exist before 2026-11-28T00:00Z).
+- Preserved from other agents: everything.
+
+### 2026-11-30 — Claude — CSI: cycle tops/bottoms study, CSI Cycle Zones indicator, short-timeframe test (cloud session, no TradingView)
+
+- Branch `claude/intelligent-mendel-mlpslf` (fixed by the owner); only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request. Commits `db7fdf60`, `bf438b11`, `3e6f07b5`, `175febdf`, `a86d97ab`, `48f5c69c` and this entry's commit.
+- Cycle study (`research/csi/tradingview/RESULTS_CYCLE_UA.md`, `analysis/cycle_study.js`): descriptive only, BTC daily Bitstamp, 9 tops and 8 bottoms by a 50%/100% zigzag on closes. Rare closed Pifagor_trade marks stood within days of the 2013, 2017 and 2021-04 tops and the 2015, 2018, 2020, 2022 bottoms. Pi Pi SHORT (4 onsets) and Pi Pi LONG3 (3 onsets) coincide day for day with the public Pi Cycle Top and Pi Cycle Bottom formulas. The 2021-11 and 2025-10 tops were marked by no top mark and by no open tool. Top readings shrink every cycle (Mayer 8.23, 4.24, 6.47, 3.71, 2.49, 1.97, 1.48, 1.18); bottom readings are steadier. Only 8 of the 27 closed scripts were on the exported chart (the brief said 11 — that is the count of all studies on the chart). Repainting of closed marks cannot be checked from one snapshot.
+- `pine/CSI_Cycle_Zones.pine` (Pine v6, "CSI Зони циклу"): accumulation and distribution zones from open formulas (Mayer, Pi Cycle Top/Bottom, 2-year and 200-week averages) plus a 1460-day percentile rank; values from closed daily bars via `request.security`; table and alerts. **Parsed offline only (pynescript 0.3.0); NOT compiled in TradingView.** Zone definition frozen in `analysis/CSI_ZONES_SPEC.md` and committed before the coin check. Result: on BTC the strong accumulation zone contained all four major bottoms since 2015 but started early (price fell a further 42–54% in three of four) and its median one-year outcome equals a typical BTC year; neither fixed nor adaptive conditions marked the last two tops; on ten Binance coins the zones are not confirmed (accumulation zone on 28–56% of days for seven coins; 30 of 52 bottoms and 7 of 54 tops inside a strong zone).
+- Short timeframes: protocol `PREREGISTRATION_TV_SHORT.md` committed (`175febdf`) before the program was written. Sixteen fixed rules on funding, open interest, basis, DVOL, positioning, hourly volume/volatility and shorts; fees 0.15% (verdict) and 0.05%; benchmarks buy-and-hold and the 200-day filter; half-year and quarterly walk-forward; BTC and ETH. Result (`RESULTS_TV_SHORT_UA.md`): no rule is a candidate at 0.15%, walk-forward fails at both fees on both assets; `pine/CSI_Trader.pine` unchanged. Closest: A3 (Binance long/short account ratio, contrarian) meets the six non-placebo criteria only at 0.05% with a ratio of 0.703 vs 0.702 for the 200-day filter — labelled post hoc, not added. One data decision made before any result: open interest of exactly 0 (3 BTC days, 1 ETH day) treated as missing.
+- Verification: each of the three calculations was re-implemented independently from a text spec by a separate agent that had no access to the reference code or results (`analysis/cycle_study_check.py`, `csi_zones_check.py`, `tv_backtest_short_check.py`); the compare scripts report 0 differences on 3157, 8436 and 838 values. Not run: any TradingView compile or chart check; 15-minute data (none in the repository).
+- `TODO_LOCAL_UA.md` lists what a local session must do after the owner signs in: export the 17 accessible remaining Pifagor scripts, a second snapshot for the repaint check, the 3D timeframe and a longer-history symbol, compile and verify `CSI_Trader.pine` and `CSI_Cycle_Zones.pine` against listed expected values, save them as new scripts named "CSI …".
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: both new Pine scripts pass the TradingView editor's compile check (local session, guest mode)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only this entry changed.
+- `research/csi/tradingview/pine/CSI_Cycle_Zones.pine` (written by the cloud session, not compiled there) and `pine/CSI_Trader.pine` were loaded into the TradingView Pine Editor in the desktop app's browser without signing in. The editor's background compile reported no errors or warnings for either; a deliberately broken line was reported as an error, so the check is live.
+- Not done: neither script has been put on a chart, checked at runtime or saved to the owner's account — TradingView requires a signed-in account for that, and the sign-in in the built-in browser did not persist. Items 1–4 of `research/csi/tradingview/TODO_LOCAL_UA.md` are still open and wait for the owner to sign in.
+
+### 2026-12-01 — Claude — CSI: new indicators verified and saved in TradingView; repaint check; all 25 closed indicators collected (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched.
+- The owner signed in to TradingView in the desktop app's browser. Work was done on an unsaved temporary chart; no saved layout or existing script was changed, nothing was published.
+- "CSI Трейдер" (`pine/CSI_Trader.pine`) and "CSI Зони циклу" (`pine/CSI_Cycle_Zones.pine`) were put on a chart and saved to his account as new scripts. Checks: the on-chart signal statistics of CSI Трейдер equal an independent recomputation from the chart bars (505 and 449 signals, identical means); its previous-day levels equal the bars; the fixed-condition counts of CSI Зони циклу equal an independent recomputation on 5,551 daily bars with no mismatch; both run on 15m/1h and 1D/3D respectively.
+- Repaint check (`analysis/snapshot_compare.js`): second snapshot of the same eight closed indicators five days after the first; on 5,546 common closed days no mark appeared or disappeared; only Trader 01 and Trap line changed values of the last unfinished higher-timeframe bar by up to 0.03%.
+- All 25 accessible Pifagor_trade indicators were exported on BITSTAMP:BTCUSD 1D and 3D (six files in `exports/`, described in `exports/README.md`) and analysed with `analysis/marks_vs_extremes.js`; findings are in the addendum at the end of `RESULTS_CYCLE_UA.md`.
+- Not done: the two ETH/BTC indicators on ETHBTC; alerts; a saved layout with the CSI indicators. The on-chart statistics show every CSI Трейдер signal type negative after 0.15% per side on BTCUSDT.P (1h and 15m), consistent with the earlier tests.
+- Note: the chart page lost its data connection once during the session (a study stayed unstarted); reconnecting the page's backend connection fixed it.
+
+### 2026-12-01 — Claude — CSI: open bottom indicator "CSI Дно" analysed, verified on charts and saved in TradingView (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request. Plan commit `b0804c7` (before any calculation); results in this entry's commit.
+- Plan `research/csi/tradingview/PREREGISTRATION_BOTTOM.md`: seven open capitulation conditions with standard parameters (daily RSI<30 below the 200-day SMA, weekly RSI<30, Mayer<0.6, 70% below the all-time-high close, panic day, weekly close below the lower Bollinger band, Pi Cycle Bottom) and two composites (at least two / at least three at once); the composite is chosen by a fixed rule.
+- Result (`RESULTS_BOTTOM_UA.md`, `analysis/bottom_candidates.js`, `analysis/results_bottom_candidates.json`), BTC daily Bitstamp, descriptive only: "three at once" was chosen by the rule — 10 events since 2013, 5 within 45 days of a cycle bottom, 0 near tops, 5 of 7 bottoms covered (missed 2013-04 and 2021-07); after four of the ten events price fell a further 30–47% within a year. By the pre-registered reading it is not worse than the closed Warm buy mark (13 events, 5 near a bottom, 5 of 7). On ten other coins the unchanged composite is weak on SOL, AVAX and DOGE. The plan text said "six" bottoms; the unchanged zigzag rule gives seven and all seven are counted — stated in the report.
+- `pine/CSI_Bottom.pine` (Pine v6, "CSI Дно"): closed daily and weekly bars only; table, marks, three alert conditions. Saved to the owner's TradingView account as a new script (three saves: first version, table background, table position input); the saved source equals the file by SHA-256. No existing script or saved layout was changed, nothing published; work was on an unsaved temporary chart.
+- Chart checks, BITSTAMP:BTCUSD: 1D — the on-chart count of fulfilled conditions equals the independent Node calculation on 5,551 of 5,552 bars (`analysis/bottom_chart_check.js`; the one difference, 2011-11-28, comes from a missing Sunday bar in the exchange data, outside the analysed period, no signal); 3D — 1,864 bars, 0 differences against the maximum of the daily series per bar; 1W — 799 bars, 0 differences, exactly ten marks; 1h and 15m — 15,300 bars each, every bar equals the daily value.
+- Deviation from the plan, stated in the report: the first version sampled one day per bar on charts above 1D and lost three short signals on 3D; the script was changed so a bar above 1D shows the largest daily count among its days (`request.security_lower_tf`). Daily conditions are unchanged.
+- Not done: no trading rule, fee or benchmark test for this indicator (ten events are too few); the two ETH/BTC indicators on ETHBTC; alerts; a saved layout with the CSI indicators; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: open top indicator "CSI Вершина" — negative result, script saved with an honest label (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request. Plan commit `fbc2eee` (before any calculation); results in this entry's commit.
+- Plan `research/csi/tradingview/PREREGISTRATION_TOP.md`: seven open overheating conditions, each the mirror of a "CSI Дно" condition (daily RSI>70 above the 200-day SMA, weekly RSI>70, Mayer>2.4, price above 5x the 730-day SMA, euphoria day, weekly close above the upper Bollinger band, Pi Cycle Top) and three composites (at least two / three / four at once); same choice rule as for bottoms. The plan stated in advance what was already known from the cycle study and the expectation that the last two tops would be missed.
+- Result (`RESULTS_TOP_UA.md`, `analysis/top_candidates.js`, `analysis/results_top_candidates.json`), BTC daily Bitstamp, eight tops since 2013: the rule chose "four at once" — 9 events, 5 within 45 days of a top (four of those 36–44 days early at prices 40–84% below the top), 4 of 8 tops covered, missed 2013-04-24, 2021-04, 2021-11, 2025-10; no event after 2021-02. **Worse than the closed Pi Pi SHORT mark** (4 events, all near tops, 5 of 8) by the pre-registered reading. The open Pi Cycle Top condition reproduces Pi Pi SHORT's four events exactly; last one 2021-04-12. Maximum simultaneous conditions near each top: 5, 5, 5, 6, 4, 3, 2, 1.
+- `pine/CSI_Top.pine` (Pine v6, "CSI Вершина") was still built because the owner asked for it; its mark is labelled "перегрів" (overheating), the header comment and the table footer say it does not catch tops. Saved to the owner's TradingView account as a new script (two saves: first version, default table position moved so it does not cover the "CSI Дно" table); saved source equals the file by SHA-256. Nothing published, no existing script or layout changed.
+- Chart checks, BITSTAMP:BTCUSD: 1D — the on-chart count equals the independent Node calculation on all 5,552 bars (`analysis/top_chart_check.js`); 3D — 1,864 bars, 0 differences; 1W — 799 bars, 0 differences; 1h and 15m — 15,442 bars each, every bar equals the daily value. The two `exports/csi_top_chart_count_*.txt` files were written from the Node series after their SHA-256 matched the series read from the chart.
+- Not done: no trading-rule, fee or benchmark test (too few events); no search for other top conditions (it would be fitting to two missed tops); ETH/BTC indicators on ETHBTC; alerts; a saved layout; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: new TradingView layout "CSI Індикатори" with all six CSI indicators (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file touched. No pull request.
+- At the owner's request a NEW chart layout named "CSI Індикатори" was saved in his TradingView account. His three existing layouts were not opened, changed or deleted; nothing was published.
+- All six indicators on one chart were unreadable (tables and lines overlap), so the layout has three charts: left, BITSTAMP:BTCUSD 1D — CSI Зони циклу, CSI Дно, CSI Вершина; top right, BITSTAMP:BTCUSD 1D — CSI Режим ринку, CSI Шкала циклу; bottom right, BINANCE:BTCUSDT.P 1h — CSI Трейдер.
+- Two per-layout input changes, scripts themselves unchanged: the CSI Дно table is at the bottom left; the "2 роки × множник" line of CSI Зони циклу is hidden so the price scale is not stretched.
+- Verified by reloading the layout by its address: three charts, six indicators, every one running.
+- Not done: alerts; the two ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: combined panel "CSI Система", final layout, trading manual (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request.
+- The owner asked for a finished product instead of interim results. No new statistical test was run and no new claim is made; this is an integration of parts already tested.
+- `research/csi/tradingview/pine/CSI_System.pine` (Pine v6, "CSI Система"): one table with the 200-day regime, the cycle zone, the count of bottom conditions and the count of overheating conditions; same formulas and thresholds as CSI Режим ринку (200-day rule only), CSI Зони циклу (default inputs), CSI Дно and CSI Вершина; closed daily and weekly bars only; seven alert conditions. Saved to the owner's TradingView account as a new script; saved source equals the file by SHA-256.
+- Chart checks on BITSTAMP:BTCUSD: 1D, 5,552 bars — bottom count, overheating count, zone, fixed loading and unloading counts equal the plots of CSI Дно, CSI Вершина and CSI Зони циклу on the same chart, and the regime and the 200-day average equal a recomputation from the chart's own bars: 0 differences in every column. 3D (1,864 bars) and 1W (799): counts equal the maximum of the daily values per bar, regime and zone equal the last day of the bar, 0 differences. 1h (15,301 bars) and 15m (15,300): every bar equals the daily value.
+- Layout "CSI Індикатори" (created earlier today, the owner's three older layouts untouched) rearranged and saved, then verified by reloading it: left BITSTAMP:BTCUSD 1D — CSI Система; top right 1D — CSI Зони циклу (the "2 роки × множник" line hidden in this layout) and CSI Шкала циклу; bottom right BINANCE:BTCUSDT.P 1h — CSI Трейдер.
+- `research/csi/tradingview/MANUAL_UA.md`: plain-Ukrainian manual — what is in the layout, how to read the panel, the one rule that passed testing (200-day regime, with its numbers and limits), daily routine, short-timeframe use of CSI Трейдер as an execution tool, what is and is not proven, alerts, paper trading, why no bot yet. Three statements were checked against the price data before writing (zone state at bottoms; bottom signals inside the strong loading zone: 7 of 10, 3 of them near a bottom; first close below the 200-day average came 15–71% below each of the eight tops).
+- Not done: alerts were not created in the owner's account (a standing rule there needs his explicit yes; the manual lists the seven conditions and the steps); the two ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: seven TradingView alerts for "CSI Система" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, seven alerts were created in his TradingView account through the site's own Create Alert dialog, on BITSTAMP:BTCUSD 1D, source "CSI Система" v1.0: Режим: угору, Режим: униз, Сигнал дна, Сигнал перегріву, Початок сильної загрузки, Початок сильної розгрузки, Pi Cycle Top. Each: once per bar close, open-ended, notifications app + pop-up + sound (the dialog's defaults); no email, no webhook. The account had no alerts before.
+- Verified by reading the account's alert list afterwards: 7 alerts, all active, all with the settings above.
+- Incident, stated to the owner: one click with a stale button reference opened Bar Replay (its date dialog and the replay practice-trading panel) instead of the alert dialog. It was cancelled and closed at once; no order of any kind was placed, nothing was saved by it, and the layout was checked afterwards.
+- `MANUAL_UA.md` section 6 now describes the alerts and how to manage them.
+- Not done: ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: classic trend rules on 1D and 4H — three candidates, indicator "CSI Тренд", paper plan (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No production file, `paper/` or `paper_da/` file touched. No pull request. Plan commit `ba2aefa` (before the 4H data was fetched and before any calculation); results in this entry's commit.
+- Plan `research/csi/tradingview/PREREGISTRATION_SWING.md`: six standard-parameter rules (Donchian 55/20 and 20/10, Supertrend 10/3, golden cross 50/200, 365-day momentum, 200 + Chandelier 22/3) on BTC 1D (Bitstamp export) and 4H (Bitstamp public API, 30,494 bars from 2013, no gaps); long/flat, 0.15% per position change, signal at close, next-bar-open execution; benchmarks buy-and-hold and the 200-day rule. Criterion stricter than before: smaller max drawdown than the 200-day rule, better return/drawdown than both benchmarks in 2016-2026, and better than the 200-day rule in each half.
+- Result (`RESULTS_SWING_UA.md`, `analysis/swing_backtest.js`, `analysis/results_swing.json`): 3 of 11 rule-timeframe pairs passed — 1D Donchian 20/10 (61.0%/yr, DD -52.3%, ratio 1.17 vs 0.85), 4H Supertrend 10/3 (53.4%, -45.4%, 1.18 vs 0.83), 4H Donchian 55/20 (50.7%, -48.1%, 1.05). Same return as the 200-day rule, smaller drawdown, 10-49 position changes a year. The 1D rule beats each coin's own 200-day rule on 8 of 10 other coins. The additional walk-forward selection passed on 4H and narrowly failed on 1D (0.84 vs 0.85). Stated limits: attempt 34 of the project, so chance is possible; better than the 200-day rule in only 4-5 of 11 single years; strong bull years are cut (2017: +469% vs +1238%); 2026 was -28% for 4H Supertrend; no slippage.
+- Post hoc, descriptive robustness (`analysis/swing_robustness.js`): neighbouring parameters mostly keep the advantage; it survives a doubled cost of 0.30%; the same picture on Binance BTCUSDT 4H from 2018-07.
+- `pine/CSI_Trend.pine` ("CSI Тренд"): state of the three rules from closed 4H and daily bars, Supertrend line, change marks, six alert conditions. Saved to the owner's account as a new script (source equals the file by SHA-256). Chart checks on BITSTAMP:BTCUSD: 4H — 21,128 bars from 2017-04, all three states equal both the Node positions and a recomputation from the chart's own bars, 0 differences (this also confirms the Node Supertrend against TradingView's built-in); 1D — 5,552 bars, 0 differences; 1h and 15m — 15,300 bars each, 0 differences.
+- Layout "CSI Індикатори" updated and saved: left 1D CSI Система; top right BITSTAMP:BTCUSD 4H CSI Тренд (CSI Зони циклу and CSI Шкала циклу were taken off the layout, the scripts remain); bottom right BTCUSDT.P 1h CSI Трейдер.
+- Paper forward test: `PREREGISTRATION_PAPER_SWING.md`, `paper_swing/frozen_rule.json`, `paper_swing/paper_swing.js` (replays public Bitstamp bars from the frozen start 2026-12-02 00:00 UTC; no hash chain, stated as a limit; manual update via `paper_swing/update.cmd`). A pretend start on 2026-01-01 reproduced the backtest's 2026 numbers for all accounts.
+- Deviation from the plan, stated in the report: the candidates went into a separate indicator instead of a new row in "CSI Система", so the just-verified panel and the seven alerts bound to it stay unchanged.
+- Not done: alerts for CSI Тренд (needs the owner's yes); automatic daily update of the paper_swing status; ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: six alerts for "CSI Тренд"; trigger of the seven "CSI Система" alerts corrected (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, six alerts were created in his TradingView account through the site's own dialog on BITSTAMP:BTCUSD 4H, source "CSI Тренд" v1.0: entry and exit for 4H Supertrend, 4H Donchian 55/20 and 1D Donchian 20/10. Trigger "Once per bar", open-ended, notifications app + pop-up + sound; no email, no webhook.
+- Correction of my own earlier setting: the seven "CSI Система" alerts had the trigger "Once per bar close". Because the indicator shows on bar D what was decided at the close of D-1, that trigger would have fired a full day late. Each of the seven was edited in the site's Edit Alert dialog to "Once per bar" (nothing deleted or recreated), so they now fire at the open of the bar after the decision.
+- Verified from the account's alert list: 13 alerts, all active, all once per bar (API value `on_first_fire` with `auto_deactivate: false`), no expiration, pop-up and push.
+- Side effect, fixed: opening an alert for editing switched the layout's active chart to the alert's interval (the 4H chart became 1D). It was set back to 4H and the layout "CSI Індикатори" saved again; the state was read back: 1D CSI Система, 4H CSI Тренд, 1h CSI Трейдер.
+- `MANUAL_UA.md` section 6 rewritten: all 13 alerts, when they arrive, the correction.
+- Not done: automatic daily update of `paper_swing`; ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: daily automatic update of the paper swing status (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. `paper/` and `paper_da/` and their scheduled task were not touched. No pull request.
+- After the owner's explicit yes: `research/csi/tradingview/paper_swing/auto_update.js` (runs `paper_swing.js`, then commits and pushes only `STATUS_UA.md` and `status.json`; never forces; refuses to publish if the plan, the frozen rule file or the program are not committed or are modified; log in `paper_swing/auto_update.log`, untracked).
+- New Windows scheduled task "CSI Paper Swing Update": daily 10:20 local, start when available, 15-minute limit, `conhost --headless node …paper_swing\auto_update.js`, same principal and settings as "CSI Paper Trading Update" (which runs at 10:00 and is unchanged).
+- Verified: one run by hand and one run started through the Task Scheduler both ended with code 0 and pushed a commit (`2d9be46`, `d2db9aa`); next scheduled run 2026-12-02 10:20.
+- The frozen rule file, start and criterion of the paper test are unchanged; `PREREGISTRATION_PAPER_SWING.md` has a dated note about the automation.
+- Not done: ETH/BTC indicators on ETHBTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: ATAS X connected through its own MCP server; new tab "CSI BTC" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner asked for his ATAS order-flow platform to be set up without taking over his screen. ATAS X ships a local MCP server ("Connect AI agent", `http://127.0.0.1:4823/mcp`). The owner himself stored the access key in Claude Code's user config (`claude mcp add … atas`, then via `research/csi/tradingview/tools/atas_connect.js`, a helper that reads the key from the clipboard, checks it against ATAS and stores it; the key is never printed). I did not enter or print the key.
+- Done through the MCP tools, in the background: a new workspace tab "CSI BTC" with two BTCUSDT@Bybit charts. 15m: Volume (delta-coloured), CVD, Open Interest (minimised), daily VWAP, daily Volume Profile & TPO, Adaptive big trades. 1H: Volume (delta-coloured), CVD, Open Interest (minimised), Aggregated Liquidations. Both saved as chart templates "CSI Потік 15m" and "CSI Потік 1H" (not set as default). The owner's nine existing tabs, his workspaces and templates were not changed.
+- Verified: every indicator returns values (read with `indicators_get_values`), both charts checked by module screenshot.
+- Never used and not to be used: any order, position, trading-account, connector or platform-exit tool. At the time of writing ATAS's own AI permissions still had trading and "sensitive" enabled; the owner was told to switch them off. No trading account is attached to any chart panel (`trading_get_state`: data-only connection "Bybit Only Market Data").
+- `MANUAL_UA.md` has a new section 7а on the ATAS tab.
+- Not done: no statistical test of anything in ATAS (earlier tests of open interest, volume and liquidations rules did not pass); heatmap/DOM modules; ETH/BTC; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: combined signal "CSI Сигнал" for TradingView and ATAS; order-flow test; paper record (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. `paper/`, `paper_da/`, `paper_swing/` and the scheduled tasks were not touched. No pull request. Commits: `a6066d5` (plan), `8aea4d7` (backtest, both indicators, order-flow plan), this commit (reports, manual, paper record).
+- Owner's request: one indicator that says buy / add / take part off / exit, for TradingView and for ATAS, then charts set up and an instruction.
+- Combined signal E3 = share of the three passed trend rules in market (1D Donchian 20/10, 4H Supertrend 10/3, 4H Donchian 55/20), plan `PREREGISTRATION_ENSEMBLE.md` committed before calculation. Result on Bitstamp BTCUSD 4H 2016–2026, cost 0.15% of the traded share: 57.9%/yr, max drawdown −40.6%, ratio 1.43, 77 exposure changes a year; hold 57.2%/−83.9%; 200-day rule 57.2%/−68.5%. Passed the pre-registered criterion. Attempt 35; the three parts were chosen on the same history, so this is an upper bound. Report: `RESULTS_ENSEMBLE_UA.md`.
+- TradingView: new script "CSI Сигнал" v1.0 (`pine/CSI_Signal.pine`, id `USER;28aee51df60142c3b51a3d306c96addb`), saved source SHA-256 equals the file at save time. Checked on BITSTAMP:BTCUSD 4H, 20,300 bars: all 679 exposure changes since 2018-06-01 identical to the Node calculation; step value consistent on every bar. Layout "CSI Індикатори": 4h chart now has "CSI Сигнал" ("CSI Тренд" removed from that chart only; the script and its six alerts remain), 1h chart got "CSI Сигнал" with the table off. No alerts created for the new script (needs the owner's yes).
+- ATAS: script indicator "CSI Сигнал" (ATAS Script, `atas/CSI_Signal.atas.pine`, script id `f5e0d048-257a-433f-9a8d-007d8a12ed22`). It builds 4h and daily bars from the chart's bars, so it works on 4H, 1H and 15m charts. Checked inside ATAS on BTCUSDT@Bybit 4H, 8,996 bars: 0 mismatches against ATAS built-in functions on 7,995 bars for each of the three rules; last eight labels equal to a Node calculation on public Bybit bars (`analysis/atas_signal_check.js`). Tab "CSI BTC" now has three charts: 4H (400 days; signal + position panel), 1H (120 days; signal + flow), 15m (flow). Templates "CSI Сигнал 4H" (new), "CSI Потік 1H" (overwritten, mine). Owner's tabs and templates untouched; no trading tool used.
+- ATAS Script quirks found (worth knowing): built-in `time` is shifted by the PC time zone (use `year/month/dayofmonth/hour`, which are UTC); `f(x)[1]` directly on a function call returns na (assign to a variable first); `var` arrays are not rolled back on live-bar recalculation (the script guards array pushes by bar id); `plot(na)` stores 0 (series hidden through indicator settings); file access from scripts is blocked by ATAS (not worked around); ATAS shows BTC prices on a 20-dollar grid.
+- Order-flow test on ATAS data (owner's reminder that ATAS has long history): plan `PREREGISTRATION_ORDERFLOW.md` committed before calculation (`8aea4d7`); computed inside ATAS by `atas/CSI_OrderFlow_Test.cs` on 4 years of 4H bars with delta and open interest. Five variants (7-day delta / open-interest gates and votes): none passed, all worse than E3 (attempts 36–40). Report `RESULTS_ORDERFLOW_UA.md`, raw numbers `analysis/results_orderflow_atas.json`.
+- Paper record for the combined signal: `PREREGISTRATION_PAPER_SIGNAL.md`, `paper_signal/` (frozen rule, program, first status), start 2026-12-02 00:00 UTC. Self-check: a pretend start on 2026-01-01 reproduces the 2026 backtest numbers (−11.0%, drawdown −18.8%). Manual update only (`update.cmd`); no scheduled task added.
+- `MANUAL_UA.md` v1.2: new section 3б (how to read and act on "CSI Сигнал"), sections 1, 4, 5, 6, 7, 7а, 8, 9 updated. `README_UA.md`, `exports/README.md`, `RUN_STATE.json`, `experiments.jsonl` (attempts 35–40) updated.
+- Not verified: how the ATAS charts look on screen (ATAS was minimised, screenshots were refused; only numbers and labels were read). The ATAS live-bar behaviour was reasoned from the generated code, not observed on a live bar close.
+- Not done: alerts for "CSI Сигнал" in TradingView and ATAS; daily automatic update of `paper_signal`; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: four TradingView alerts for "CSI Сигнал" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- After the owner's explicit yes, four alerts were created in his TradingView account through the site's own dialog on BITSTAMP:BTCUSD 4H, source "CSI Сигнал" v1.0: КУПИТИ, ДОКУПИТИ, ЗАФІКСУВАТИ ЧАСТИНУ, ВИЙТИ. The fifth condition of the script ("any change") was not used, it would only duplicate the four.
+- Verified from the account's alert list: 17 alerts in total; the four new ones are active, resolution 240, once per bar (`on_first_fire`, `auto_deactivate: false`), no expiration, pop-up, push and sound on, email and webhook off. Layout "CSI Індикатори" unchanged and saved (1D CSI Система; 4h CSI Сигнал; 1h CSI Сигнал + CSI Трейдер).
+- Slip, no effect: the first click on "Create manually" landed after the menu had closed and opened the symbol search of the 4h chart; it was closed with Escape, nothing was changed (symbols and intervals checked). After that every click was guarded by a check of the page state.
+- The six older "CSI Тренд" alerts now overlap with the new four; they were left as they are (owner's decision).
+- `MANUAL_UA.md` section 6, `README_UA.md`, `RUN_STATE.json` updated.
+- Not done: alerts in ATAS; daily automatic update of `paper_signal`; screenshot check of the ATAS charts; any bot.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: trading bot for "CSI Сигнал" in paper mode; paper signal record automated (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner lifted his earlier rule ("no bot until my separate decision") and told me to stop asking and decide myself: indicators, trading system and bot. Routine project setup (alerts, scheduled tasks, new CSI files) is now done without a question. Unchanged: I do not enter keys, do not place orders, do not switch anything to real money; his saved scripts, layouts, tabs and alerts are not deleted or edited.
+- `paper_signal/auto_update.js` (clone of the paper swing runner) and Windows task "CSI Paper Signal Update", daily 10:25, same settings as the other two paper tasks. One run by hand ended with code 0 and pushed `71c6ed8`. `PREREGISTRATION_PAPER_SIGNAL.md` has a dated note; rule, start and criterion unchanged.
+- New `bot/`: `csi_bot.js` (Node, no dependencies), `config.json`, `keys.example.json`, `README_UA.md`, `.gitignore` (keys, state, ledger and status stay local). The bot executes only E3: after each closed Bitstamp 4h bar it computes the rule's position and, when it changed, moves its own share of BTC to it with one market order; no drift rebalancing, long only, spot, no leverage. Modes: paper (default), testnet, live (Bybit v5 spot).
+- Verified: `replay` on the stored Bitstamp file gives 57.8%/yr, max drawdown −40.9%, 844 trades for 2016–2026 (backtest: 57.9%, −40.6%, 844) and −11.0% / −18.8% for 2026 (backtest the same); a real paper pass bought 33% as the rule says and a second pass did nothing; live refuses without the owner's flag, testnet and selftest refuse without keys, the STOP file stops a pass.
+- NOT verified: every code path that talks to Bybit with keys (request signing, wallet, order create, executions, recovery of an unfinished order). No keys exist here and I do not handle keys. The bot blocks live mode until its own testnet selftest has passed.
+- Windows task "CSI Bot": every 15 minutes, headless, runs `bot/csi_bot.js` in the mode of `config.json` (paper). First scheduled run ended with result 0.
+- `MANUAL_UA.md` v1.3 (section 9 rewritten, section 7 updated), `README_UA.md`, `RUN_STATE.json` updated.
+- Not done: alerts in ATAS; screenshot check of the ATAS charts (ATAS was minimised); bot on an always-on machine.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: shorts, intraday rules, altcoin portfolio; "CSI Портфель"; backup (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed (a line I had added to the root `.gitignore` was taken back; the ignore rule now lives in `research/csi/tradingview/exports/.gitignore`). No pull request.
+- Owner's request: weak statistics, no shorts; wants speculation on 15m/1h on top assets and an altcoin investment portfolio on D1; later in the turn: make a backup so Codex or Claude can continue.
+- Plan `PREREGISTRATION_SPEC_PORTFOLIO.md` committed before data and calculation (`871bb50`). Sixteen checks, attempts 41–56. Report `RESULTS_SPEC_PORTFOLIO_UA.md`.
+- Shorts on the three trend rules (4h, Binance perpetuals BTC/ETH/SOL, funding included): A1–A3 all worse than long-only on BTC; none passed.
+- Intraday long/short on 1h and 15m: B1–B5 all lose in both halves on all three assets at 0.15% cost; four of five lose at 0.05% too; none passed. 30 intraday rules tested in the project so far, none passed.
+- Altcoin portfolio on daily bars, all Binance USDT pairs incl. 257 delisted, point-in-time top 30 by volume, 2018–2026: equal-weight basket −16%/yr (max drawdown −96%); P2 (coin held only while its daily Donchian 20/10 is in the market) +22.8%/yr (−57.5%), the only one of five that passed; in 2022–2026 it is −5%/yr. Accumulation variants (descriptive): buying only when BTC is 50% or more below its high slightly better than plain monthly buying.
+- Deviations stated in the report: basket share is 1 / (number of basket coins) when fewer than 30 coins exist (early 2018–2019); tokenised stocks listed on Binance from June 2026 were in the registered run and are excluded in the scanner (sensitivity run: same numbers).
+- New TradingView script "CSI Портфель" v1.0 (`pine/CSI_Portfolio.pine`, id `USER;a87c1a9bc2cc42238a4e86c653a270ba`); saved source equals the file except for CRLF line ends. Checked on BITSTAMP:BTCUSD 1D against an independent calculation on the same bars: 343 days, 0 mismatches (a small check). It is not on any layout and has no alerts.
+- New `portfolio/`: `portfolio_scan.js` (daily list of the basket, steps, levels; paper record of P2 with two benchmarks from 2026-12-02), `frozen_rule.json`, `auto_update.js`, Windows task "CSI Portfolio Scan" daily 10:35. One unattended run ended with code 0 and pushed.
+- Nothing new was built for intraday speculation (nothing passed) and the bot has no short mode (shorts failed).
+- Backup: `research/csi/START_HERE.md` (map for any later agent), git tag `csi-backup-20261201` pushed, and on the laptop in `C:\Users\nazar\Downloads\CSI TradingView — зібрані дані\`: a zip of `research/csi/tradingview` with the large local data, and a git bundle of the branch.
+- Not verified: the look of the ATAS charts (ATAS minimised); the bot's exchange code path (no keys).
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: stage 1 of deeper research (short as a hedge, funding carry), independent validation, research programme (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner's feedback: the work so far is template-like, think deeper; he also pasted a research-team brief written by ChatGPT as advice on what to investigate. Adopted from it: an independent validator for every result that passes, measuring the information in a feature before building rules (later stage), a wider set of metrics. Not adopted: recreating order-book history from candles, new tooling for its own sake, overwriting the shared `CLAUDE.md`. Programme and mapping: `research/csi/RESEARCH_PROGRAM_UA.md`.
+- Change of approach: from forecasting direction with textbook rules to mechanisms (who pays whom). First such result: funding on perpetual contracts.
+- Plan `PREREGISTRATION_HEDGE_CARRY.md` committed before spot data and calculation (`8a43412`); the plan states that the overall sign of the funding effect was already known from the previous run. Attempts 57–60. Report `RESULTS_HEDGE_CARRY_UA.md`.
+- Results (Binance spot + perpetual, 0.15% per change, BTC 2020-04..2026-11): signal with idle cash 33.5%/yr, max drawdown −45.5%; K1 (spot always, short sized 1 − signal exposure) 38.8%/yr, −41.6%: passed on BTC and ETH, worse than the signal on SOL; K2 (spot + 100% short) 11.7%/yr, −2.0%, positive every year on BTC, −2.5%/yr with −48% drawdown on SOL (funding −38% in 2022); K3 (funding filter) failed; V1 (volatility sizing on Bitstamp 2016–2026) failed.
+- Independent validation by a separate agent that wrote its own code from the plan before seeing the author's numbers (`validation/hedge_validator.js`, `validation/VALIDATION_HEDGE_CARRY.md`): every number reproduced within 0.16 pp; no lookahead or cost defect; K1 stays ahead under one-bar delay and doubled cost. Its main findings are now in the report and the manual: the edge equals the funding collected on the hedged part (7.0%/yr, 3.7–4.9% in 2025–2026) and the comparison gave idle cash 0%; with separate margin the returns are lower and a 25% margin would have been exhausted on 2021-07-26 (perpetual +31% in one hour).
+- New `paper_hedge/` (frozen rule, program, status; accounts S0, S1, K1, K2 from 2026-12-02), Windows task "CSI Paper Hedge Update" daily 10:30; one unattended run ended with code 0 and pushed. A pretend start on 2026-01-01 reproduces the 2026 backtest numbers.
+- No exchange action and no change to the bot: the futures code path cannot be verified without keys.
+- `MANUAL_UA.md` v1.5 (new section 3д), `README_UA.md`, `START_HERE.md`, `RUN_STATE.json`, `experiments.jsonl` updated.
+- Next by the programme: stage 2 (funding across all perpetuals), each stage with its own plan before data.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: stages 2–5 and 7 of the research programme; one-page daily status (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: "work until it is finished". The rest of the programme in `research/csi/RESEARCH_PROGRAM_UA.md` was carried out. Plan `PREREGISTRATION_STAGES_2_7.md` committed before calculation (`f537dbf`); attempts 61–68; report `RESULTS_STAGES_2_7_UA.md`.
+- Stage 2, funding carry across many coins (212 basket coins with a Binance perpetual, daily bars, 2020-04..2026-11): BTC alone 11.7%/yr with −0.5% max drawdown at daily marks; top 10 by volume 7.4%/yr, −12.4%; top 10 by trailing funding 10.4%/yr, −8.9%. Both failed. Single coins paid up to −94% funding in one month.
+- Stage 3, breadth of the altcoin basket as a filter for BTC: both rules failed (the filter removes a third of the signal's return and does not reduce drawdown).
+- Stage 4, time of day and day of week: no stable hour-of-day pattern (rank correlation between halves −0.05 BTC, −0.36 ETH, −0.06 SOL); the out-of-sample 8-hour rule failed.
+- Stage 5, information in 13 hourly flow features: steady weak mean reversion (rank IC −0.03..−0.06 for past returns, range position, neighbour's return, hourly taker flow; funding against the next 24h); the walk-forward ridge model failed after costs on all three assets (out-of-sample rank IC about 0).
+- Stage 7, fixed-weight mixes of the passed parts: both failed the registered criterion (not better than each part); descriptive: a third in funding carry lowers the mix's drawdown to −31%.
+- Not done, with reasons in the report: tick-level trade data (hourly flow information does not cover costs; tick features live on shorter horizons), order-book recording (needs an always-on machine).
+- New `today/` (one page with every rule's state and all paper accounts, built from the other status files; no network), Windows task "CSI Today Page" daily 10:45; one unattended run ended with code 0 and pushed.
+- Stage 2 data (`exports/big/perp_many/`, one JSON per coin) and `exports/big/hedge_series_btc.json` are local only, like the other large files.
+- `MANUAL_UA.md` v1.6 (sections 3е, 3є), `README_UA.md`, `START_HERE.md`, `RESEARCH_PROGRAM_UA.md` (outcome of every stage and what the project ends with), `RUN_STATE.json`, `experiments.jsonl` updated.
+- In progress at the time of writing: an independent validator for the altcoin portfolio rule P2 (it had passed before the validation practice was adopted).
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: independent validation of the altcoin portfolio rule; scanner fixes before its start (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- A separate agent re-implemented rule P2 from the plan before seeing the author's numbers (`validation/portfolio_validator.js`, `validation/portfolio_extra.js`, `validation/VALIDATION_PORTFOLIO.md`). The run was interrupted once by the usage limit and resumed.
+- Reproduced: P2 22.81%/yr and −57.53% (author 22.8%, −57.5%); with two of the author's choices imitated the daily equity curves match exactly. The registered criterion holds under one-day delay, doubled cost, delisted coins worth zero, baskets of 20 and 50, start in 2020.
+- Caveats that change the message to the owner, now in `RESULTS_SPEC_PORTFOLIO_UA.md` and `MANUAL_UA.md` v1.7: the same Donchian 20/10 on BTC alone gives 33.8%/yr with −54.3% drawdown, better than P2 on every measure (+7.0% vs −5.0% a year since 2022); P2 has been below its 2021-09-06 high ever since; it beats BTC's ratio in 26 of 72 start months and in none from 2021-04; without its ten best coins it makes 5.9%/yr; 20/10 is the best of six neighbouring settings.
+- Defects found in `analysis/portfolio_backtest.js`, none changing the conclusion: D1 the rebalance processes orders by target weight, so buys can be starved of cash (flatters the EW benchmark: −16.0% instead of −17.1%/yr); D2 three stable or pegged bases not excluded. The backtest file is left as registered; the scanner `portfolio/portfolio_scan.js` and `portfolio/frozen_rule.json` were fixed before the first day of the paper record (noted in the rule file).
+- The TradingView script "CSI Портфель" is unchanged; its header quotes the history numbers without this caveat.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: scan of all ATAS indicators started and interrupted; ATAS left hung (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: he expected every ATAS indicator to be checked, the best found, a better one built and a strategy written. That had not been done before (the 68 earlier checks used price data outside ATAS).
+- Plan `PREREGISTRATION_ATAS_SCAN.md` committed before any measurement (`399a97a`). A C# script indicator "CSI Сканер індикаторів" (ATAS script id `008a3611-17c1-4bf5-9e0b-0982663620d6`) enumerates the built-in indicator classes by reflection (297 classes, 237 with numeric series after exclusions), runs them as child indicators and reports rank IC with forward returns as label text.
+- Findings about the ATAS script sandbox: `Activator.CreateInstance` and `System.IO` are blocked, `ConstructorInfo.Invoke` is allowed; a preview has 30 seconds; the `value` argument is 0 in preview, so value-based children must be fed the close by `Calculate(bar, close)`; children must be added before initialisation (constructor or a property setter; settings are applied before `OnInitialize`); statics do not survive between previews.
+- Partial raw results, 4 of 12 portions on the 4H chart: `analysis/atas_scan_partial_4h.md`. So far: short-horizon mean reversion only; day-horizon findings flip sign on the holdout.
+- INCIDENT: after several heavy previews, three of them started in parallel, ATAS (process OFT.PlatformX) stopped responding with about 55 GB of private memory on a 63 GB machine; its MCP server stopped answering. I stopped all requests. I did not kill the process: it is the owner's application and unsaved workspace state could be lost; he was told and asked. No trading account is attached and no trading tool was called.
+- The last source update to the saved script timed out; whether it was stored is unknown. `atas/CSI_IndicatorScan.cs` in the repo is one revision behind the working version.
+- To continue after ATAS is restarted: one preview at a time, portions of at most 8 classes, check ATAS memory before each run, skip classes that time out; then the 1H chart, the registered selection and strategy step, the report `RESULTS_ATAS_SCAN_UA.md`.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: ATAS indicator scan resumed, 118 of 237 classes measured on 4H, second ATAS failure (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner reopened ATAS after the first incident. The scanner (ATAS script "CSI Сканер індикаторів") now takes a `Spec` setting (`q=Class1,Class2` measure, `o=...` measure plus selection and strategy check, `n=` list classes) and prints one line per numeric series. The copy in `research/csi/tradingview/atas/CSI_IndicatorScan.cs` is still the old revision; the current source exists only inside ATAS.
+- Raw results so far: `research/csi/tradingview/analysis/atas_scan_raw_4h.txt` (BTCUSDT@Bybit 4H, 8,996 bars, research part 2022-12-13..2025-09-19, holdout to 2026-11-26). Classes ACBW to MacdLeader, except the ones listed at the end of that file. Nothing is selected and no strategy is tested yet; the 1H chart is not started.
+- Found while measuring: child indicators are fully calculated before the parent starts, so the scanner reads final values, not values as of each bar. Indicators that write into past bars get fake predictive power: Fractals (rank IC 0.10 to 0.12 at one bar) and the Ichimoku lagging line (series 3, rank IC -0.82 at 30 bars). They are marked LOOKAHEAD in the raw file and must not enter the selection. Every class that comes out informative still needs a repaint check before it is used.
+- Incident: a run with MacdVW, MaDifference, MaEnvelope, MarketFacilitation, MarketPower, McClellanOscillator, MeanDev, MFI hit the 30-second limit, kept computing for about four minutes, and ATAS crashed at 19:32:58 Kyiv time (Windows log: coreclr.dll, exception 0xc00000fd, stack overflow). ATAS was started again but stops at its sign-in window, which only the owner passes. Nothing else was running in parallel this time.
+- Unresolved: finish 4H (about 119 classes, the order-flow ones one per run, MarketPower and MarketFacilitation left out), repeat on 1H, registered selection and strategy check on the holdout, report `RESULTS_ATAS_SCAN_UA.md`, composite indicator, sync of the scanner source into the repo.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: scan of all built-in ATAS indicators finished; composite fails on the holdout; state gauge "CSI Зведений (ATAS)" (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Plan `research/csi/tradingview/PREREGISTRATION_ATAS_SCAN.md` (commit 399a97a). Report `RESULTS_ATAS_SCAN_UA.md`. Raw output `analysis/atas_scan_raw_4h.txt`, `analysis/atas_scan_raw_1h.txt`; ranking `analysis/atas_scan_rank.js`. Attempts 69–72 in the experiments log; block `atas_scan` in `RUN_STATE.json`.
+- Coverage: 237 of 297 classes eligible; 172 gave numeric series, 53 gave none on history, FCV and RTIndicator throw inside the scanner, 10 were not run on purpose (MarketPower and MarketFacilitation, one of which crashed ATAS, and eight classes that need the full tape or clusters for the whole history).
+- Finding: informative series are nearly all the same short-horizon mean reversion (4H one bar: 86 series, 82 negative; 1H four bars: 89 series, 78 negative). Fractals, Ichimoku series 3 and HRanges look predictive only because they write into past bars; excluded by hand (the scanner reads final values, because ATAS calculates child indicators over the whole history before the parent starts).
+- Registered selection and strategy check, run inside ATAS: 4H kept ATRN.1, SyntheticVix.1, StdErrBands.1, BollingerBands.2, HVR.1, WoodiesCCI.7, SPVO.1, GreatestSwing.1; composite rank IC 0.078 on research, −0.026 on the holdout; long/short −62.3%, long-only −42.1% after 0.15% cost, buy-and-hold −48.2%. 1H kept StdDevBands.1, CotHigh.1, SqueezeMomentum.1, ChaikinOscillator.1, BlockMA.1, ParabolicSAR.1, HVR.1, WAD.1; IC 0.070 and 0.007; −79.6% and −52.9%, buy-and-hold −22.7%. Negative on the holdout even at zero cost. FAIL on every clause of the criterion. The greedy selection was done in stages of at most 13 classes per run (kept classes plus the next candidates in order of |IC|), which reproduces the full greedy order.
+- Product: ATAS script "CSI Зведений (ATAS)" (id ec0db237-e5a0-4d10-a4bc-52cef24738b7, `atas/CSI_Composite.cs`), a state gauge without trade labels; its check mode reproduces the scanner's IC figures on both charts. Added to the 1H and 4H charts of the tab "CSI BTC". The scanner source in `atas/CSI_IndicatorScan.cs` is now the working version (copied from ATAS's own script folder `%APPDATA%\ATAS X\Scripts\CSharp`).
+- Tab "CSI BTC" tidied after screenshots showed the price panel squeezed out: 4H = price with "CSI Сигнал" + composite panel (the position-panel instance removed); 1H = the same (four flow panels removed, still available in template "CSI Потік 1H"); 15m = price with profiles, VWAP, big trades + CVD and open interest panels. History depth set to 400 days (4H) and 120 days (1H). Templates saved: "CSI Сигнал 4H" (replaced), "CSI Зведений 1H" (new), "CSI Потік 15m" (replaced). The owner's own tabs untouched.
+- Not done: no independent validation (nothing passed); the ten heavy classes; other coins and timeframes; a repaint test for every informative class (only the three obvious ones were excluded).
+- Frozen paper rules, bot, TradingView scripts and alerts: unchanged. Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: ATAS indicators as slow trend rules; momentum-family lead tested on Bitstamp; E3 not beaten (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner asked for a different approach after the short-horizon scan failed. Plan `PREREGISTRATION_ATAS_TREND.md` (commit 55dff82): every built-in indicator as a long/flat rule (overlay: close above the line; other series: value above its own 200-bar mean), 0.15% cost, selection on the first 70%, check on the last 30%, benchmarks hold and Donchian 20/10 days. Run inside ATAS with a new script "CSI Сканер трендів" (id 5c76f19f-7c9b-408d-be64-63ff17e0e6b0, source `atas/CSI_TrendScan.cs`) on temporary D1 and 4H charts in a temporary tab that was closed afterwards.
+- Attempt 73 (D1, Bybit from 2021, 263 rules, 76 candidates): composite of the eight best (ATR, StdDev, ADX, Dispersion, SPVO, VPF, BarRange.2, WoodiesCCI.5) +161% on research, −24.1% on the holdout against hold −18.2% and Donchian −10.9%. FAIL. Attempt 74 (4H): no candidates, because the research part is one bull market (hold +580%, ratio 3.25); the 4H list was recorded in full only for the first 22 classes, the rest was run in the compact final mode. Raw: `analysis/atas_trend_raw_d1.txt`.
+- Lead seen after looking at the holdout (so not evidence): about 25 momentum-oscillator rules were positive in both parts. Plan `PREREGISTRATION_MOMENTUM_FAMILY.md` (commit db26e40), script `analysis/momentum_family_backtest.js`, Bitstamp 2016–2026, same engine as `ensemble_backtest.js` (it reproduces E3: 57.9%/yr, −40.6%, 77.3 changes/yr). Attempt 75: MOM5 (PPO, MACD, RSI, TSI, DMI, each above its own 200-day mean) on unseen 2016–2020 has ratio 2.23 against hold 1.57 and the 200-day rule 1.86, but E3 has 3.10; over 2016–2026 MOM5 61.2%/yr with −61.2% drawdown. Attempt 76: E8 = half E3 + half MOM5 is worse than E3 on the full period and in both halves (1.19 vs 1.43; 2.92 vs 3.10; 0.42 vs 0.47) with 133 changes a year. FAIL.
+- Report `RESULTS_ATAS_TREND_UA.md`. Product unchanged: E3 "CSI Сигнал", frozen rules, bot, paper records, TradingView scripts and alerts untouched. ATAS: the tab "CSI BTC" unchanged since the previous entry; scripts in the library now: "CSI Сигнал", "CSI Зведений (ATAS)", "CSI Сканер індикаторів", "CSI Сканер трендів".
+- Unresolved: nothing owed from this task. Open ideas, none started: execution quality of E3 (limit entries), forward paper records as the only real evidence.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: the signal with leverage x5 and x10, indicator "CSI Плече" for ATAS (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner said he needs a system and an indicator for leveraged trading and that x5 and x10 are his usual leverage. Plan `PREREGISTRATION_LEVERAGE.md` (commit ddf734a, amended in 3a2d88e before the first run with the isolated-margin variant). Program `analysis/leverage_backtest.js`, result `analysis/results_leverage.json`, report `RESULTS_LEVERAGE_UA.md`, attempts 77–78.
+- E3 unchanged, computed on the 4h bars of the Binance BTCUSDT perpetual, 1h bars for liquidation checks, real funding, 2019-12-01..2026-11-30, cost 0.15%. No leverage: 22.4%/yr, drawdown −51.7%. Isolated margin per step: x5 with 5% of the account 18.3%/−44.8%; x5 with 10% 26.1%/−70.4% (4 liquidations); x10 with 5% 21.9%/−63.3% (24 liquidations); 20% and more per step ends at −90…−100%. Cross margin on the whole account: x5 −20.5%/yr and −99.5%; x10 wiped on 2020-06-02. Bitstamp 2016–2026 with an assumed constant funding gives the same picture (approximation).
+- Indicator: ATAS Script "CSI Плече" (id 094b545c-d8f8-40eb-8119-cf285af5b9ef, `atas/CSI_Plecho.atas.pine`): the E3 rules as three separate steps, entry price, approximate liquidation price (entry × (1 − 1/leverage + 0.5%)), exit level of each rule, liquidation labels, table with position size. New ATAS tab "CSI Плече" with two 1H charts (x5 margin 10%; x10 margin 5%), templates "CSI Плече x5 1H" and "CSI Плече x10 1H". Checked by screenshots while the signal was flat; the table with open steps was not seen on screen, only the plotted liquidation series was checked in a preview (x10: 56906.4 for an entry at 62880).
+- Practical note: ATAS keeps script sources as files in `%APPDATA%\ATAS X\Scripts`; editing the file and calling `scripts_compile` reloads the script, so small edits need no full resend of the source.
+- Not done: TradingView version of "CSI Плече", alerts, a paper record with leverage, independent validation; the three steps are modelled as separate positions (on an exchange they merge into one). The bot is unchanged (paper mode, no leverage). Frozen rules untouched.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: indicator texts per the owner's wish: short English step labels, Russian tables (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner looked at the ATAS tab "CSI Плече" and asked for small labels, written simply in English ("take 100%", "buy 100%"), and for the rest of the indicator text in Russian. Applied to both ATAS scripts: step labels are now `BUY 33%` / `BUY 67%` / `BUY 100%` (share added), `TAKE 33%` / `TAKE 67%` (share closed), `TAKE 100%` (everything closed), `LIQ x5` (a step liquidated); tables, setting titles and alert texts are in Russian; tables moved to the top centre so the price scale does not cut them.
+- "CSI Плече" was renamed to "CSI Плечо" in the ATAS library (same id 094b545c-d8f8-40eb-8119-cf285af5b9ef); its plot titles are Russian too. In "CSI Сигнал" (ATAS) the plot titles were left in Ukrainian on purpose: renaming them would reset the per-series settings stored on the charts and in templates. The pre-change source is kept as `atas/CSI_Signal.atas.before_ru_20261201.pine`.
+- The rule logic is unchanged in both scripts; only texts and one helper variable (`stepAmt`) for the label. Checked by screenshots on the 1H and 4H charts. Templates re-saved: "CSI Сигнал 4H", "CSI Зведений 1H", "CSI Плече x5 1H", "CSI Плече x10 1H".
+- Not changed: TradingView scripts and alerts (still Ukrainian step names), manual and reports (still describe the old label names in places).
+- An empty ATAS tab "CSI тест D1" is left over from the trend scan; there is no tool to close a tab, the owner can close it by hand.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: "CSI Плечо" for TradingView with alerts (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner said "Так, зроби" to a TradingView version with alerts. New private script "CSI Плечо" in his account: id `USER;39753b844ed4437faad49f4c21a58410`, version 2.0, source `research/csi/tradingview/pine/CSI_Plecho.pine` (v1.1, sha256 `67441d97…d702d05c`; the saved source equals the file except CRLF). Version 1.0 plotted the liquidation prices as plots, which stretched the price scale; 1.1 draws them as lines on the last bar and keeps the values in the data window.
+- Texts as the owner asked: step labels BUY 33% / 67% / 100%, TAKE 33% / 67%, TAKE 100%, LIQ x5; table, inputs and alert texts in Russian.
+- Layout "CSI Індикатори" (`/chart/BHFTzPbV/`): chart 2 (BINANCE:BTCUSDT.P 1h) now holds "CSI Плечо" (x5, margin 10%, table at the bottom left) and "CSI Трейдер"; the "CSI Сигнал" instance was removed from that chart only, because it drew the same steps a second time. Charts 0 and 1 unchanged. Layout saved.
+- Check on the chart: the position series of "CSI Плечо" equals that of "CSI Сигнал" on all 400 loaded bars; the liquidation series equals entry × 0.805 on 179 bars; the table was read on screen with one open step (entry 61198, liquidation 49265, exit level 57751, −2.8% of the account at the exit level).
+- Alerts created through the dialog on BINANCE:BTCUSDT.P, 1h, once per bar, open-ended, app + popup + sound: BUY, BUY добавить, TAKE, TAKE 100%. The account now has 21 alerts. No LIQ alert: it depends on the leverage input and the exchange reports a liquidation itself.
+- How the editor was driven this time (for the next agent): code passed inline as `String.raw` with a SHA-256 check; Monaco editor found through the React fiber and filled with `executeEdits`; the first save through the "Save script" dialog; the second save needed a click into the code and Ctrl+S, because the unsaved-state Save button did not react to a click.
+- Not done: TradingView "CSI Сигнал" still has Ukrainian labels and its four alerts; no paper record with leverage; no independent validation.
+- Preserved from other agents: everything.
+
+### 2026-12-01 — Claude — CSI: paper record with leverage x5 and x10 started; work cut short by the usage limit (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner said to continue with the list (paper record with leverage, bot with leverage, ETH/SOL, labels) and that no exchange is connected to ATAS or TradingView; he trades only on the exchange itself.
+- Done: `research/csi/tradingview/paper_leverage/` (frozen_rule.json, paper_leverage.js, auto_update.js, update.cmd, STATUS_UA.md, status.json). Accounts X1 (no leverage), X5_M10, X10_M5; Binance BTCUSDT perpetual 1h bars and real funding; start 2026-12-02 00:00 UTC; steps already in the market at the start are not opened, each waits for a fresh entry. `--selfcheck exports/big` reproduces the history result exactly (26.1% / −70.4% / 4 and 21.9% / −63.3% / 24). Windows task "CSI Paper Leverage Update" daily at 10:40, tested once by hand (exit 0, saved to git). `today/today.js` now shows the three leverage accounts.
+- Not done (stopped by the usage limit): the same leverage test on ETH and SOL; a futures mode with leverage in the bot (testnet first, keys entered by the owner); manual and README sections about the paper leverage record; RUN_STATE entry; a new backup tag and refresh of the laptop zip and bundle; BUY/TAKE labels in the TradingView "CSI Сигнал".
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: leverage results for smaller margins per step (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- The owner called the indicator terrible after reading "+26% a year, −70% drawdown, 43% winning trades" and asked how to trade it. Added a descriptive table for smaller margins per step with the same engine: `analysis/leverage_sizes.js`, `analysis/results_leverage_sizes.json`, section "Доповнення 02.12.2026" in `RESULTS_LEVERAGE_UA.md`. x5: margin 1% → 4.8%/yr and −12.1%; 2% → 9.0% and −22.0%; 3% → 12.6% and −30.5%; 5% → 18.3% and −44.8%; 10% → 26.1% and −70.4%. Trade profile at x5: 301 closed steps, 37% winners, average win about 3.2 times the average loss, longest losing streak 15, longest time below the peak 1,080 days.
+- `paper_leverage/paper_leverage.js` got an export guard and an optional `onBar` hook so the analysis can reuse the engine; `--selfcheck` still reproduces the history numbers exactly. The frozen rule is unchanged.
+- ATAS was not running in this session (its local server refused the connection); nothing in ATAS or TradingView was touched.
+- Still not done from the earlier list: ETH and SOL with leverage, a futures mode in the bot, manual and README sections about the leverage paper record, a fresh backup tag and laptop copy.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: confirmation filters on the leverage signal (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked whether a confirming indicator would make the signal better. Plan `PREREGISTRATION_CONFIRM.md` (commit b6ea8c2), script `analysis/confirm_backtest.js`, result `analysis/results_confirm.json`, section in `RESULTS_LEVERAGE_UA.md`. Engine: `paper_leverage/paper_leverage.js` got an optional `gate` (entry only when rule on and filter true); `--selfcheck` still identical; frozen rule untouched.
+- x5, margin 2% per step, Binance perp 2019-12..2026-11: base 9.0%/yr, −22.0%, 36.5% winning steps. F1 daily close above 200-day SMA 8.7%/−18.3%/37.4% FAIL (win share fell in half 1); F2 ADX>20 FAIL; F3 RSI>50 identical to base FAIL; F4 volume FAIL; F5 positive delta formal PASS with +0.2 and +0.7 pp win share and equal ratio — treated as noise in the report. Five filters at once; no change to the product.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: 96 order-flow patterns on 5m/15m tested; all fail after costs; independently verified (local session)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner described the patterns he traded (delta falling while price holds, big trades, OI with price, anomalous cluster volume at an extreme, CVD divergence from an ATAS knowledge-base screenshot). Plans `PREREGISTRATION_ORDERFLOW_PATTERNS.md` (A–G, amended twice before the first run) and `_2.md` (H–R from ~30 atas.net pages read by a subagent). Data: `analysis/fetch_binance_vision.js` from data.binance.vision (5m klines with taker buy volume 2020-01..2026-11, 5m OI from 2020-09), local only in `exports/big/`.
+- Result `RESULTS_ORDERFLOW_PATTERNS_UA.md`, `analysis/results_orderflow_patterns.json`, attempts 79–80: 0 of 96 rules positive after 0.15% or 0.05% per side; gross results between about −0.05% and +0.08% per trade; gross win rates 34–49%.
+- Verification workflow: a code reviewer found no look-ahead and three real bugs (O never traded; J2 fill-bar target optimistic; R one bar late) — fixed in v1.1 and rerun, conclusion unchanged; an independent re-implementation from the plan text (`validation/orderflow/`) reproduced A, G1, J2.
+- In progress: a background research workflow over all crypto market areas (trend, alt factors, funding/basis, OI/liquidations, on-chain, whale wallets, events, sentiment, seasonality, microstructure) with a critic and a ranked synthesis; next step is preregistered tests of its top candidates.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: market-wide research survey and first batch R1–R8 (local session, ultracode workflows)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Survey workflow (10 area researchers + critic + synthesis) saved in `analysis/research_*_20261202.json`; ranked 14 candidates, dropped whale-wallet following (no after-cost evidence, label look-ahead), Fear&Greed, Google Trends, MVRV/hash-ribbon rules, many-coin carry, intraday imbalance rules.
+- Plan `PREREGISTRATION_RESEARCH_BATCH1.md` (commit 37ff5c5); one agent per test wrote `analysis/batch1/R*.js`; passes were re-implemented blind (`validate_R1.js`, `validate_R6.js`), numbers matched. Report `RESULTS_RESEARCH_BATCH1_UA.md`, attempts 81–88.
+- Results: R1 weak pass (half-Kelly L*=0.94; x10 liquidated in both parts, x5 −89%/−90%; x2 the only leverage above x1 in both parts); R6 weak pass (+0.40%/position, t=1.17, negative median, negative 2025–2026); R2, R3, R4, R5, R7, R8 fail. R3 has 63% winners and median +11% but catastrophic squeezes; an isolated-margin variant (+1.25% mean) was not registered and can only be recorded forward.
+- Not done: forward paper records for R6 and an R3 isolated-margin variant; batch 2 (idle-cash yield, maker execution cost, funding overheating overlay, options, variance exclusion, COT); whale-wallet watcher as information only; manual/README updates for these results.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: forward records F1/F2 and the whale-wallet watcher (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked for both: forward records of the weak finds and whale tracking for the bot. Plan `PREREGISTRATION_FORWARD_2.md` (commit 82ffa9a) before the start. A workflow built both in parallel and a reviewer checked each and fixed medium issues.
+- `paper_forward2/`: F1 = R6 unchanged (selfcheck reproduces results_R6.json exactly, all 139 holdout positions); F2 = short each new USDT-M perpetual at the first daily close ≥24h after onboardDate, 7 days, isolated 1x margin 2% of equity, max 10 concurrent, liquidation at entry×1.995 on 1h highs. Start 2026-12-03 00:00 UTC. `seen_contracts.json` (committed) keeps first-seen contracts and each event's data so the record cannot be rewritten if Binance removes a symbol. Fixed readings in frozen_rule.json: index contracts excluded, pre-market contracts included. `renames.json` 'live' must be filled by hand for ticker changes. Reference 2024–2026 (not evidence): 416 events, mean +1.59%, 31 liquidations, +12.2%.
+- `whales/`: 35 wallets with Etherscan/official sources (World Liberty Multisig, Wintermute, Jump, DWF, a16z, Galaxy, exchanges, treasuries, public figures; wlfi.eth removed as unverifiable), ERC-20 transfer logs via keyless public RPCs (Ethereum, Arbitrum, Base; BSC not supported), USD values from Binance/CoinGecko, 50k filter, stablecoin/wrapped/own-token and unsolicited-inflow exclusions. Output WATCH_UA.md and watch_state.json (is_trade_signal false).
+- Windows tasks: "CSI Paper Forward2 Update" 10:50 and "CSI Whale Watch" 10:55 (cloned from the leverage task). The whale runner was tested once (exit 0, saved to git).
+- Bot (`bot/csi_bot.js`) STATUS_UA.md and `today/today.js` show a whale summary (information only; no trading change) and the F1/F2 rows. Manual v2.1 section 7в, README rows.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: F3 on Bybit and multi-exchange whale report (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: not only Binance — many trade on Bybit and Coinbase. Plan addendum in `PREREGISTRATION_FORWARD_2.md` (commit 1a2f901, before the 2026-12-03 start): F3 = the F2 rule unchanged on new Bybit USDT linear perpetuals (launchTime), own account. Coinbase has no retail perps for new coins, so it enters only the whale report.
+- `paper_forward2/` v2 (frozen_rule version 2): F3 via Bybit v5 public API, own registry sections in seen_contracts.json; F1/F2 unchanged (selfcheck matches R6; pretend start 2026-09-01 gives F1 10320.89, F2 9984.75 as before). Reviewer recomputed four Bybit events from raw data with matching results. Reference `--history f3` 2024–2026 (not evidence): 519 events, 65.5% positive, mean +1.81%, 39 liquidations, +17.6%.
+- `whales/`: listings and prices from Binance, Bybit, OKX and Coinbase with a 10% price check against the contract's CoinGecko price (one same-ticker mismatch, EDGE on Coinbase, correctly rejected); 43 wallets (OKX and Bybit wallets added with Etherscan tags); new `exchange_listed_bought` field, old `binance_listed_bought` kept. Bot status and the daily page now read the new field and show F3.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: whale-flow patterns and all-combinations scan (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Plan `PREREGISTRATION_COMBINATIONS.md` (commit 3272c7e) before calculation. Builders wrote `analysis/combo/` (a_backfill_logs.js, a_prices.js, a_events.js, combo_scan.js, fetch_metrics.js); independent verifiers recomputed with their own code (verify_A_*.js, verify_B_recompute.js, verify_B_lookahead.js) and matched. Raw downloads (ERC-20 logs, prices, ETH/SOL OI metrics, ~200 MB) stay in git-ignored `exports/big/combo/`.
+- Part A: 224,709 ERC-20 logs of 21 non-exchange wallets, Ethereum+Arbitrum 2025-06..2026-11. Only Galaxy Digital and Jump Trading ever crossed 250k USD/day; A1 holdout n=20, 7d excess net -5.43%; A3 n=19, +2.28% t=1.0; A2/A4 0 events. All fail.
+- Part B: 5400 rules per coin (C1-C20 singles/pairs/triples, long/short, hold 6/30 4h bars), 0.30% + funding. BTC 1308 eligible, 73 uncorrected (chance ~65), 0 after BH; 0 of 73 pass holdout; ETH/SOL 0. E3 Bitstamp reproduced (57.9%/yr).
+- Minor deviations (no effect on verdict): ETH/SOL OI archive starts 2021-12; LsETH not excluded (2 selection events); MKR lost to delisting; script's chance estimate 33 should be ~65.
+- Report `RESULTS_COMBINATIONS_UA.md`, attempts 89-93, RUN_STATE.combinations, README row.
+- Not done: nothing passed, so no forward record. Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: hourly whale alerts (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner: whale info must alert when something is beyond the usual. Workflow: builder, adversarial verifier (11 issues incl. a high one: a 0x0 balance read created ~2.3B $ fake ETH moves), fixer, re-verifier; then I fixed the three remaining low issues (zero-read check on reference balances, chain guard counts only alert-sized moves, class named next to symbol so a token called "ETH" is not read as native ETH) and re-ran the sandbox fault tests (0 fake moves, 0 alerts).
+- `whales/alerts.js` (hourly, last 2 h, deduped), `baseline.js`/`baseline.json` (own 99th percentiles from the 18-month backfill + 60-day balance snapshots of exchanges and ETH), `history_daily.json` (rolling, past only), `notify.js` (Windows toast; optional Telegram via git-ignored `telegram.json`, `telegram_setup.js`/`.cmd`). Types W1 org move ≥ max(250k $, own p99) or new size; W2 ≥2 orgs same token 72 h; W3 public figure/treasury ≥ max(100k $, own p99); W4 exchange stable/ETH/BTC net ≥ max(1M $, own p99) after 30 days; W5 fund/MM first receives an exchange-listed token. Walk-forward replay: ~2–3 alerts per week. `watch.js` exported behind require.main (selftest passes). Bot whaleInfo() and today.js show alerts of the last 24 h or an УВАГА line if the last check is stale.
+- Task "CSI Whale Alerts" registered (hourly from 18:00 local, IgnoreNew, 15 min limit, interactive logon). One test toast was sent by the builder; nobody confirmed it was visible on screen.
+- Not done: Telegram needs the owner's bot token (owner step); Base history only accumulates from now (W1 new-size/W5 on Base from ~03.2027); hours with the laptop off are not filled in.
+- Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: whale alert delivery fix (local session)
+
+- Owner did not see the test toast: it reached the notification centre but the banner was suppressed (full-screen browser). Added `whales/popup.ps1` (always-on-top, non-activating corner window, stays until "Закрити", optional "Транзакція" button; text via temp UTF-8 file, deleted after reading) started detached by `notify.js` for every alert next to the toast; toasts now use own AppUserModelID "CSI.Whales" (display name "CSI Кити") and the reminder scenario. Owner confirmed he saw the window. Commits 9e2ecd5 and the next one. Telegram still not configured (owner step).
+
+### 2026-12-02 — Claude — CSI: study of the ATAS knowledge base (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked to study the whole ATAS knowledge base. Workflow: mapper (sitemaps of atas.net blog, help.atas.net Freshdesk folders, learn.atas.net, product pages → `atas_kb/index.json`, 1,341 unique pages, 676 on topic), 9 parallel readers (`notes_01..09.md`), completeness critic (87 extra reads, `notes_gaps.md`), synthesizer (`ATAS_KB_UA.md` plain Ukrainian, `catalog.json` 783 items with status and a test rule for testable ones).
+- Status of items: 227 already tested here with no after-cost edge, 3 in CSI, 61 testable on bars+delta+OI, 54 need tick footprint (Binance aggTrades), 313 untestable (vague rule 134, order-book history 40, other data 39, indicator without rule 88, other 12), 125 not rules. ATAS publishes almost no measurable profitability; its own examples show no edge.
+- Not read: 3 ATAS e-books (file downloads), 2 marketplace 404s. No new backtests were run; "tested" refers to earlier result files. I corrected one leverage sentence in the summary to match RESULTS_LEVERAGE_UA.md.
+- Next (not started): preregister and test the top-15 bar-testable patterns (section 7). Preserved from other agents: everything.
+
+### 2026-12-02 — Claude — CSI: test of the top-15 ATAS patterns (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Plan `PREREGISTRATION_ATAS_TOP15.md` written and critic-reviewed before calculation, committed e0a9aee. 55 variants (15 patterns x direction x timeframe; ATAS-named timeframe where given, else 1h+4h), BTCUSDT perp 2020-03..2026-11 from 5m vision bars, 70/30 split, 0.15% per action + funding, BH q=0.05 over 55, holdout t>=2, ETH/SOL confirmation. Exact formulas from ATAS public indicator code (AtasPlatform/Indicators) where available.
+- Two blind builders (`analysis/atas15/atas15_A.js`, `atas15_B.js`) produced identical trade lists (96,526 trades; `trades_*.csv.gz`); auditor ran truncation and perturbation look-ahead tests: clean. Result: 0 of 55 pass, 0 BH-significant (min p 0.108), 0 lenient passes; mean net -0.33%/trade vs -0.31% for random entries. Report `RESULTS_ATAS_TOP15_UA.md`, attempt 94, RUN_STATE.atas_top15, README row.
+- Known plan-level caveats noted in the report (P03 optimistic bias on 121 of 3,140 trades makes P03 slightly worse when corrected; P03 target ambiguity). Not done: tick/footprint-only patterns (54) need aggTrades reconstruction. Preserved from other agents: everything.
+
+### 2026-12-03 — Claude — CSI: test of the ATAS cluster (footprint) patterns (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- ATAS keeps only ~120 days of footprint history, so 15m footprints for BTCUSDT and ETHUSDT were rebuilt from Bybit public trade archives (2026-02-18..2026-12-02, 288 days each, ~1.15 billion trades, 40 GB cap; raw archives deleted after checks; output in git-ignored `exports/big/clusters/`) plus Bybit 15m OI and funding. Validation against the owner's ATAS chart (read-only, 45 bars): ATAS rounds prices up to the level; with that rule 899 of 901 level cells match; one ATAS bar has missing volume.
+- Plan `PREREGISTRATION_CLUSTERS.md` (20 families C01-C20 from the 54 catalog items and ATAS public indicator code, incl. owner's CVD+OI+cluster+delta idea as C18-C20; 80 variants on 15m/1h; intraday exits) critic-reviewed and committed daa5c73 before calculation.
+- Two blind builders (`analysis/clusters/clusters_A.js`, `clusters_B.js`) gave byte-identical trades (71,550); audit with truncation/perturbation tests clean. Result: 0 of 80 pass, 0 BH-significant (min p 0.101 with n=3), C18-C20 0 of 12; gross about 0, net about -0.30% per trade, same as random entries. Report `RESULTS_CLUSTERS_UA.md`, attempt 95, RUN_STATE.clusters, README row.
+- New ATAS C# indicator "CSI Кластерні патерни" (source copy `analysis/clusters/atas_indicator/CsiClusterPatterns.cs`) added only to the new tab "CSI Кластери"; its signals agree with the Bybit build on ~90% of bars (main difference: ATAS candle OHLC rounded to 10 USD). No owner scripts, templates or tabs changed; no orders.
+- Not done: ETH not compared with ATAS; 1h indicator not added to a chart; the claim that the two builders were written independently was not separately checked. Preserved from other agents: everything.
+
+### 2026-12-03 — Claude — CSI: trend gate + delta-entry grid search (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked for "trend + entry by delta" and for a genuinely large search of combinations and settings. Data agent added ETH/SOL OI 5m from Binance vision (from 2021-12-01; `analysis/trend_delta/fetch_metrics_eth_sol.js`, files git-ignored in exports/big).
+- Plan `PREREGISTRATION_TREND_DELTA_SEARCH.md` committed 75de7da before calculation: 6 trend gates (none, E3>0, E3>=2/3, E3=1, SMA200, Supertrend 4H; mirrored for shorts) x 40 entries (11 delta/CVD/OI families with preset settings + trend-only baselines) x 7 exits x 15m/1h x long/short = 6,536 variants per coin; BTC research 2020-09..2023, holdout 2024..2026-11; ETH/SOL confirmation; BH over all; 100 circular-shift null grids.
+- Two blind builders (`grid_A.js`, `grid_B.js`) identical in all cells; auditor re-simulated all 28.7M trades independently and ran perturbation look-ahead tests with positive controls: clean.
+- Result: 0 pass, 0 BH-significant, primary statistic (t>=2 on research and holdout) 0 real vs 0 null. Research-only statistics beat all 100 nulls (best t 3.42; 25 variants t>=2, mostly 1h long CVD-slope/breakout), but none held in 2024-2026 (best holdout t 0.45). Report `RESULTS_TREND_DELTA_UA.md`, attempt 96, RUN_STATE.trend_delta, README row. results_*.json committed gzip-compressed.
+- Open low items from audit: OI alignment robustness rerun (OI at ms <= close-5min) not done; no OI family passed, so verdict unaffected. Next queued by owner: Wyckoff accumulation/distribution before 10-20%+ moves on all assets. Preserved from other agents: everything.
+
+### 2026-12-03 — Claude — CSI: Wyckoff accumulation/distribution before 10-30% moves, all Binance USDT perps (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Reader wrote `research/csi/tradingview/wyckoff/NOTES_UA.md` (Wyckoff/VSA/ATAS in own words, 21 measurable features, sources; no peer-reviewed mechanical test of Wyckoff found). Data agent built 1h klines with taker buy for all Binance USDT perps incl. delisted from data.binance.vision (2020-01..2026-11), funding for all, OI for 80 active coins (`analysis/wyckoff/fetch_*.js`, `DATA_NOTES.md`; data git-ignored in `exports/big/wyckoff/`).
+- Plan `PREREGISTRATION_WYCKOFF.md` critic-reviewed and committed bd1dacd before calculation: 649 crypto coins (145 delisted), 12 move types (+-10/20/30% in 3/7 days, 487,038 events), Part 1 event study (1,956 feature tests vs two control sets, two-way clustered by symbol and week, BH), Part 2 trading test (780 variants, research 2020-2023 / holdout 2024-2026 x coin halves, 0.15% per side + funding, 100 common-shift null replicates).
+- Two blind builders (`wy_A.js`, `wy_B.js`) agreed on every reconciliation item; auditor ran perturbation look-ahead tests at 4 cuts with positive controls, re-implemented events/features for 20 coins and re-simulated 10,882 trades: 0 mismatches.
+- Result: Part 2 0 of 780 pass, 0 BH-significant, 2 lenient; primary S4 real 1 vs null (p 0.0198) rests on one 7-day swing short (S_T7R3_X4), not PASS; no rule with exit <=72h held. Part 1: 247 robust features, mostly volume/range/OI wake-up before moves of either direction; classic Wyckoff events not more frequent before big moves. Report `RESULTS_WYCKOFF_UA.md` (audit notes added by orchestrator), attempt 97, RUN_STATE.wyckoff, README row.
+- Not done: 15m timeframe, spot, other exchanges, the "short after pump" idea from Part 1, paper forward test of S_T7R3_X4 (only if owner asks). Preserved from other agents: everything; whales/ hourly files left uncommitted.
+
+### 2026-12-03 — Claude — CSI: confluence test of Wyckoff-study signs, all Binance USDT perps (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked to enter only when the found signs coincide. Plan `PREREGISTRATION_CONFLUENCE.md` written, critic-reviewed and committed 98cb0f9 before calculation: anchors P (pump/dump with delta) and B (Wyckoff T7R3 breakout pullback), blocks W1-W3 wake-up, W4 OI rise (80 coins), C1 delta direction, G1 per-coin E3 trend; 1,536 variants, 6 exits (8h/ATR/24h and Wyckoff swing exits); primary = confluence ladder slope (8 tests, Holm, null N1); leakage section states the holdout is not clean.
+- Two builders (`analysis/confluence/cf_A.js`, `cf_B.js`, reusing their own Wyckoff code) agreed on all reconciliation items after one funding-summation fix in A; auditor ran perturbation look-ahead at 5 cuts with positive controls and an independent re-implementation of all events and variants: clean. A fact-checker re-derived the report numbers.
+- Result: ladder 0 of 8 confirmed (null p 0.218); 0 PASS, BH 0; adding a block helped 1 of 744; no intraday variant held. The only paper-forward candidate under the plan's rule is the anchor-only Wyckoff short S_T7R3_X4 (not PASS). Report `RESULTS_CONFLUENCE_UA.md`, attempt 98, RUN_STATE.confluence, README row.
+- Not done: forward paper test (needs a separate preregistration and the owner's go-ahead); score/freq descriptive differences between A and B noted in the report. Preserved from other agents: everything; whales/ files left uncommitted.
+
+### 2026-12-03 — Claude — CSI: paper forward test of the Wyckoff breakdown short S_T7R3_X4 (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request. Owner approved the paper test in chat.
+- Plan `PREREGISTRATION_FORWARD_CONFLUENCE.md` written, critic-reviewed and committed 5e540c5 before any forward data was downloaded by the agents: rule unchanged, all Binance USDT crypto perps incl. new listings/delistings, entries from 2026-12-01, cohort to 2027-05-25, evaluation from 2027-06-01 (n>=100, mean>0, two-way clustered t>=2), entries before the plan commit flagged.
+- New folder `research/csi/tradingview/paper_forward_confluence/` (engine `forward_confluence.js`, `frozen_rule.json`, `auto_update.js`, `update.cmd`, `check_history.js`; cache git-ignored in `exports/big/forward_confluence/`). Self-check reproduces all 4,825 historical S_T7R3_X4 trades exactly (rerun by orchestrator); independent verifier re-implemented the rule (0 mismatches), checked closed-bar-only live mode, API vs data.binance.vision bars, outage handling (added an outage breaker) and determinism.
+- Daily Windows task "CSI Paper Forward Confluence Update" runs auto_update.js (commits only STATUS_UA.md, status.json, trades_forward.csv). Public endpoints only; no orders, no keys.
+- Open: implementation choices listed in status.json implementation_notes are not yet in the plan change log. Preserved from other agents: everything; whales/ files left uncommitted.
+
+### 2026-12-04 — Claude — CSI: altcoin bottom base + volume, event study and portfolio (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked whether altcoins in a long flat base at the bottom with big volumes (his BRUSDT example) can be detected and combined into a portfolio. Data agent built daily Binance spot klines for all USDT pairs incl. 196 delisted from data.binance.vision (checksums verified) and converted the Wyckoff perps to daily (`analysis/alt_base/fetch_spot1d.js`, `listing_any_quote.js`, `perp_to_daily.js`, `build_manifest.js`, `DATA_NOTES.md`; data git-ignored in `exports/big/alt_base/`).
+- Plan `PREREGISTRATION_ALT_BASE.md` critic-reviewed and committed 6c20a23 before calculation: 4 bases x 4 volume signals x 2 entries = 32 variants; Part 1 outcomes 2x..10x and death vs matched bases without signal; Part 2 monthly equal-weight portfolio vs bases without signal, all alts, BTC, Donchian top-10 and 100 random portfolios; R 2018-2023 / H 2024-2026 and coin halves.
+- Two blind builders (`ab_A.js`, `ab_B.js`) agree on all reconciliation items after 5 small comparator fixes; auditor ran perturbation look-ahead with positive control and an independent re-implementation: clean. Skeptic corrected 14 wording issues in the report.
+- Result: 0 of 32 pass; volume signal does not raise the chance of big moves; 2024-2026 portfolios -23..-42%/yr. Report `RESULTS_ALT_BASE_UA.md`, attempt 99, RUN_STATE.alt_base, README row. Watchlist as of 2026-11-30 is descriptive only.
+- Audit medium items disclosed in the report: most Part 1 events unmatched for S1 (signal fires in almost every base); "(a)" references near-empty for L120 S1. Preserved from other agents: everything; whales/ files left uncommitted.
+
+### 2026-12-04 — Claude — CSI: multi-whale on-chain accumulation of low-cap ERC-20 tokens (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request.
+- Owner asked whether regular multi-week accumulation by several whales precedes growth of low caps. Data agent mapped Binance coins to Ethereum ERC-20 contracts (public CoinGecko, verified over RPC) and fetched all Transfer logs 2022-2026 via public keyless RPCs for 105 tokens (39 delisted; 46.7M transfers), plus address classification (exchanges, pools, contracts, deposit forwarders) (`analysis/whale_accum/fetch_universe.js`, `fetch_logs.js`, `classify_addresses.js`, `DATA_NOTES.md`; data git-ignored in `exports/big/whale_accum/`). Coverage limits: 155 tokens not reached, Ethereum only.
+- Plan `PREREGISTRATION_WHALE_ACCUM.md` critic-reviewed and committed ffaab03 before calculation (16 variants after the critic removed M=5).
+- Two blind builders (`wa_A.js`, `wa_B.js`) agree after comparator round-0 fixes; auditor ran perturbation look-ahead with positive controls and an independent re-implementation on all 105 tokens: no code defect. Auditor's whale profiles saved in `analysis/whale_accum/audit/`.
+- Result: 0 of 16 pass; signal events did no better than liquidity-matched controls and worse than the same tokens in other months; holdout portfolios -15..-48%/yr. Interpretive finding: most detected "whales" were exchange-related wallets; a cleaner whale definition would need a new preregistered plan. Report `RESULTS_WHALE_ACCUM_UA.md`, attempt 100, RUN_STATE.whale_accum, README row. Preserved from other agents: everything; whales/ files left uncommitted.
+
+### 2026-12-11 — Claude — CSI: stricter re-test of multi-whale on-chain accumulation (local session, workflow)
+
+- Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/` and this entry changed. No pull request. Owner asked for the re-test in chat.
+- Data agent resumed Transfer-log downloads: 255 of 282 tokens complete (105 from v1 + 150 new; 122.5M transfers; 27 mostly large tokens missing), v1 files verified unchanged, new causal inputs built (`analysis/whale_accum2/build_inputs2.js`, `classify_addresses2.js`, `DATA_NOTES2.md`; data git-ignored in `exports/big/whale_accum/` and `exports/big/whale_accum2/`).
+- Plan `PREREGISTRATION_WHALE_ACCUM_2.md` critic-reviewed and committed 39fe682 before calculation: strict whales (hub caps from day one, 5% share cap, pass-through filter, 30-day hold confirmation, owner linking), 16 primary variants, new-token confirmation, purity validity gate fixed in advance.
+- Two blind builders (`wb_A.js`, `wb_B.js`) agree: 0 mismatches over 857,263 checks after 8 small comparator fixes (headline unchanged). Auditor: perturbation look-ahead at 4 cut dates with positive controls clean (B only; A's intermediates byte-identical to B), independent re-implementation on 26 tokens exact, manual inspection of 40 events; files in `analysis/whale_accum2/audit/`. Skeptic re-derived report numbers and corrected 15 items. The run was interrupted twice (session end, weekly usage limit) and resumed from saved state.
+- Result: 0 of 16 pass, new-token confirmation 0 of 16, holdout portfolios -8..-52%/yr. The preregistered purity gate failed (44% vs 20% limit); auditor found about 88% of events are exchange-only loop or exchange-transit wallets (mostly Coinbase), about 30 of 678 events show an independent buyer. Report `RESULTS_WHALE_ACCUM_2_UA.md`, attempt 101, RUN_STATE.whale_accum2, README row.
+- Known flaw disclosed in the report: plan section 2.4 classes Coinbase 10 (a contract) as a DEX source, so family D/C labels and `sharedHotWallet` are unreliable; primary family P is unaffected. Not checked by the auditor: null replicates and control picks from seeds, max drawdown and benchmarks, family E, label look-ahead. Preserved from other agents: everything; whales/ and paper_* working-copy changes left uncommitted.
+
 ### 2026-12-15 — Claude — CSI side study: MQL5 signals screening (research-only)
 
 - Branch `claude/intelligent-mendel-mlpslf`; only `research/csi/mql5_signals/` added. No production file touched.

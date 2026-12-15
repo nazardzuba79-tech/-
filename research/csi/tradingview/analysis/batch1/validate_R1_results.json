@@ -1,0 +1,444 @@
+{
+ "readings": "see header of validate_R1.js",
+ "checks": {
+  "bitstamp_e3_2016_2026": {
+   "cagr_pct": 57.9,
+   "maxdd_pct": -40.6,
+   "changes_per_year": 77.3,
+   "expected": "57.9 / -40.6 / 77.3"
+  },
+  "incomplete_4h_bars": 1,
+  "vs_results_leverage": {
+   "x1": {
+    "mine_total_pct": 310.5,
+    "ref_total_pct": 310.5,
+    "mine_maxdd": -51.7,
+    "ref_maxdd": -51.7,
+    "mine_liq": null,
+    "ref_liq": null,
+    "ref_by_year": {
+     "2019": -5.9,
+     "2020": 178.9,
+     "2021": 16.2,
+     "2022": -32.2,
+     "2023": 57.1,
+     "2024": 51,
+     "2025": -5.3,
+     "2026": -11.7
+    },
+    "mine_by_year": {
+     "2019": -5.9,
+     "2020": 178.9,
+     "2021": 16.2,
+     "2022": -32.2,
+     "2023": 57.1,
+     "2024": 51,
+     "2025": -5.3,
+     "2026": -11.7
+    }
+   },
+   "x2": {
+    "mine_total_pct": 496.7,
+    "ref_total_pct": 496.7,
+    "mine_maxdd": -80,
+    "ref_maxdd": -80,
+    "mine_liq": null,
+    "ref_liq": null,
+    "ref_by_year": {
+     "2019": -11.6,
+     "2020": 464,
+     "2021": -1.4,
+     "2022": -56.9,
+     "2023": 122.2,
+     "2024": 93.2,
+     "2025": -12.3,
+     "2026": -25.3
+    },
+    "mine_by_year": {
+     "2019": -11.6,
+     "2020": 464,
+     "2021": -1.4,
+     "2022": -56.9,
+     "2023": 122.2,
+     "2024": 93.2,
+     "2025": -12.3,
+     "2026": -25.3
+    }
+   },
+   "x5": {
+    "mine_total_pct": -79.9,
+    "ref_total_pct": -79.9,
+    "mine_maxdd": -99.5,
+    "ref_maxdd": -99.5,
+    "mine_liq": null,
+    "ref_liq": null,
+    "ref_by_year": {
+     "2019": -27.6,
+     "2020": 1499.5,
+     "2021": -86.5,
+     "2022": -92.8,
+     "2023": 306.6,
+     "2024": 102.6,
+     "2025": -38.5,
+     "2026": -64.6
+    },
+    "mine_by_year": {
+     "2019": -27.6,
+     "2020": 1499.5,
+     "2021": -86.5,
+     "2022": -92.8,
+     "2023": 306.6,
+     "2024": 102.6,
+     "2025": -38.5,
+     "2026": -64.6
+    }
+   },
+   "x10": {
+    "mine_total_pct": -100,
+    "ref_total_pct": -100,
+    "mine_maxdd": -100,
+    "ref_maxdd": -100,
+    "mine_liq": "2020-06-02T15:00Z",
+    "ref_liq": "2020-06-02T15:00Z",
+    "ref_by_year": {
+     "2019": -50.7,
+     "2020": -100
+    },
+    "mine_by_year": {
+     "2019": -50.7,
+     "2020": -100
+    }
+   }
+  },
+  "truncation_lookahead": {
+   "compared": 28891,
+   "diffs": 0
+  }
+ },
+ "kelly": {
+  "days": 1127,
+  "first_day_end": "2019-12-02T00:00Z",
+  "last_day_end": "2023-01-01T00:00Z",
+  "mu": 0.0008755974419250926,
+  "s2_sample": 0.0004673680393787463,
+  "sd": 0.02161869652358223,
+  "mu_over_s2": 1.8734645250646351,
+  "half_kelly": 0.9367322625323176,
+  "L_star": 0.9367322625323176,
+  "L_star_if_population_variance": 0.9375641739555256
+ },
+ "development": {
+  "x1": {
+   "L": 1,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2022-12-31T23:00Z",
+   "final": 2.0698,
+   "final_after_closing_cost": 2.0698,
+   "cagr_pct": 26.6,
+   "maxdd_pct": -51.6,
+   "liquidated_at": null,
+   "changes": 231,
+   "changes_per_year": 74.9,
+   "funding_paid_frac_of_start": 1.0119,
+   "cost_paid_frac_of_start": 0.2896,
+   "by_year": {
+    "2019": -5.9,
+    "2020": 178.9,
+    "2021": 16.2,
+    "2022": -32.2
+   }
+  },
+  "xL*": {
+   "L": 0.9367322625323176,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2022-12-31T23:00Z",
+   "final": 2.0248,
+   "final_after_closing_cost": 2.0248,
+   "cagr_pct": 25.7,
+   "maxdd_pct": -49.1,
+   "liquidated_at": null,
+   "changes": 231,
+   "changes_per_year": 74.9,
+   "funding_paid_frac_of_start": 0.9086,
+   "cost_paid_frac_of_start": 0.2606,
+   "by_year": {
+    "2019": -5.5,
+    "2020": 164.4,
+    "2021": 16.4,
+    "2022": -30.4
+   }
+  },
+  "x2": {
+   "L": 2,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2022-12-31T23:00Z",
+   "final": 2.1207,
+   "final_after_closing_cost": 2.1207,
+   "cagr_pct": 27.6,
+   "maxdd_pct": -79.9,
+   "liquidated_at": null,
+   "changes": 231,
+   "changes_per_year": 74.9,
+   "funding_paid_frac_of_start": 3.3975,
+   "cost_paid_frac_of_start": 0.892,
+   "by_year": {
+    "2019": -11.6,
+    "2020": 464,
+    "2021": -1.4,
+    "2022": -56.9
+   }
+  },
+  "x5": {
+   "L": 5,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2022-12-31T23:00Z",
+   "final": 0.1122,
+   "final_after_closing_cost": 0.1122,
+   "cagr_pct": -50.8,
+   "maxdd_pct": -99.5,
+   "liquidated_at": null,
+   "changes": 231,
+   "changes_per_year": 74.9,
+   "funding_paid_frac_of_start": 9.4418,
+   "cost_paid_frac_of_start": 1.5693,
+   "by_year": {
+    "2019": -27.6,
+    "2020": 1499.5,
+    "2021": -86.5,
+    "2022": -92.8
+   }
+  },
+  "x10": {
+   "L": 10,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2020-06-02T15:00Z",
+   "final": 0,
+   "final_after_closing_cost": 0,
+   "cagr_pct": -100,
+   "maxdd_pct": -100,
+   "liquidated_at": "2020-06-02T15:00Z",
+   "changes": 43,
+   "changes_per_year": 85,
+   "funding_paid_frac_of_start": 0.9644,
+   "cost_paid_frac_of_start": 0.2451,
+   "by_year": {
+    "2019": -50.7,
+    "2020": -100
+   }
+  }
+ },
+ "holdout": {
+  "x1": {
+   "L": 1,
+   "from": "2023-01-01T00:00Z",
+   "last_bar": "2026-11-30T23:00Z",
+   "final": 1.9598,
+   "final_after_closing_cost": 1.9598,
+   "cagr_pct": 18.8,
+   "maxdd_pct": -31.3,
+   "liquidated_at": null,
+   "changes": 321,
+   "changes_per_year": 82,
+   "funding_paid_frac_of_start": 0.3097,
+   "cost_paid_frac_of_start": 0.3363,
+   "by_year": {
+    "2023": 57.1,
+    "2024": 51,
+    "2025": -5.3,
+    "2026": -12.7
+   }
+  },
+  "xL*": {
+   "L": 0.9367322625323176,
+   "from": "2023-01-01T00:00Z",
+   "last_bar": "2026-11-30T23:00Z",
+   "final": 1.8987,
+   "final_after_closing_cost": 1.8987,
+   "cagr_pct": 17.8,
+   "maxdd_pct": -29.6,
+   "liquidated_at": null,
+   "changes": 321,
+   "changes_per_year": 82,
+   "funding_paid_frac_of_start": 0.2804,
+   "cost_paid_frac_of_start": 0.3036,
+   "by_year": {
+    "2023": 53.2,
+    "2024": 47.9,
+    "2025": -4.9,
+    "2026": -11.9
+   }
+  },
+  "x2": {
+   "L": 2,
+   "from": "2023-01-01T00:00Z",
+   "last_bar": "2026-11-30T23:00Z",
+   "final": 2.7464,
+   "final_after_closing_cost": 2.7464,
+   "cagr_pct": 29.4,
+   "maxdd_pct": -53.5,
+   "liquidated_at": null,
+   "changes": 321,
+   "changes_per_year": 82,
+   "funding_paid_frac_of_start": 0.9849,
+   "cost_paid_frac_of_start": 1.0917,
+   "by_year": {
+    "2023": 122.2,
+    "2024": 93.2,
+    "2025": -12.3,
+    "2026": -27.1
+   }
+  },
+  "x5": {
+   "L": 5,
+   "from": "2023-01-01T00:00Z",
+   "last_bar": "2026-11-30T23:00Z",
+   "final": 1.679,
+   "final_after_closing_cost": 1.679,
+   "cagr_pct": 14.2,
+   "maxdd_pct": -90.1,
+   "liquidated_at": null,
+   "changes": 321,
+   "changes_per_year": 82,
+   "funding_paid_frac_of_start": 4.703,
+   "cost_paid_frac_of_start": 4.6743,
+   "by_year": {
+    "2023": 306.6,
+    "2024": 102.6,
+    "2025": -38.5,
+    "2026": -66.8
+   }
+  },
+  "x10": {
+   "L": 10,
+   "from": "2023-01-01T00:00Z",
+   "last_bar": "2024-12-05T22:00Z",
+   "final": 0,
+   "final_after_closing_cost": 0,
+   "cagr_pct": -100,
+   "maxdd_pct": -100,
+   "liquidated_at": "2024-12-05T22:00Z",
+   "changes": 153,
+   "changes_per_year": 79.3,
+   "funding_paid_frac_of_start": 4.16,
+   "cost_paid_frac_of_start": 2.843,
+   "by_year": {
+    "2023": 284.6,
+    "2024": -100
+   }
+  }
+ },
+ "buy_hold_price_change_pct": {
+  "development": 119.3,
+  "holdout": 260.3
+ },
+ "verdict": {
+  "final_Lstar_gt_x5": true,
+  "final_Lstar_gt_x10": true,
+  "no_liquidation_Lstar_holdout": true,
+  "passed": true,
+  "extra_Lstar_not_liquidated_dev_or_full": true,
+  "alt_reading_no_liquidation_any_leverage": false
+ },
+ "robustness_info_only": {
+  "month_ends": 47,
+  "month_ends_x5_ahead_of_Lstar": 45,
+  "month_ends_Lstar_ahead_of_x5": [
+   "2026-07",
+   "2026-11"
+  ],
+  "month_end_equity": {
+   "2023-06": {
+    "Lstar": 1.424,
+    "x5": 3.508,
+    "x10": 5.005
+   },
+   "2023-12": {
+    "Lstar": 1.532,
+    "x5": 4.066,
+    "x10": 3.846
+   },
+   "2024-06": {
+    "Lstar": 1.856,
+    "x5": 4.927,
+    "x10": 1.072
+   },
+   "2024-12": {
+    "Lstar": 2.266,
+    "x5": 8.236,
+    "x10": 0
+   },
+   "2025-06": {
+    "Lstar": 2.344,
+    "x5": 8.861,
+    "x10": 0
+   },
+   "2025-12": {
+    "Lstar": 2.155,
+    "x5": 5.065,
+    "x10": 0
+   },
+   "2026-06": {
+    "Lstar": 1.881,
+    "x5": 2.06,
+    "x10": 0
+   },
+   "2026-11": {
+    "Lstar": 1.899,
+    "x5": 1.679,
+    "x10": 0
+   }
+  },
+  "holdout_cost_0_05": {
+   "x1": 2.1957,
+   "xL*": 2.1119,
+   "x2": 3.4565,
+   "x5": 3.0962,
+   "x10": 0
+  },
+  "holdout_cost_0_30": {
+   "x1": 1.6523,
+   "xL*": 1.6183,
+   "x2": 1.944,
+   "x5": 0.6671,
+   "x10": 0
+  },
+  "holdout_no_funding": {
+   "x1": 2.2897,
+   "xL*": 2.1978,
+   "x2": 3.6907,
+   "x5": 3.3198,
+   "x10": 0
+  },
+  "holdout_end_2026_11_30_00": {
+   "x1": 1.9831,
+   "xL*": 1.9198,
+   "x2": 2.8137,
+   "x5": 1.7914,
+   "x10": 0
+  },
+  "full_continuous_Lstar_2019_12_to_2026_11": {
+   "L": 0.9367322625323176,
+   "from": "2019-12-01T00:00Z",
+   "last_bar": "2026-11-30T23:00Z",
+   "final": 3.8445,
+   "final_after_closing_cost": 3.8445,
+   "cagr_pct": 21.2,
+   "maxdd_pct": -49.2,
+   "liquidated_at": null,
+   "changes": 552,
+   "changes_per_year": 78.8,
+   "funding_paid_frac_of_start": 1.4763,
+   "cost_paid_frac_of_start": 0.8752,
+   "by_year": {
+    "2019": -5.5,
+    "2020": 164.4,
+    "2021": 16.4,
+    "2022": -30.4,
+    "2023": 53.2,
+    "2024": 47.9,
+    "2025": -4.9,
+    "2026": -11.9
+   }
+  }
+ }
+}

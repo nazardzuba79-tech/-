@@ -1,0 +1,1100 @@
+{
+ "older": "exports/btcusd_bitstamp_1d_20261126.csv",
+ "newer": "exports/btcusd_bitstamp_1d_20261201_snap2.csv",
+ "last_common_closed_day": "2026-11-25",
+ "days_compared": 5546,
+ "price_columns": {
+  "open #1": {
+   "column": "open #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  "high #1": {
+   "column": "high #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  "low #1": {
+   "column": "low #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  "close #1": {
+   "column": "close #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  "volume #1": {
+   "column": "volume #1",
+   "cells_compared": 5546,
+   "cells_changed": 6,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0112,
+   "examples": [
+    "2026-11-17: 1124.24311218 -> 1125.09367574",
+    "2026-11-19: 1207.90233326 -> 1221.5502027",
+    "2026-11-20: 2185.7030837 -> 2189.79895231",
+    "2026-11-22: 1606.49373151 -> 1606.89990775",
+    "2026-11-24: 1257.51384825 -> 1261.8199085",
+    "2026-11-25: 1821.63658232 -> 1821.63979034"
+   ]
+  }
+ },
+ "columns": [
+  {
+   "column": "Volume | Volume [line] #1",
+   "cells_compared": 5546,
+   "cells_changed": 1,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.000199,
+   "examples": [
+    "2026-11-24: 1257.26418062 -> 1257.51384825"
+   ]
+  },
+  {
+   "column": "Volume | vol_color [colorer] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Volume | Volume MA [line] #1",
+   "cells_compared": 5527,
+   "cells_changed": 2,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.00000772,
+   "examples": [
+    "2026-11-24: 1666.6470528515845 -> 1666.6595362330845",
+    "2026-11-25: 1617.0329681440844 -> 1617.0454515255844"
+   ]
+  },
+  {
+   "column": "Opportunity | Plot [line] #1",
+   "cells_compared": 5502,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Opportunity | Plot [line] #2",
+   "cells_compared": 5502,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Opportunity | Plot [line] #3",
+   "cells_compared": 5502,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Opportunity | Plot [line] #4",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Opportunity | Plot [line] #5",
+   "cells_compared": 5536,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Opportunity | plot_5 [colorer] #1",
+   "cells_compared": 423,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Plot [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Plot [line] #2",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Plot [line] #3",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Plot [line] #4",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Shapes [shapes] #1",
+   "cells_compared": 4,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Shapes [shapes] #2",
+   "cells_compared": 3,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Background Color [bg_colorer] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | Background Color [bg_colorer] #2",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | SHORT [alertcondition] #1",
+   "cells_compared": 4,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | LONG1 [alertcondition] #1",
+   "cells_compared": 5076,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | LONG2 [alertcondition] #1",
+   "cells_compared": 5076,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pi Pi | LONG3 [alertcondition] #1",
+   "cells_compared": 5076,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #1",
+   "cells_compared": 58,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #2",
+   "cells_compared": 61,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | 1DIV DIV индикатор график фиба [alertcondition] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | 2DIV DIV индикатор график фиба [alertcondition] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #3",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #4",
+   "cells_compared": 19,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #5",
+   "cells_compared": 43,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "div | Background Color [bg_colorer] #6",
+   "cells_compared": 26,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #2",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #3",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Delta Cap [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #4",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #5",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #6",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #7",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #8",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #9",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #10",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Background Color [bg_colorer] #1",
+   "cells_compared": 5070,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Background Color [bg_colorer] #2",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #2",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #3",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #11",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #12",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #13",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Plot [line] #14",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | plot_20 [colorer] #1",
+   "cells_compared": 4665,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | plot_21 [colorer] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #4",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #5",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #6",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #7",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #8",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #9",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #10",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #11",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #12",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #13",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #14",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #15",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #16",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #17",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #18",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #19",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #20",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #21",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #22",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #23",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Shapes [shapes] #24",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "GLOBAL | Alert [alertcondition] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | ALTS — сигнал покупки [alertcondition] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | ALTS — сигнал выхода [alertcondition] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | ALTS upper [line] #1",
+   "cells_compared": 5438,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | ALTS lower glow [line] #1",
+   "cells_compared": 5438,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | ALTS lower core [line] #1",
+   "cells_compared": 5438,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | plot_5 [colorer] #1",
+   "cells_compared": 5546,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | Зона накопления [bg_colorer] #1",
+   "cells_compared": 5,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | Зона риска [bg_colorer] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | Средняя цена (свечение) [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | Средняя цена [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Pifagor_ALTS 3.7 strategy | Цель +100% [line] #1",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Trader 01 | Plot [line] #1",
+   "cells_compared": 5507,
+   "cells_changed": 9,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0000601,
+   "examples": [
+    "2026-11-17: 146283.79529181 -> 146283.45471392001",
+    "2026-11-18: 145580.57593030823 -> 145580.24498097377",
+    "2026-11-19: 144981.5120415364 -> 144975.24910512406",
+    "2026-11-20: 143777.06393766007 -> 143769.28205601746",
+    "2026-11-21: 142435.99580485257 -> 142428.672835208",
+    "2026-11-22: 141405.803392417 -> 141398.61259358653"
+   ]
+  },
+  {
+   "column": "Trader 01 | Plot [line] #2",
+   "cells_compared": 5507,
+   "cells_changed": 9,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0000601,
+   "examples": [
+    "2026-11-17: 115568.85205980748 -> 115568.58299243948",
+    "2026-11-18: 115013.28639244924 -> 115013.02493194642",
+    "2026-11-19: 114540.00686208336 -> 114535.05894307257",
+    "2026-11-20: 113588.45454247801 -> 113582.30660841253",
+    "2026-11-21: 112528.96805367462 -> 112523.18267468715",
+    "2026-11-22: 111715.08327396677 -> 111709.40231412722"
+   ]
+  },
+  {
+   "column": "Trader 01 | Plot [line] #3",
+   "cells_compared": 5458,
+   "cells_changed": 9,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0000339,
+   "examples": [
+    "2026-11-17: 39527.84282116021 -> 39527.801601413616",
+    "2026-11-18: 39530.33030886229 -> 39530.287638880895",
+    "2026-11-19: 39468.24127446569 -> 39467.423031301",
+    "2026-11-20: 39336.71530367712 -> 39335.65280732828",
+    "2026-11-21: 39198.09554865878 -> 39197.04543368312",
+    "2026-11-22: 39089.661208261874 -> 39088.592316659575"
+   ]
+  },
+  {
+   "column": "Trader 01 | Plot [line] #4",
+   "cells_compared": 5458,
+   "cells_changed": 9,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0000339,
+   "examples": [
+    "2026-11-17: 52967.30938035468 -> 52967.25414589425",
+    "2026-11-18: 52970.642613875476 -> 52970.5854361004",
+    "2026-11-19: 52887.44330778403 -> 52886.34686194334",
+    "2026-11-20: 52711.19850692734 -> 52709.7747618199",
+    "2026-11-21: 52525.44803520277 -> 52524.04088113538",
+    "2026-11-22: 52380.14601907091 -> 52378.71370432383"
+   ]
+  },
+  {
+   "column": "Trader 01 | Plot [line] #5",
+   "cells_compared": 5458,
+   "cells_changed": 9,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.0000339,
+   "examples": [
+    "2026-11-17: 47172.5276227726 -> 47172.47843112701",
+    "2026-11-18: 47175.49619059626 -> 47175.44526824046",
+    "2026-11-19: 47101.39913694736 -> 47100.422645554616",
+    "2026-11-20: 46944.43604340827 -> 46943.168060265576",
+    "2026-11-21: 46779.00722776939 -> 46777.75402055743",
+    "2026-11-22: 46649.60168593972 -> 46648.326070701536"
+   ]
+  },
+  {
+   "column": "bottomline | Plot [line] #1",
+   "cells_compared": 5507,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "bottomline | Plot [line] #2",
+   "cells_compared": 5507,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "bottomline | Plot [line] #3",
+   "cells_compared": 5507,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Trap line | Plot [line] #1",
+   "cells_compared": 4977,
+   "cells_changed": 3,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.000295,
+   "examples": [
+    "2026-11-23: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-24: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-25: 67454.48520032453 -> 67434.60879763459"
+   ]
+  },
+  {
+   "column": "Trap line | Plot [line] #2",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Trap line | Plot [line] #3",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Trap line | Plot [line] #4",
+   "cells_compared": 4977,
+   "cells_changed": 3,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.000295,
+   "examples": [
+    "2026-11-23: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-24: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-25: 67454.48520032453 -> 67434.60879763459"
+   ]
+  },
+  {
+   "column": "Trap line | Plot [line] #5",
+   "cells_compared": 0,
+   "cells_changed": 0,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0,
+   "examples": []
+  },
+  {
+   "column": "Trap line | Plot [line] #6",
+   "cells_compared": 4977,
+   "cells_changed": 3,
+   "marks_appeared_on_old_days": 0,
+   "marks_disappeared_on_old_days": 0,
+   "max_relative_change": 0.000295,
+   "examples": [
+    "2026-11-23: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-24: 67454.48520032453 -> 67434.60879763459",
+    "2026-11-25: 67454.48520032453 -> 67434.60879763459"
+   ]
+  }
+ ],
+ "only_in_older": [
+  "Nazar V1 | fast [line] #1",
+  "Nazar V1 | slow [line] #1",
+  "Nazar V1 | evidence [line] #1",
+  "Nazar V1 | target [line] #1",
+  "Nazar V1 | ready [line] #1",
+  "Nazar V1 | long_event [line] #1",
+  "Nazar V1 | short_event [line] #1",
+  "Nazar V1 | exit_event [line] #1",
+  "Nazar V1 | terminal_exit_event [line] #1",
+  "Nazar V1 | LONG next open [shapes] #1",
+  "Nazar V1 | SHORT next open [shapes] #1",
+  "Nazar V1 | EXIT next open [shapes] #1",
+  "Nazar V1 | Scheduled end EXIT [shapes] #1",
+  "Nazar V2 | LONG confirmed intent [shapes] #1",
+  "Nazar V2 | SHORT confirmed intent [shapes] #1",
+  "Nazar V2 | EXIT confirmed intent [shapes] #1",
+  "Nazar V2 | Reference next-open entry [line] #1",
+  "Nazar V2 | Close-trigger stop/trail (not intrabar) [line] #1",
+  "Nazar V2 | Close-trigger target (not limit) [line] #1",
+  "Nazar V2 | Previous 48-bar high [line] #1",
+  "Nazar V2 | Previous 48-bar low [line] #1",
+  "Nazar V2 | Trend SMA96 [line] #1",
+  "Nazar V2 | Audit target [line] #1",
+  "Nazar V2 | Audit reason code [line] #1",
+  "Nazar V2 | Nazar V2 LONG [alertcondition] #1",
+  "Nazar V2 | Nazar V2 SHORT [alertcondition] #1",
+  "Nazar V2 | Nazar V2 EXIT [alertcondition] #1"
+ ],
+ "only_in_newer": [],
+ "by_indicator": {
+  "Volume": {
+   "columns": 3,
+   "columns_changed": 2,
+   "cells_compared": 16619,
+   "cells_changed": 3,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "Opportunity": {
+   "columns": 6,
+   "columns_changed": 0,
+   "cells_compared": 28011,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "Pi Pi": {
+   "columns": 12,
+   "columns_changed": 0,
+   "cells_compared": 15239,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "div": {
+   "columns": 8,
+   "columns_changed": 0,
+   "cells_compared": 11299,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "GLOBAL": {
+   "columns": 44,
+   "columns_changed": 0,
+   "cells_compared": 137293,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "Pifagor_ALTS 3.7 strategy": {
+   "columns": 11,
+   "columns_changed": 0,
+   "cells_compared": 32957,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "Trader 01": {
+   "columns": 5,
+   "columns_changed": 5,
+   "cells_compared": 27388,
+   "cells_changed": 45,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "bottomline": {
+   "columns": 3,
+   "columns_changed": 0,
+   "cells_compared": 16521,
+   "cells_changed": 0,
+   "appeared": 0,
+   "disappeared": 0
+  },
+  "Trap line": {
+   "columns": 6,
+   "columns_changed": 3,
+   "cells_compared": 14931,
+   "cells_changed": 9,
+   "appeared": 0,
+   "disappeared": 0
+  }
+ }
+}

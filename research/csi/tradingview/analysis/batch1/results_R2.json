@@ -1,0 +1,833 @@
+{
+ "meta": {
+  "test": "R2",
+  "plan": "research/csi/tradingview/PREREGISTRATION_RESEARCH_BATCH1.md",
+  "data": "exports/btcusd_bitstamp_4h_20261201.csv",
+  "bars_4h": 30494,
+  "first": "2013-01-01T00:00Z",
+  "last": "2026-12-01T04:00Z",
+  "days": 5083,
+  "cost_per_unit_change": 0.0015,
+  "engine": "4h open-to-open, exposure decided at close of 4h bar t held from open t+1 to open t+2 (ensemble_backtest.js stats); daily positions mapped so a day-d decision is held from the 00:00 open of day d+1",
+  "ratio": "CAGR / |max drawdown|"
+ },
+ "e3_reproduction": {
+  "expected": {
+   "cagr_pct": 57.9,
+   "maxdd_pct": -40.6,
+   "changes_per_year": 77.3
+  },
+  "got": {
+   "cagr_pct": 57.9,
+   "maxdd_pct": -40.6,
+   "changes_per_year": 77.3
+  },
+  "ok": true
+ },
+ "results": {
+  "R2 Donchian ensemble (9 periods)": {
+   "main_2016_2026": {
+    "total_pct": 8517.6,
+    "cagr_pct": 50.4,
+    "maxdd_pct": -46.9,
+    "ratio": 1.08,
+    "ratio_raw": 1.0755,
+    "changes": 1166,
+    "changes_per_year": 106.8,
+    "turnover_per_year": 15.7,
+    "avg_exposure_pct": 44,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 4044.1,
+    "cagr_pct": 110.5,
+    "maxdd_pct": -45.8,
+    "ratio": 2.42,
+    "ratio_raw": 2.415,
+    "changes": 500,
+    "changes_per_year": 100,
+    "turnover_per_year": 14.4,
+    "avg_exposure_pct": 46,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 107.3,
+    "cagr_pct": 13.1,
+    "maxdd_pct": -46.9,
+    "ratio": 0.28,
+    "ratio_raw": 0.2799,
+    "changes": 667,
+    "changes_per_year": 112.8,
+    "turnover_per_year": 17,
+    "avg_exposure_pct": 42,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "E3 (CSI Signal)": {
+   "main_2016_2026": {
+    "total_pct": 14531.6,
+    "cagr_pct": 57.9,
+    "maxdd_pct": -40.6,
+    "ratio": 1.43,
+    "ratio_raw": 1.4271,
+    "changes": 844,
+    "changes_per_year": 77.3,
+    "turnover_per_year": 28.5,
+    "avg_exposure_pct": 45,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 5149.4,
+    "cagr_pct": 120.7,
+    "maxdd_pct": -39,
+    "ratio": 3.1,
+    "ratio_raw": 3.0975,
+    "changes": 353,
+    "changes_per_year": 70.6,
+    "turnover_per_year": 26.9,
+    "avg_exposure_pct": 48,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 177.9,
+    "cagr_pct": 18.9,
+    "maxdd_pct": -40.6,
+    "ratio": 0.47,
+    "ratio_raw": 0.4651,
+    "changes": 492,
+    "changes_per_year": 83.2,
+    "turnover_per_year": 30.1,
+    "avg_exposure_pct": 43,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Buy and hold": {
+   "main_2016_2026": {
+    "total_pct": 13817.1,
+    "cagr_pct": 57.2,
+    "maxdd_pct": -83.9,
+    "ratio": 0.68,
+    "ratio_raw": 0.6811,
+    "changes": 1,
+    "changes_per_year": 0.1,
+    "turnover_per_year": 0.1,
+    "avg_exposure_pct": 100,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 6653.1,
+    "cagr_pct": 132.1,
+    "maxdd_pct": -83.9,
+    "ratio": 1.57,
+    "ratio_raw": 1.5743,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "turnover_per_year": 0.2,
+    "avg_exposure_pct": 100,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 105.5,
+    "cagr_pct": 12.9,
+    "maxdd_pct": -77.1,
+    "ratio": 0.17,
+    "ratio_raw": 0.168,
+    "changes": 1,
+    "changes_per_year": 0.2,
+    "turnover_per_year": 0.2,
+    "avg_exposure_pct": 100,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Ref: share above SMA 5/10/20/50/100": {
+   "main_2016_2026": {
+    "total_pct": 10046.3,
+    "cagr_pct": 52.7,
+    "maxdd_pct": -60.8,
+    "ratio": 0.87,
+    "ratio_raw": 0.8659,
+    "changes": 1610,
+    "changes_per_year": 147.5,
+    "turnover_per_year": 45.2,
+    "avg_exposure_pct": 56,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 5137.5,
+    "cagr_pct": 120.6,
+    "maxdd_pct": -54.5,
+    "ratio": 2.21,
+    "ratio_raw": 2.2118,
+    "changes": 702,
+    "changes_per_year": 140.3,
+    "turnover_per_year": 41.6,
+    "avg_exposure_pct": 61,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 93.1,
+    "cagr_pct": 11.8,
+    "maxdd_pct": -60.8,
+    "ratio": 0.19,
+    "ratio_raw": 0.1935,
+    "changes": 909,
+    "changes_per_year": 153.7,
+    "turnover_per_year": 48.4,
+    "avg_exposure_pct": 51,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Ref: weekly share of positive 1-4 week returns": {
+   "main_2016_2026": {
+    "total_pct": 10915.8,
+    "cagr_pct": 53.8,
+    "maxdd_pct": -69,
+    "ratio": 0.78,
+    "ratio_raw": 0.7799,
+    "changes": 355,
+    "changes_per_year": 32.5,
+    "turnover_per_year": 14,
+    "avg_exposure_pct": 56,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 3568.7,
+    "cagr_pct": 105.5,
+    "maxdd_pct": -69,
+    "ratio": 1.53,
+    "ratio_raw": 1.5279,
+    "changes": 156,
+    "changes_per_year": 31.2,
+    "turnover_per_year": 13.2,
+    "avg_exposure_pct": 62,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 199.4,
+    "cagr_pct": 20.4,
+    "maxdd_pct": -47.8,
+    "ratio": 0.43,
+    "ratio_raw": 0.4266,
+    "changes": 200,
+    "changes_per_year": 33.8,
+    "turnover_per_year": 14.9,
+    "avg_exposure_pct": 51,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=5": {
+   "main_2016_2026": {
+    "total_pct": 4371.6,
+    "cagr_pct": 41.6,
+    "maxdd_pct": -58.7,
+    "ratio": 0.71,
+    "ratio_raw": 0.7089,
+    "changes": 726,
+    "changes_per_year": 66.5,
+    "turnover_per_year": 66.5,
+    "avg_exposure_pct": 44,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 3435.4,
+    "cagr_pct": 104,
+    "maxdd_pct": -46.8,
+    "ratio": 2.22,
+    "ratio_raw": 2.2197,
+    "changes": 313,
+    "changes_per_year": 62.6,
+    "turnover_per_year": 62.6,
+    "avg_exposure_pct": 48,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 26.1,
+    "cagr_pct": 4,
+    "maxdd_pct": -58.7,
+    "ratio": 0.07,
+    "ratio_raw": 0.0681,
+    "changes": 414,
+    "changes_per_year": 70,
+    "turnover_per_year": 70,
+    "avg_exposure_pct": 41,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=10": {
+   "main_2016_2026": {
+    "total_pct": 5609.8,
+    "cagr_pct": 44.9,
+    "maxdd_pct": -65.5,
+    "ratio": 0.68,
+    "ratio_raw": 0.6846,
+    "changes": 358,
+    "changes_per_year": 32.8,
+    "turnover_per_year": 32.8,
+    "avg_exposure_pct": 41,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 3968.1,
+    "cagr_pct": 109.8,
+    "maxdd_pct": -56.3,
+    "ratio": 1.95,
+    "ratio_raw": 1.9491,
+    "changes": 145,
+    "changes_per_year": 29,
+    "turnover_per_year": 29,
+    "avg_exposure_pct": 44,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 39.9,
+    "cagr_pct": 5.8,
+    "maxdd_pct": -65.5,
+    "ratio": 0.09,
+    "ratio_raw": 0.0892,
+    "changes": 214,
+    "changes_per_year": 36.2,
+    "turnover_per_year": 36.2,
+    "avg_exposure_pct": 38,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=20": {
+   "main_2016_2026": {
+    "total_pct": 12758,
+    "cagr_pct": 56,
+    "maxdd_pct": -58.7,
+    "ratio": 0.96,
+    "ratio_raw": 0.9551,
+    "changes": 176,
+    "changes_per_year": 16.1,
+    "turnover_per_year": 16.1,
+    "avg_exposure_pct": 41,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 7159.5,
+    "cagr_pct": 135.5,
+    "maxdd_pct": -44.3,
+    "ratio": 3.06,
+    "ratio_raw": 3.0564,
+    "changes": 67,
+    "changes_per_year": 13.4,
+    "turnover_per_year": 13.4,
+    "avg_exposure_pct": 44,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 76.6,
+    "cagr_pct": 10.1,
+    "maxdd_pct": -58.7,
+    "ratio": 0.17,
+    "ratio_raw": 0.172,
+    "changes": 110,
+    "changes_per_year": 18.6,
+    "turnover_per_year": 18.6,
+    "avg_exposure_pct": 38,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=30": {
+   "main_2016_2026": {
+    "total_pct": 11591.1,
+    "cagr_pct": 54.7,
+    "maxdd_pct": -56.1,
+    "ratio": 0.97,
+    "ratio_raw": 0.9744,
+    "changes": 116,
+    "changes_per_year": 10.6,
+    "turnover_per_year": 10.6,
+    "avg_exposure_pct": 40,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 6885.3,
+    "cagr_pct": 133.7,
+    "maxdd_pct": -55,
+    "ratio": 2.43,
+    "ratio_raw": 2.4304,
+    "changes": 47,
+    "changes_per_year": 9.4,
+    "turnover_per_year": 9.4,
+    "avg_exposure_pct": 44,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 66.9,
+    "cagr_pct": 9,
+    "maxdd_pct": -56.1,
+    "ratio": 0.16,
+    "ratio_raw": 0.1612,
+    "changes": 70,
+    "changes_per_year": 11.8,
+    "turnover_per_year": 11.8,
+    "avg_exposure_pct": 37,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=60": {
+   "main_2016_2026": {
+    "total_pct": 7600.3,
+    "cagr_pct": 48.9,
+    "maxdd_pct": -52.3,
+    "ratio": 0.94,
+    "ratio_raw": 0.9351,
+    "changes": 62,
+    "changes_per_year": 5.7,
+    "turnover_per_year": 5.7,
+    "avg_exposure_pct": 40,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 1785,
+    "cagr_pct": 79.9,
+    "maxdd_pct": -52.3,
+    "ratio": 1.53,
+    "ratio_raw": 1.528,
+    "changes": 29,
+    "changes_per_year": 5.8,
+    "turnover_per_year": 5.8,
+    "avg_exposure_pct": 39,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 307.3,
+    "cagr_pct": 26.8,
+    "maxdd_pct": -40.2,
+    "ratio": 0.67,
+    "ratio_raw": 0.6673,
+    "changes": 34,
+    "changes_per_year": 5.7,
+    "turnover_per_year": 5.7,
+    "avg_exposure_pct": 41,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=90": {
+   "main_2016_2026": {
+    "total_pct": 3123.9,
+    "cagr_pct": 37.5,
+    "maxdd_pct": -50.2,
+    "ratio": 0.75,
+    "ratio_raw": 0.7465,
+    "changes": 46,
+    "changes_per_year": 4.2,
+    "turnover_per_year": 4.2,
+    "avg_exposure_pct": 43,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 1349.3,
+    "cagr_pct": 70.7,
+    "maxdd_pct": -46.8,
+    "ratio": 1.51,
+    "ratio_raw": 1.5108,
+    "changes": 21,
+    "changes_per_year": 4.2,
+    "turnover_per_year": 4.2,
+    "avg_exposure_pct": 42,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 121.8,
+    "cagr_pct": 14.4,
+    "maxdd_pct": -50.2,
+    "ratio": 0.29,
+    "ratio_raw": 0.2873,
+    "changes": 26,
+    "changes_per_year": 4.4,
+    "turnover_per_year": 4.4,
+    "avg_exposure_pct": 43,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=150": {
+   "main_2016_2026": {
+    "total_pct": 2519.4,
+    "cagr_pct": 34.9,
+    "maxdd_pct": -57.9,
+    "ratio": 0.6,
+    "ratio_raw": 0.6022,
+    "changes": 32,
+    "changes_per_year": 2.9,
+    "turnover_per_year": 2.9,
+    "avg_exposure_pct": 47,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 1642.7,
+    "cagr_pct": 77.1,
+    "maxdd_pct": -57.1,
+    "ratio": 1.35,
+    "ratio_raw": 1.3487,
+    "changes": 15,
+    "changes_per_year": 3,
+    "turnover_per_year": 3,
+    "avg_exposure_pct": 48,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 49.9,
+    "cagr_pct": 7.1,
+    "maxdd_pct": -57.9,
+    "ratio": 0.12,
+    "ratio_raw": 0.1223,
+    "changes": 18,
+    "changes_per_year": 3,
+    "turnover_per_year": 3,
+    "avg_exposure_pct": 45,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=250": {
+   "main_2016_2026": {
+    "total_pct": 6778.8,
+    "cagr_pct": 47.3,
+    "maxdd_pct": -66.3,
+    "ratio": 0.71,
+    "ratio_raw": 0.7142,
+    "changes": 18,
+    "changes_per_year": 1.6,
+    "turnover_per_year": 1.6,
+    "avg_exposure_pct": 49,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 4262.8,
+    "cagr_pct": 112.7,
+    "maxdd_pct": -53.9,
+    "ratio": 2.09,
+    "ratio_raw": 2.0926,
+    "changes": 7,
+    "changes_per_year": 1.4,
+    "turnover_per_year": 1.4,
+    "avg_exposure_pct": 51,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 57.2,
+    "cagr_pct": 7.9,
+    "maxdd_pct": -66.3,
+    "ratio": 0.12,
+    "ratio_raw": 0.1199,
+    "changes": 12,
+    "changes_per_year": 2,
+    "turnover_per_year": 2,
+    "avg_exposure_pct": 47,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  },
+  "Single model n=360": {
+   "main_2016_2026": {
+    "total_pct": 10695.6,
+    "cagr_pct": 53.6,
+    "maxdd_pct": -67.8,
+    "ratio": 0.79,
+    "ratio_raw": 0.7905,
+    "changes": 12,
+    "changes_per_year": 1.1,
+    "turnover_per_year": 1.1,
+    "avg_exposure_pct": 51,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 10.916
+   },
+   "dev_2016_2020": {
+    "total_pct": 5092.6,
+    "cagr_pct": 120.3,
+    "maxdd_pct": -60.9,
+    "ratio": 1.98,
+    "ratio_raw": 1.9755,
+    "changes": 5,
+    "changes_per_year": 1,
+    "turnover_per_year": 1,
+    "avg_exposure_pct": 56,
+    "first_decision_bar": "2016-01-01T00:00Z",
+    "last_decision_bar": "2020-12-31T20:00Z",
+    "years": 5.002
+   },
+   "holdout_2021_2026_11": {
+    "total_pct": 107.3,
+    "cagr_pct": 13.1,
+    "maxdd_pct": -67.8,
+    "ratio": 0.19,
+    "ratio_raw": 0.1936,
+    "changes": 8,
+    "changes_per_year": 1.4,
+    "turnover_per_year": 1.4,
+    "avg_exposure_pct": 47,
+    "first_decision_bar": "2021-01-01T00:00Z",
+    "last_decision_bar": "2026-11-30T20:00Z",
+    "years": 5.914
+   }
+  }
+ },
+ "verdict": {
+  "criterion": "R2 passes if in both halves (2016-2020 and 2021-11.2026) CAGR/|maxDD| of the 9-period Donchian ensemble is higher than that of E3",
+  "dev_2016_2020": {
+   "r2_ratio": 2.415,
+   "e3_ratio": 3.098,
+   "r2_better": false
+  },
+  "holdout_2021_2026_11": {
+   "r2_ratio": 0.28,
+   "e3_ratio": 0.465,
+   "r2_better": false
+  },
+  "passed": false
+ },
+ "per_year": {
+  "2016": {
+   "r2": {
+    "total_pct": 74.6,
+    "maxdd_pct": -24.2
+   },
+   "e3": {
+    "total_pct": 88.5,
+    "maxdd_pct": -21.5
+   },
+   "hold": {
+    "total_pct": 121,
+    "maxdd_pct": -30.2
+   }
+  },
+  "2017": {
+   "r2": {
+    "total_pct": 627.3,
+    "maxdd_pct": -29.3
+   },
+   "e3": {
+    "total_pct": 481.3,
+    "maxdd_pct": -23.2
+   },
+   "hold": {
+    "total_pct": 1299.2,
+    "maxdd_pct": -38.6
+   }
+  },
+  "2018": {
+   "r2": {
+    "total_pct": -21.9,
+    "maxdd_pct": -33.6
+   },
+   "e3": {
+    "total_pct": -9.2,
+    "maxdd_pct": -22.2
+   },
+   "hold": {
+    "total_pct": -72.8,
+    "maxdd_pct": -81.7
+   }
+  },
+  "2019": {
+   "r2": {
+    "total_pct": 64,
+    "maxdd_pct": -32.4
+   },
+   "e3": {
+    "total_pct": 64.1,
+    "maxdd_pct": -39
+   },
+   "hold": {
+    "total_pct": 94.9,
+    "maxdd_pct": -52.3
+   }
+  },
+  "2020": {
+   "r2": {
+    "total_pct": 153.8,
+    "maxdd_pct": -14.4
+   },
+   "e3": {
+    "total_pct": 220,
+    "maxdd_pct": -23.2
+   },
+   "hold": {
+    "total_pct": 306.7,
+    "maxdd_pct": -56
+   }
+  },
+  "2021": {
+   "r2": {
+    "total_pct": 33.4,
+    "maxdd_pct": -30.2
+   },
+   "e3": {
+    "total_pct": 60.7,
+    "maxdd_pct": -37.5
+   },
+   "hold": {
+    "total_pct": 59,
+    "maxdd_pct": -54.2
+   }
+  },
+  "2022": {
+   "r2": {
+    "total_pct": -24.9,
+    "maxdd_pct": -26.1
+   },
+   "e3": {
+    "total_pct": -26.6,
+    "maxdd_pct": -33.1
+   },
+   "hold": {
+    "total_pct": -64.8,
+    "maxdd_pct": -67.3
+   }
+  },
+  "2023": {
+   "r2": {
+    "total_pct": 49.8,
+    "maxdd_pct": -17.5
+   },
+   "e3": {
+    "total_pct": 65.5,
+    "maxdd_pct": -15.5
+   },
+   "hold": {
+    "total_pct": 155.4,
+    "maxdd_pct": -21.1
+   }
+  },
+  "2024": {
+   "r2": {
+    "total_pct": 62.1,
+    "maxdd_pct": -21.1
+   },
+   "e3": {
+    "total_pct": 63.7,
+    "maxdd_pct": -21.2
+   },
+   "hold": {
+    "total_pct": 120.6,
+    "maxdd_pct": -30.1
+   }
+  },
+  "2025": {
+   "r2": {
+    "total_pct": -10.3,
+    "maxdd_pct": -17.4
+   },
+   "e3": {
+    "total_pct": -2.4,
+    "maxdd_pct": -18
+   },
+   "hold": {
+    "total_pct": -6.6,
+    "maxdd_pct": -34.5
+   }
+  },
+  "2026": {
+   "r2": {
+    "total_pct": -5.3,
+    "maxdd_pct": -9.1
+   },
+   "e3": {
+    "total_pct": -11,
+    "maxdd_pct": -18.8
+   },
+   "hold": {
+    "total_pct": -31.2,
+    "maxdd_pct": -41.8
+   }
+  }
+ },
+ "now": {
+  "last_complete_day": "2026-11-30",
+  "r2_exposure": 0,
+  "models_in": [],
+  "e3_at_last_20h_bar": 0
+ },
+ "r2_exposure_distribution_ninths_4h_bars": {
+  "0": 4045,
+  "1": 2136,
+  "2": 2088,
+  "3": 2832,
+  "4": 2802,
+  "5": 2520,
+  "6": 2135,
+  "7": 1980,
+  "8": 1092,
+  "9": 2292
+ }
+}

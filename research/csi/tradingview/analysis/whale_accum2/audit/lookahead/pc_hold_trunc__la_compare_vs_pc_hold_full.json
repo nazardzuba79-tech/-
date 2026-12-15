@@ -1,0 +1,65 @@
+{
+ "K": 20269,
+ "iso": "2025-06-30",
+ "trunc": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_hold_trunc/out",
+ "ref": "C:/Users/nazar/AppData/Local/Temp/claude/s/811915452331/scratchpad/la/runs/pc_hold_full/out",
+ "acc_rows_d_le_K-1 (family,NQ,BM,buy_days,L,cs,GT,GC)": {
+  "ref": 107303,
+  "trunc": 107303,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 0,
+  "examples": []
+ },
+ "acc_conf_d+30_le_K (conf,conf_fail,owners)": {
+  "ref": 104960,
+  "trunc": 104960,
+  "only_ref": 0,
+  "only_trunc": 0,
+  "different": 26,
+  "examples": [
+   "diff 60,S,AUCTION,20237,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,",
+   "diff 60,L,AUCTION,20237,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,",
+   "diff 60,S,AUCTION,20238,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,",
+   "diff 60,L,AUCTION,20238,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,",
+   "diff 60,S,AUCTION,20239,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,",
+   "diff 60,L,AUCTION,20239,0x356234d20658b3f0460ce755a553bc764d41955b ref=0,2,,, trunc=1,,0x356234d20658b3f0460ce755a553bc764d41955b,0x356234d20658b3f0460ce755a553bc764d41955b,"
+  ]
+ },
+ "signals_c_le_K-1 (d_und,NO,agg_pct,exf_pct; all families and references)": {
+  "ref": 163513,
+  "trunc": 163515,
+  "only_ref": 0,
+  "only_trunc": 2,
+  "different": 0,
+  "examples": [
+   "only_trunc M1,P_W30_S_M1_X0,HFT,20260 20230,1,0.06737964,0.78973321",
+   "only_trunc M1,P_W30_S_M1_X0,HFT,20261 20231,1,0.12792407,0.77380079"
+  ]
+ },
+ "events_entry_le_K (q,d_und,c,e,instrument,P0,NO,wallets,AGG,EXF,price_context)": {
+  "ref": 7836,
+  "trunc": 7837,
+  "only_ref": 0,
+  "only_trunc": 1,
+  "different": 2,
+  "examples": [
+   "diff P_W30_S_M1_X0,OXT,20264 ref={\"q\":249,\"d_und\":20234,\"c\":20264,\"e\":20265,\"instrument\":\"spot\",\"P0\":0.0525,\"NO\":1,\"wallets\":1,\"AGG\":1.98809668,\"EXF\":1.48835429,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"} trunc={\"q\":250,\"d_und\":20234,\"c\":20264,\"e\":20265,\"instrument\":\"spot\",\"P0\":0.0525,\"NO\":1,\"wallets\":1,\"AGG\":1.98809668,\"EXF\":1.48835429,\"half\":\"K1\",\"oldnew\":\"OLD\",\"price_context\":\"flat/down\"}",
+   "diff P_W30_S_M1_X0,LPT,20266 ref={\"q\":250,\"d_und\":20236,\"c\":20266,\"e\":20267,\"instrument\":\"spot\",\"P0\":6.055,\"NO\":1,\"wallets\":1,\"AGG\":0.26533734,\"EXF\":-3.26164371,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"} trunc={\"q\":251,\"d_und\":20236,\"c\":20266,\"e\":20267,\"instrument\":\"spot\",\"P0\":6.055,\"NO\":1,\"wallets\":1,\"AGG\":0.26533734,\"EXF\":-3.26164371,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"flat/down\"}",
+   "only_trunc P_W30_S_M1_X0,HFT,20260 {\"q\":249,\"d_und\":20230,\"c\":20260,\"e\":20261,\"instrument\":\"spot\",\"P0\":0.048,\"NO\":1,\"wallets\":1,\"AGG\":0.06737964,\"EXF\":0.78973321,\"half\":\"K1\",\"oldnew\":\"NEW\",\"price_context\":\"up\"}"
+  ]
+ },
+ "control_b_picks_for_events_entry_le_K": {
+  "ref": 7815,
+  "trunc": 7816,
+  "only_ref": 0,
+  "only_trunc": 1,
+  "different": 2,
+  "examples": [
+   "diff P_W30_S_M1_X0,249 ref=|DIA:20264:spot:0.3956|GTC:20264:spot:0.226|OGN:20264:spot:0.05|CVX:20264:spot:2.463|NMR:20264:spot:7.14 trunc=|CELR:20260:spot:0.00669|SKL:20260:spot:0.01701|NMR:20260:spot:6.87|GLM:20260:spot:0.2112|RPL:20260:spot:4.92",
+   "diff P_W30_S_M1_X0,250 ref=|API3:20266:spot:0.602|AGLD:20266:spot:0.67|SNX:20266:spot:0.578|SUPER:20266:spot:0.6029|RARE:20266:spot:0.0513 trunc=|DIA:20264:spot:0.3956|GTC:20264:spot:0.226|OGN:20264:spot:0.05|CVX:20264:spot:2.463|NMR:20264:spot:7.14",
+   "only_trunc P_W30_S_M1_X0,251 |API3:20266:spot:0.602|AGLD:20266:spot:0.67|SNX:20266:spot:0.578|SUPER:20266:spot:0.6029|RARE:20266:spot:0.0513"
+  ]
+ },
+ "total_mismatches": 34
+}

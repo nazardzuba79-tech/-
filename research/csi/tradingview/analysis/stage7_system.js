@@ -1,0 +1,21 @@
+// Stage 7 of PREREGISTRATION_STAGES_2_7.md: fixed-weight combinations of the parts that passed their own checks.
+// Usage: node stage7_system.js <hedge_series_btc.json> <portfolio_series.json> <out.json>
+// Daily returns (UTC days, close to close) of each sleeve; shares reset to the fixed weights on the first day of each month.
+const fs = require('fs');
+const [hedgePath, pfPath, outPath] = process.argv.slice(2);
+const DAY = 864e5, COST = 0.0015;
+const Hd = JSON.parse(fs.readFileSync(hedgePath, 'utf8')), Pf = JSON.parse(fs.readFileSync(pfPath, 'utf8'));
+const daily = (pairs) => { const m = new Map(); for (const [ms, r] of pairs) { const d = new Date(Math.floor(ms / DAY) * DAY).toISOString().slice(0, 10); m.set(d, (m.get(d) || 1) * (1 + r)); } return m; };
+const S = { S1: daily(Hd.S1), K1: daily(Hd.K1), K2: daily(Hd.K2), BTC: daily(Hd.S0) }; const P2 = new Map(); for (let i = 1; i < Pf.days.length; i++) P2.set(Pf.days[i], Pf.p2[i] / Pf.p2[i - 1]);
+const days = [...S.S1.keys()].filter((d) => S.K1.has(d) && S.K2.has(d) && P2.has(d) && d >= '2020-04-06' && d <= '2026-11-30').sort();
+const ret = { S1: days.map((d) => S.S1.get(d) - 1), K1: days.map((d) => S.K1.get(d) - 1), K2: days.map((d) => S.K2.get(d) - 1), BTC: days.map((d) => S.BTC.get(d) - 1), P2: days.map((d) => P2.get(d) - 1) };
+function combo(w) { const names = Object.keys(w); const r = []; let parts = names.map((n) => w[n]); for (let i = 0; i < days.length; i++) { if (days[i].slice(8) === '01' && i > 0) { const tot = parts.reduce((a, b) => a + b, 0); const turn = names.reduce((s, n, k) => s + Math.abs(parts[k] - w[n] * tot), 0) / tot; parts = names.map((n) => w[n] * tot * (1 - COST * turn)); } const before = parts.reduce((a, b) => a + b, 0); parts = parts.map((p, k) => p * (1 + ret[names[k]][i])); r.push(parts.reduce((a, b) => a + b, 0) / before - 1); } return r; }
+function stats(r, a, b) { let eq = 1, peak = 1, mdd = 0, n = 0, s = 0, s2 = 0; for (let i = a; i <= b; i++) { eq *= 1 + r[i]; if (eq > peak) peak = eq; const dd = eq / peak - 1; if (dd < mdd) mdd = dd; n++; s += r[i]; s2 += r[i] * r[i]; } const yrs = n / 365.25, cagr = Math.pow(eq, 1 / yrs) - 1, m = s / n, sd = Math.sqrt(s2 / n - m * m); return { cagr_pct: +(cagr * 100).toFixed(1), maxdd_pct: +(mdd * 100).toFixed(1), ratio: +(cagr / -mdd).toFixed(2), sharpe: +(m / sd * Math.sqrt(365.25)).toFixed(2) }; }
+const N = days.length, mid = Math.floor(N / 2); const three = (r) => ({ main: stats(r, 0, N - 1), half1: stats(r, 0, mid - 1), half2: stats(r, mid, N - 1) });
+const R = { BTC_hold: three(ret.BTC), S1: three(ret.S1), K1: three(ret.K1), K2: three(ret.K2), P2: three(ret.P2), Z1: three(combo({ K1: 0.5, P2: 0.5 })), Z2: three(combo({ S1: 1 / 3, P2: 1 / 3, K2: 1 / 3 })) };
+const corr = (x, y) => { const n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return +(sxy / Math.sqrt(sxx * syy)).toFixed(2); };
+const better = (z, comps) => ({ ratio_better_main: comps.every((c) => R[z].main.ratio > R[c].main.ratio), ratio_better_both_halves: comps.every((c) => R[z].half1.ratio > R[c].half1.ratio && R[z].half2.ratio > R[c].half2.ratio) });
+const v1 = better('Z1', ['K1', 'P2']); v1.passed = v1.ratio_better_main && v1.ratio_better_both_halves; const v2 = better('Z2', ['S1', 'P2', 'K2']); v2.passed = v2.ratio_better_main && v2.ratio_better_both_halves;
+const out = { plan: 'PREREGISTRATION_STAGES_2_7.md', days: N, from: days[0], to: days[N - 1], split: days[mid], results: R, correlation_of_daily_returns: { 'S1~P2': corr(ret.S1, ret.P2), 'K1~P2': corr(ret.K1, ret.P2), 'S1~K2': corr(ret.S1, ret.K2), 'P2~K2': corr(ret.P2, ret.K2) }, verdict: { Z1: v1, Z2: v2 } };
+fs.writeFileSync(outPath, JSON.stringify(out, null, 1) + '\n');
+console.log('days', N, days[0], '..', days[N - 1], 'split', days[mid]); for (const k of Object.keys(R)) console.log('  ' + k.padEnd(9) + ['main', 'half1', 'half2'].map((p) => (R[k][p].cagr_pct + '%').padStart(8) + (R[k][p].maxdd_pct + '%').padStart(8) + String(R[k][p].ratio).padStart(6)).join(' |') + '  sharpe ' + R[k].main.sharpe); console.log('corr', JSON.stringify(out.correlation_of_daily_returns)); console.log('verdict', JSON.stringify(out.verdict));

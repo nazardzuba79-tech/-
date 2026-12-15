@@ -1,0 +1,1529 @@
+{
+ "as_of": "2026-11-30",
+ "note": "Це не рекомендація купувати. Якщо жоден варіант не пройшов, список лише показує монети, які зараз підходять під шаблон, що НЕ обіграв контролі; якщо пройшов - це кандидат для окремого планового паперового тесту, не для реальних грошей.",
+ "tokens": [
+  {
+   "base": "ATH",
+   "contract": "0xbe0ed4138121ecfc5c0e56b40517da27e6c5226b",
+   "evaluated_20261130": true,
+   "c_20261130": 0.003687,
+   "liquidity_pct": 0.5463,
+   "AGG_pct": {
+    "W30": 0.60272192,
+    "W60": 1.29383537
+   },
+   "EXF_pct": {
+    "W30": -1.44938092,
+    "W60": -1.24824548
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-22",
+     "last_sig_day": "2026-11-21",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-09-22",
+     "last_sig_day": "2026-11-21",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-15",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-09-29",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "AUDIO",
+   "contract": "0x18aaa7115705e8be94bffebde57af9bfc265b998",
+   "evaluated_20261130": true,
+   "c_20261130": 0.0103,
+   "liquidity_pct": 0.0889,
+   "AGG_pct": {
+    "W30": 1.21335993,
+    "W60": 2.78932531
+   },
+   "EXF_pct": {
+    "W30": 2.34726587,
+    "W60": 2.46667466
+   },
+   "variants": [
+    {
+     "id": "W60_S_M2_X0",
+     "kind": "test",
+     "episode_start": "2026-10-30",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M2_X1",
+     "kind": "test",
+     "episode_start": "2026-10-30",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-30",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-09-30",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "AZTEC",
+   "contract": "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2",
+   "evaluated_20261130": true,
+   "c_20261130": 0.00835,
+   "liquidity_pct": 0.441,
+   "AGG_pct": {
+    "W30": -0.47064457,
+    "W60": 1.65911104
+   },
+   "EXF_pct": {
+    "W30": -0.41998723,
+    "W60": -0.52291414
+   },
+   "variants": [
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-04",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-11",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "COMP",
+   "contract": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+   "evaluated_20261130": true,
+   "c_20261130": 18.01,
+   "liquidity_pct": 0.7223,
+   "AGG_pct": {
+    "W30": 1.41255434,
+    "W60": 2.25048407
+   },
+   "EXF_pct": {
+    "W30": -2.16637588,
+    "W60": -3.19028031
+   },
+   "variants": [
+    {
+     "id": "W60_S_M2_X0",
+     "kind": "test",
+     "episode_start": "2026-10-25",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M2_X1",
+     "kind": "test",
+     "episode_start": "2026-10-25",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M2_X0",
+     "kind": "test",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-02",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M2_X1",
+     "kind": "test",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-02",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-30",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-09-30",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-24",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-19",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-19",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "CVX",
+   "contract": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+   "evaluated_20261130": true,
+   "c_20261130": 1.13,
+   "liquidity_pct": 0.6407,
+   "AGG_pct": {
+    "W30": 0.81562175,
+    "W60": 1.53901957
+   },
+   "EXF_pct": {
+    "W30": -0.31711667,
+    "W60": -1.14872433
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-18",
+     "last_sig_day": "2026-10-31",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-18",
+     "last_sig_day": "2026-10-31",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "F",
+   "contract": "0x6e15a54b5ecac17e58dadeddbe8506a7560252f9",
+   "evaluated_20261130": true,
+   "c_20261130": 0.002176,
+   "liquidity_pct": 0.3103,
+   "AGG_pct": {
+    "W30": 0.11904762,
+    "W60": 0.73501091
+   },
+   "EXF_pct": {
+    "W30": -0.11773222,
+    "W60": 0.15062308
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-19",
+     "last_sig_day": "2026-11-22",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-19",
+     "last_sig_day": "2026-11-22",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-19",
+     "last_sig_day": "2026-11-20",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-19",
+     "last_sig_day": "2026-11-20",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "FLUID",
+   "contract": "0x6f40d4a6237c257fff2db00fa0510deeecd303eb",
+   "evaluated_20261130": true,
+   "c_20261130": 1.553,
+   "liquidity_pct": 0.4138,
+   "AGG_pct": {
+    "W30": 0.48784447,
+    "W60": 3.07555182
+   },
+   "EXF_pct": {
+    "W30": -0.58339183,
+    "W60": -0.77956173
+   },
+   "variants": [
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-30",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-30",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+       "entity": "0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030",
+       "NQ_tokens": 231547.91408587,
+       "NQ_usd": 359593.91057536,
+       "NQ_pct": 0.23154792,
+       "BM_pct": 1.36723443,
+       "buy_days": 6,
+       "L_pct": 0.23154792,
+       "etherscan": "https://etherscan.io/token/0x6f40d4a6237c257fff2db00fa0510deeecd303eb?a=0xaa58d64f9ca0d6436f903a4d590ad8e5982c8030"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "GTC",
+   "contract": "0xde30da39c46104798bb5aa3fe8b9e0e1f348163f",
+   "evaluated_20261130": true,
+   "c_20261130": 0.12106,
+   "liquidity_pct": 0.9437,
+   "AGG_pct": {
+    "W30": -6.59086024,
+    "W60": 1.78758846
+   },
+   "EXF_pct": {
+    "W30": 11.11437946,
+    "W60": -16.63253952
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-11",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-11",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-21",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-21",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-21",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-21",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0x00ebf4f968a507a4404e643eecb35449262861a1",
+       "entity": "0x00ebf4f968a507a4404e643eecb35449262861a1",
+       "NQ_tokens": 2514390.52056074,
+       "NQ_usd": 304392.11641908,
+       "NQ_pct": 2.51439059,
+       "BM_pct": 3.27497016,
+       "buy_days": 12,
+       "L_pct": 2.51439059,
+       "etherscan": "https://etherscan.io/token/0xde30da39c46104798bb5aa3fe8b9e0e1f348163f?a=0x00ebf4f968a507a4404e643eecb35449262861a1"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0x00ebf4f968a507a4404e643eecb35449262861a1",
+       "entity": "0x00ebf4f968a507a4404e643eecb35449262861a1",
+       "NQ_tokens": 2514390.52056074,
+       "NQ_usd": 304392.11641908,
+       "NQ_pct": 2.51439059,
+       "BM_pct": 3.27497016,
+       "buy_days": 12,
+       "L_pct": 2.51439059,
+       "etherscan": "https://etherscan.io/token/0xde30da39c46104798bb5aa3fe8b9e0e1f348163f?a=0x00ebf4f968a507a4404e643eecb35449262861a1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "base": "LA",
+   "contract": "0x0fc2a55d5bd13033f1ee0cdd11f60f7efe66f467",
+   "evaluated_20261130": true,
+   "c_20261130": 0.0397,
+   "liquidity_pct": 0.7169,
+   "AGG_pct": {
+    "W30": -0.96052632,
+    "W60": 0.63001906
+   },
+   "EXF_pct": {
+    "W30": 2.46113483,
+    "W60": 1.1558851
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-05",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-05",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-05",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-05",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "LSK",
+   "contract": "0x6033f7f88332b8db6ad452b7c6d5bb643990ae3f",
+   "evaluated_20261130": true,
+   "c_20261130": 0.1333,
+   "liquidity_pct": 0.8385,
+   "AGG_pct": {
+    "W30": -2.3535163,
+    "W60": 27.90593878
+   },
+   "EXF_pct": {
+    "W30": -0.58475351,
+    "W60": -2.67757774
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-08",
+     "last_sig_day": "2026-11-15",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-08",
+     "last_sig_day": "2026-11-15",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-08",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-08",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "NAORIS",
+   "contract": "0x1b379a79c91a540b2bcd612b4d713f31de1b80cc",
+   "evaluated_20261130": true,
+   "c_20261130": 0.02873,
+   "liquidity_pct": 0.1198,
+   "AGG_pct": {
+    "W30": 0.61583737,
+    "W60": 0.69666886
+   },
+   "EXF_pct": {
+    "W30": -0.61930719,
+    "W60": -0.33435699
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-21",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-22",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-30",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-30",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+       "entity": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+       "NQ_tokens": 101308351.66106395,
+       "NQ_usd": 2910588.94322237,
+       "NQ_pct": 2.53270879,
+       "BM_pct": 0.17474243,
+       "buy_days": 6,
+       "L_pct": 2.53270879,
+       "etherscan": "https://etherscan.io/token/0x1b379a79c91a540b2bcd612b4d713f31de1b80cc?a=0xadfffc33cdc9970349cbcea3d73ec343d6ed116d"
+      }
+     ]
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+       "entity": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+       "NQ_tokens": 101308351.66106395,
+       "NQ_usd": 2910588.94322237,
+       "NQ_pct": 2.53270879,
+       "BM_pct": 0.17474243,
+       "buy_days": 6,
+       "L_pct": 2.53270879,
+       "etherscan": "https://etherscan.io/token/0x1b379a79c91a540b2bcd612b4d713f31de1b80cc?a=0xadfffc33cdc9970349cbcea3d73ec343d6ed116d"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "NMR",
+   "contract": "0x1776e1f26f98b1a5df9cd347953a26dd3cb46671",
+   "evaluated_20261130": true,
+   "c_20261130": 7.36,
+   "liquidity_pct": 0.7786,
+   "AGG_pct": {
+    "W30": -0.56774821,
+    "W60": 1.13844339
+   },
+   "EXF_pct": {
+    "W30": -1.0327032,
+    "W60": -2.72237513
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-25",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-25",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-24",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-24",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-27",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-27",
+     "last_sig_day": "2026-11-27",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "OGN",
+   "contract": "0x8207c1ffc5b6804f6024322ccf34f29c3541ae26",
+   "evaluated_20261130": true,
+   "c_20261130": 0.01874,
+   "liquidity_pct": 0.8167,
+   "AGG_pct": {
+    "W30": -0.82764916,
+    "W60": 0.87261213
+   },
+   "EXF_pct": {
+    "W30": 2.36044012,
+    "W60": -0.62705077
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-10",
+     "last_sig_day": "2026-11-04",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-11",
+     "last_sig_day": "2026-11-04",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-15",
+     "last_sig_day": "2026-11-04",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-15",
+     "last_sig_day": "2026-11-04",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "PIEVERSE",
+   "contract": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+   "evaluated_20261130": true,
+   "c_20261130": 3.586,
+   "liquidity_pct": 0.4719,
+   "AGG_pct": {
+    "W30": 1.14371293,
+    "W60": 1.69357491
+   },
+   "EXF_pct": {
+    "W30": -0.38620618,
+    "W60": -0.25039126
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-23",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-23",
+     "last_sig_day": "2026-11-23",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "PLUME",
+   "contract": "0x4c1746a800d224393fe2470c70a35717ed4ea5f1",
+   "evaluated_20261130": true,
+   "c_20261130": 0.01073,
+   "liquidity_pct": 0.7804,
+   "AGG_pct": {
+    "W30": 2.09195581,
+    "W60": 1.63579857
+   },
+   "EXF_pct": {
+    "W30": -2.84699424,
+    "W60": -1.8766715
+   },
+   "variants": [
+    {
+     "id": "W60_S_M2_X0",
+     "kind": "test",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M2_X1",
+     "kind": "test",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M2_X0",
+     "kind": "test",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M2_X1",
+     "kind": "test",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-03-27",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-05-06",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-14",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "entity": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "NQ_tokens": 34532133.53339667,
+       "NQ_usd": 370529.79281335,
+       "NQ_pct": 0.34532134,
+       "BM_pct": 0.34552482,
+       "buy_days": 6,
+       "L_pct": 1.35039247,
+       "etherscan": "https://etherscan.io/token/0x4c1746a800d224393fe2470c70a35717ed4ea5f1?a=0xf85f70b4a34052d1eef11b8ba6de2471b03061db"
+      }
+     ]
+    },
+    "W30_L": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "entity": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "NQ_tokens": 34532133.53339667,
+       "NQ_usd": 370529.79281335,
+       "NQ_pct": 0.34532134,
+       "BM_pct": 0.34552482,
+       "buy_days": 6,
+       "L_pct": 1.35039247,
+       "etherscan": "https://etherscan.io/token/0x4c1746a800d224393fe2470c70a35717ed4ea5f1?a=0xf85f70b4a34052d1eef11b8ba6de2471b03061db"
+      }
+     ]
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "entity": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "NQ_tokens": 31114651.37427769,
+       "NQ_usd": 333860.209246,
+       "NQ_pct": 0.31114651,
+       "BM_pct": 0.31160623,
+       "buy_days": 19,
+       "L_pct": 1.35039247,
+       "etherscan": "https://etherscan.io/token/0x4c1746a800d224393fe2470c70a35717ed4ea5f1?a=0xf85f70b4a34052d1eef11b8ba6de2471b03061db"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "entity": "0xf85f70b4a34052d1eef11b8ba6de2471b03061db",
+       "NQ_tokens": 31114651.37427769,
+       "NQ_usd": 333860.209246,
+       "NQ_pct": 0.31114651,
+       "BM_pct": 0.31160623,
+       "buy_days": 19,
+       "L_pct": 1.35039247,
+       "etherscan": "https://etherscan.io/token/0x4c1746a800d224393fe2470c70a35717ed4ea5f1?a=0xf85f70b4a34052d1eef11b8ba6de2471b03061db"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "base": "SHELL",
+   "contract": "0xf2c88757f8d03634671208935974b60a2a28bdb3",
+   "evaluated_20261130": true,
+   "c_20261130": 0.02909,
+   "liquidity_pct": 0.294,
+   "AGG_pct": {
+    "W30": -4.99222139,
+    "W60": -0.92186798
+   },
+   "EXF_pct": {
+    "W30": 3.63241519,
+    "W60": -0.65526699
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-14",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-15",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-16",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-16",
+     "last_sig_day": "2026-11-07",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-14",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-16",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-20",
+     "last_sig_day": "2026-11-12",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "T",
+   "contract": "0xcdf7028ceab81fa0c6971208e83fa7872994bee5",
+   "evaluated_20261130": true,
+   "c_20261130": 0.00387,
+   "liquidity_pct": 0.5445,
+   "AGG_pct": {
+    "W30": -0.47402231,
+    "W60": -0.20663878
+   },
+   "EXF_pct": {
+    "W30": 1.05272252,
+    "W60": 0.39549052
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-11",
+     "last_sig_day": "2026-11-10",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-09",
+     "last_sig_day": "2026-11-10",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-11",
+     "last_sig_day": "2026-11-13",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-11",
+     "last_sig_day": "2026-11-10",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0x70920e28b193c6e0a359fff7e6673e07e09c8dde",
+       "entity": "0x70920e28b193c6e0a359fff7e6673e07e09c8dde",
+       "NQ_tokens": 35841452.5192795,
+       "NQ_usd": 138706.42124961,
+       "NQ_pct": 0.32130393,
+       "BM_pct": 0.32153042,
+       "buy_days": 12,
+       "L_pct": 0.32130393,
+       "etherscan": "https://etherscan.io/token/0xcdf7028ceab81fa0c6971208e83fa7872994bee5?a=0x70920e28b193c6e0a359fff7e6673e07e09c8dde"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "TAIKO",
+   "contract": "0x10dea67478c5f8c5e2d90e5e9b26dbe60c54d800",
+   "evaluated_20261130": true,
+   "c_20261130": 0.05976,
+   "liquidity_pct": 0.0871,
+   "AGG_pct": {
+    "W30": -2.24991919,
+    "W60": -0.05541743
+   },
+   "EXF_pct": {
+    "W30": 0.13276645,
+    "W60": 0.39276411
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-08-01",
+     "last_sig_day": "2026-11-08",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-08",
+     "last_sig_day": "2026-11-08",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-08-31",
+     "last_sig_day": "2026-11-20",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-03",
+     "last_sig_day": "2026-11-20",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-09-23",
+     "last_sig_day": "2026-11-18",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-11-04",
+     "last_sig_day": "2026-11-05",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_L": {
+     "NE": 0,
+     "whales": []
+    }
+   }
+  },
+  {
+   "base": "TREE",
+   "contract": "0x77146784315ba81904d654466968e3a7c196d1f3",
+   "evaluated_20261130": true,
+   "c_20261130": 0.0281,
+   "liquidity_pct": 0.4102,
+   "AGG_pct": {
+    "W30": -0.22504711,
+    "W60": 1.22083355
+   },
+   "EXF_pct": {
+    "W30": 1.28993316,
+    "W60": 0.75712467
+   },
+   "variants": [
+    {
+     "id": "W30_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-19",
+     "last_sig_day": "2026-11-24",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-29",
+     "last_sig_day": "2026-11-21",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-23",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W30_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-29",
+     "last_sig_day": "2026-11-21",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_S_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-15",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_S_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-25",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    },
+    {
+     "id": "W60_L_M1_X0",
+     "kind": "ref",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-30",
+     "sig_on_20261130": true
+    },
+    {
+     "id": "W60_L_M1_X1",
+     "kind": "ref",
+     "episode_start": "2026-10-26",
+     "last_sig_day": "2026-11-19",
+     "sig_on_20261130": false
+    }
+   ],
+   "accumulating_on_20261130": {
+    "W30_S": {
+     "NE": 0,
+     "whales": []
+    },
+    "W30_L": {
+     "NE": 0,
+     "whales": []
+    },
+    "W60_S": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0x7458681a62482cf83d35620b978ec46b01fc7686",
+       "entity": "0x7458681a62482cf83d35620b978ec46b01fc7686",
+       "NQ_tokens": 9840049.12706035,
+       "NQ_usd": 276505.3804704,
+       "NQ_pct": 0.98400491,
+       "BM_pct": 1.13007222,
+       "buy_days": 18,
+       "L_pct": 2.58161431,
+       "etherscan": "https://etherscan.io/token/0x77146784315ba81904d654466968e3a7c196d1f3?a=0x7458681a62482cf83d35620b978ec46b01fc7686"
+      }
+     ]
+    },
+    "W60_L": {
+     "NE": 1,
+     "whales": [
+      {
+       "address": "0x7458681a62482cf83d35620b978ec46b01fc7686",
+       "entity": "0x7458681a62482cf83d35620b978ec46b01fc7686",
+       "NQ_tokens": 9840049.12706035,
+       "NQ_usd": 276505.3804704,
+       "NQ_pct": 0.98400491,
+       "BM_pct": 1.13007222,
+       "buy_days": 17,
+       "L_pct": 2.58161431,
+       "etherscan": "https://etherscan.io/token/0x77146784315ba81904d654466968e3a7c196d1f3?a=0x7458681a62482cf83d35620b978ec46b01fc7686"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

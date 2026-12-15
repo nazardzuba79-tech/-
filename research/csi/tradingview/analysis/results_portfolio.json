@@ -1,0 +1,485 @@
+{
+ "plan": "PREREGISTRATION_SPEC_PORTFOLIO.md",
+ "data_end": "2026-12-01T00:00:00Z",
+ "instruments": 714,
+ "symbols_total": 789,
+ "cost": 0.0015,
+ "results": {
+  "EW": {
+   "main": {
+    "total_pct": -78.9,
+    "cagr_pct": -16,
+    "maxdd_pct": -96.2,
+    "ratio": -0.17,
+    "turnover_per_year": 5.6,
+    "trades_per_year": 382,
+    "avg_invested_pct": 99
+   },
+   "half1": {
+    "total_pct": 184.5,
+    "cagr_pct": 29.9,
+    "maxdd_pct": -90.7,
+    "ratio": 0.33,
+    "turnover_per_year": 5.3,
+    "trades_per_year": 322,
+    "avg_invested_pct": 99
+   },
+   "half2": {
+    "total_pct": -92.6,
+    "cagr_pct": -41.1,
+    "maxdd_pct": -93.3,
+    "ratio": -0.44,
+    "turnover_per_year": 5.9,
+    "trades_per_year": 429,
+    "avg_invested_pct": 100
+   }
+  },
+  "P1": {
+   "main": {
+    "total_pct": -18.8,
+    "cagr_pct": -2.3,
+    "maxdd_pct": -87.3,
+    "ratio": -0.03,
+    "turnover_per_year": 10.2,
+    "trades_per_year": 423,
+    "avg_invested_pct": 51
+   },
+   "half1": {
+    "total_pct": 78.8,
+    "cagr_pct": 15.6,
+    "maxdd_pct": -71.4,
+    "ratio": 0.22,
+    "turnover_per_year": 10.6,
+    "trades_per_year": 410,
+    "avg_invested_pct": 51
+   },
+   "half2": {
+    "total_pct": -54.6,
+    "cagr_pct": -14.8,
+    "maxdd_pct": -80,
+    "ratio": -0.19,
+    "turnover_per_year": 10,
+    "trades_per_year": 433,
+    "avg_invested_pct": 52
+   }
+  },
+  "P2": {
+   "main": {
+    "total_pct": 523.7,
+    "cagr_pct": 22.8,
+    "maxdd_pct": -57.5,
+    "ratio": 0.4,
+    "turnover_per_year": 10.8,
+    "trades_per_year": 381,
+    "avg_invested_pct": 36
+   },
+   "half1": {
+    "total_pct": 703.1,
+    "cagr_pct": 68.3,
+    "maxdd_pct": -56.6,
+    "ratio": 1.21,
+    "turnover_per_year": 10.5,
+    "trades_per_year": 336,
+    "avg_invested_pct": 42
+   },
+   "half2": {
+    "total_pct": -22.4,
+    "cagr_pct": -5,
+    "maxdd_pct": -53.2,
+    "ratio": -0.09,
+    "turnover_per_year": 11,
+    "trades_per_year": 417,
+    "avg_invested_pct": 32
+   }
+  },
+  "P3": {
+   "main": {
+    "total_pct": -36.3,
+    "cagr_pct": -4.9,
+    "maxdd_pct": -86.6,
+    "ratio": -0.06,
+    "turnover_per_year": 11.4,
+    "trades_per_year": 431,
+    "avg_invested_pct": 40
+   },
+   "half1": {
+    "total_pct": 112.5,
+    "cagr_pct": 20.7,
+    "maxdd_pct": -62,
+    "ratio": 0.33,
+    "turnover_per_year": 9.8,
+    "trades_per_year": 365,
+    "avg_invested_pct": 39
+   },
+   "half2": {
+    "total_pct": -70,
+    "cagr_pct": -21.7,
+    "maxdd_pct": -70.9,
+    "ratio": -0.31,
+    "turnover_per_year": 12.7,
+    "trades_per_year": 485,
+    "avg_invested_pct": 40
+   }
+  },
+  "P4": {
+   "main": {
+    "total_pct": -62.1,
+    "cagr_pct": -10.3,
+    "maxdd_pct": -96.9,
+    "ratio": -0.11,
+    "turnover_per_year": 9.4,
+    "trades_per_year": 132,
+    "avg_invested_pct": 72
+   },
+   "half1": {
+    "total_pct": 563.8,
+    "cagr_pct": 60.5,
+    "maxdd_pct": -73.6,
+    "ratio": 0.82,
+    "turnover_per_year": 7.7,
+    "trades_per_year": 114,
+    "avg_invested_pct": 66
+   },
+   "half2": {
+    "total_pct": -94.3,
+    "cagr_pct": -44.2,
+    "maxdd_pct": -94.8,
+    "ratio": -0.47,
+    "turnover_per_year": 10.7,
+    "trades_per_year": 145,
+    "avg_invested_pct": 78
+   }
+  },
+  "P5": {
+   "main": {
+    "total_pct": 13,
+    "cagr_pct": 1.4,
+    "maxdd_pct": -73.7,
+    "ratio": 0.02,
+    "turnover_per_year": 11.5,
+    "trades_per_year": 384,
+    "avg_invested_pct": 22
+   },
+   "half1": {
+    "total_pct": 52,
+    "cagr_pct": 11,
+    "maxdd_pct": -63.3,
+    "ratio": 0.17,
+    "turnover_per_year": 10.7,
+    "trades_per_year": 349,
+    "avg_invested_pct": 22
+   },
+   "half2": {
+    "total_pct": -25.6,
+    "cagr_pct": -5.8,
+    "maxdd_pct": -43.8,
+    "ratio": -0.13,
+    "turnover_per_year": 12.1,
+    "trades_per_year": 412,
+    "avg_invested_pct": 22
+   }
+  },
+  "BTC": {
+   "main": {
+    "total_pct": 333.3,
+    "cagr_pct": 17.9,
+    "maxdd_pct": -81.2,
+    "ratio": 0.22
+   },
+   "half1": {
+    "total_pct": 236,
+    "cagr_pct": 35.4,
+    "maxdd_pct": -81.2,
+    "ratio": 0.44
+   },
+   "half2": {
+    "total_pct": 28.6,
+    "cagr_pct": 5.3,
+    "maxdd_pct": -66.9,
+    "ratio": 0.08
+   }
+  }
+ },
+ "verdict": {
+  "P1": {
+   "drawdown_smaller_than_EW": true,
+   "ratio_better_than_EW_and_BTC_main": false,
+   "ratio_better_than_EW_both_halves": false,
+   "passed": false
+  },
+  "P2": {
+   "drawdown_smaller_than_EW": true,
+   "ratio_better_than_EW_and_BTC_main": true,
+   "ratio_better_than_EW_both_halves": true,
+   "passed": true
+  },
+  "P3": {
+   "drawdown_smaller_than_EW": true,
+   "ratio_better_than_EW_and_BTC_main": false,
+   "ratio_better_than_EW_both_halves": false,
+   "passed": false
+  },
+  "P4": {
+   "drawdown_smaller_than_EW": false,
+   "ratio_better_than_EW_and_BTC_main": false,
+   "ratio_better_than_EW_both_halves": false,
+   "passed": false
+  },
+  "P5": {
+   "drawdown_smaller_than_EW": true,
+   "ratio_better_than_EW_and_BTC_main": false,
+   "ratio_better_than_EW_both_halves": false,
+   "passed": false
+  }
+ },
+ "dca": {
+  "D1": {
+   "2018-2026": {
+    "paid": 10700,
+    "value": 29040,
+    "multiple": 2.71,
+    "max_drop_of_multiple_pct": -83,
+    "months_with_purchase": 107,
+    "cash_left": 0
+   },
+   "2022-2026": {
+    "paid": 5900,
+    "value": 3624,
+    "multiple": 0.61,
+    "max_drop_of_multiple_pct": -73.8,
+    "months_with_purchase": 59,
+    "cash_left": 0
+   }
+  },
+  "D2": {
+   "2018-2026": {
+    "paid": 10700,
+    "value": 31214,
+    "multiple": 2.92,
+    "max_drop_of_multiple_pct": -80,
+    "months_with_purchase": 43,
+    "cash_left": 510
+   },
+   "2022-2026": {
+    "paid": 5900,
+    "value": 5512,
+    "multiple": 0.93,
+    "max_drop_of_multiple_pct": -55.7,
+    "months_with_purchase": 18,
+    "cash_left": 510
+   }
+  },
+  "D3": {
+   "2018-2026": {
+    "paid": 10700,
+    "value": 27956,
+    "multiple": 2.61,
+    "max_drop_of_multiple_pct": -84.6,
+    "months_with_purchase": 55,
+    "cash_left": 0
+   },
+   "2022-2026": {
+    "paid": 5900,
+    "value": 3548,
+    "multiple": 0.6,
+    "max_drop_of_multiple_pct": -74.6,
+    "months_with_purchase": 32,
+    "cash_left": 0
+   }
+  }
+ },
+ "universe_sizes": {
+  "2018": 1,
+  "2019": 16,
+  "2020": 30,
+  "2021": 30,
+  "2022": 30,
+  "2023": 30,
+  "2024": 30,
+  "2025": 30,
+  "2026": 30
+ },
+ "universe_2026_11": [
+  "ETHUSDT",
+  "SOLUSDT",
+  "ZECUSDT",
+  "NEARUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "SUIUSDT",
+  "DOGEUSDT",
+  "UNIUSDT",
+  "ENAUSDT",
+  "WLDUSDT",
+  "PEPEUSDT",
+  "SNDKBUSDT",
+  "SPCXBUSDT",
+  "TRXUSDT",
+  "PUMPUSDT",
+  "TAOUSDT",
+  "AVAXUSDT",
+  "ADAUSDT",
+  "QNTUSDT",
+  "LINKUSDT",
+  "AAVEUSDT",
+  "LTCUSDT",
+  "FETUSDT",
+  "SOXLBUSDT",
+  "ONDOUSDT",
+  "CRCLBUSDT",
+  "ZROUSDT",
+  "ARBUSDT",
+  "INJUSDT"
+ ],
+ "ever_in_universe_and_later_gone": [
+  "AGIXUSDT",
+  "AKROUSDT",
+  "ALPHAUSDT",
+  "ANCUSDT",
+  "BAKEUSDT",
+  "BCCUSDT",
+  "BCHABCUSDT",
+  "BCHSVUSDT",
+  "BLZUSDT",
+  "BNXUSDT@2023-02-22",
+  "BONDUSDT",
+  "BTTUSDT",
+  "BURGERUSDT",
+  "COCOSUSDT",
+  "CVCUSDT",
+  "DENTUSDT",
+  "EOSUSDT",
+  "ERDUSDT",
+  "FLMUSDT",
+  "FRONTUSDT",
+  "FTMUSDT",
+  "FTTUSDT",
+  "HIFIUSDT",
+  "HIGHUSDT",
+  "HOOKUSDT",
+  "ICXUSDT",
+  "LENDUSDT",
+  "LINAUSDT",
+  "LOOMUSDT",
+  "LRCUSDT",
+  "LUNAUSDT",
+  "MATICUSDT",
+  "MITHUSDT",
+  "MKRUSDT",
+  "NANOUSDT",
+  "NULSUSDT",
+  "OMGUSDT",
+  "OMUSDT",
+  "PERPUSDT",
+  "REEFUSDT",
+  "RENUSDT",
+  "RNDRUSDT",
+  "SRMUSDT",
+  "STORJUSDT",
+  "STRAXUSDT",
+  "SXPUSDT",
+  "TOMOUSDT",
+  "TONUSDT",
+  "TRUUSDT",
+  "UNFIUSDT",
+  "USDSOLDUSDT",
+  "VGXUSDT",
+  "WAVESUSDT",
+  "WRXUSDT",
+  "XEMUSDT",
+  "XMRUSDT",
+  "YFIIUSDT"
+ ],
+ "per_year": {
+  "2018": {
+   "BTC": -73.1,
+   "EW": -71.4,
+   "P2": -12.4,
+   "P2_dd": -55.6
+  },
+  "2019": {
+   "BTC": 93.8,
+   "EW": -10.4,
+   "P2": 2.6,
+   "P2_dd": -30.6
+  },
+  "2020": {
+   "BTC": 300.8,
+   "EW": 168.8,
+   "P2": 138.3,
+   "P2_dd": -29.7
+  },
+  "2021": {
+   "BTC": 59.3,
+   "EW": 311.8,
+   "P2": 274.2,
+   "P2_dd": -33.8
+  },
+  "2022": {
+   "BTC": -64.3,
+   "EW": -85.2,
+   "P2": -34.1,
+   "P2_dd": -35.9
+  },
+  "2023": {
+   "BTC": 154.9,
+   "EW": 93.7,
+   "P2": 60.1,
+   "P2_dd": -39.8
+  },
+  "2024": {
+   "BTC": 120.6,
+   "EW": 11.7,
+   "P2": -9.4,
+   "P2_dd": -45.7
+  },
+  "2025": {
+   "BTC": -6.6,
+   "EW": -61.6,
+   "P2": -19.9,
+   "P2_dd": -29.1
+  },
+  "2026": {
+   "BTC": -32.2,
+   "EW": -40.1,
+   "P2": 1.1,
+   "P2_dd": -17
+  }
+ },
+ "p2_now": {
+  "day": "2026-11-30",
+  "in_market": [],
+  "out_of_market": [
+   "ETHUSDT",
+   "SOLUSDT",
+   "ZECUSDT",
+   "NEARUSDT",
+   "XRPUSDT",
+   "BNBUSDT",
+   "SUIUSDT",
+   "DOGEUSDT",
+   "UNIUSDT",
+   "ENAUSDT",
+   "WLDUSDT",
+   "PEPEUSDT",
+   "SNDKBUSDT",
+   "SPCXBUSDT",
+   "TRXUSDT",
+   "PUMPUSDT",
+   "TAOUSDT",
+   "AVAXUSDT",
+   "ADAUSDT",
+   "QNTUSDT",
+   "LINKUSDT",
+   "AAVEUSDT",
+   "LTCUSDT",
+   "FETUSDT",
+   "SOXLBUSDT",
+   "ONDOUSDT",
+   "CRCLBUSDT",
+   "ZROUSDT",
+   "ARBUSDT",
+   "INJUSDT"
+  ]
+ }
+}

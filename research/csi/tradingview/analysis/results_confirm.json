@@ -1,0 +1,277 @@
+{
+ "plan": "PREREGISTRATION_CONFIRM.md",
+ "data": "Binance BTCUSDT perpetual 1h with taker-buy volume, real funding, 2019-12-01..2026-11-30, cost 0.15%, isolated margin",
+ "results": {
+  "без підтвердження": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 9,
+     "maxdd_pct": -22,
+     "ratio": 0.41,
+     "steps": 301,
+     "win_pct": 36.5,
+     "avg_win": 1.46,
+     "avg_loss": -0.45,
+     "liquidations": 4
+    },
+    "half1": {
+     "cagr_pct": 13.7,
+     "maxdd_pct": -22,
+     "ratio": 0.62,
+     "steps": 147,
+     "win_pct": 34.7,
+     "avg_win": 2.08,
+     "avg_loss": -0.52,
+     "liquidations": 4
+    },
+    "half2": {
+     "cagr_pct": 4.5,
+     "maxdd_pct": -10.6,
+     "ratio": 0.42,
+     "steps": 154,
+     "win_pct": 38.3,
+     "avg_win": 0.91,
+     "avg_loss": -0.38,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 26.1,
+    "maxdd_pct": -70.4,
+    "ratio": 0.37,
+    "steps": 301,
+    "win_pct": 36.5,
+    "avg_win": 7.28,
+    "avg_loss": -2.27,
+    "liquidations": 4
+   }
+  },
+  "F1 тренд дня (вище 200 днів)": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 8.7,
+     "maxdd_pct": -18.3,
+     "ratio": 0.48,
+     "steps": 187,
+     "win_pct": 37.4,
+     "avg_win": 1.77,
+     "avg_loss": -0.46,
+     "liquidations": 3
+    },
+    "half1": {
+     "cagr_pct": 13,
+     "maxdd_pct": -18.3,
+     "ratio": 0.71,
+     "steps": 76,
+     "win_pct": 32.9,
+     "avg_win": 3.17,
+     "avg_loss": -0.51,
+     "liquidations": 3
+    },
+    "half2": {
+     "cagr_pct": 4.6,
+     "maxdd_pct": -9.7,
+     "ratio": 0.47,
+     "steps": 111,
+     "win_pct": 40.5,
+     "avg_win": 0.99,
+     "avg_loss": -0.42,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 28.1,
+    "maxdd_pct": -58.5,
+    "ratio": 0.48,
+    "steps": 187,
+    "win_pct": 37.4,
+    "avg_win": 8.85,
+    "avg_loss": -2.29,
+    "liquidations": 3
+   }
+  },
+  "F2 сила тренду (ADX > 20)": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 8.3,
+     "maxdd_pct": -24.1,
+     "ratio": 0.34,
+     "steps": 289,
+     "win_pct": 36.7,
+     "avg_win": 1.48,
+     "avg_loss": -0.48,
+     "liquidations": 5
+    },
+    "half1": {
+     "cagr_pct": 13.3,
+     "maxdd_pct": -24.1,
+     "ratio": 0.55,
+     "steps": 140,
+     "win_pct": 35.7,
+     "avg_win": 2.09,
+     "avg_loss": -0.55,
+     "liquidations": 5
+    },
+    "half2": {
+     "cagr_pct": 3.4,
+     "maxdd_pct": -12,
+     "ratio": 0.28,
+     "steps": 149,
+     "win_pct": 37.6,
+     "avg_win": 0.94,
+     "avg_loss": -0.41,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 22,
+    "maxdd_pct": -74.4,
+    "ratio": 0.3,
+    "steps": 289,
+    "win_pct": 36.7,
+    "avg_win": 7.41,
+    "avg_loss": -2.41,
+    "liquidations": 5
+   }
+  },
+  "F3 імпульс (RSI > 50)": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 9,
+     "maxdd_pct": -22,
+     "ratio": 0.41,
+     "steps": 301,
+     "win_pct": 36.5,
+     "avg_win": 1.46,
+     "avg_loss": -0.45,
+     "liquidations": 4
+    },
+    "half1": {
+     "cagr_pct": 13.7,
+     "maxdd_pct": -22,
+     "ratio": 0.62,
+     "steps": 147,
+     "win_pct": 34.7,
+     "avg_win": 2.08,
+     "avg_loss": -0.52,
+     "liquidations": 4
+    },
+    "half2": {
+     "cagr_pct": 4.5,
+     "maxdd_pct": -10.6,
+     "ratio": 0.42,
+     "steps": 154,
+     "win_pct": 38.3,
+     "avg_win": 0.91,
+     "avg_loss": -0.38,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 26.1,
+    "maxdd_pct": -70.4,
+    "ratio": 0.37,
+    "steps": 301,
+    "win_pct": 36.5,
+    "avg_win": 7.28,
+    "avg_loss": -2.27,
+    "liquidations": 4
+   }
+  },
+  "F4 обсяг вище середнього": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 9.3,
+     "maxdd_pct": -21.2,
+     "ratio": 0.44,
+     "steps": 301,
+     "win_pct": 36.5,
+     "avg_win": 1.45,
+     "avg_loss": -0.44,
+     "liquidations": 3
+    },
+    "half1": {
+     "cagr_pct": 14.3,
+     "maxdd_pct": -21.2,
+     "ratio": 0.67,
+     "steps": 147,
+     "win_pct": 34.7,
+     "avg_win": 2.07,
+     "avg_loss": -0.5,
+     "liquidations": 3
+    },
+    "half2": {
+     "cagr_pct": 4.5,
+     "maxdd_pct": -10.4,
+     "ratio": 0.43,
+     "steps": 154,
+     "win_pct": 38.3,
+     "avg_win": 0.91,
+     "avg_loss": -0.38,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 28.5,
+    "maxdd_pct": -68.9,
+    "ratio": 0.41,
+    "steps": 301,
+    "win_pct": 36.5,
+    "avg_win": 7.24,
+    "avg_loss": -2.19,
+    "liquidations": 3
+   }
+  },
+  "F5 дельта додатна": {
+   "x5_m2": {
+    "main": {
+     "cagr_pct": 9,
+     "maxdd_pct": -22.1,
+     "ratio": 0.41,
+     "steps": 300,
+     "win_pct": 37,
+     "avg_win": 1.44,
+     "avg_loss": -0.46,
+     "liquidations": 3
+    },
+    "half1": {
+     "cagr_pct": 13.9,
+     "maxdd_pct": -22.1,
+     "ratio": 0.63,
+     "steps": 146,
+     "win_pct": 34.9,
+     "avg_win": 2.08,
+     "avg_loss": -0.52,
+     "liquidations": 3
+    },
+    "half2": {
+     "cagr_pct": 4.4,
+     "maxdd_pct": -10.6,
+     "ratio": 0.42,
+     "steps": 154,
+     "win_pct": 39,
+     "avg_win": 0.9,
+     "avg_loss": -0.39,
+     "liquidations": 0
+    }
+   },
+   "x5_m10_main": {
+    "cagr_pct": 26.7,
+    "maxdd_pct": -70.6,
+    "ratio": 0.38,
+    "steps": 300,
+    "win_pct": 37,
+    "avg_win": 7.2,
+    "avg_loss": -2.28,
+    "liquidations": 3
+   }
+  }
+ },
+ "verdict": {
+  "F1 тренд дня (вище 200 днів)": "FAIL",
+  "F2 сила тренду (ADX > 20)": "FAIL",
+  "F3 імпульс (RSI > 50)": "FAIL",
+  "F4 обсяг вище середнього": "FAIL",
+  "F5 дельта додатна": "PASS"
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "plan": "PREREGISTRATION_WHALE_ACCUM_2.md",
+ "compared_at": "2026-12-11T12:59:39.733Z",
+ "total_mismatches": 0,
+ "agree": true,
+ "round1": {
+  "first_comparison": "Identical from the start: integrity counts, self-issuers, SL>S days, input hashes, lookahead, U2/HB/FUN, T* and quarterly counts, signals and acc (after sorting), event lists, control picks, n/G_tok/G_mon, m_b, m_a, t, p, rates, BH k* and sets, null T_r and p_null, portfolio positions, CAGR and max DD, purity per event except dexBuyer, validity gate, PASS / NEW-confirmation / korysno / lenient / would-meet lists (all empty). No pass-through (2.5) or share decision differs between A and B (acc files are byte-identical), so no floating-point-order case had to be traced.",
+  "fixes": [
+   {
+    "builder": "A",
+    "item": "purity dexBuyer (plan 10, \"v1 audit definition\")",
+    "was": "counted every per-token hub as a DEX source, including hubs that are known exchanges, market makers, SINK or FWD addresses (dexBuyer majority in 637 of 678 P events, impossible together with fromEx90 majority in 639)",
+    "now": "source class in the precedence of the v1 audit script (mint, exchange, dex, market maker, SINK, FWD, hub, other); dexBuyer = dex + hub classes; P: 33 of 678",
+    "effect": "purity_A.json dexBuyer fields only (7125 event cells and the aggregates); no event, statistic, gate or list changed"
+   },
+   {
+    "builder": "A",
+    "item": "watchlist, family E pending on 2026-11-30 (plan 12, tradability of day+1 relaxed)",
+    "was": "the price condition of E was treated as unknown on the watch day, so the latest underlying day of YB E_W30_S_M2_X0 and E_W60_S_M2_X0 was 2026-11-29",
+    "now": "the close of 2026-11-30 is used on the watch day; latest underlying day 2026-11-30 as in B",
+    "effect": "2 pending watch entries"
+   },
+   {
+    "builder": "A",
+    "item": "null summary when some replicates have no events (v1 section 8)",
+    "was": "median over the replicates that have events and 95th from >= 95 values",
+    "now": "median and 95th reported only for 100 values, else null (as B); T_r, p_null, min, max unchanged",
+    "effect": "3 family-C variants with 1-2 real events (5 summary cells)"
+   },
+   {
+    "builder": "B",
+    "item": "watchlist NQ in USD (v1 section 11: \"USD at c\", c = close on day 20787)",
+    "was": "NQ times the close of the underlying day",
+    "now": "NQ times the close of 2026-11-30 (as A)",
+    "effect": "142 watch address cells"
+   },
+   {
+    "builder": "B",
+    "item": "strict-market reference: nodes not kept",
+    "was": "median per-whale NQ null and source mix \"unknown\" for the 16 strict-market variants",
+    "now": "confirmed strict-market nodes kept with the strict-market DEX/CEX family (GD/GC without the hub term)",
+    "effect": "base rates and descriptive source-mix subsets of the 16 strict-market reference variants"
+   },
+   {
+    "builder": "B",
+    "item": "price-context label",
+    "was": "\"flat_down\" in the event lists",
+    "now": "\"flat/down\" as written in v1 section 4.2",
+    "effect": "label only (8758 event rows)"
+   },
+   {
+    "builder": "B",
+    "item": "events csv header",
+    "was": "day column named c",
+    "now": "named d as in v1 section 12",
+    "effect": "header only"
+   },
+   {
+    "builder": "B",
+    "item": "addresses removed by each strict rule (plan 7)",
+    "was": "only distinct (token, address) pairs",
+    "now": "distinct addresses added next to it (field removed_vs_LOOSE_distinct_addresses), equal to A",
+    "effect": "one added descriptive field"
+   }
+  ],
+  "reruns": "Both main stages rerun in full on 2026-12-11 (A 4022 s, B 1147 s); stage U and stage 0b not rerun (their outputs do not depend on the changed lines; A recomputes U2 in main: 0 mismatches). Outputs of the first runs are kept in exports/big/whale_accum2/out_before_cmp1/. After the rerun the CSV files of A are byte-identical to its first run; of B only the events csv header changed. PASS lists, BH, statistics, null T_r / p_null, portfolio and the validity gate are unchanged by the fixes in both builders.",
+  "plan_ambiguities_recorded": [
+   "Label of the strict-market reference is not named in the plan: A writes STRICT / STRICT_W.., B writes SM / SM_W..; compared after mapping the label.",
+   "Order of the variant blocks inside events / positions csv is not fixed by the plan; compared block by block.",
+   "Number precision of the csv files is not fixed (v1 section 12 speaks of JSON): A writes 8 decimals, B full precision; equal after rounding to 8 decimals.",
+   "Empty descriptive subsets: A writes them with n = 0, B omits them.",
+   "NEW-confirmation: A lists \"m_b > 0\" and \">= 15 usable events\" as two reasons, B as one; same conditions.",
+   "v1 section 8 does not say how to report the null median / 95th when a replicate has no events; both now report null.",
+   "v1 section 11 \"USD at c\" for watch addresses: read as the close of 2026-11-30 (the c of the same field list), not the close of the underlying day.",
+   "Plan 7 \"counts of addresses removed ... by each strict rule\": read as distinct addresses; B also keeps distinct (token, address) pairs.",
+   "B reports integrity all_ok = false only because of bornAddrMNeg = 10 (EUL 1, ZETA 9), a v1 check with no expected value in the v2 plan; A reports the same count 10.",
+   "meta.ambiguities of events_A.json still describes dexBuyer hubs as HUB(y, t-1) \"as MKT\"; the class precedence added in round 1 is documented in the code comment and here."
+  ],
+  "optional_cross_check": "analysis/whale_accum2/cross_check_inputs.json (GT, GC of 40 sampled addresses and first funders of the watch addresses against inputs/)"
+ },
+ "sections": {
+  "1 stage U: U2, HB, FUN (before 0b), lookahead": {
+   "checks": 15,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "U2_A.txt vs U2_B_U2.txt: 50093 / 50093 lines, 0 lines of A not in B",
+    "HB_A.txt vs U2_B_HB.txt: 6549 / 6549 lines, 0 lines of A not in B",
+    "FUN_A.txt vs U2_B_FUN.txt: 4298 / 4298 lines, 0 lines of A not in B"
+   ]
+  },
+  "2 integrity counts, self-issuers, SL>S days, input hashes, meta.lookahead": {
+   "checks": 2368,
+   "mismatches": 0,
+   "examples": [],
+   "notes": []
+  },
+  "2b base rates over all token-days and strict-rule removal counts (descriptive, plan 7)": {
+   "checks": 43,
+   "mismatches": 0,
+   "examples": [],
+   "notes": []
+  },
+  "3 T* and quarterly counts": {
+   "checks": 3,
+   "mismatches": 0,
+   "examples": [],
+   "notes": []
+  },
+  "4a signals csv byte-identical after sorting": {
+   "checks": 274174,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "label mapping: 23035 strict-market rows are labelled STRICT by A and SM by B (the plan names no label); compared after mapping STRICT -> SM, everything else byte for byte",
+    "rows A=274172 B=274172; differing sorted lines=0"
+   ]
+  },
+  "4b acc csv byte-identical after sorting": {
+   "checks": 181967,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "rows A=181965 B=181965; differing sorted lines=0"
+   ]
+  },
+  "5a event lists (events json) and per-variant base rates": {
+   "checks": 16551,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "variants compared=120; events compared=14510; differing event fields={}; differing base rates={}"
+   ]
+  },
+  "5b events csv: events and control picks (a) and (b), row by row": {
+   "checks": 159297,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "variant blocks are written in a different order by A and B (the plan fixes no block order); rows compared block by block, in file order inside each block",
+    "rows A=159175 B=159175, compared in file order; numeric cells that are equal only after rounding to 8 decimals=1093297; max abs numeric diff=5.000000080634948e-9"
+   ]
+  },
+  "6a per variant n, G_tok, G_mon exact; m_b, m_a, rates; t; p; subsets; other outcomes": {
+   "checks": 42388,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "variants compared=120; values equal only within one unit of the last printed digit=0; empty descriptive subsets (n=0) written by A and omitted by B=173"
+   ]
+  },
+  "6b BH k* and sets per family": {
+   "checks": 16,
+   "mismatches": 0,
+   "examples": [],
+   "notes": []
+  },
+  "6c PASS / NEW-confirmation / korysno / lenient / would-meet lists and failed conditions": {
+   "checks": 235,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "evaluations compared=64"
+   ],
+   "new_confirmation_fail_texts": [
+    {
+     "id": "P_W30_S_M2_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.08029509)",
+      "p_null_new<=0.10 (0.87128713)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.08029509",
+      "p_null_new=0.87128713",
+      "NEW CAGR=-0.223623 <= EW_x -0.20012712"
+     ]
+    },
+    {
+     "id": "P_W30_S_M2_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.12444027)",
+      "p_null_new<=0.10 (0.76237624)"
+     ],
+     "B": [
+      "NEW p=0.12444027",
+      "p_null_new=0.76237624"
+     ]
+    },
+    {
+     "id": "P_W30_S_M3_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.20668805)",
+      "p_null_new<=0.10 (0.77227723)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.20668805",
+      "p_null_new=0.77227723",
+      "NEW CAGR=-0.14070799 <= EW_x -0.12944455"
+     ]
+    },
+    {
+     "id": "P_W30_S_M3_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.07212737)",
+      "p_null_new<=0.10 (0.45544554)"
+     ],
+     "B": [
+      "NEW p=0.07212737",
+      "p_null_new=0.45544554"
+     ]
+    },
+    {
+     "id": "P_W30_L_M2_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.29091957)",
+      "p_null_new<=0.10 (0.72277228)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.29091957",
+      "p_null_new=0.72277228",
+      "NEW CAGR=-0.15605225 <= EW_x -0.08297068"
+     ]
+    },
+    {
+     "id": "P_W30_L_M2_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.17361108)",
+      "p_null_new<=0.10 (0.38613861)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.17361108",
+      "p_null_new=0.38613861",
+      "NEW CAGR=0.0082621 <= EW_x 0.03355299"
+     ]
+    },
+    {
+     "id": "P_W30_L_M3_X0",
+     "A": [
+      "m_b>0 on NEW (m=-0.02466504)",
+      "one-sided p<0.05 on NEW (p=1, small-sample rule: t null, p=1)",
+      "p_null_new<=0.10 (0.81188119)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW m_b=-0.02466504 n=19",
+      "NEW p=1 (small sample: t null, p=1)",
+      "p_null_new=0.81188119",
+      "NEW CAGR=-0.03076873 <= EW_x 0.00182352"
+     ]
+    },
+    {
+     "id": "P_W30_L_M3_X1",
+     "A": [
+      "m_b>0 on NEW (m=-0.06996274)",
+      ">= 15 usable NEW events (n=12)",
+      "one-sided p<0.05 on NEW (p=1, small-sample rule: t null, p=1)",
+      "p_null_new<=0.10 (0.53465347)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW m_b=-0.06996274 n=12",
+      "NEW p=1 (small sample: t null, p=1)",
+      "p_null_new=0.53465347",
+      "NEW CAGR=0.00985312 <= EW_x 0.03199783"
+     ]
+    },
+    {
+     "id": "P_W60_S_M2_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.20788879)",
+      "p_null_new<=0.10 (0.66336634)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.20788879",
+      "p_null_new=0.66336634",
+      "NEW CAGR=-0.16818624 <= EW_x -0.11346557"
+     ]
+    },
+    {
+     "id": "P_W60_S_M2_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.2229713)",
+      "p_null_new<=0.10 (0.57425743)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.2229713",
+      "p_null_new=0.57425743",
+      "NEW CAGR=-0.11723599 <= EW_x -0.08504345"
+     ]
+    },
+    {
+     "id": "P_W60_S_M3_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.09022216)",
+      "p_null_new<=0.10 (0.55445545)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.09022216",
+      "p_null_new=0.55445545",
+      "NEW CAGR=-0.0080487 <= EW_x 0.01956027"
+     ]
+    },
+    {
+     "id": "P_W60_S_M3_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=1, small-sample rule: t null, p=1)",
+      "p_null_new<=0.10 (0.38613861)"
+     ],
+     "B": [
+      "NEW p=1 (small sample: t null, p=1)",
+      "p_null_new=0.38613861"
+     ]
+    },
+    {
+     "id": "P_W60_L_M2_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.2523864)",
+      "p_null_new<=0.10 (0.83168317)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.2523864",
+      "p_null_new=0.83168317",
+      "NEW CAGR=-0.16015515 <= EW_x -0.11035836"
+     ]
+    },
+    {
+     "id": "P_W60_L_M2_X1",
+     "A": [
+      "one-sided p<0.05 on NEW (p=0.32903263)",
+      "p_null_new<=0.10 (0.65346535)",
+      "NEW-cell CAGR > EW_x"
+     ],
+     "B": [
+      "NEW p=0.32903263",
+      "p_null_new=0.65346535",
+      "NEW CAGR=-0.06779228 <= EW_x -0.0521185"
+     ]
+    },
+    {
+     "id": "P_W60_L_M3_X0",
+     "A": [
+      "one-sided p<0.05 on NEW (p=1, small-sample rule: t null, p=1)",
+      "p_null_new<=0.10 (0.31683168)"
+     ],
+     "B": [
+      "NEW p=1 (small sample: t null, p=1)",
+      "p_null_new=0.31683168"
+     ]
+    },
+    {
+     "id": "P_W60_L_M3_X1",
+     "A": [
+      ">= 15 usable NEW events (n=12)",
+      "one-sided p<0.05 on NEW (p=1, small-sample rule: t null, p=1)",
+      "p_null_new<=0.10 (0.23762376)"
+     ],
+     "B": [
+      "NEW m_b=0.08619362 n=12",
+      "NEW p=1 (small sample: t null, p=1)",
+      "p_null_new=0.23762376"
+     ]
+    }
+   ]
+  },
+  "7 null: T_r, event counts, p_null identical": {
+   "checks": 32849,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "replicates compared=8000; values equal only within one unit of the last printed digit=0"
+   ]
+  },
+  "8a portfolio: CAGR (incl. EW_x), max DD, other metrics": {
+   "checks": 12574,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "portfolio variants compared=88; values equal only within tolerance=0"
+   ]
+  },
+  "8b portfolio position lists, row by row": {
+   "checks": 20028,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "variant blocks are written in a different order by A and B (the plan fixes no block order); rows compared block by block, in file order inside each block",
+    "rows A=19938 B=19938, compared in file order; numeric cells that are equal only after rounding to 8 decimals=79740; max abs numeric diff=4.9999999882609225e-9"
+   ]
+  },
+  "9a purity per event": {
+   "checks": 107657,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "purity events compared=7684; mismatching cells by field={}"
+   ]
+  },
+  "9b purity per variant / per family aggregates and validity gate": {
+   "checks": 2618,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "aggregate mismatches by field={}"
+   ]
+  },
+  "10 watchlists": {
+   "checks": 4480,
+   "mismatches": 0,
+   "examples": [],
+   "notes": [
+    "watch entries A=151 B=151; addresses compared=182; mismatching fields={}"
+   ]
+  }
+ }
+}

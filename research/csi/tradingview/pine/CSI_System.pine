@@ -1,0 +1,226 @@
+//@version=6
+// CSI Система — зведена панель: режим ринку, зона циклу, ознаки дна і ознаки перегріву в одній таблиці.
+// Об'єднує чотири перевірені індикатори: «CSI Режим ринку» (правило 200-денної середньої),
+// «CSI Зони циклу», «CSI Дно» і «CSI Вершина». Формули й пороги ті самі, без змін.
+//
+// Усі значення беруться із ЗАКРИТИХ денних і тижневих барів, тому панель не перемальовується
+// і на графіках від 1 хвилини до 1 дня показує те саме. На графіках, старших за день (3D, тиждень),
+// режим і зона беруться за останнім закритим днем бара, а кількість ознак — найбільша серед днів бара.
+//
+// Що перевірено на історії BTC і чого панель НЕ вміє: research/csi/tradingview/MANUAL_UA.md.
+// Коротко: правило 200-денної середньої зменшувало великі просадки; сигнал дна стояв біля п'яти
+// великих доньїв із семи, але часто зарано; сигнал перегріву вершин не ловить.
+// Це опис стану ринку, а НЕ порада купувати чи продавати і не обіцянка прибутку.
+indicator("CSI Система", shorttitle = "CSI Сист", overlay = true)
+
+// ---------- Налаштування ----------
+showLine = input.bool(true, "Лінія середньої за 200 днів")
+showReg  = input.bool(true, "Позначки зміни режиму")
+showSig  = input.bool(true, "Позначки «дно?» і «перегрів»")
+showBg   = input.bool(true, "Фон, поки діє сигнал дна або перегріву")
+showZone = input.bool(false, "Фон зони циклу")
+showTbl  = input.bool(true, "Таблиця")
+tblPos   = input.string("Вгорі праворуч", "Де показувати таблицю", options = ["Вгорі праворуч", "Внизу праворуч", "Вгорі ліворуч", "Внизу ліворуч"])
+
+// Частка попередніх len значень, які не більші за поточне, у відсотках. na, поки немає повного вікна.
+f_rank(float src, int len) =>
+    var int n = 0
+    n := na(src) ? 0 : n + 1
+    float r = ta.percentrank(src, len)
+    n > len ? r : na
+
+// ---------- Тижневі значення (лише закриті тижні) ----------
+f_week() =>
+    float rsiW  = ta.rsi(close, 14)
+    float basis = ta.sma(close, 20)
+    float dev   = 2 * ta.stdev(close, 20)
+    float lower = basis - dev
+    float upper = basis + dev
+    [close[1], rsiW[1], lower[1], upper[1]]
+
+// ---------- Стан на початок дня: попередній закритий день і попередній закритий тиждень ----------
+f_day() =>
+    [wC, wRsi, wLow, wUp] = request.security(syminfo.tickerid, "W", f_week(), lookahead = barmerge.lookahead_on)
+    float s200  = ta.sma(close, 200)
+    float s730  = ta.sma(close, 730)
+    float s1400 = ta.sma(close, 1400)
+    float s111  = ta.sma(close, 111)
+    float s350  = ta.sma(close, 350)
+    float e150  = ta.ema(close, 150)
+    float s471  = ta.sma(close, 471)
+    float rsiD  = ta.rsi(close, 14)
+    float vAvg  = ta.sma(volume, 30)
+    float rkM0  = f_rank(close / s200, 1460)
+    float rkY0  = f_rank(close / s730, 1460)
+    var float ath = close
+    ath := math.max(ath, close)
+    bool panic = not na(vAvg[1]) and volume > 3 * vAvg[1] and close <= close[1] * 0.9
+    bool euph  = not na(vAvg[1]) and volume > 3 * vAvg[1] and close >= close[1] * 1.1
+    float dC    = close[1]
+    float d200  = s200[1]
+    float dRsi  = rsiD[1]
+    float dAth  = ath[1]
+    float rkM   = rkM0[1]
+    float rkY   = rkY0[1]
+    float mayer = dC / d200
+    float m2y   = dC / s730[1]
+    float m200w = dC / s1400[1]
+    float piTop = s111[1] / (2 * s350[1])
+    float piBot = e150[1] / (0.745 * s471[1])
+    // режим: денне закриття проти середньої за 200 днів
+    float reg = na(d200) ? na : dC > d200 ? 1.0 : 0.0
+    // зона циклу (ті самі умови і пороги, що в «CSI Зони циклу»)
+    float nAccF = (not na(m2y) and m2y < 1 ? 1 : 0) + (not na(m200w) and m200w < 1 ? 1 : 0) + (not na(mayer) and mayer < 0.8 ? 1 : 0) + (not na(piBot) and piBot <= 1 ? 1 : 0)
+    float nAccA = (not na(rkM) and rkM <= 5 ? 1 : 0) + (not na(rkY) and rkY <= 5 ? 1 : 0)
+    float nDisF = (not na(mayer) and mayer >= 2.4 ? 1 : 0) + (not na(piTop) and piTop >= 1 ? 1 : 0) + (not na(m2y) and m2y >= 5 ? 1 : 0)
+    float nDisA = (not na(rkM) and rkM >= 95 ? 1 : 0) + (not na(rkY) and rkY >= 95 ? 1 : 0)
+    float zone = nDisF >= 2 ? 2.0 : nAccF >= 2 ? -2.0 : nDisA >= 1 ? 1.0 : nAccA >= 1 ? -1.0 : 0.0
+    // сім ознак дна (як у «CSI Дно»)
+    bool b1 = not na(dRsi) and not na(d200) and dRsi < 30 and dC < d200
+    bool b2 = not na(wRsi) and wRsi < 30
+    bool b3 = not na(mayer) and mayer < 0.6
+    bool b4 = not na(dAth) and bar_index[1] >= 365 and dC <= dAth * 0.3
+    bool b5 = panic[1]
+    bool b6 = not na(wLow) and wC < wLow
+    bool b7 = not na(piBot) and piBot <= 1
+    float cntB = (b1 ? 1 : 0) + (b2 ? 1 : 0) + (b3 ? 1 : 0) + (b4 ? 1 : 0) + (b5 ? 1 : 0) + (b6 ? 1 : 0) + (b7 ? 1 : 0)
+    // сім ознак перегріву (як у «CSI Вершина»)
+    bool t1 = not na(dRsi) and not na(d200) and dRsi > 70 and dC > d200
+    bool t2 = not na(wRsi) and wRsi > 70
+    bool t3 = not na(mayer) and mayer > 2.4
+    bool t4 = not na(m2y) and m2y > 5
+    bool t5 = euph[1]
+    bool t6 = not na(wUp) and wC > wUp
+    bool t7 = not na(piTop) and piTop >= 1
+    float cntT = (t1 ? 1 : 0) + (t2 ? 1 : 0) + (t3 ? 1 : 0) + (t4 ? 1 : 0) + (t5 ? 1 : 0) + (t6 ? 1 : 0) + (t7 ? 1 : 0)
+    float fromAth = (dC / dAth - 1) * 100
+    [reg, d200, zone, nAccF, nDisF, cntB, cntT, mayer, fromAth, dRsi, wRsi, piTop, dC]
+
+// ---------- Перенесення на графік ----------
+bool htf = timeframe.in_seconds() > 86400
+float reg     = na
+float d200    = na
+float zoneF   = na
+float nAccF   = na
+float nDisF   = na
+float cntBbar = na
+float cntBnow = na
+float cntTbar = na
+float cntTnow = na
+float mayer   = na
+float fromAth = na
+float dRsi    = na
+float wRsi    = na
+float piTop   = na
+float dC      = na
+if htf
+    [aReg, a200, aZone, aAcc, aDis, aB, aT, aMay, aAth, aRsi, aWRsi, aPi, aC] = request.security_lower_tf(syminfo.tickerid, "D", f_day())
+    if aB.size() > 0
+        reg     := aReg.last()
+        d200    := a200.last()
+        zoneF   := aZone.last()
+        nAccF   := aAcc.last()
+        nDisF   := aDis.last()
+        cntBbar := aB.max()
+        cntBnow := aB.last()
+        cntTbar := aT.max()
+        cntTnow := aT.last()
+        mayer   := aMay.last()
+        fromAth := aAth.last()
+        dRsi    := aRsi.last()
+        wRsi    := aWRsi.last()
+        piTop   := aPi.last()
+        dC      := aC.last()
+else
+    [r0, s0, z0, ac0, di0, b0, t0, my0, fa0, rs0, wr0, pt0, c0] = request.security(syminfo.tickerid, "D", f_day(), lookahead = barmerge.lookahead_on)
+    reg     := r0
+    d200    := s0
+    zoneF   := z0
+    nAccF   := ac0
+    nDisF   := di0
+    cntBbar := b0
+    cntBnow := b0
+    cntTbar := t0
+    cntTnow := t0
+    mayer   := my0
+    fromAth := fa0
+    dRsi    := rs0
+    wRsi    := wr0
+    piTop   := pt0
+    dC      := c0
+
+int zone  = int(nz(zoneF))
+int cntB  = int(nz(cntBbar))
+int cntT  = int(nz(cntTbar))
+int cntBd = int(nz(cntBnow))
+int cntTd = int(nz(cntTnow))
+
+bool regUp   = not na(reg) and reg > 0.5
+bool regDn   = not na(reg) and reg < 0.5
+bool toUp    = regUp and regDn[1]
+bool toDn    = regDn and regUp[1]
+bool sigB    = cntB >= 3
+bool sigT    = cntT >= 4
+bool startB  = sigB and not sigB[1]
+bool startT  = sigT and not sigT[1]
+bool accS    = zone == -2
+bool disS    = zone == 2
+bool startAcc = accS and not accS[1]
+bool startDis = disS and not disS[1]
+bool piOn    = not na(piTop) and piTop >= 1
+
+// ---------- Малювання ----------
+plot(showLine ? d200 : na, "Середня за 200 днів", color = regUp ? color.green : color.red, linewidth = 2)
+color zoneBg = zone == 2 ? color.new(color.red, 88) : zone == 1 ? color.new(color.orange, 92) : zone == -2 ? color.new(color.green, 88) : zone == -1 ? color.new(color.teal, 92) : na
+bgcolor(showZone ? zoneBg : na, title = "Фон зони циклу")
+bgcolor(showBg and sigB ? color.new(color.green, 78) : showBg and sigT ? color.new(color.red, 80) : na, title = "Фон сигналу")
+plotshape(showSig and startB, "Початок сигналу дна", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 0), text = "дно?", textcolor = color.white, size = size.small)
+plotshape(showSig and startT, "Початок сигналу перегріву", style = shape.labeldown, location = location.abovebar, color = color.new(color.red, 0), text = "перегрів", textcolor = color.white, size = size.small)
+plotshape(showReg and toUp, "Режим: угору", style = shape.triangleup, location = location.belowbar, color = color.new(color.green, 10), size = size.tiny)
+plotshape(showReg and toDn, "Режим: униз", style = shape.triangledown, location = location.abovebar, color = color.new(color.red, 10), size = size.tiny)
+
+plot(reg, "Режим (1 угору, 0 униз)", display = display.data_window)
+plot(zone, "Зона (2, 1, 0, -1, -2)", display = display.data_window)
+plot(nAccF, "Постійних умов загрузки", display = display.data_window)
+plot(nDisF, "Постійних умов розгрузки", display = display.data_window)
+plot(cntB, "Ознак дна", display = display.data_window)
+plot(cntT, "Ознак перегріву", display = display.data_window)
+plot(mayer, "Множник Маєра", display = display.data_window)
+
+// ---------- Таблиця ----------
+f_cell(table t, int r, string name, string val, color c) =>
+    table.cell(t, 0, r, name, text_halign = text.align_left, text_size = size.small, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(t, 1, r, val, text_size = size.small, bgcolor = na(c) ? chart.bg_color : c, text_color = na(c) ? chart.fg_color : color.white)
+
+string regTxt  = na(reg) ? "мало історії" : (regUp ? "УГОРУ  " : "УНИЗ  ") + str.tostring((dC / d200 - 1) * 100, "+#.#;-#.#") + "%"
+color  regCol  = na(reg) ? color.gray : regUp ? color.green : color.red
+string zoneTxt = zone == 2 ? "РОЗГРУЗКА (сильна)" : zone == 1 ? "розгрузка (адаптивна)" : zone == -2 ? "ЗАГРУЗКА (сильна)" : zone == -1 ? "загрузка (адаптивна)" : "поза зонами"
+color  zoneCol = zone == 2 ? color.red : zone == 1 ? color.orange : zone == -2 ? color.green : zone == -1 ? color.teal : color.gray
+string botTxt  = str.tostring(cntBd) + " з 7" + (sigB ? "  СИГНАЛ" : "")
+color  botCol  = sigB ? color.green : cntBd == 2 ? color.teal : color.gray
+string topTxt  = str.tostring(cntTd) + " з 7" + (sigT ? "  СИГНАЛ" : "")
+color  topCol  = sigT ? color.red : cntTd == 3 ? color.orange : color.gray
+
+string tblWhere = tblPos == "Внизу праворуч" ? position.bottom_right : tblPos == "Вгорі ліворуч" ? position.top_left : tblPos == "Внизу ліворуч" ? position.bottom_left : position.top_right
+var table tb = table.new(tblWhere, 2, 9, border_width = 1)
+if barstate.islast and showTbl
+    table.cell(tb, 0, 0, "CSI Система · " + syminfo.ticker, bgcolor = color.gray, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(tb, 1, 0, "за закритим днем", bgcolor = color.gray, text_color = color.white, text_size = size.small)
+    f_cell(tb, 1, "Режим: ціна до середньої за 200 днів", regTxt, regCol)
+    f_cell(tb, 2, "Зона циклу", zoneTxt, zoneCol)
+    f_cell(tb, 3, "Ознаки дна (сигнал від 3)", botTxt, botCol)
+    f_cell(tb, 4, "Ознаки перегріву (сигнал від 4)", topTxt, topCol)
+    f_cell(tb, 5, "Множник Маєра", na(mayer) ? "мало історії" : str.tostring(mayer, "#.##"), na)
+    f_cell(tb, 6, "Від історичного максимуму", na(fromAth) ? "мало історії" : str.tostring(fromAth, "#.#") + "%", na)
+    f_cell(tb, 7, "RSI: день / тиждень", (na(dRsi) ? "-" : str.tostring(dRsi, "#.#")) + " / " + (na(wRsi) ? "-" : str.tostring(wRsi, "#.#")), na)
+    table.cell(tb, 0, 8, "Опис ринку, а не порада купувати чи продавати", text_halign = text.align_left, text_size = size.tiny, bgcolor = chart.bg_color, text_color = chart.fg_color)
+    table.cell(tb, 1, 8, "", text_size = size.tiny, bgcolor = chart.bg_color)
+
+// ---------- Сповіщення (ставте «Один раз за бар, після закриття») ----------
+alertcondition(toUp, "Режим: угору", "CSI Система: денне закриття вище середньої за 200 днів, {{ticker}}")
+alertcondition(toDn, "Режим: униз", "CSI Система: денне закриття нижче середньої за 200 днів, {{ticker}}")
+alertcondition(startB, "Сигнал дна", "CSI Система: три або більше ознак дна одночасно, {{ticker}}")
+alertcondition(startT, "Сигнал перегріву", "CSI Система: чотири або більше ознак перегріву одночасно, {{ticker}}")
+alertcondition(startAcc, "Початок сильної загрузки", "CSI Система: почалася сильна зона загрузки, {{ticker}}")
+alertcondition(startDis, "Початок сильної розгрузки", "CSI Система: почалася сильна зона розгрузки, {{ticker}}")
+alertcondition(piOn and not piOn[1], "Pi Cycle Top", "CSI Система: виконано умову Pi Cycle Top, {{ticker}}")
