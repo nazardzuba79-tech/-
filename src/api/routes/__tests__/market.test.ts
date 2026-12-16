@@ -261,6 +261,24 @@ describe('market routes', () => {
     expect(res.body.tickers[0].pair).toBe('BTC/USDT');
   });
 
+  it('keeps single-pair reads separate from the ticker collection and other market routes', async () => {
+    const row = { pair: 'BTC/USDT', lastPrice: '60000' };
+    const service = {
+      getTicker: jest.fn().mockResolvedValue(row),
+      getTickers: jest.fn().mockResolvedValue([row]),
+    };
+    const app = buildApp(service);
+    const path = '/api/v1/market/external/tickers';
+    await request(app).get(path + '/?limit=1').expect(200, { source: 'kraken', tickers: [row] });
+    await request(app).get(path + '/BTC-USDT/extra').expect(404);
+    await request(app).get('/api/v1/market/external/rankings').expect(200);
+    expect(service.getTicker).not.toHaveBeenCalled();
+    await request(app).get(path + '/btc-usdt?limit=1').expect(200, { source: 'kraken', ticker: row });
+    expect(service.getTicker).toHaveBeenCalledTimes(1);
+    expect(service.getTicker).toHaveBeenCalledWith('BTC/USDT');
+    expect(service.getTickers).toHaveBeenCalledTimes(1);
+  });
+
   it('GET /market/external/tickers/:pair converts the hyphenated slug back to a slash pair', async () => {
     const service = { getTicker: jest.fn().mockResolvedValue({ pair: 'BTC/USDT', lastPrice: '60000' }) };
     const app = buildApp(service);
@@ -325,6 +343,82 @@ describe('market routes', () => {
     expect(res.status).toBe(200);
     expect(res.body.source).toBe('coingecko');
     expect(res.body.rankings).toHaveLength(1);
+  });
+
+  it('keeps the JSON bytes, ETag, conditional responses and HEAD behavior on repeated reads', async () => {
+    const rows = [{ id: 'one', name: 'Євро & <USD>', sparkline: [2, 1.25], market: { priceUsd: null } }];
+    const getRankings = jest.fn().mockResolvedValue(rows);
+    const app = buildApp({}, { getRankings });
+    const path = '/api/v1/market/external/rankings';
+    app.get('/reference', (_, res) => res.json({ source: 'coingecko', rankings: rows }));
+    const reference = await request(app).get('/reference').expect(200);
+    for (let read = 0; read < 2; read++) {
+      const response = await request(app).get(path).expect(200);
+      expect(response.text).toBe(reference.text);
+      for (const key of ['content-type', 'content-length', 'etag']) {
+        expect(response.headers[key]).toBe(reference.headers[key]);
+      }
+    }
+    await request(app).get(path).set('If-None-Match', reference.headers.etag).expect(304);
+    const head = await request(app).head(path).expect(200);
+    expect(head.headers['content-length']).toBe(reference.headers['content-length']);
+    expect(head.text).toBeUndefined();
+    expect(getRankings).toHaveBeenCalledTimes(4);
+  });
+
+  it('checks the provider even on hits and reflects nested edits, replacement and upstream errors', async () => {
+    const rows = [{ id: 'a', sparkline: [1, 2] }];
+    const getRankings = jest.fn().mockResolvedValue(rows);
+    const app = buildApp({}, { getRankings });
+    const path = '/api/v1/market/external/rankings';
+    const first = await request(app).get(path).expect(200);
+    await request(app).get(path).expect(200);
+    await request(app).get(path).set('If-None-Match', first.headers.etag).expect(304);
+    rows[0].sparkline[1] = 3;
+    const edited = await request(app).get(path).set('If-None-Match', first.headers.etag).expect(200);
+    expect(edited.body.rankings).toEqual(rows);
+    expect(edited.headers.etag).not.toBe(first.headers.etag);
+    getRankings.mockRejectedValueOnce(new ExternalRankingError('Unavailable'));
+    await request(app).get(path).expect(502, { error: 'Unavailable' });
+    getRankings.mockResolvedValueOnce([{ id: 'b' }]);
+    const latest = await request(app).get(path).expect(200);
+    expect(latest.body.rankings).toEqual([{ id: 'b' }]);
+    expect(getRankings).toHaveBeenCalledTimes(6);
+  });
+
+  it('keeps each new provider snapshot on the ordinary JSON path until it is reused', async () => {
+    const rows = [{ id: 'one', sparkline: [1, 2] }];
+    const getRankings = jest.fn().mockResolvedValue(rows);
+    const app = buildApp({}, { getRankings });
+    const json = jest.spyOn(app.response, 'json');
+    const path = '/api/v1/market/external/rankings';
+    try {
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(1);
+      await request(app).get(path).expect(200);
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(1);
+      getRankings.mockResolvedValueOnce([...rows]);
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(2);
+    } finally {
+      json.mockRestore();
+    }
+  });
+
+  it('honors custom Express JSON settings even after a previous response', async () => {
+    const rows = [{ id: '<a>', name: 'demo' }];
+    const app = buildApp({}, { getRankings: jest.fn().mockResolvedValue(rows) });
+    const path = '/api/v1/market/external/rankings';
+    await request(app).get(path).expect(200);
+    await request(app).get(path).expect(200);
+    app.set('json escape', true);
+    app.set('json spaces', 2);
+    app.set('json replacer', (key: string, value: unknown) => key === 'name' ? undefined : value);
+    app.get('/reference', (_, res) => res.json({ source: 'coingecko', rankings: rows }));
+    const expected = await request(app).get('/reference').expect(200);
+    const customized = await request(app).get(path).expect(200);
+    expect(customized.text).toBe(expected.text);
   });
 
   it('GET /market/external/rankings returns 502 when CoinGecko fails', async () => {
