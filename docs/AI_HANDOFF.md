@@ -8009,3 +8009,7 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 ### 2026-12-15 — Codex — Public rankings encoding
 - Commit 306058bfff67fe240f6ebc6bbae4f36d925791c1 on codex/voltex-maint-1215. Updated the market route, its tests and scripts/bench-market-rankings.cjs. Reuse encoded public rankings on identical provider snapshots. Every request still checks the provider. Preserved Claude’s strategy code, access controls, listings, quotes and trading behavior.
 - TypeScript and 143 tests passed. Both final isolated 50+2 comparisons met the 5% p95 and calibration limits. Review the first-read cost and additional memory before release. No merge or deployment. Keep production maintenance evidence outside this repository.
+
+### 2026-12-16 — Codex — Public market reads
+- Commit a66362a8b295b77a2bc509b5966cfc946a6e4ec1 on codex/voltex-maint-1215. Updated src/api/routes/market.ts, its market.test.ts and scripts/bench-market-rankings.cjs. Defer encoding until a repeat read and match the unchanged single-ticker handler first. Preserved Claude’s strategy code, access checks, trading, listings and UI.
+- TypeScript and 145 targeted tests passed. Rankings replay p95 fell 14.09%. The repository 50+2 passed. A separate pinned-core comparison failed A/A calibration (20.13%). The three-order comparison against main passed each series and the pooled limits (p95 −4.10%, A/A 2.98%). Check CI and memory before release. No merge or deployment.
