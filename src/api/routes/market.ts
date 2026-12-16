@@ -31,6 +31,19 @@ export function marketRouter(
   prisma: PrismaClient
 ): Router {
   const router = Router();
+  // Match the frequent single-pair read before scanning unrelated market routes.
+  // The required pair segment keeps the all-tickers path separate.
+  router.get('/market/external/tickers/:pair', async (req, res) => {
+    try {
+      const pair = pairFromSlug(req.params.pair);
+      const ticker = await marketDataService.getTicker(pair);
+      if (!ticker) return res.status(404).json({ error: `No ticker for ${pair}` });
+      res.json({ source: 'kraken', ticker });
+    } catch (err) {
+      handleError(err, res);
+    }
+  });
+
   const futuresChartCandles = new FuturesChartCandles(fetch,Date.now,{
     url:process.env.MARKET_DATA_COLLECTOR_URL?.trim()??'',
     token:process.env.MARKET_DATA_COLLECTOR_TOKEN?.trim()??'',
@@ -131,19 +144,24 @@ export function marketRouter(
   // rather than a hand-maintained ranking that would go stale. Purely
   // additive: a coin missing here just doesn't get a rank/category badge,
   // it's never removed from the tradable pair list over it.
-  // The provider owns freshness and serves one top-market snapshot at a time.
-  // Keep its encoded public body only while that array is reachable. A caller
-  // can mutate a nested sparkline, so identity alone cannot validate the bytes.
-  const rankingsBodies = new WeakMap<CoinRanking[], { snapshot?: CoinRanking[]; bytes: Buffer }>();
+  // Keep one-off reads on the original Express path. A null entry means we
+  // have seen this provider snapshot once, but have not retained a body.
+  type RankingsBody = { snapshot?: CoinRanking[]; bytes: Buffer };
+  const rankingsBodies = new WeakMap<CoinRanking[], RankingsBody | null>();
   router.get('/market/external/rankings', async (req, res) => {
     try {
       const rankings = await coinGeckoService.getRankings();
+      const cached = rankingsBodies.get(rankings);
+      if (cached === undefined) {
+        rankingsBodies.set(rankings, null);
+        return res.json({ source: 'coingecko', rankings });
+      }
       if (req.app.get('json replacer') || req.app.get('json spaces') || req.app.get('json escape')) {
         return res.json({ source: 'coingecko', rankings });
       }
-      const cached = rankingsBodies.get(rankings);
       if (cached) {
-        // Only pay for a comparison snapshot if we see this provider response again.
+        // A caller can edit a nested sparkline. Compare with the actual
+        // public response before reusing bytes, even for the same array.
         cached.snapshot ??= JSON.parse(cached.bytes.toString('utf8')).rankings;
         if (isDeepStrictEqual(rankings, cached.snapshot)) {
           return res.type('application/json').send(cached.bytes);
@@ -175,17 +193,6 @@ export function marketRouter(
     try {
       const tickers = await marketDataService.getTickers();
       res.json({ source: 'kraken', tickers });
-    } catch (err) {
-      handleError(err, res);
-    }
-  });
-
-  router.get('/market/external/tickers/:pair', async (req, res) => {
-    try {
-      const pair = pairFromSlug(req.params.pair);
-      const ticker = await marketDataService.getTicker(pair);
-      if (!ticker) return res.status(404).json({ error: `No ticker for ${pair}` });
-      res.json({ source: 'kraken', ticker });
     } catch (err) {
       handleError(err, res);
     }

@@ -261,6 +261,24 @@ describe('market routes', () => {
     expect(res.body.tickers[0].pair).toBe('BTC/USDT');
   });
 
+  it('keeps single-pair reads separate from the ticker collection and other market routes', async () => {
+    const row = { pair: 'BTC/USDT', lastPrice: '60000' };
+    const service = {
+      getTicker: jest.fn().mockResolvedValue(row),
+      getTickers: jest.fn().mockResolvedValue([row]),
+    };
+    const app = buildApp(service);
+    const path = '/api/v1/market/external/tickers';
+    await request(app).get(path + '/?limit=1').expect(200, { source: 'kraken', tickers: [row] });
+    await request(app).get(path + '/BTC-USDT/extra').expect(404);
+    await request(app).get('/api/v1/market/external/rankings').expect(200);
+    expect(service.getTicker).not.toHaveBeenCalled();
+    await request(app).get(path + '/btc-usdt?limit=1').expect(200, { source: 'kraken', ticker: row });
+    expect(service.getTicker).toHaveBeenCalledTimes(1);
+    expect(service.getTicker).toHaveBeenCalledWith('BTC/USDT');
+    expect(service.getTickers).toHaveBeenCalledTimes(1);
+  });
+
   it('GET /market/external/tickers/:pair converts the hyphenated slug back to a slash pair', async () => {
     const service = { getTicker: jest.fn().mockResolvedValue({ pair: 'BTC/USDT', lastPrice: '60000' }) };
     const app = buildApp(service);
@@ -354,6 +372,8 @@ describe('market routes', () => {
     const app = buildApp({}, { getRankings });
     const path = '/api/v1/market/external/rankings';
     const first = await request(app).get(path).expect(200);
+    await request(app).get(path).expect(200);
+    await request(app).get(path).set('If-None-Match', first.headers.etag).expect(304);
     rows[0].sparkline[1] = 3;
     const edited = await request(app).get(path).set('If-None-Match', first.headers.etag).expect(200);
     expect(edited.body.rankings).toEqual(rows);
@@ -363,13 +383,34 @@ describe('market routes', () => {
     getRankings.mockResolvedValueOnce([{ id: 'b' }]);
     const latest = await request(app).get(path).expect(200);
     expect(latest.body.rankings).toEqual([{ id: 'b' }]);
-    expect(getRankings).toHaveBeenCalledTimes(4);
+    expect(getRankings).toHaveBeenCalledTimes(6);
+  });
+
+  it('keeps each new provider snapshot on the ordinary JSON path until it is reused', async () => {
+    const rows = [{ id: 'one', sparkline: [1, 2] }];
+    const getRankings = jest.fn().mockResolvedValue(rows);
+    const app = buildApp({}, { getRankings });
+    const json = jest.spyOn(app.response, 'json');
+    const path = '/api/v1/market/external/rankings';
+    try {
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(1);
+      await request(app).get(path).expect(200);
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(1);
+      getRankings.mockResolvedValueOnce([...rows]);
+      await request(app).get(path).expect(200);
+      expect(json).toHaveBeenCalledTimes(2);
+    } finally {
+      json.mockRestore();
+    }
   });
 
   it('honors custom Express JSON settings even after a previous response', async () => {
     const rows = [{ id: '<a>', name: 'demo' }];
     const app = buildApp({}, { getRankings: jest.fn().mockResolvedValue(rows) });
     const path = '/api/v1/market/external/rankings';
+    await request(app).get(path).expect(200);
     await request(app).get(path).expect(200);
     app.set('json escape', true);
     app.set('json spaces', 2);

@@ -9,6 +9,9 @@ const { once } = require('node:events');
 const { resolve } = require('node:path');
 const express = require('express');
 const [fixture, original, candidate] = process.argv.slice(2);
+const blocks = 120;
+const warmupBlocks = 2;
+const readsPerBlock = 8;
 assert(fixture && original && candidate, 'supply public fixture, baseline, and candidate directories');
 const input = readFileSync(fixture);
 const payload = JSON.parse(input);
@@ -29,7 +32,7 @@ async function start(dir) {
 }
 async function sample(state, i, measure) {
   // Each block starts with a new provider array. Half the requests revalidate.
-  const cold = i % 8 === 0;
+  const cold = i === 0;
   if (cold) state.rows = structuredClone(payload.rankings);
   const headers = i % 2 ? { 'If-None-Match': state.etag, 'Cache-Control': 'max-age=0' } : {};
   const base = process.cpuUsage();
@@ -65,13 +68,13 @@ function result(state) {
   const a = await start(original);
   const b = await start(candidate);
   try {
-    for (let block = -2; block < 24; block++) {
+    for (let block = -warmupBlocks; block < blocks; block++) {
       for (const s of block % 2 ? [b, a] : [a, b]) {
-        for (let i = 0; i < 8; i++) await sample(s, i, block >= 0);
+        for (let i = 0; i < readsPerBlock; i++) await sample(s, i, block >= 0);
       }
     }
-    assert.equal(a.calls, 208);
-    assert.equal(b.calls, 208);
+    assert.equal(a.calls, (blocks + warmupBlocks) * readsPerBlock);
+    assert.equal(b.calls, a.calls);
     assert.equal(a.etag, b.etag);
     console.log(JSON.stringify({ bytes: input.length, rows: payload.rankings.length, sha256: digest(input),
       node: process.version, before: result(a), after: result(b) }, null, 2));
