@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { TrainingQueue } from '../pages/markets-bolt/trainingSession';
+import { hasStarted, readTrainingSnapshot, type TrainingQueue, type TrainingSlot } from '../pages/markets-bolt/trainingSession';
 import { useMarketTickers } from '../lib/useMarketData';
 import { useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
@@ -15,6 +15,54 @@ import { useTestMarkets } from '../lib/testMarketStore';
 import { listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import { orderListings } from '../lib/listingsOrder';
 import { ListingReminder } from './ListingReminder';
+
+type ListingRowStats = { lastPrice: number; changePercent: number };
+
+function useStartedListingStats(queue: TrainingQueue | undefined) {
+  const [stats, setStats] = useState<Map<string, ListingRowStats>>(new Map());
+  const slotsKey = JSON.stringify(queue?.slots.filter(s => hasStarted(s, queue.serverTime)).map(s => [s.id, s.pair]) ?? []);
+  useEffect(() => {
+    const slots = JSON.parse(slotsKey) as [string, string][];
+    if (!slots.length) return;
+    let stopped = false;
+    let timer: number | undefined;
+    const controller = new AbortController();
+    const refresh = async () => {
+      const next = new Map<string, ListingRowStats>();
+      if (!document.hidden) {
+        for (let i = 0; i < slots.length && !stopped; i += 4) {
+          await Promise.all(slots.slice(i, i + 4).map(async ([id, pair]) => {
+            try {
+              const snapshot = await readTrainingSnapshot(id, pair, controller.signal);
+              next.set(id, snapshot.stats);
+            } catch { /* Leave unavailable rows without a price. */ }
+          }));
+        }
+        if (!stopped) setStats(next);
+      }
+      if (!stopped) timer = window.setTimeout(() => void refresh(), 30_000);
+    };
+    void refresh();
+    return () => { stopped = true; window.clearTimeout(timer); controller.abort(); };
+  }, [slotsKey]);
+  return stats;
+}
+
+function StartedTrainingRow({ slot, active, stats }: { slot: TrainingSlot; active: boolean; stats: ListingRowStats | undefined }) {
+  const change = stats ? Number(stats.changePercent.toFixed(2)) : null;
+  const price = stats ? formatSpotBookNumber(stats.lastPrice) : '—';
+  const changeText = change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+  return (
+    <div className={`pair-row private-listing-row started-training-row${active ? ' active' : ''}`} role="group" aria-label={slot.pair} data-pair={slot.pair}>
+      <Link className="private-listing-link" style={{ gridTemplateColumns: '20px minmax(0, 1fr) auto auto' }} to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + slot.pair} aria-current={active ? 'page' : undefined}>
+        <img src={slot.training.logo} alt="" width="20" height="20" />
+        <span className="p-name"><b className="p-base">{slot.market}</b></span>
+        <span className="p-price" title={price}>{price}</span>
+        <span className={`p-change${change === null ? '' : change >= 0 ? ' up' : ' down'}`}>{changeText}</span>
+      </Link>
+    </div>
+  );
+}
 
 // Per-coin logos now come from the Market Data Gateway's asset registry,
 // resolved inside CryptoIcon itself (tier 1 of its fallback chain) via the
@@ -126,6 +174,7 @@ export const PairListSidebar = forwardRef<
     const { assets: listedAssets, clockOffsetMs } = useTestMarkets();
     const now = Date.now() + (clockOffsetMs ?? 0);
     const trainingSlots = training?.slots ?? [];
+    const trainingRowStats = useStartedListingStats(training);
     // Listings that have not opened yet are not tickers, so the feed never
     // lists them; they come from the same listings store as the dates.
     const upcoming = useMemo(() => listedAssets.filter(asset => asset.state?.phase === 'pre-listing' && !(asset as { privateTest?: boolean }).privateTest), [listedAssets]);
@@ -380,6 +429,9 @@ export const PairListSidebar = forwardRef<
           })}
           {marketRows.map((tk) => {
             if ('training' in tk) {
+              if (training && hasStarted(tk, training.serverTime)) {
+                return <StartedTrainingRow key={tk.id} slot={tk} active={tk.pair === pair} stats={trainingRowStats.get(tk.id)} />;
+              }
               return (
                 <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
                   <Link className="private-listing-link" to={'/trade?listing=' + tk.id}

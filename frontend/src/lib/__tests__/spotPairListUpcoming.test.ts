@@ -74,6 +74,10 @@ describe('upcoming listings in the Spot market rail', () => {
     new Function('exports', 'require', transpile('src/components/PairListSidebar.tsx'))(output, (name: string) => {
       if (name.endsWith('.css')) return {};
       if (name === 'react') return React;
+      if (name === '../pages/markets-bolt/trainingSession') return {
+        hasStarted: (slot: any, time: number) => slot.status === 'ACTIVE' && slot.startedAt === slot.at && slot.at <= time,
+        readTrainingSnapshot: async () => { throw new Error('No training snapshot in this fixture'); },
+      };
       if (name === '../lib/useMarketData') return { useMarketTickers: () => ({ tickers, loading: false, error: false, stale: false, refresh: () => {} }) };
       if (name === '../lib/testMarketStore') return { useTestMarkets: () => ({ assets: listedAssets, loaded: true, error: false, clockOffsetMs: 0 }) };
       if (name === '../lib/testMarkets') return testMarkets;
