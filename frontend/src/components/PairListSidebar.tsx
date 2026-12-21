@@ -43,7 +43,7 @@ function StartedTrainingRow({ slot, active }: { slot: TrainingSlot; active: bool
   const changeText = change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
   return (
     <div className={`pair-row private-listing-row started-training-row${active ? ' active' : ''}`} role="group" aria-label={slot.pair} data-pair={slot.pair}>
-      <Link className="private-listing-link" to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + slot.pair} aria-current={active ? 'page' : undefined}>
+      <Link className="private-listing-link" style={{ gridTemplateColumns: '20px minmax(0, 1fr) auto auto' }} to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + slot.pair} aria-current={active ? 'page' : undefined}>
         <img src={slot.training.logo} alt="" width="20" height="20" />
         <span className="p-name"><b className="p-base">{slot.market}</b></span>
         <span className="p-price" title={price}>{price}</span>
