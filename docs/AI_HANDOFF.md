@@ -1,3 +1,8 @@
+### 2026-12-20 · Codex · Training market snapshot
+
+- Added derived 24h statistics and isolated synthetic order-book depth to the training terminal. Preserved SIMUSDT labels, scheduling, access and order isolation.
+- Both TypeScript checks, frontend build and 27 focused tests passed. Production publication requires separate backend and Pages release verification.
+
 # AI Handoff Log
 
 ## 2026-11-08 — Codex — #693 / #695 code-only integration follow-up

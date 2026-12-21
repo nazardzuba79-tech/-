@@ -7,6 +7,12 @@ export type TrainingSlot = {
   id: string; at: number; startedAt: number | null; status: 'READY' | 'ACTIVE';
   market: string; pair: string; training: { logo: string; name: string; initialPrice: string };
 };
+export type TrainingSnapshot = {
+  asOf: number;
+  stats: { lastPrice: number; changePercent: number; high24h: number; low24h: number; volume24h: number; quoteVolume24h: number };
+  bids: { price: string; quantity: string }[];
+  asks: { price: string; quantity: string }[];
+};
 export type TrainingQueue = { slots: TrainingSlot[]; enabled: boolean; serverTime: number; tradable: false };
 
 export class TrainingReadError extends Error {
@@ -26,6 +32,19 @@ async function read(path: string, signal?: AbortSignal) {
   const data = await response.json();
   if (token !== getToken() || data?.tradable !== false) throw new TrainingReadError(403);
   return data;
+}
+
+export async function readTrainingSnapshot(id: string, pair: string, signal: AbortSignal): Promise<TrainingSnapshot> {
+  const data = await read('/' + id + '/candles?snapshot=1', signal);
+  const s = data.snapshot as TrainingSnapshot | undefined;
+  if (data.slot !== id || data.pair !== pair ||
+    !['SYNTHETIC_BOT_TRAINING', 'HISTORY20_LONG_TERM_REPLAY'].includes(data.source) ||
+    !s || !Number.isSafeInteger(s.asOf) || !s.stats ||
+    !Object.values(s.stats).every(Number.isFinite) || s.stats.lastPrice <= 0 ||
+    !Array.isArray(s.bids) || !Array.isArray(s.asks) ||
+    ![...s.bids, ...s.asks].every(l => Number(l.price) > 0 && Number(l.quantity) > 0))
+    throw new TrainingReadError(502);
+  return s;
 }
 
 export async function readTrainingQueue(signal: AbortSignal): Promise<TrainingQueue> {

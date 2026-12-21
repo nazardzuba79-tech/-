@@ -41,6 +41,7 @@ export function OrderForm({
   demo = 'off',
   isolated = false,
   trainingPrice,
+  trainingStats,
   presentationOnly = false,
   awaitingPair = false,
   sideRequest = null,
@@ -55,6 +56,7 @@ export function OrderForm({
   /** A live original-regime ticket edits drafts only. Server execution guards are independent. */
   isolated?: boolean;
   trainingPrice?: number | null;
+  trainingStats?: { changePercent: number; high24h: number; low24h: number; volume24h: number; quoteVolume24h: number };
   presentationOnly?: boolean;
   awaitingPair?: boolean;
   /** Phone chart screen: «Купить» / «Продать» under the chart open the ticket on that side. A new `seq` is a new press. */
@@ -239,7 +241,7 @@ export function OrderForm({
   // hint. Order placement, validation and execution are unchanged, and the
   // server re-validates every trigger direction against its own book.
   useEffect(() => {
-    if (isolated) { setMarketPrice(trainingPrice ?? null); setMarketStats(null); return; }
+    if (isolated) { setMarketPrice(trainingPrice ?? null); setMarketStats(trainingStats ? { ...trainingStats, changePercent24h: trainingStats.changePercent } : null); return; }
     if (!referenceTicker) { if (privateVta || isLaunchedModelPair(pair)) { setMarketPrice(null); setMarketStats(null); } return; }
     setMarketPrice(positiveOrderNumber(referenceTicker.lastPrice));
     setMarketStats({
@@ -250,7 +252,7 @@ export function OrderForm({
       quoteVolume24h: parseFloat(referenceTicker.quoteVolume24h),
     });
     return;
-  }, [pair, referenceTicker, privateVta, isolated, trainingPrice]);
+  }, [pair, referenceTicker, privateVta, isolated, trainingPrice, trainingStats]);
 
   const effectivePrice =
     family === 'OCO' ? Math.max(positiveOrderNumber(orderDecimal(ocoTakeProfitPrice)) || 0, positiveOrderNumber(orderDecimal(ocoStopLimitPrice)) || 0) :

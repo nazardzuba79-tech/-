@@ -9,6 +9,20 @@ import {
 // Separate from the live market cache. A preview cannot evict a trading pair.
 const episodes = new Map<string, TestMarketSimulation>();
 
+const snapshotBars = new Map<string, { minute: number; bars: ReturnType<typeof trainingCandles> }>();
+
+/** Share the completed minute window across readers. */
+export function trainingSnapshotCandles(slot: string, start: number, asOf: number) {
+  const key = slot + ':' + start;
+  const minute = Math.floor((asOf - start % MINUTE_MS) / MINUTE_MS);
+  const cached = snapshotBars.get(key);
+  if (cached?.minute === minute) return cached.bars;
+  const bars = trainingCandles(slot, start, asOf, '1m', 1440);
+  snapshotBars.set(key, { minute, bars });
+  if (snapshotBars.size > 40) snapshotBars.delete(snapshotBars.keys().next().value!);
+  return bars;
+}
+
 /** Completed bars only. The episode end closes its final partial UTC bucket. */
 export function trainingCandles(
   slot: string,
@@ -24,7 +38,7 @@ export function trainingCandles(
     !Number.isSafeInteger(asOf) ||
     !Number.isInteger(limit) ||
     limit < 1 ||
-    limit > 1000
+    limit > 1440
   )
     throw new Error('Invalid training coordinates');
   const size = SIM_INTERVALS[interval],

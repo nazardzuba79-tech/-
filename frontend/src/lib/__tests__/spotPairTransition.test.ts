@@ -39,7 +39,8 @@ test('actual parent synchronously withholds mismatched depth before any new-pair
   // Assert every installed book carries the selected pair and the actual
   // response levels instead of requiring the removed socket adapter.
   expect(pageSource).toMatch(/setBook\(\{\s*pair,\s*bids:\s*res\.bids,\s*asks:\s*res\.asks,\s*asOf:\s*res\.asOf\s*\}\)/);
-  expect(pageSource).toContain('bids={visibleBook.bids}'); expect(pageSource).toContain('asks={visibleBook.asks}');
+    expect(pageSource).toContain('const displayBook = training?.live && training.snapshot ? training.snapshot : visibleBook;');
+    expect(pageSource).toContain('bids={displayBook.bids}'); expect(pageSource).toContain('asks={displayBook.asks}');
 });
 
 test('actual stateful BTC → MOG → BTC book initializes grouping before paint and retains manual same-pair steps', () => {
@@ -133,7 +134,7 @@ test('default and Spot ticker formatters retain real nonzero tiny prices', () =>
   const html = renderTicker(false);
   for (const price of ['0.0000001091', '0.0000001191', '0.0000000991']) expect(html).toContain(price);
   expect(html).not.toContain('>0</span>');
-  expect(pageSource).toContain('<TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} spotPrecision');
+    expect(pageSource).toContain('<TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} trainingStats={training?.snapshot?.stats} spotPrecision');
   const source = readFileSync(resolve(frontend, 'src/components/OrderForm.tsx'), 'utf8');
   expect(source).toContain('formatSpotBookNumber(marketPrice)');
   expect(source).toContain('formatSpotBookNumber(marketStats.high24h)');
