@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { TrainingQueue } from '../pages/markets-bolt/trainingSession';
+import { hasStarted, readTrainingSnapshot, type TrainingQueue, type TrainingSlot } from '../pages/markets-bolt/trainingSession';
 import { useMarketTickers } from '../lib/useMarketData';
 import { useLanguage } from '../lib/i18n';
 import { QUOTE_PRIORITY, filterAndSortPairs, TickerRow } from '../lib/pairList';
@@ -15,6 +15,43 @@ import { useTestMarkets } from '../lib/testMarketStore';
 import { listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type TestAsset } from '../lib/testMarkets';
 import { orderListings } from '../lib/listingsOrder';
 import { ListingReminder } from './ListingReminder';
+
+function StartedTrainingRow({ slot, active }: { slot: TrainingSlot; active: boolean }) {
+  const [stats, setStats] = useState<{ lastPrice: number; changePercent: number } | null>(null);
+  useEffect(() => {
+    let stopped = false;
+    let pending: AbortController | null = null;
+    const refresh = async () => {
+      if (pending) return;
+      const controller = new AbortController();
+      pending = controller;
+      try {
+        const snapshot = await readTrainingSnapshot(slot.id, slot.pair, controller.signal);
+        if (!stopped) setStats(snapshot.stats);
+      } catch {
+        if (!stopped) setStats(null);
+      } finally {
+        if (pending === controller) pending = null;
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 30_000);
+    return () => { stopped = true; window.clearInterval(timer); pending?.abort(); };
+  }, [slot.id, slot.pair]);
+  const change = stats ? Number(stats.changePercent.toFixed(2)) : null;
+  const price = stats ? formatSpotBookNumber(stats.lastPrice) : '—';
+  const changeText = change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+  return (
+    <div className={`pair-row private-listing-row started-training-row${active ? ' active' : ''}`} role="group" aria-label={slot.pair} data-pair={slot.pair}>
+      <Link className="private-listing-link" to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + slot.pair} aria-current={active ? 'page' : undefined}>
+        <img src={slot.training.logo} alt="" width="20" height="20" />
+        <span className="p-name"><b className="p-base">{slot.market}</b></span>
+        <span className="p-price" title={price}>{price}</span>
+        <span className={`p-change${change === null ? '' : change >= 0 ? ' up' : ' down'}`}>{changeText}</span>
+      </Link>
+    </div>
+  );
+}
 
 // Per-coin logos now come from the Market Data Gateway's asset registry,
 // resolved inside CryptoIcon itself (tier 1 of its fallback chain) via the
@@ -380,6 +417,9 @@ export const PairListSidebar = forwardRef<
           })}
           {marketRows.map((tk) => {
             if ('training' in tk) {
+              if (training && hasStarted(tk, training.serverTime)) {
+                return <StartedTrainingRow key={tk.id} slot={tk} active={tk.pair === pair} />;
+              }
               return (
                 <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
                   <Link className="private-listing-link" to={'/trade?listing=' + tk.id}
