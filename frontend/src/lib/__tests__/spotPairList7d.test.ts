@@ -71,6 +71,10 @@ describe('mounted compact Spot rail', () => {
     root = req('react-dom/client').createRoot(host);
     const output: any = {};
     new Function('exports', 'require', transpile('src/components/PairListSidebar.tsx'))(output, (name: string) => {
+      if (name === '../pages/markets-bolt/trainingSession') return {
+        hasStarted: () => false,
+        readTrainingSnapshot: async () => { throw new Error('No training snapshot in this fixture'); },
+      };
       if (name.endsWith('.css')) return {};
       if (name === 'react') return React;
       if (name === '../lib/useMarketData') return { useMarketTickers: () => ({ tickers, loading: false, error: false, stale: false, refresh: () => {} }) };

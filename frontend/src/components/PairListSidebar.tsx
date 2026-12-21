@@ -16,28 +16,39 @@ import { listingTimeLeft, matchesTestAssetSearch, testMarketPresentation, type T
 import { orderListings } from '../lib/listingsOrder';
 import { ListingReminder } from './ListingReminder';
 
-function StartedTrainingRow({ slot, active }: { slot: TrainingSlot; active: boolean }) {
-  const [stats, setStats] = useState<{ lastPrice: number; changePercent: number } | null>(null);
+type ListingRowStats = { lastPrice: number; changePercent: number };
+
+function useStartedListingStats(queue: TrainingQueue | undefined) {
+  const [stats, setStats] = useState<Map<string, ListingRowStats>>(new Map());
+  const slotsKey = JSON.stringify(queue?.slots.filter(s => hasStarted(s, queue.serverTime)).map(s => [s.id, s.pair]) ?? []);
   useEffect(() => {
+    const slots = JSON.parse(slotsKey) as [string, string][];
+    if (!slots.length) return;
     let stopped = false;
-    let pending: AbortController | null = null;
+    let timer: number | undefined;
+    const controller = new AbortController();
     const refresh = async () => {
-      if (pending) return;
-      const controller = new AbortController();
-      pending = controller;
-      try {
-        const snapshot = await readTrainingSnapshot(slot.id, slot.pair, controller.signal);
-        if (!stopped) setStats(snapshot.stats);
-      } catch {
-        if (!stopped) setStats(null);
-      } finally {
-        if (pending === controller) pending = null;
+      const next = new Map<string, ListingRowStats>();
+      if (!document.hidden) {
+        for (let i = 0; i < slots.length && !stopped; i += 4) {
+          await Promise.all(slots.slice(i, i + 4).map(async ([id, pair]) => {
+            try {
+              const snapshot = await readTrainingSnapshot(id, pair, controller.signal);
+              next.set(id, snapshot.stats);
+            } catch { /* Leave unavailable rows without a price. */ }
+          }));
+        }
+        if (!stopped) setStats(next);
       }
+      if (!stopped) timer = window.setTimeout(() => void refresh(), 30_000);
     };
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 30_000);
-    return () => { stopped = true; window.clearInterval(timer); pending?.abort(); };
-  }, [slot.id, slot.pair]);
+    return () => { stopped = true; window.clearTimeout(timer); controller.abort(); };
+  }, [slotsKey]);
+  return stats;
+}
+
+function StartedTrainingRow({ slot, active, stats }: { slot: TrainingSlot; active: boolean; stats: ListingRowStats | undefined }) {
   const change = stats ? Number(stats.changePercent.toFixed(2)) : null;
   const price = stats ? formatSpotBookNumber(stats.lastPrice) : '—';
   const changeText = change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
@@ -163,6 +174,7 @@ export const PairListSidebar = forwardRef<
     const { assets: listedAssets, clockOffsetMs } = useTestMarkets();
     const now = Date.now() + (clockOffsetMs ?? 0);
     const trainingSlots = training?.slots ?? [];
+    const trainingRowStats = useStartedListingStats(training);
     // Listings that have not opened yet are not tickers, so the feed never
     // lists them; they come from the same listings store as the dates.
     const upcoming = useMemo(() => listedAssets.filter(asset => asset.state?.phase === 'pre-listing' && !(asset as { privateTest?: boolean }).privateTest), [listedAssets]);
@@ -418,7 +430,7 @@ export const PairListSidebar = forwardRef<
           {marketRows.map((tk) => {
             if ('training' in tk) {
               if (training && hasStarted(tk, training.serverTime)) {
-                return <StartedTrainingRow key={tk.id} slot={tk} active={tk.pair === pair} />;
+                return <StartedTrainingRow key={tk.id} slot={tk} active={tk.pair === pair} stats={trainingRowStats.get(tk.id)} />;
               }
               return (
                 <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>

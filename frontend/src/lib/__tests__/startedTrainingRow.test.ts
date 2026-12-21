@@ -25,11 +25,10 @@ function compile(source: string) {
 
 test('started listings show their price and change without the New Listing badge', () => {
   const source = declaration('src/components/PairListSidebar.tsx', 'StartedTrainingRow');
-  const component = new Function('React', 'useState', 'useEffect', 'Link', 'formatSpotBookNumber',
-    compile(source) + '\nreturn StartedTrainingRow;')(
-    React, () => [{ lastPrice: 0.528627, changePercent: 10.13 }], () => {}, Link, String);
+  const component = new Function('React', 'Link', 'formatSpotBookNumber',
+    compile(source) + '\nreturn StartedTrainingRow;')(React, Link, String);
   const html = renderToStaticMarkup(React.createElement(MemoryRouter, null,
-    React.createElement(component, { active: true, slot: {
+    React.createElement(component, { active: true, stats: { lastPrice: 0.528627, changePercent: 10.13 }, slot: {
       id: 'LQ-01', pair: 'MRVE/SIMUSDT', market: 'MRVE', training: { name: 'Miravelle', logo: '/logo.png' },
     } })));
   expect(html).toContain('0.528627');

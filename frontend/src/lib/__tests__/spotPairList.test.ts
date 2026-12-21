@@ -94,6 +94,10 @@ test('actual controls keep native favourite separate from pair selection and res
   const favorite = jest.fn(), changed = jest.fn(), resized = jest.fn();
   const output: Record<string, any> = {};
   new Function('require', 'exports', compiled)((name: string) => {
+    if (name === '../pages/markets-bolt/trainingSession') return {
+      hasStarted: () => false,
+      readTrainingSnapshot: async () => { throw new Error('No training snapshot in this fixture'); },
+    };
     if (name.endsWith('.css')) return {};
     if (name === 'react') return { ...React, forwardRef: (fn: any) => fn, useEffect: () => {}, useMemo: (fn: any) => fn(),
       useImperativeHandle: () => {}, useRef: (value: any) => ({ current: value }),
