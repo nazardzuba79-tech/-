@@ -366,7 +366,10 @@ test.each([
       .replace("      <button type=\"button\" className=\"spot-mobile-stats-toggle\" aria-expanded={mobileDetails} aria-label={t('trade.marketInfo')}\n        onClick={() => setMobileDetails(value => !value)}>24h <span aria-hidden=\"true\">{mobileDetails ? '\u2212' : '+'}</span></button>\n", '')
       // Strip only the isolated SIMUSDT props, private logo and last-price branch.
       // The normal Spot source still has to match the original fingerprint.
-      .replace('TickerBar({ training, trainingPrice, pair,', 'TickerBar({ pair,')
+        .replace('trainingPrice, trainingStats, pair,', 'trainingPrice, pair,')
+        .replace('trainingStats?: Stats; ', '')
+        .replace('const stats: Stats | null = training ? trainingStats ?? null : ticker', 'const stats: Stats | null = !training && ticker')
+        .replace('TickerBar({ training, trainingPrice, pair,', 'TickerBar({ pair,')
       .replace('training?: { logo: string }; trainingPrice?: number | null; ', '')
       .replace('  const metadata = useAssetMetadata(training ? [] : [baseAsset]);\n  const assetName = training ? null : metadata[baseAsset.toUpperCase()]?.name ?? null;',
         '  const assetName = useAssetMetadata([baseAsset])[baseAsset.toUpperCase()]?.name ?? null;')
