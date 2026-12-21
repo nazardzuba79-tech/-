@@ -165,7 +165,8 @@ export function TradePage({ training }: { training?: TrainingTerminal }) {
   const [mobileTabChoice, setMobileTab] = useState<'chart' | 'trade' | 'account' | null>(null);
   const modelPair = isLaunchedModelPair(pair);
   const modelReadable = !modelPair || (!testMarket.error && testMarket.asset?.state.phase === 'live');
-  const visibleBook = training?.live && training.snapshot ? training.snapshot : book.pair === pair && modelReadable ? book : { bids: [], asks: [] };
+  const visibleBook = book.pair === pair && modelReadable ? book : { bids: [], asks: [] };
+  const displayBook = training?.live && training.snapshot ? training.snapshot : visibleBook;
   const [mobilePane, setMobilePane] = useState<'chart' | 'book' | 'markets'>('chart');
   const [sideRequest, setSideRequest] = useState<{ side: 'BUY' | 'SELL'; seq: number } | null>(null);
   const mobileTabsRef = useRef<HTMLDivElement>(null);
@@ -548,8 +549,8 @@ export function TradePage({ training }: { training?: TrainingTerminal }) {
             <SampledDataNote asOf={book.pair === pair ? book.asOf : null} />
             <NrxBookTabs enabled={!isolated && isEdgeMarketPair(pair)} pair={pair} live={bookLive}>
                 <OrderBookPanel
-              bids={visibleBook.bids}
-              asks={visibleBook.asks}
+              bids={displayBook.bids}
+              asks={displayBook.asks}
               referenceLastPrice={training ? training.price : modelPair ? (modelReadable ? testMarket.asset?.state.lastPrice ?? null : null) : undefined}
               pair={pair}
               spotPrecision
