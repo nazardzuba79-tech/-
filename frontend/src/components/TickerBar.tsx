@@ -33,7 +33,7 @@ interface Stats {
  * Labels stay translated rather than hard-coded English, since the app ships
  * seven languages.
  */
-export function TickerBar({ training, trainingPrice, pair, onSelectPair, spotPrecision = false }: { training?: { logo: string }; trainingPrice?: number | null; pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
+export function TickerBar({ training, trainingPrice, trainingStats, pair, onSelectPair, spotPrecision = false }: { training?: { logo: string }; trainingPrice?: number | null; trainingStats?: Stats; pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
   const { t } = useLanguage();
   const [baseAsset, quoteAsset] = pair.split('/');
   const displayPrice = spotPrecision ? formatSpotBookNumber : formatPrice;
@@ -53,7 +53,7 @@ export function TickerBar({ training, trainingPrice, pair, onSelectPair, spotPre
   // It is never coerced to a zero price, and a failed poll keeps the last
   // known good figures on screen rather than blanking them — the store
   // holds the previous snapshot for exactly that reason.
-  const stats: Stats | null = !training && ticker
+  const stats: Stats | null = training ? trainingStats ?? null : ticker
     ? {
         lastPrice: parseFloat(ticker.lastPrice),
         changePercent: parseChangePercent(ticker.changePercent24h, pair),

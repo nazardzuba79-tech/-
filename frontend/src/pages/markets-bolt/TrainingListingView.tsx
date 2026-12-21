@@ -1,11 +1,11 @@
-import { lazy, useMemo, useState } from 'react';
+import { lazy, useEffect, useMemo, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { ListingCard, ListingChart } from '../../components/TestMarketTerminal';
 import { ListingCountdown, useServerNow } from '../../components/ListingCountdown';
 import { localeOf, useLanguage } from '../../lib/i18n';
 import { managedListingTime } from '../../lib/testMarkets';
 import { useTrainingQueue } from './useTrainingQueue';
-import { hasStarted, trainingLoader, type TrainingSlot, type TrainingQueue } from './trainingSession';
+import { hasStarted, readTrainingSnapshot, trainingLoader, type TrainingSnapshot, type TrainingSlot, type TrainingQueue } from './trainingSession';
 
 const TradePage = lazy(() => import('../TradePage').then(m => ({ default: m.TradePage })));
 const COUNTDOWN_WINDOW = 10 * 24 * 60 * 60 * 1000;
@@ -48,7 +48,29 @@ function SessionTerminal({ slot, queue, offset, stale }: {
 }) {
   const [price, setPrice] = useState<number | null>(null);
   const live = hasStarted(slot, queue.serverTime);
-  return <TradePage training={{ slot, queue, live, price: live ? price : null, content:
+  const [snapshot, setSnapshot] = useState<TrainingSnapshot | null>(null);
+  useEffect(() => {
+    if (!live) return;
+    let stopped = false;
+    let pending: AbortController | null = null;
+    const refresh = async () => {
+      if (pending) return;
+      const controller = new AbortController();
+      pending = controller;
+      try {
+        const next = await readTrainingSnapshot(slot.id, slot.pair, controller.signal);
+        if (!stopped) setSnapshot(next);
+      } catch {
+        if (!stopped) setSnapshot(null);
+      } finally {
+        if (pending === controller) pending = null;
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(() => { if (!document.hidden) void refresh(); }, 10_000);
+    return () => { stopped = true; pending?.abort(); window.clearInterval(timer); };
+  }, [live, slot.id, slot.pair]);
+  return <TradePage training={{ slot, queue, live, snapshot, price: live ? snapshot?.stats.lastPrice ?? price : null, content:
     <ListingContent slot={slot} enabled={queue.enabled} offset={offset}
       live={live} stale={stale} onPrice={setPrice} /> }} />;
 }

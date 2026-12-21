@@ -16,7 +16,7 @@ function startsWithMarketListFolded(): boolean {
 import { readSpotPublicBook } from '../lib/spotPublicMarket';
 import { SampledDataNote } from '../components/SampledDataNote';
 import { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
-import type { TrainingQueue, TrainingSlot } from './markets-bolt/trainingSession';
+import type { TrainingQueue, TrainingSlot, TrainingSnapshot } from './markets-bolt/trainingSession';
 import { SpotOrdersView } from '../components/SpotOrdersView';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { localeOf, useLanguage } from '../lib/i18n';
@@ -112,7 +112,7 @@ export function RetiredMarketTradeRoute() {
   return <TradePage />;
 }
 
-type TrainingTerminal = { slot: TrainingSlot; queue: TrainingQueue; live: boolean; price: number | null; content: React.ReactNode };
+type TrainingTerminal = { snapshot?: TrainingSnapshot | null; slot: TrainingSlot; queue: TrainingQueue; live: boolean; price: number | null; content: React.ReactNode };
 
 export function TradePage({ training }: { training?: TrainingTerminal }) {
   const { t, lang } = useLanguage();
@@ -165,7 +165,7 @@ export function TradePage({ training }: { training?: TrainingTerminal }) {
   const [mobileTabChoice, setMobileTab] = useState<'chart' | 'trade' | 'account' | null>(null);
   const modelPair = isLaunchedModelPair(pair);
   const modelReadable = !modelPair || (!testMarket.error && testMarket.asset?.state.phase === 'live');
-  const visibleBook = book.pair === pair && modelReadable ? book : { bids: [], asks: [] };
+  const visibleBook = training?.live && training.snapshot ? training.snapshot : book.pair === pair && modelReadable ? book : { bids: [], asks: [] };
   const [mobilePane, setMobilePane] = useState<'chart' | 'book' | 'markets'>('chart');
   const [sideRequest, setSideRequest] = useState<{ side: 'BUY' | 'SELL'; seq: number } | null>(null);
   const mobileTabsRef = useRef<HTMLDivElement>(null);
@@ -492,7 +492,7 @@ export function TradePage({ training }: { training?: TrainingTerminal }) {
   const spotOrderForm = <OrderForm key={pair} pair={pair} onPlaced={handleOrderPlaced} pickedPrice={pickedPrice} refreshKey={ordersRefreshKey} demo={demoPair ? demoMode : 'off'}
     sideRequest={sideRequest}
     awaitingPair={!testPair && !venueSnapshot.tickers.has(pair.toUpperCase()) && (!managedCatalogue.loaded || managedCatalogue.error)}
-    isolated={isolated} trainingPrice={training?.price}
+    isolated={isolated} trainingPrice={training?.price} trainingStats={training?.snapshot?.stats}
     presentationOnly={training ? training.live : testMarket.asset?.state.phase === 'live' && testMarket.asset.provenance?.origin === 'ORIGINAL_GENERATIVE'} />;
   return (
     <div className="trade-terminal spot-terminal market-reference terminal-studio vx-terminal" data-premium-terminal-preview>
@@ -501,7 +501,7 @@ export function TradePage({ training }: { training?: TrainingTerminal }) {
       <ConnectionBanner key={pair} connected={isolated || (testPair ? testMarket.loaded && !testMarket.error && !!testMarket.asset : bookFeed.pair === pair && bookFeed.healthy)} />
 
       <div className="terminal" ref={terminalSwipeRef} data-mobile-tab={mobileTab} data-mobile-pane={mobilePane} data-mobile-market="spot">
-        <TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} spotPrecision onSelectPair={openPairSearch} />
+        <TickerBar key={pair} pair={pair} training={training?.slot.training} trainingPrice={training?.price} trainingStats={training?.snapshot?.stats} spotPrecision onSelectPair={openPairSearch} />
         {mobileTabs}
         <div className="terminal-mobile-chart-tabs" role="group" aria-label={t('futures.chart')}>
           <button type="button" aria-pressed={mobilePane === 'chart'} onClick={() => setMobilePane('chart')}>{t('futures.chart')}</button>

@@ -2,7 +2,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { Router, type RequestHandler } from 'express';
 import { resolve } from 'node:path';
 import { z } from 'zod';
-import { trainingCandles } from '../../services/listings/trainingCandles';
+import { trainingMarketSnapshot } from '../../services/listings/trainingMarketSnapshot';
+import { trainingCandles, trainingSnapshotCandles } from '../../services/listings/trainingCandles';
 import { slotId, type QueueSlot } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings } from '../../shared/trainingListings';
 
@@ -23,6 +24,7 @@ export function visibleTrainingSlots(slots: readonly QueueSlot[], now: number) {
 const query = z.object({
   interval: z.enum(TRAINING_INTERVALS).default('1m'),
   limit: z.string().regex(/^[1-9]\d{0,3}$/).default('160').transform(Number).refine(n => n <= 1000),
+  snapshot: z.literal('1').optional(),
   beforeMs: z.string().regex(/^[1-9]\d{0,12}$/).transform(Number).optional(),
 }).strict();
 const queueState = z.object({
@@ -84,7 +86,27 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
         if (!row || row.status !== 'ACTIVE' || row.startedAt !== row.at || !Number.isSafeInteger(row.at) || row.at > now)
           return res.status(409).json({ error: 'TRAINING_NOT_STARTED' });
       }
-      if (replay) return res.json(replay.read(receipt, listing.slot, params.data.interval, params.data.limit, params.data.beforeMs ?? now));
+      if (params.data.snapshot) {
+        const asOf = params.data.beforeMs ?? now;
+        const row = queueState.parse(receipt).slots.find(item => item.id === listing.slot);
+        if (!row || row.startedAt === null || asOf < row.startedAt) return res.status(409).json({ error: 'TRAINING_NOT_STARTED' });
+        const bars = replay
+          ? (replay.read(receipt, listing.slot, '1m', 1440, asOf) as { candles: import('../../services/testMarkets/testMarketService').ChartCandle[] }).candles
+          : trainingSnapshotCandles(listing.slot, row.startedAt, asOf);
+        return res.json({ slot: listing.slot, pair: listing.pair, tradable: false,
+          source: replay ? 'HISTORY20_LONG_TERM_REPLAY' : 'SYNTHETIC_BOT_TRAINING',
+          snapshot: trainingMarketSnapshot(listing.pair, bars, Number(listing.initialPrice), asOf) });
+      }
+      if (replay) {
+        const asOf = params.data.beforeMs ?? now;
+        const result = replay.read(receipt, listing.slot, params.data.interval, params.data.limit, asOf) as Record<string, unknown>;
+        const row = queueState.parse(receipt).slots.find(item => item.id === listing.slot);
+        if (params.data.interval === '1m' && params.data.beforeMs === undefined && row?.startedAt != null && asOf >= row.startedAt) {
+          const window = replay.read(receipt, listing.slot, '1m', 1440, asOf) as { candles: import('../../services/testMarkets/testMarketService').ChartCandle[] };
+          result.snapshot = trainingMarketSnapshot(listing.pair, window.candles, Number(listing.initialPrice), asOf);
+        }
+        return res.json(result);
+      }
       const slot = queueState.parse(receipt).slots.find(item => item.id === listing.slot);
       if (!slot || (slot.status === 'ACTIVE') !== (slot.startedAt !== null))
         return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
@@ -106,6 +128,9 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
         : { price: Number(listing.initialPrice), atMs: start, basis: 'opening_price' };
       const earliest = candles.length ? candles[0].time * 1000 + offset : start;
       return res.json({ ...meta, phase: asOf >= end ? 'complete' : 'running', quote, candles,
+        ...(interval === '1m' && beforeMs === undefined ? {
+          snapshot: trainingMarketSnapshot(listing.pair, trainingSnapshotCandles(listing.slot, start, asOf), Number(listing.initialPrice), asOf)
+        } : {}),
         nextBeforeMs: earliest > start ? earliest : null });
     } catch {
       return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
