@@ -3,7 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import { trainingMarketSnapshot } from '../../services/listings/trainingMarketSnapshot';
-import { trainingCandles, trainingSnapshotCandles } from '../../services/listings/trainingCandles';
+import { mrvePublicStress, trainingCandles, trainingSnapshotCandles } from '../../services/listings/trainingCandles';
 import { slotId, type QueueSlot } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings } from '../../shared/trainingListings';
 
@@ -78,6 +78,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
     try {
       if (requested && !replay) return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
       const receipt = await readQueue();
+      const publicStress = res.locals.trainingTerminal === true && listing.pair === 'MRVE/SIMUSDT';
       if (res.locals.trainingTerminal) {
         const { slots } = receipt as { slots: QueueSlot[] };
         const row = slots.find(s => s.id === listing.slot);
@@ -92,7 +93,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
         if (!row || row.startedAt === null || asOf < row.startedAt) return res.status(409).json({ error: 'TRAINING_NOT_STARTED' });
         const bars = replay
           ? (replay.read(receipt, listing.slot, '1m', 1440, asOf) as { candles: import('../../services/testMarkets/testMarketService').ChartCandle[] }).candles
-          : trainingSnapshotCandles(listing.slot, row.startedAt, asOf);
+          : trainingSnapshotCandles(listing.slot, row.startedAt, asOf, publicStress);
         return res.json({ slot: listing.slot, pair: listing.pair, tradable: false,
           source: replay ? 'HISTORY20_LONG_TERM_REPLAY' : 'SYNTHETIC_BOT_TRAINING',
           snapshot: trainingMarketSnapshot(listing.pair, bars, Number(listing.initialPrice), asOf) });
@@ -117,10 +118,10 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
       if (start === null || asOf < start)
         return res.json({ ...meta, phase: 'pending', quote: null, candles: [], nextBeforeMs: null });
 
-      const end = start + listing.hours * 3600000;
+      const end = start + (publicStress ? mrvePublicStress.hours : listing.hours) * 3600000;
       const cutoff = Math.min(asOf, end);
-      const candles = trainingCandles(listing.slot, start, cutoff, interval, limit);
-      const minute = interval === '1m' ? candles.at(-1) : trainingCandles(listing.slot, start, cutoff, '1m', 1).at(-1);
+      const candles = trainingCandles(listing.slot, start, cutoff, interval, limit, publicStress);
+      const minute = interval === '1m' ? candles.at(-1) : trainingCandles(listing.slot, start, cutoff, '1m', 1, publicStress).at(-1);
       // Chart timestamps are whole seconds; the queue can also schedule millisecond-aligned starts.
       const offset = start % 1000;
       const quote = minute
@@ -129,7 +130,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
       const earliest = candles.length ? candles[0].time * 1000 + offset : start;
       return res.json({ ...meta, phase: asOf >= end ? 'complete' : 'running', quote, candles,
         ...(interval === '1m' && beforeMs === undefined ? {
-          snapshot: trainingMarketSnapshot(listing.pair, trainingSnapshotCandles(listing.slot, start, asOf), Number(listing.initialPrice), asOf)
+          snapshot: trainingMarketSnapshot(listing.pair, trainingSnapshotCandles(listing.slot, start, asOf, publicStress), Number(listing.initialPrice), asOf)
         } : {}),
         nextBeforeMs: earliest > start ? earliest : null });
     } catch {
