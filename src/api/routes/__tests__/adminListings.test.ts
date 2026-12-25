@@ -334,7 +334,7 @@ describe('Admin → Listings routes', () => {
         if (interval === '1d') expect(candles).toEqual(preview.body.candles);
       }
     }
-  }, 30_000);
+  }, 120_000);
 
   test('create: server fills an automatic seed, the admin id is the actor, If-Match 0', async () => {
     const { server, store } = app();

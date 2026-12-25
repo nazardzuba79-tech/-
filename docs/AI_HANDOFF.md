@@ -8035,3 +8035,9 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 
 - a8db9246640299360e14c07e0eaf10cae8ab96de adds an early pullback across days to the public stress candle service. The active portion after day three and the five-day 51.2208 SIMUSDT close preserve the previous release's prices. Public API assertions cover 1h and 1d tails, down candles and the same final close as 4h.
 - Rechecked the other 19 public training assets at 1h, 4h and 1d. Each duration has positive and negative candles and visible aggregated wicks. Their catalogue and candle model are preserved.
+
+### 2026-12-25 · Codex · Pre-listing audit for the remaining 19 training markets
+
+- b5a42085d01358c58f96a9d810b2619a6a1692f3 shares the seeded durations and growth targets between the public training feed, owner preview and private replay. Upcoming public slots use the existing candle wave and tick model with an early UTC daily pullback. The private replay files and release receipts are preserved.
+- Audited all 20 schedule receipts across 1m, 5m, 15m, 1h, 4h and 1d against the exact production candidate. The already launched MRVE 1h, 4h and 1d candle hashes match the previous release. VELK remains scheduled for 2027-01-09 13:00 UTC, with six days to 140.7 SIMUSDT (+7,940%).
+- Production overlay uses only the queue preview block and one import from the compiled admin router to keep the effective catalogue and archive routes. Financial routes, auth and calendar inputs are untouched.
