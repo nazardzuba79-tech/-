@@ -204,6 +204,7 @@ describe('Admin → Listings routes', () => {
       expect(dayFive.phase).toBe('running');
       expect(dayFive.quote.price).toBeGreaterThan(0.48);
       expect(dayFive.quote.price).toBeLessThan(51.2208);
+      expect(dayFive.snapshot.stats.volume24h).toBeGreaterThan(0);
       now = slot.at + 6 * 86400_000;
       const final = (await http.get(chart.replace('1m', '4h') + '&limit=100').set('Authorization', auth('u1')).expect(200)).body;
       expect(final.phase).toBe('complete');
@@ -215,13 +216,20 @@ describe('Admin → Listings routes', () => {
       expect(final.candles.filter((bar: { open: number; high: number; low: number; close: number }) =>
         (bar.high - bar.low) - Math.abs(bar.close - bar.open) > (bar.high - bar.low) * .15).length)
         .toBeGreaterThanOrEqual(20);
+      for (const interval of ['1h', '1d']) {
+        const rolled = (await get(chart.replace('1m', interval) + '&limit=150').expect(200)).body.candles;
+        expect(rolled.at(-1).close).toBe(final.quote.price);
+        expect(rolled.some((bar: { open: number; close: number }) => bar.close < bar.open)).toBe(true);
+        expect(rolled.every((bar: { open: number; high: number; low: number; close: number }) =>
+          bar.high > Math.max(bar.open, bar.close) && bar.low < Math.min(bar.open, bar.close))).toBe(true);
+      }
       const minuteBars = (await get(chart + '&limit=60').expect(200)).body.candles;
       expect(minuteBars.at(-1).close).toBe(final.quote.price);
       expect(minuteBars.every((bar: {volume: number}) => bar.volume > 0)).toBe(true);
       expect(minuteBars.slice(1).every((bar: {open: number}, i: number) => bar.open === minuteBars[i].close)).toBe(true);
       const snapshot = (await get(root + '/LQ-01/candles?snapshot=1').expect(200)).body.snapshot;
       expect(snapshot.stats.lastPrice).toBe(final.quote.price);
-      expect(snapshot.stats.volume24h).toBeGreaterThan(0);
+      expect(snapshot.stats.volume24h).toBe(0);
     } finally {
       if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;
