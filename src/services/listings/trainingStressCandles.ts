@@ -9,19 +9,23 @@ const MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR;
 const MINUTES_PER_BODY = 5;
 const TICKS_PER_MINUTE = 6;
 
-/** Model each day with the same start and close as the original stress scenario. */
+/** Model an early multi-day pullback, then rejoin the original stress scenario. */
 export function trainingStressMinutes(
   seed: string, base: number, hours: number, growth: number, start: number, from: number, cutoff: number,
 ) {
   const asset = { seed, growth };
   const episode = { start: 0, base, length: hours * MINUTES_PER_HOUR };
+  const firstBreakout = base * Math.pow(1 + growth / 100, .43);
+  const earlyAnchors = [base, firstBreakout, firstBreakout * .78];
+  const anchor = (day: number) =>
+    earlyAnchors[day] ?? stressBatch(asset, episode, day * MINUTES_PER_DAY - 1, 1)[0].close;
   const firstMinute = (from - start) / MINUTE_MS;
   const cutoffMinute = (cutoff - start) / MINUTE_MS;
   const bars = [];
   for (let day = Math.floor(firstMinute / MINUTES_PER_DAY); day * MINUTES_PER_DAY < cutoffMinute; day++) {
     const firstHour = day * HOURS_PER_DAY;
-    const dayOpen = stressBatch(asset, episode, firstHour * MINUTES_PER_HOUR, 1)[0].open;
-    const dayClose = stressBatch(asset, episode, (firstHour + HOURS_PER_DAY) * MINUTES_PER_HOUR - 1, 1)[0].close;
+    const dayOpen = anchor(day);
+    const dayClose = anchor(day + 1);
     const waveSeed = firstHour + HOURS_PER_DAY === hours ? seed + ':closing-session-1' : seed;
     const waves = waveHours(waveSeed, day, firstHour, HOURS_PER_DAY, Math.log(dayClose / dayOpen));
     let hourOpen = dayOpen;

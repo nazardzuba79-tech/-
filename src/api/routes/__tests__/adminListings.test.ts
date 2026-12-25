@@ -215,6 +215,13 @@ describe('Admin → Listings routes', () => {
       expect(final.candles.filter((bar: { open: number; high: number; low: number; close: number }) =>
         (bar.high - bar.low) - Math.abs(bar.close - bar.open) > (bar.high - bar.low) * .15).length)
         .toBeGreaterThanOrEqual(20);
+      for (const interval of ['1h', '1d']) {
+        const rolled = (await get(chart.replace('1m', interval) + '&limit=150').expect(200)).body.candles;
+        expect(rolled.at(-1).close).toBe(final.quote.price);
+        expect(rolled.some((bar: { open: number; close: number }) => bar.close < bar.open)).toBe(true);
+        expect(rolled.every((bar: { open: number; high: number; low: number; close: number }) =>
+          bar.high > Math.max(bar.open, bar.close) && bar.low < Math.min(bar.open, bar.close))).toBe(true);
+      }
       const minuteBars = (await get(chart + '&limit=60').expect(200)).body.candles;
       expect(minuteBars.at(-1).close).toBe(final.quote.price);
       expect(minuteBars.every((bar: {volume: number}) => bar.volume > 0)).toBe(true);
