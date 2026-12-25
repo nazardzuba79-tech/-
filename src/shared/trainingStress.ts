@@ -1,5 +1,14 @@
 import { createHash } from 'node:crypto';
 
+/** The published training scenario and private replay use the same seeded targets. */
+export function trainingStressParameters(seed: string) {
+  const hash = createHash('sha256').update('queue-stress-v1:' + seed).digest();
+  return {
+    days: 5 + hash.readUInt32BE(0) % 3,
+    growth: 7285 + hash.readUInt32BE(4) % (12756 - 7285 + 1),
+  };
+}
+
 export function stressBatch(
   asset: { seed: string; growth: number },
   episode: { start: number; base: number; length: number },

@@ -1,4 +1,5 @@
 import { stressBatch } from '../../shared/trainingStress';
+import { seededRandom } from '../testMarkets/simulationRandom';
 import { REALISM_PROFILES, realisticHour, realisticTicks } from '../testMarkets/simulationRealism';
 import { pauseInsideHour, waveHours } from '../testMarkets/simulationWaves';
 import { MINUTE_MS } from '../testMarkets/testMarketSimulation';
@@ -8,30 +9,84 @@ const MINUTES_PER_HOUR = 60;
 const MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR;
 const MINUTES_PER_BODY = 5;
 const TICKS_PER_MINUTE = 6;
+const HOUR_MS = MINUTES_PER_HOUR * MINUTE_MS;
 
-/** Model an early multi-day pullback, then rejoin the original stress scenario. */
+/** Give upcoming listings a full daily correction using the chart's UTC boundaries. */
+function calendarAnchors(seed: string, base: number, growth: number, hours: number, start: number) {
+  const firstHour = Math.max(1, Math.round(HOURS_PER_DAY - (start / HOUR_MS) % HOURS_PER_DAY));
+  const boundaries = [0];
+  for (let hour = firstHour; hour < hours; hour += HOURS_PER_DAY) boundaries.push(hour);
+  boundaries.push(hours);
+
+  const random = seededRandom(seed, 'public-training-daily');
+  const target = 1 + growth / 100;
+  const targetLog = Math.log(target);
+  const breakout = targetLog * (.37 + random() * .08);
+  const pullback = breakout + Math.log(.69 + random() * .12);
+  const pullbackHour = boundaries[3];
+  return boundaries.map((hour, i) => {
+    if (hour === hours) return { hour, price: base * target };
+    const progress = (hour - pullbackHour) / (hours - pullbackHour);
+    const log = i === 0 ? 0
+      : i === 1 ? breakout * (.25 + firstHour / HOURS_PER_DAY * .28)
+      : i === 2 ? breakout
+      : pullback + (targetLog - pullback) * progress + (random() - .5) * .24 * Math.sin(Math.PI * progress);
+    return { hour, price: base * Math.exp(log) };
+  });
+}
+
+function closingWaves(seed: string, block: number, start: number, hours: number, total: number) {
+  // Finish near the planned target without a large overshoot and last-hour crash.
+  let best = waveHours(seed, block, start, hours, total);
+  let lowestOvershoot = Infinity;
+  for (let variant = 0; variant < 12; variant++) {
+    const waves = variant === 0 ? best : waveHours(seed + ':' + variant, block, start, hours, total);
+    let close = 0;
+    let peak = 0;
+    for (const wave of waves) {
+      close += wave.logReturn;
+      peak = Math.max(peak, close);
+    }
+    const overshoot = peak - total;
+    if (overshoot <= .025) return waves;
+    if (overshoot < lowestOvershoot) {
+      best = waves;
+      lowestOvershoot = overshoot;
+    }
+  }
+  return best;
+}
+
 export function trainingStressMinutes(
   seed: string, base: number, hours: number, growth: number, start: number, from: number, cutoff: number,
+  preserveLaunchedModel: boolean,
 ) {
   const asset = { seed, growth };
   const episode = { start: 0, base, length: hours * MINUTES_PER_HOUR };
   const firstBreakout = base * Math.pow(1 + growth / 100, .43);
   const earlyAnchors = [base, firstBreakout, firstBreakout * .78];
-  const anchor = (day: number) =>
-    earlyAnchors[day] ?? stressBatch(asset, episode, day * MINUTES_PER_DAY - 1, 1)[0].close;
+  const anchors = preserveLaunchedModel
+    ? Array.from({ length: hours / HOURS_PER_DAY + 1 }, (_, day) => ({
+      hour: day * HOURS_PER_DAY,
+      price: earlyAnchors[day] ?? stressBatch(asset, episode, day * MINUTES_PER_DAY - 1, 1)[0].close,
+    }))
+    : calendarAnchors(seed, base, growth, hours, start);
   const firstMinute = (from - start) / MINUTE_MS;
   const cutoffMinute = (cutoff - start) / MINUTE_MS;
   const bars = [];
-  for (let day = Math.floor(firstMinute / MINUTES_PER_DAY); day * MINUTES_PER_DAY < cutoffMinute; day++) {
-    const firstHour = day * HOURS_PER_DAY;
-    const dayOpen = anchor(day);
-    const dayClose = anchor(day + 1);
-    const waveSeed = firstHour + HOURS_PER_DAY === hours ? seed + ':closing-session-1' : seed;
-    const waves = waveHours(waveSeed, day, firstHour, HOURS_PER_DAY, Math.log(dayClose / dayOpen));
+  for (let block = 0; block + 1 < anchors.length; block++) {
+    const { hour: firstHour, price: dayOpen } = anchors[block];
+    const { hour: lastHour, price: dayClose } = anchors[block + 1];
+    if (firstHour * MINUTES_PER_HOUR >= cutoffMinute) break;
+    if (lastHour * MINUTES_PER_HOUR <= firstMinute) continue;
+    const waveSeed = lastHour === hours ? seed + ':closing-session-1' : seed;
+    const logReturn = Math.log(dayClose / dayOpen);
+    const planWaves = lastHour === hours && !preserveLaunchedModel ? closingWaves : waveHours;
+    const waves = planWaves(waveSeed, block, firstHour, lastHour - firstHour, logReturn);
     let hourOpen = dayOpen;
     for (const [i, wave] of waves.entries()) {
       const hour = firstHour + i;
-      const hourClose = i === HOURS_PER_DAY - 1 ? dayClose : hourOpen * Math.exp(wave.logReturn);
+      const hourClose = hour + 1 === lastHour ? dayClose : hourOpen * Math.exp(wave.logReturn);
       const minute = hour * MINUTES_PER_HOUR;
       if (minute < cutoffMinute && minute + MINUTES_PER_HOUR > firstMinute) {
         const params = REALISM_PROFILES[wave.profile];
