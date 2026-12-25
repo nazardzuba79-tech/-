@@ -204,6 +204,7 @@ describe('Admin → Listings routes', () => {
       expect(dayFive.phase).toBe('running');
       expect(dayFive.quote.price).toBeGreaterThan(0.48);
       expect(dayFive.quote.price).toBeLessThan(51.2208);
+      expect(dayFive.snapshot.stats.volume24h).toBeGreaterThan(0);
       now = slot.at + 6 * 86400_000;
       const final = (await http.get(chart.replace('1m', '4h') + '&limit=100').set('Authorization', auth('u1')).expect(200)).body;
       expect(final.phase).toBe('complete');
@@ -228,7 +229,7 @@ describe('Admin → Listings routes', () => {
       expect(minuteBars.slice(1).every((bar: {open: number}, i: number) => bar.open === minuteBars[i].close)).toBe(true);
       const snapshot = (await get(root + '/LQ-01/candles?snapshot=1').expect(200)).body.snapshot;
       expect(snapshot.stats.lastPrice).toBe(final.quote.price);
-      expect(snapshot.stats.volume24h).toBeGreaterThan(0);
+      expect(snapshot.stats.volume24h).toBe(0);
     } finally {
       if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;
