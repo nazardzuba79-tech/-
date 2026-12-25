@@ -539,16 +539,19 @@ async function run() {
         assert.equal(await page.getByRole('timer').count(), 0);
       }
       sessionFixture.clock = launch - 10 * 86400_000;
-      const empty = page.waitForResponse(r => r.url().endsWith('/training/listings'));
       await page.goto(origin + '/markets');
-      assert.deepEqual((await (await empty).json()).slots, []);
+      const empty = await page.request.get(origin + '/api/v1/training/listings', {
+        headers: { Authorization: 'Bearer ' + tokens[account] },
+      });
+      assert.equal(empty.status(), 200);
+      assert.deepEqual((await empty.json()).slots, []);
       assert.equal(await links.count(), 0);
       sessionFixture = { clock: launch + 5 * 86400_000, receipt: { status: 'ACTIVE', startedAt: launch } };
       const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?') &&
-        new URL(r.url()).searchParams.has('interval'));
+        new URL(r.url()).searchParams.has('interval')).then(response => response.json());
       await page.goto(origin + '/trade?listing=LQ-01');
       await page.locator('.managed-demo-chart canvas').first().waitFor();
-      const body = await (await data).json();
+      const body = await data;
       assert.equal(body.tradable, false);
       assert.equal(body.source, 'SYNTHETIC_BOT_TRAINING');
       assert.ok(body.candles.length > 0);
