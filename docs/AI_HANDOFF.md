@@ -8024,3 +8024,9 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - e2d78213b3e641072d5ea34c7fae7115617dd77b serves the seven-day synthetic +10,571% MRVE scenario (0.48 to 51.2208 SIMUSDT) from the existing LQ-01 launch receipt. Updated the training feed, candle service, shared stress model, private replay consumer and API/browser regressions.
 - Preserved the queue, terminal and order isolation. Public MRVE uses the synthetic stress segment and keeps its final quote after completion. Private SQLite state and historical episodes stay with the isolated reader.
 - Backend type check, frontend build, 40 targeted Jest tests and seven replay tests passed. All 13 original-model browser checks passed at 1440/390. Three replay tests need the private archive and skipped locally. The upstream integration branch was absent, so the review branch starts from the current main. Production promotion remains pending.
+
+### 2026-12-25 · Codex · Natural candles for the public MRVE stress scenario
+
+- 453b681db0958431dc96c711730e8c4a163a6834 reuses the simulated wave and tick models for the public MRVE scenario. The five original daily closes and the final 51.2208 SIMUSDT remain the anchors. The chart, 24h stats and synthetic book use the same minute history.
+- MRVE has 8 down candles in 31 four-hour bars and a median wick share of 38.1%. Audited all 20 public assets across six timeframes. Each of the other 19 already has both directions on 4h, with median wick shares from 19.0% to 62.3%. Their public and private targets were audited separately in PR #763.
+- The private replay keeps its stored scenario. Public training orders remain read-only. The two-file backend overlay is scoped to the existing production API image.
