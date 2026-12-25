@@ -8030,3 +8030,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - 453b681db0958431dc96c711730e8c4a163a6834 reuses the simulated wave and tick models for the public MRVE scenario. The five original daily closes and the final 51.2208 SIMUSDT remain the anchors. The chart, 24h stats and synthetic book use the same minute history.
 - MRVE has 8 down candles in 31 four-hour bars and a median wick share of 38.1%. Audited all 20 public assets across six timeframes. Each of the other 19 already has both directions on 4h, with median wick shares from 19.0% to 62.3%. Their public and private targets were audited separately in PR #763.
 - The private replay keeps its stored scenario. Public training orders remain read-only. The two-file backend overlay is scoped to the existing production API image.
+
+### 2026-12-25 · Codex · MRVE hourly and daily candles
+
+- a8db9246640299360e14c07e0eaf10cae8ab96de adds an early pullback across days to the public stress candle service. The active portion after day three and the five-day 51.2208 SIMUSDT close preserve the previous release's prices. Public API assertions cover 1h and 1d tails, down candles and the same final close as 4h.
+- Rechecked the other 19 public training assets at 1h, 4h and 1d. Each duration has positive and negative candles and visible aggregated wicks. Their catalogue and candle model are preserved.
