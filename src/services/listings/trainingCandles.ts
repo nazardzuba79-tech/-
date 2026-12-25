@@ -12,7 +12,7 @@ const episodes = new Map<string, TestMarketSimulation>();
 
 const snapshotBars = new Map<string, { minute: number; bars: ReturnType<typeof trainingCandles> }>();
 
-export const mrvePublicStress = { hours: 7 * 24, growth: 10571 };
+export const mrvePublicStress = { hours: 5 * 24, growth: 10571 };
 
 /** Share the completed minute window across readers. */
 export function trainingSnapshotCandles(slot: string, start: number, asOf: number, publicStress = false) {

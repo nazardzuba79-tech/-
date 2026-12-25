@@ -546,7 +546,7 @@ async function run() {
       assert.equal(empty.status(), 200);
       assert.deepEqual((await empty.json()).slots, []);
       assert.equal(await links.count(), 0);
-      sessionFixture = { clock: launch + 5 * 86400_000, receipt: { status: 'ACTIVE', startedAt: launch } };
+      sessionFixture = { clock: launch + (4 * 24 + 18) * 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
       const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?') &&
         new URL(r.url()).searchParams.has('interval')).then(response => response.json());
       await page.goto(origin + '/trade?listing=LQ-01');
