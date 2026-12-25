@@ -3,9 +3,10 @@ import { Router, type RequestHandler } from 'express';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import { trainingMarketSnapshot } from '../../services/listings/trainingMarketSnapshot';
-import { mrvePublicStress, trainingCandles, trainingSnapshotCandles } from '../../services/listings/trainingCandles';
+import { trainingCandles, trainingSnapshotCandles } from '../../services/listings/trainingCandles';
 import { slotId, type QueueSlot } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings } from '../../shared/trainingListings';
+import { trainingStressParameters } from '../../shared/trainingStress';
 
 const UPCOMING_WINDOW_MS = 10 * 24 * 60 * 60 * 1000;
 
@@ -78,7 +79,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
     try {
       if (requested && !replay) return res.status(503).json({ error: 'TRAINING_STATE_UNAVAILABLE' });
       const receipt = await readQueue();
-      const publicStress = res.locals.trainingTerminal === true && listing.pair === 'MRVE/SIMUSDT';
+      const publicStress = res.locals.trainingTerminal === true && !replay ? trainingStressParameters(listing.seed) : undefined;
       if (res.locals.trainingTerminal) {
         const { slots } = receipt as { slots: QueueSlot[] };
         const row = slots.find(s => s.id === listing.slot);
@@ -118,7 +119,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
       if (start === null || asOf < start)
         return res.json({ ...meta, phase: 'pending', quote: null, candles: [], nextBeforeMs: null });
 
-      const end = start + (publicStress ? mrvePublicStress.hours : listing.hours) * 3600000;
+      const end = start + (publicStress ? publicStress.days * 24 : listing.hours) * 3600000;
       const cutoff = Math.min(asOf, end);
       const candles = trainingCandles(listing.slot, start, cutoff, interval, limit, publicStress);
       const minute = interval === '1m' ? candles.at(-1) : trainingCandles(listing.slot, start, cutoff, '1m', 1, publicStress).at(-1);

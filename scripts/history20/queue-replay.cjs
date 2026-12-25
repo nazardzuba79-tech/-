@@ -1,7 +1,7 @@
 // Local consumer of the existing scheduler's committed receipts; never sends scheduler commands.
 const fs = require('node:fs');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
+const { trainingStressParameters } = require('../../src/shared/trainingStress.ts');
 const { setImmediate: yieldToReaders } = require('node:timers/promises');
 const definitions = require('../../src/shared/trainingListingDefinitions.json');
 const { timeframeBucketStart, timeframeSpec } = require('../../frontend/src/lib/chartTimeframes.ts');
@@ -31,17 +31,12 @@ function receipts(queue) {
 }
 function config(slot) {
   const { ticker: symbol, seed, initialPrice } = slot.training;
-  // Versioned deterministic assignment. The catalogue already owns the seed and opening price.
-  const hash = createHash('sha256')
-    .update('queue-stress-v1:' + seed)
-    .digest();
   return {
     symbol,
     seed,
     price: Number(initialPrice),
     start: slot.startedAt / 1000,
-    days: 5 + (hash.readUInt32BE(0) % 3),
-    growth: 7285 + (hash.readUInt32BE(4) % (12756 - 7285 + 1)),
+    ...trainingStressParameters(seed),
   };
 }
 function checkAsset(db, slot) {

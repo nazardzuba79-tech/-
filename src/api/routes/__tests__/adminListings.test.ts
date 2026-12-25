@@ -295,6 +295,47 @@ describe('Admin → Listings routes', () => {
     expect(store.calls).toEqual([]);
   });
 
+  test('upcoming listings preview and publish the same shaped stress scenario with their original targets', async () => {
+    const state = initialQueue();
+    let now = state.slots[1].at - 1;
+    const create = (role: 'ADMIN' | 'USER') => request(express().use('/api/v1', adminListingsRouter(
+      prismaFor(role) as any, fakeStore(), null, undefined, () => now, { queue: async () => state },
+    )));
+    const owner = create('ADMIN');
+    const customer = create('USER');
+    for (const slot of state.slots.slice(1)) {
+      const publicPath = '/api/v1/training/listings/' + slot.id + '/candles';
+      const previewPath = '/api/v1/admin/listings/queue/' + slot.id + '/candles?view=preview';
+      const hash = createHash('sha256').update('queue-stress-v1:' + slot.training.seed).digest();
+      const days = 5 + hash.readUInt32BE(0) % 3;
+      const growth = 7285 + hash.readUInt32BE(4) % 5472;
+      const opening = Number(slot.training.initialPrice);
+      const finalPrice = opening * (1 + growth / 100);
+      const endpoint = slot.at + days * 86400_000;
+
+      now = slot.at - 1;
+      await customer.get(publicPath).set('Authorization', auth('u1')).expect(409);
+      const preview = await owner.get(previewPath + '&interval=1d').set('Authorization', auth('admin-1')).expect(200);
+      slot.status = 'ACTIVE';
+      slot.startedAt = slot.at;
+      now = endpoint;
+      for (const interval of ['1h', '4h', '1d']) {
+        const { body } = await customer.get(publicPath + '?interval=' + interval + '&limit=200')
+          .set('Authorization', auth('u1')).expect(200);
+        const candles = body.candles as { open: number; high: number; low: number; close: number; volume: number }[];
+        expect(body).toMatchObject({ pair: slot.pair, phase: 'complete', tradable: false,
+          quote: { atMs: endpoint, price: finalPrice } });
+        expect(candles[0].open).toBe(opening);
+        expect(candles.at(-1)?.close).toBe(finalPrice);
+        expect(candles.some(bar => bar.open > bar.close)).toBe(true);
+        expect(candles.some(bar => bar.open < bar.close)).toBe(true);
+        expect(candles.every(bar => bar.high > Math.max(bar.open, bar.close) && bar.low < Math.min(bar.open, bar.close)
+          && bar.volume > 0)).toBe(true);
+        if (interval === '1d') expect(candles).toEqual(preview.body.candles);
+      }
+    }
+  }, 120_000);
+
   test('create: server fills an automatic seed, the admin id is the actor, If-Match 0', async () => {
     const { server, store } = app();
     const res = await request(server).post('/api/v1/admin/listings').set('Authorization', auth('admin-1')).send({ config: form() });

@@ -17,6 +17,7 @@ import { requireAuth, type AuthedRequest } from '../middleware/auth';
 import { queueCommand, slotId } from '../../shared/listingQueue';
 import { TRAINING_INTERVALS, trainingListings, type TrainingInterval } from '../../shared/trainingListings';
 import { trainingCandles } from '../../services/listings/trainingCandles';
+import { trainingStressParameters } from '../../shared/trainingStress';
 import { trainingBotRoutes, trainingSessionReader, visibleTrainingSlots } from './listingTrainingFeed';
 import { asyncRoute } from '../asyncRoute';
 import type { ListingQueue } from '../../shared/listingQueue';
@@ -159,11 +160,14 @@ export function adminListingsRouter(
       const slot = state.slots.find(item => item.id === id);
       if (!slot || !Number.isSafeInteger(slot.at)) return res.status(503).json({error:'QUEUE_STORE_UNAVAILABLE'});
       const start = slot.startedAt ?? slot.at;
-      const asOf = mode === 'preview' ? start + definition.hours*3600000 : clock();
+      const stress = trainingStressParameters(definition.seed);
+      const asOf = mode === 'preview' ? start + stress.days * 86400_000 : clock();
       const cacheKey = [definition.version,id,start,interval].join('/');
       let candles = mode === 'preview' ? trainingPreviewCache.get(cacheKey) : undefined;
       if (!candles) {
-        candles = mode === 'session' && slot.startedAt === null ? [] : trainingCandles(id,start,asOf,interval);
+        candles = mode === 'session' && slot.startedAt === null
+          ? []
+          : trainingCandles(id, start, asOf, interval, mode === 'preview' ? 200 : 160, stress);
         if (mode === 'preview') {
           trainingPreviewCache.set(cacheKey,candles);
           if (trainingPreviewCache.size>24) trainingPreviewCache.delete(trainingPreviewCache.keys().next().value!);
