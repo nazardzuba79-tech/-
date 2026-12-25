@@ -494,7 +494,8 @@ async function run() {
       assert.equal(sessionReads, 0);
       marketsPage.on('request', observe);
       receipt = { status: 'ACTIVE', startedAt: launch };
-      const response = marketsPage.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
+      const response = marketsPage.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?') &&
+        new URL(r.url()).searchParams.has('interval'));
       await marketsPage.clock.fastForward(61_000);
       await marketsPage.locator('.managed-demo-chart canvas').first().waitFor();
       const candles = await response;
@@ -538,18 +539,24 @@ async function run() {
         assert.equal(await page.getByRole('timer').count(), 0);
       }
       sessionFixture.clock = launch - 10 * 86400_000;
-      const empty = page.waitForResponse(r => r.url().endsWith('/training/listings'));
       await page.goto(origin + '/markets');
-      assert.deepEqual((await (await empty).json()).slots, []);
+      const empty = await page.request.get(origin + '/api/v1/training/listings', {
+        headers: { Authorization: 'Bearer ' + tokens[account] },
+      });
+      assert.equal(empty.status(), 200);
+      assert.deepEqual((await empty.json()).slots, []);
       assert.equal(await links.count(), 0);
-      sessionFixture = { clock: launch + 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
-      const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?'));
+      sessionFixture = { clock: launch + (4 * 24 + 18) * 3600_000, receipt: { status: 'ACTIVE', startedAt: launch } };
+      const data = page.waitForResponse(r => r.url().includes('/training/listings/LQ-01/candles?') &&
+        new URL(r.url()).searchParams.has('interval')).then(response => response.json());
       await page.goto(origin + '/trade?listing=LQ-01');
       await page.locator('.managed-demo-chart canvas').first().waitFor();
-      const body = await (await data).json();
+      const body = await data;
       assert.equal(body.tradable, false);
       assert.equal(body.source, 'SYNTHETIC_BOT_TRAINING');
       assert.ok(body.candles.length > 0);
+      assert.equal(body.phase, 'running');
+      assert.ok(body.quote.price > 0.48 && body.quote.price < 51.2208);
       await page.context().close();
       sessionFixture = undefined;
       check(account + ' sees only MRVE in Markets and Spot inside ten days, no hidden links, then the confirmed chart');

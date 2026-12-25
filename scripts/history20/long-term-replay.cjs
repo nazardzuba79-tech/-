@@ -6,6 +6,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { loadRuntime } = require('../replay-training-listings.cjs');
 const { lastClosedMinute } = require('./nryia-continuation.cjs');
 const catalog = require('../../src/shared/history20Regimes.json');
+const { stressBatch } = require('../../src/shared/trainingStress.ts');
 const {
   isChartTimeframe,
   timeframeBucketStart,
@@ -252,32 +253,6 @@ function nextRecord(db, seed, id, previous) {
     (a, b) => a.used - b.used || a.samePair - b.samePair || (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0),
   );
   return ranked[0].record;
-}
-function stressBatch(asset, e, offset, count) {
-  const phase = (parseInt(digest(asset.seed).slice(0, 8), 16) / 2 ** 32) * 2 * Math.PI;
-  const target = 1 + asset.growth / 100;
-  function price(i) {
-    if (i === 0) return e.base;
-    if (i === e.length) return e.base * target;
-    const t = i / e.length;
-    const correction =
-      Math.sin(Math.PI * t) * (0.19 * Math.sin(32 * t + phase) + 0.035 * Math.sin(173 * t + phase));
-    return e.base * Math.exp(Math.log(target) * t + correction);
-  }
-  return Array.from({ length: count }, (_, j) => {
-    const i = offset + j,
-      open = price(i),
-      close = price(i + 1);
-    const wick = 0.0005 * (1 + Math.sin(i + phase));
-    return {
-      time: e.start + i * 60,
-      open,
-      high: Math.max(open, close) * (1 + wick),
-      low: Math.min(open, close) / (1 + wick),
-      close,
-      volume: null,
-    };
-  });
 }
 function advance(db, pack, end) {
   if (!minuteTime(end)) throw Error('End must be an exclusive UTC minute in epoch seconds');
