@@ -8046,3 +8046,7 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 
 - 6d46d8c28bd849efd39d9ecffcf9cf02896709a5 fixes the public feed's cutoff at the stress target. The published stress phase keeps its existing minutes. The first continuation candle opens at the last stress close, and the seeded original simulation produces all later public prices and modeled volumes.
 - Checked the candidate against all 20 scheduled receipts, including the minute seam, 1h/4h/1d aggregation and a recent 1m read on day 90. The owner preview still shows the full stress phase. Private historical replay and order gates keep their separate existing paths.
+
+### 2026-12-27 · Codex · Training listing labels
+
+- Implementation bfe1a8b8f. Markets, Spot, the countdown, order form, chart and the admin queue display USDT on all 20 training listings. The change preserves the original pair key, candle source, launch schedule, permissions and trade isolation.
