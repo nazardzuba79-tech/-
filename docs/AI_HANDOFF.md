@@ -8041,3 +8041,8 @@ Pages 8798813e served the #754 frontend. Both owner routes showed the MRVE timer
 - b5a42085d01358c58f96a9d810b2619a6a1692f3 shares the seeded durations and growth targets between the public training feed, owner preview and private replay. Upcoming public slots use the existing candle wave and tick model with an early UTC daily pullback. The private replay files and release receipts are preserved.
 - Audited all 20 schedule receipts across 1m, 5m, 15m, 1h, 4h and 1d against the exact production candidate. The already launched MRVE 1h, 4h and 1d candle hashes match the previous release. VELK remains scheduled for 2027-01-09 13:00 UTC, with six days to 140.7 SIMUSDT (+7,940%).
 - Production overlay uses only the queue preview block and one import from the compiled admin router to keep the effective catalogue and archive routes. Financial routes, auth and calendar inputs are untouched.
+
+### 2026-12-27 · Codex · Continuous public training after stress
+
+- 6d46d8c28bd849efd39d9ecffcf9cf02896709a5 fixes the public feed's cutoff at the stress target. The published stress phase keeps its existing minutes. The first continuation candle opens at the last stress close, and the seeded original simulation produces all later public prices and modeled volumes.
+- Checked the candidate against all 20 scheduled receipts, including the minute seam, 1h/4h/1d aggregation and a recent 1m read on day 90. The owner preview still shows the full stress phase. Private historical replay and order gates keep their separate existing paths.

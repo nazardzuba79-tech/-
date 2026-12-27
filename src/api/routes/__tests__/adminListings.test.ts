@@ -205,9 +205,10 @@ describe('Admin → Listings routes', () => {
       expect(dayFive.quote.price).toBeGreaterThan(0.48);
       expect(dayFive.quote.price).toBeLessThan(51.2208);
       expect(dayFive.snapshot.stats.volume24h).toBeGreaterThan(0);
-      now = slot.at + 6 * 86400_000;
+      const stressEnd = slot.at + 5 * 86400_000;
+      now = stressEnd;
       const final = (await http.get(chart.replace('1m', '4h') + '&limit=100').set('Authorization', auth('u1')).expect(200)).body;
-      expect(final.phase).toBe('complete');
+      expect(final.phase).toBe('running');
       expect(final.quote.atMs).toBe(slot.at + 5 * 86400_000);
       expect(final.quote.price).toBeCloseTo(51.2208, 10);
       expect(final.candles[0].open).toBe(0.48);
@@ -229,7 +230,35 @@ describe('Admin → Listings routes', () => {
       expect(minuteBars.slice(1).every((bar: {open: number}, i: number) => bar.open === minuteBars[i].close)).toBe(true);
       const snapshot = (await get(root + '/LQ-01/candles?snapshot=1').expect(200)).body.snapshot;
       expect(snapshot.stats.lastPrice).toBe(final.quote.price);
-      expect(snapshot.stats.volume24h).toBe(0);
+      expect(snapshot.stats.volume24h).toBeGreaterThan(0);
+
+      now = stressEnd + 60_000;
+      const seam = (await get(chart + '&limit=2').expect(200)).body;
+      expect(seam.candles[0].time).toBe(stressEnd / 1000 - 60);
+      expect(seam.candles[1].time).toBe(stressEnd / 1000);
+      expect(seam.candles[1].open).toBe(seam.candles[0].close);
+      expect(seam.quote.atMs).toBe(now);
+      expect(seam.quote.price).toBe(seam.candles[1].close);
+      const stillVisible = (await get(chart.replace('1m', '4h') + '&limit=100').expect(200)).body.candles;
+      expect(stillVisible).toEqual(final.candles);
+
+      now = stressEnd + 2 * 86400_000;
+      const continued = (await get(chart.replace('1m', '4h') + '&limit=100').expect(200)).body;
+      expect(continued.phase).toBe('running');
+      expect(continued.candles.length).toBeGreaterThan(final.candles.length);
+      expect(continued.candles.slice(0, final.candles.length - 1)).toEqual(final.candles.slice(0, -1));
+      expect(continued.quote.atMs).toBe(now);
+      expect(continued.quote.price).not.toBe(final.quote.price);
+      const live = (await get(root + '/LQ-01/candles?snapshot=1').expect(200)).body.snapshot;
+      expect(live.stats.lastPrice).toBe(continued.quote.price);
+      expect(live.stats.volume24h).toBeGreaterThan(0);
+
+      now = stressEnd + 90 * 86400_000;
+      const longRun = (await get(chart + '&limit=3').expect(200)).body;
+      expect(longRun.phase).toBe('running');
+      expect(longRun.quote.atMs).toBe(now);
+      expect(longRun.candles).toHaveLength(3);
+      expect(longRun.candles.at(-1).time * 1000 + 60_000).toBe(now);
     } finally {
       if (previous === undefined) delete process.env.PRIVATE_TRADING_TEST_USER_IDS;
       else process.env.PRIVATE_TRADING_TEST_USER_IDS = previous;
@@ -323,7 +352,7 @@ describe('Admin → Listings routes', () => {
         const { body } = await customer.get(publicPath + '?interval=' + interval + '&limit=200')
           .set('Authorization', auth('u1')).expect(200);
         const candles = body.candles as { open: number; high: number; low: number; close: number; volume: number }[];
-        expect(body).toMatchObject({ pair: slot.pair, phase: 'complete', tradable: false,
+        expect(body).toMatchObject({ pair: slot.pair, phase: 'running', tradable: false,
           quote: { atMs: endpoint, price: finalPrice } });
         expect(candles[0].open).toBe(opening);
         expect(candles.at(-1)?.close).toBe(finalPrice);
@@ -333,6 +362,14 @@ describe('Admin → Listings routes', () => {
           && bar.volume > 0)).toBe(true);
         if (interval === '1d') expect(candles).toEqual(preview.body.candles);
       }
+      now = endpoint + 2 * 60_000;
+      const { body: continued } = await customer.get(publicPath + '?interval=1m&limit=3').set('Authorization', auth('u1')).expect(200);
+      expect(continued.candles.map((bar: { time: number }) => bar.time)).toEqual([
+        endpoint / 1000 - 60, endpoint / 1000, endpoint / 1000 + 60,
+      ]);
+      expect(continued.candles[0].close).toBe(finalPrice);
+      expect(continued.candles[1].open).toBe(finalPrice);
+      expect(continued.quote.atMs).toBe(now);
     }
   }, 120_000);
 
