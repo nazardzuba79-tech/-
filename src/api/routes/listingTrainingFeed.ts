@@ -119,8 +119,9 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
       if (start === null || asOf < start)
         return res.json({ ...meta, phase: 'pending', quote: null, candles: [], nextBeforeMs: null });
 
-      const end = start + (publicStress ? publicStress.days * 24 : listing.hours) * 3600000;
-      const cutoff = Math.min(asOf, end);
+      const end = start + listing.hours * 3600000;
+      const complete = !publicStress && asOf >= end;
+      const cutoff = complete ? end : asOf;
       const candles = trainingCandles(listing.slot, start, cutoff, interval, limit, publicStress);
       const minute = interval === '1m' ? candles.at(-1) : trainingCandles(listing.slot, start, cutoff, '1m', 1, publicStress).at(-1);
       // Chart timestamps are whole seconds; the queue can also schedule millisecond-aligned starts.
@@ -129,7 +130,7 @@ export function trainingSessionReader(readQueue: () => Promise<unknown>, clock: 
         ? { price: minute.close, atMs: minute.time * 1000 + offset + 60000, basis: 'minute_close' }
         : { price: Number(listing.initialPrice), atMs: start, basis: 'opening_price' };
       const earliest = candles.length ? candles[0].time * 1000 + offset : start;
-      return res.json({ ...meta, phase: asOf >= end ? 'complete' : 'running', quote, candles,
+      return res.json({ ...meta, phase: complete ? 'complete' : 'running', quote, candles,
         ...(interval === '1m' && beforeMs === undefined ? {
           snapshot: trainingMarketSnapshot(listing.pair, trainingSnapshotCandles(listing.slot, start, asOf, publicStress), Number(listing.initialPrice), asOf)
         } : {}),
