@@ -1,3 +1,4 @@
+import { TRAINING_QUOTE_LABEL } from '../lib/trainingListingLabel';
 import { browserSetInterval, browserClearInterval } from '../lib/browserActivity';
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import { api, ApiError, getToken, onSessionChange } from '../lib/api';
@@ -69,6 +70,7 @@ export function OrderForm({
   // A phone gets the order families as one native select (see below).
   const compact = useMediaQuery(MOBILE_TERMINAL_QUERY);
   const [baseAsset, quoteAsset] = pair.split('/');
+  const quoteLabel = isolated ? TRAINING_QUOTE_LABEL : quoteAsset;
   const privateVta = pair.toUpperCase() === 'VTA/USDT';
   const vta = useVtaSpotAccount(privateVta);
   // The demo ledger replaces the ordinary one; an account with nothing to
@@ -540,7 +542,7 @@ export function OrderForm({
               <div className="form-label"><span>{t('trade.takeProfitPrice')}</span></div>
               <div className="input-group">
                 <input aria-label={t('trade.takeProfitPrice')} type="text" inputMode="decimal" autoComplete="off" required value={ocoTakeProfitPrice} onChange={(e) => setOcoTakeProfitPrice(e.target.value)} placeholder="0.00" />
-                <span className="input-suffix">{quoteAsset}</span>
+                <span className="input-suffix">{quoteLabel}</span>
               </div>
               {triggerHint('TAKE_PROFIT') && <div className="form-label"><span>{triggerHint('TAKE_PROFIT')}</span></div>}
             </div>
@@ -548,7 +550,7 @@ export function OrderForm({
               <div className="form-label"><span>{t('trade.stopTriggerPrice')}</span></div>
               <div className="input-group">
                 <input aria-label={t('trade.stopTriggerPrice')} type="text" inputMode="decimal" autoComplete="off" required value={ocoStopTriggerPrice} onChange={(e) => setOcoStopTriggerPrice(e.target.value)} placeholder="0.00" />
-                <span className="input-suffix">{quoteAsset}</span>
+                <span className="input-suffix">{quoteLabel}</span>
               </div>
               {triggerHint('STOP') && <div className="form-label"><span>{triggerHint('STOP')}</span></div>}
             </div>
@@ -556,7 +558,7 @@ export function OrderForm({
               <div className="form-label"><span>{t('trade.stopLimitPrice')}</span></div>
               <div className="input-group">
                 <input aria-label={t('trade.stopLimitPrice')} type="text" inputMode="decimal" autoComplete="off" required value={ocoStopLimitPrice} onChange={(e) => setOcoStopLimitPrice(e.target.value)} placeholder="0.00" />
-                <span className="input-suffix">{quoteAsset}</span>
+                <span className="input-suffix">{quoteLabel}</span>
               </div>
             </div>
           </>
@@ -569,7 +571,7 @@ export function OrderForm({
                 <div className="form-label"><span>{t('trade.triggerPrice')}</span></div>
                 <div className="input-group">
                   <input aria-label={t('trade.triggerPrice')} type="text" inputMode="decimal" autoComplete="off" required value={triggerPrice} onChange={(e) => setTriggerPrice(e.target.value)} placeholder="0.00" />
-                  <span className="input-suffix">{quoteAsset}</span>
+                  <span className="input-suffix">{quoteLabel}</span>
                 </div>
                 {triggerHint(family === 'STOP' ? 'STOP' : 'TAKE_PROFIT') && (
                   <div className="form-label"><span>{triggerHint(family === 'STOP' ? 'STOP' : 'TAKE_PROFIT')}</span></div>
@@ -589,7 +591,7 @@ export function OrderForm({
                 </div>
                 <div className="input-group">
                   <input aria-label={t('trade.price')} type="text" inputMode="decimal" autoComplete="off" required value={price} onChange={(e) => setPrice(e.target.value)} placeholder="0.00" />
-                  <span className="input-suffix">{quoteAsset}</span>
+                  <span className="input-suffix">{quoteLabel}</span>
                 </div>
               </div>
             )}
@@ -599,7 +601,7 @@ export function OrderForm({
                 <div className="form-label"><span>{t('trade.price')}</span></div>
                 <div className="input-group">
                   <input aria-label={t('trade.price')} readOnly value={marketPrice !== null ? `≈ ${marketPrice}` : isolated || notTradingYet ? '—' : t('trade.loading')} />
-                  <span className="input-suffix">{quoteAsset}</span>
+                  <span className="input-suffix">{quoteLabel}</span>
                 </div>
               </div>
             )}
@@ -631,7 +633,7 @@ export function OrderForm({
           <div className="form-label"><span>{t('trade.total')}</span></div>
           <div className="input-group">
             <input aria-label={t('trade.total')} type="text" inputMode="decimal" autoComplete="off" disabled={!viewer && vtaLocked} value={total} onChange={(e) => applyTotal(e.target.value)} placeholder="0.00" />
-            <span className="input-suffix">{quoteAsset}</span>
+            <span className="input-suffix">{quoteLabel}</span>
           </div>
         </div>
 
@@ -664,7 +666,7 @@ export function OrderForm({
             <span>{t('trade.available')}</span>
             <span className="amount">
               {balanceReady && !balanceError ? (side === 'BUY' ? available.quote : available.base).toFixed(side === 'BUY' ? 2 : privateVta ? 8 : 6) : '—'}{' '}
-              {side === 'BUY' ? quoteAsset : baseAsset}
+              {side === 'BUY' ? quoteLabel : baseAsset}
             </span>
           </div>
 
@@ -726,7 +728,7 @@ export function OrderForm({
             </span>
           </div>
           <div className="info-row">
-            <span className="info-label">{`${t('trade.volume24h')} (${quoteAsset})`}</span>
+            <span className="info-label">{`${t('trade.volume24h')} (${quoteLabel})`}</span>
             <span className="info-value">
               {marketStats
                 ? formatCompact(marketStats.quoteVolume24h)
@@ -742,7 +744,7 @@ export function OrderForm({
             <span className="info-value">{balanceReady && !balanceError ? formatPrice(available.base) : '—'}</span>
           </div>
           <div className="info-row">
-            <span className="info-label">{`${t('trade.available')} ${quoteAsset}`}</span>
+            <span className="info-label">{`${t('trade.available')} ${quoteLabel}`}</span>
             <span className="info-value">{balanceReady && !balanceError ? formatAmount(available.quote) : '—'}</span>
           </div>
         </div>

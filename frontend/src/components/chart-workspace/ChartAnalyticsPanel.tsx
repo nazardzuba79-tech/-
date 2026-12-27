@@ -16,6 +16,7 @@ export interface ChartAnalyticsPanelProps {
   /** Logical visible range of the main chart, for the «visible» period. */
   visibleRange: { from: number; to: number } | null;
   mainPair: string;
+  mainPairLabel?: string;
   compare: AnalyticsCompareInput[];
   sameQuote: boolean;
   formatPrice: (value: number) => string;
@@ -32,7 +33,7 @@ const utc = (seconds: number) => new Date(seconds * 1000).toISOString().slice(0,
 const num = (value: number | null, digits = 2, lang = 'ru') => (value === null || !Number.isFinite(value) ? '—' : value.toLocaleString(lang === 'ru' ? 'ru-RU' : lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }));
 
 /** «Аналитика»: the period's figures, relative strength against compared instruments, and volatility — all from the loaded bars. */
-export function ChartAnalyticsPanel({ candles, timeframe, period, onPeriod, visibleRange, mainPair, compare, sameQuote, formatPrice, formatVolume, volume = true, lang, t, nowMs, onClose }: ChartAnalyticsPanelProps) {
+export function ChartAnalyticsPanel({ candles, timeframe, period, onPeriod, visibleRange, mainPair, mainPairLabel = mainPair, compare, sameQuote, formatPrice, formatVolume, volume = true, lang, t, nowMs, onClose }: ChartAnalyticsPanelProps) {
   const bars = useMemo(() => periodBars(candles, period, visibleRange), [candles, period, visibleRange]);
   const stats = useMemo(() => periodStats(bars, timeframe, nowMs), [bars, timeframe, nowMs]);
   const vol = useMemo(() => volatilityStats(bars, timeframe, { nowMs }), [bars, timeframe, nowMs]);
@@ -68,7 +69,7 @@ export function ChartAnalyticsPanel({ candles, timeframe, period, onPeriod, visi
             {strength.length === 0 && <p className="cw-hint">{t('chart.ws.rs.off')}</p>}
             {strength.map(item => (
               <dl className="cw-rows" key={item.pair} data-cw-analytics-rs={item.pair}>
-                <div className="cw-row-line"><dt><span className="cw-swatch" style={{ background: '#f0b90b' }} aria-hidden="true" />{mainPair} · {t('chart.ws.rs.return')}</dt><dd className={tone(item.rs.returns[mainPair] ?? null)}>{pct(item.rs.returns[mainPair] ?? null)}</dd></div>
+                <div className="cw-row-line"><dt><span className="cw-swatch" style={{ background: '#f0b90b' }} aria-hidden="true" />{mainPairLabel} · {t('chart.ws.rs.return')}</dt><dd className={tone(item.rs.returns[mainPair] ?? null)}>{pct(item.rs.returns[mainPair] ?? null)}</dd></div>
                 <div className="cw-row-line"><dt><span className="cw-swatch" style={{ background: item.color }} aria-hidden="true" />{item.pair} · {t('chart.ws.rs.return')}</dt><dd className={tone(item.rs.returns[item.pair] ?? null)}>{pct(item.rs.returns[item.pair] ?? null)}</dd></div>
                 <div className="cw-row-line"><dt>{t('chart.ws.rs.spread')}</dt><dd className={tone(item.rs.spread)}>{item.rs.spread === null ? '—' : `${item.rs.spread > 0 ? '+' : item.rs.spread < 0 ? '−' : ''}${num(Math.abs(item.rs.spread), 2, lang)}`}</dd></div>
                 <div className="cw-row-line"><dt>{t('chart.ws.rs.correlation')}</dt><dd>{item.rs.correlation === null ? t('chart.ws.rs.insufficient', { n: MIN_CORRELATION_POINTS }) : num(item.rs.correlation, 2, lang)}</dd></div>

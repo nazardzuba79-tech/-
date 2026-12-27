@@ -1,3 +1,4 @@
+import { trainingPairLabel, TRAINING_QUOTE_LABEL } from '../../lib/trainingListingLabel';
 import { lazy, useEffect, useMemo, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { ListingCard, ListingChart } from '../../components/TestMarketTerminal';
@@ -19,14 +20,14 @@ function ListingContent({ slot, enabled, offset, live, stale, onPrice }: {
   const iso = new Date(slot.at).toISOString();
   const loader = useMemo(() => trainingLoader(slot.id, slot.pair, slot.at, onPrice), [slot.id, slot.pair, slot.at, onPrice]);
   if (live) return <ListingChart isolated pair={slot.pair} version={slot.at} loader={loader} error={stale} />;
-  return <ListingCard name={slot.training.name} pair={slot.pair} logo={slot.training.logo} state="pre-listing">
+  return <ListingCard name={slot.training.name} pair={trainingPairLabel(slot.pair)} logo={slot.training.logo} state="pre-listing">
     {stale && <p role="alert">{t('listing.dataStale')}</p>}
     {!enabled ? <p className="vta-prelisting-when">{t('listing.countdownPaused')}</p>
       : left <= 0 ? <p className="vta-prelisting-when" role="status">{t('listing.awaitingStart')}</p>
       : left <= COUNTDOWN_WINDOW && <ListingCountdown left={left} />}
     <dl className="vta-prelisting-facts">
       <div><dt>{t('listing.scheduledAt')}</dt><dd><time dateTime={iso}>{managedListingTime(iso, 'UTC', localeOf(lang))}</time></dd></div>
-      <div><dt>{t('listing.initialPrice')}</dt><dd>{slot.training.initialPrice} SIMUSDT</dd></div>
+      <div><dt>{t('listing.initialPrice')}</dt><dd>{slot.training.initialPrice} {TRAINING_QUOTE_LABEL}</dd></div>
     </dl>
   </ListingCard>;
 }

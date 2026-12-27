@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../lib/trainingListingLabel';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { hasStarted, readTrainingSnapshot, type TrainingQueue, type TrainingSlot } from '../pages/markets-bolt/trainingSession';
@@ -53,8 +54,8 @@ function StartedTrainingRow({ slot, active, stats }: { slot: TrainingSlot; activ
   const price = stats ? formatSpotBookNumber(stats.lastPrice) : '—';
   const changeText = change === null ? '—' : `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
   return (
-    <div className={`pair-row private-listing-row started-training-row${active ? ' active' : ''}`} role="group" aria-label={slot.pair} data-pair={slot.pair}>
-      <Link className="private-listing-link" style={{ gridTemplateColumns: '20px minmax(0, 1fr) auto auto' }} to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + slot.pair} aria-current={active ? 'page' : undefined}>
+    <div className={`pair-row private-listing-row started-training-row${active ? ' active' : ''}`} role="group" aria-label={trainingPairLabel(slot.pair)} data-pair={slot.pair}>
+      <Link className="private-listing-link" style={{ gridTemplateColumns: '20px minmax(0, 1fr) auto auto' }} to={'/trade?listing=' + slot.id} aria-label={slot.training.name + ' ' + trainingPairLabel(slot.pair)} aria-current={active ? 'page' : undefined}>
         <img src={slot.training.logo} alt="" width="20" height="20" />
         <span className="p-name"><b className="p-base">{slot.market}</b></span>
         <span className="p-price" title={price}>{price}</span>
@@ -310,7 +311,7 @@ export const PairListSidebar = forwardRef<
     // Preserve the actual SIMUSDT pair and open its read-only chart, never a Spot ticket.
     const privateRows = favoritesOnly || (effectiveQuoteFilter && effectiveQuoteFilter !== 'USDT' && effectiveQuoteFilter !== 'SIMUSDT')
       ? [] : trainingSlots.filter(slot => (!upcomingOnly || slot.startedAt === null)
-        && matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search));
+        && matchesTestAssetSearch({ pair: trainingPairLabel(slot.pair), symbol: slot.market, name: slot.training.name }, search));
     const marketRows = !privateRows.length || (columnSort && !isSearching) ? liveRows : columnSort ? [...liveRows, ...privateRows] : [
       ...liveRows.filter(row => listingAtByPair.has(row.pair)), ...privateRows,
       ...liveRows.filter(row => !listingAtByPair.has(row.pair)),
@@ -433,9 +434,9 @@ export const PairListSidebar = forwardRef<
                 return <StartedTrainingRow key={tk.id} slot={tk} active={tk.pair === pair} stats={trainingRowStats.get(tk.id)} />;
               }
               return (
-                <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={tk.pair} data-pair={tk.pair}>
+                <div className={`pair-row private-listing-row${pair === tk.pair ? ' active' : ''}`} key={tk.id} role="group" aria-label={trainingPairLabel(tk.pair)} data-pair={tk.pair}>
                   <Link className="private-listing-link" to={'/trade?listing=' + tk.id}
-                    title={listingDate.format(tk.at)} aria-label={tk.training.name + ' ' + tk.pair + ' ' + listingDate.format(tk.at)}>
+                    title={listingDate.format(tk.at)} aria-label={tk.training.name + ' ' + trainingPairLabel(tk.pair) + ' ' + listingDate.format(tk.at)}>
                     <img src={tk.training.logo} alt="" width="20" height="20" />
                     <b>{tk.market}</b>
                     <small className="private-listing-badge" lang="en">New Listing</small>

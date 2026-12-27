@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../trainingListingLabel';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { createRequire } from 'module';
@@ -25,12 +26,14 @@ function compile(source: string) {
 
 test('started listings show their price and change without the New Listing badge', () => {
   const source = declaration('src/components/PairListSidebar.tsx', 'StartedTrainingRow');
-  const component = new Function('React', 'Link', 'formatSpotBookNumber',
-    compile(source) + '\nreturn StartedTrainingRow;')(React, Link, String);
+  const component = new Function('React', 'Link', 'formatSpotBookNumber', 'trainingPairLabel',
+    compile(source) + '\nreturn StartedTrainingRow;')(React, Link, String, trainingPairLabel);
   const html = renderToStaticMarkup(React.createElement(MemoryRouter, null,
     React.createElement(component, { active: true, stats: { lastPrice: 0.528627, changePercent: 10.13 }, slot: {
       id: 'LQ-01', pair: 'MRVE/SIMUSDT', market: 'MRVE', training: { name: 'Miravelle', logo: '/logo.png' },
     } })));
+  expect(html).toContain('aria-label="MRVE/USDT"');
+  expect(html).toContain('data-pair="MRVE/SIMUSDT"');
   expect(html).toContain('0.528627');
   expect(html).toContain('+10.13%');
   expect(html).not.toContain('New Listing');

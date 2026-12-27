@@ -16,6 +16,7 @@ export type GoToResult = 'ok' | 'missing' | 'future';
 export interface ChartWorkspaceControlsProps {
   market: ChartMarket;
   mainPair: string;
+  mainPairLabel?: string;
   compact: boolean;
   t: T;
   lang: string;
@@ -167,7 +168,7 @@ const SHORTCUT_KEYS: Key[] = ['chart.ws.shortcuts.timeframes', 'chart.ws.shortcu
 
 /** The whole second row of the workspace: features assembled from the chart's state and handed to the toolbar. */
 export function ChartWorkspaceControls(props: ChartWorkspaceControlsProps) {
-  const { t, compact, market, mainPair, compare, layout, tools, presets, goTo, quick, snapshot, fullscreen } = props;
+  const { t, compact, market, mainPair, mainPairLabel, compare, layout, tools, presets, goTo, quick, snapshot, fullscreen } = props;
   const instruments = useCompareInstruments(market, [mainPair]);
   const extra = props.extraFeatures;
   const features = useMemo<WorkspaceFeature[]>(() => [
@@ -184,7 +185,7 @@ export function ChartWorkspaceControls(props: ChartWorkspaceControlsProps) {
       // still fit at 390px; «Сравнить» is the first section of the «•••» sheet instead.
       id: 'compare', label: t('chart.ws.compare'), icon: ICONS.compare, priority: 2, phoneRow: false, menuWidth: 340, separator: true,
       active: compare.entries.length > 0, badge: compare.entries.length ? String(compare.entries.length) : undefined,
-      body: close => <ChartComparePanel market={market} mainPair={mainPair} entries={compare.entries} period={compare.period} status={compare.status} last={compare.last} baseTime={compare.baseTime}
+      body: close => <ChartComparePanel market={market} mainPair={mainPair} mainPairLabel={mainPairLabel} entries={compare.entries} period={compare.period} status={compare.status} last={compare.last} baseTime={compare.baseTime}
         instruments={instruments} onAdd={compare.onAdd} onRemove={compare.onRemove} onToggle={compare.onToggle} onPeriod={compare.onPeriod} onExit={compare.onExit} t={t} lang={props.lang} close={close} />,
     },
     {
@@ -263,7 +264,7 @@ export function ChartWorkspaceControls(props: ChartWorkspaceControlsProps) {
       id: 'fullscreen', label: t(fullscreen.active ? 'chart.ws.fullscreen.exit' : 'chart.ws.fullscreen'), icon: fullscreen.active ? ICONS.exitFullscreen : ICONS.fullscreen, priority: 3, iconOnly: true,
       onAction: fullscreen.onToggle, active: fullscreen.active,
     },
-  ], [t, compact, market, mainPair, compare, layout, tools, presets, goTo, quick, snapshot, fullscreen, instruments, props.lang, extra]);
+  ], [t, compact, market, mainPair, mainPairLabel, compare, layout, tools, presets, goTo, quick, snapshot, fullscreen, instruments, props.lang, extra]);
 
   return (
     <ChartWorkspaceToolbar

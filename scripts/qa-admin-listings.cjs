@@ -324,7 +324,7 @@ async function run() {
       const catalogue = require('../src/shared/trainingListingDefinitions.json');
       for (const [i, listing] of catalogue.entries()) {
         const card = privateLinks.nth(i);
-        assert.ok((await card.innerText()).includes(listing.ticker + '/SIMUSDT'));
+        assert.ok((await card.innerText()).includes(listing.ticker + '/USDT'));
         assert.equal(await card.locator('img').getAttribute('src'), listing.logo);
         const publishedTime = card.locator('time');
         assert.equal(await publishedTime.innerText(), displayTime(await publishedTime.getAttribute('datetime')));
@@ -393,9 +393,9 @@ async function run() {
         const card = marketsPage.locator('.chart-area .vta-prelisting');
         assert.equal(await card.locator('img').getAttribute('src'), catalogue[0].logo);
         assert.equal(await card.locator('.vta-prelisting-name').innerText(), 'Miravelle');
-        assert.equal(await card.locator('.vta-prelisting-pair').innerText(), 'MRVE/SIMUSDT');
+        assert.equal(await card.locator('.vta-prelisting-pair').innerText(), 'MRVE/USDT');
         assert.equal(await card.locator('time').getAttribute('datetime'), '2026-12-20T13:00:00.000Z');
-        assert.equal(await card.locator('dd').last().innerText(), '0.48 SIMUSDT');
+        assert.equal(await card.locator('dd').last().innerText(), '0.48 USDT');
         assert.equal(await timer.locator('strong').count(), 4);
         assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
         assert.equal(sessionReads, 0);
@@ -469,7 +469,7 @@ async function run() {
       assert.equal(await privateRows.count(), 1);
       assert.equal(await rail.locator('.empty-state').count(), 0);
       await privateRows.getByRole('link').click();
-      await marketsPage.getByRole('region', { name: 'VDLS/SIMUSDT', exact: true }).waitFor();
+      await marketsPage.getByRole('region', { name: 'VDLS/USDT', exact: true }).waitFor();
       assert.equal(await marketsPage.getByRole('timer').count(), 0);
       assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
       // Exercise every queue slot in its own countdown window. Only the local
@@ -478,12 +478,12 @@ async function run() {
         clock = slot.at - 2 * 86400_000;
         const path = width === 390 ? '/trade' : '/markets';
         await marketsPage.goto(origin + path + '?listing=' + slot.id);
-        const region = marketsPage.getByRole('region', { name: slot.pair, exact: true });
+        const region = marketsPage.getByRole('region', { name: slot.market + '/USDT', exact: true });
         await region.getByRole('timer').waitFor();
         assert.equal(await region.locator('time').getAttribute('datetime'), new Date(slot.at).toISOString());
         assert.equal(await region.locator('time').innerText(), displayTime(new Date(slot.at).toISOString()));
         assert.equal(await region.locator('img').getAttribute('src'), slot.training.logo);
-        assert.equal(await region.locator('dd').last().innerText(), slot.training.initialPrice + ' SIMUSDT');
+        assert.equal(await region.locator('dd').last().innerText(), slot.training.initialPrice + ' USDT');
         assert.equal(await marketsPage.locator('.managed-demo-chart').count(), 0);
       }
       clock = launch + 6 * 3600_000;
@@ -502,6 +502,9 @@ async function run() {
       assert.equal(candles.status(), 200, await candles.text());
       assert.ok((await candles.json()).candles.length > 0);
       assert.ok(sessionReads > 0);
+      assert.equal(await marketsPage.locator('.ticker-bar .pair-name').innerText(), 'MRVE/USDT');
+      if (width === 1440) assert.match(await marketsPage.locator('.voltex-plot-title').innerText(), /^MRVE\/USDT ·/);
+      assert.equal(await marketsPage.locator('form.order-form-content .input-suffix').filter({ hasText: 'SIMUSDT' }).count(), 0);
       await shot(marketsPage, 'spot-running-' + width + '.png');
       await verifyQuietTicket('live');
       await marketsPage.goto(origin + destination);

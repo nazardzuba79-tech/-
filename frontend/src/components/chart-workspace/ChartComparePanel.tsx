@@ -10,6 +10,7 @@ export type CompareStatus = 'loading' | 'ok' | 'failed';
 export interface ChartComparePanelProps {
   market: ChartMarket;
   mainPair: string;
+  mainPairLabel?: string;
   entries: CompareEntry[];
   period: ComparePeriod;
   status: Record<string, CompareStatus>;
@@ -30,7 +31,7 @@ export interface ChartComparePanelProps {
 const PERIODS: ComparePeriod[] = ['visible', 'all', '1d', '1w', '1M'];
 
 /** The «Сравнить» menu body: instrument search, the compared list, the period and the way out. */
-export function ChartComparePanel({ market, mainPair, entries, period, status, last, baseTime, instruments, onAdd, onRemove, onToggle, onPeriod, onExit, t, lang, close }: ChartComparePanelProps) {
+export function ChartComparePanel({ market, mainPair, mainPairLabel = mainPair, entries, period, status, last, baseTime, instruments, onAdd, onRemove, onToggle, onPeriod, onExit, t, lang, close }: ChartComparePanelProps) {
   const [query, setQuery] = useState('');
   const needle = query.trim().toUpperCase().replace(/\s+/g, '');
   const taken = new Set([mainPair, ...entries.map(e => e.pair)]);
@@ -65,7 +66,7 @@ export function ChartComparePanel({ market, mainPair, entries, period, status, l
         <div className="cw-section-title">{t('chart.ws.compare.active', { n: entries.length })}</div>
         <div className="cw-compare-row is-main">
           <span className="cw-swatch" style={{ background: '#f0b90b' }} aria-hidden="true" />
-          <span className="cw-item-label">{mainPair}</span>
+          <span className="cw-item-label">{mainPairLabel}</span>
           <span className="cw-item-hint">{t('chart.ws.compare.main')}</span>
           <span className="cw-compare-value" data-cw-compare-value={mainPair}>{formatPercent(last[mainPair] ?? null, lang)}</span>
         </div>

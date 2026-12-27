@@ -1,3 +1,4 @@
+import { trainingPairLabel, TRAINING_QUOTE_LABEL } from '../../lib/trainingListingLabel';
 import { useEffect, useRef, useState } from 'react';
 import { adminListingsApi, type ListingQueueSlot, type ListingPreview } from './adminListingsApi';
 import { ListingCandlePreview } from './ListingCandlePreview';
@@ -43,12 +44,12 @@ export function TrainingListingChart({ slot, view = 'preview' }: { slot: Listing
         <div>
           <h3>{cfg.name}</h3>
           <span>
-            {slot.pair} · {cfg.regime} · {cfg.title}
+            {trainingPairLabel(slot.pair)} · {cfg.regime} · {cfg.title}
           </span>
         </div>
       </header>
       <p>
-        Начальная цена {cfg.initialPrice} SIMUSDT · {cfg.hours} ч{view === 'preview' && ' · Синтетические OHLCV'}
+        Начальная цена {cfg.initialPrice} {TRAINING_QUOTE_LABEL} · {cfg.hours} ч{view === 'preview' && ' · Синтетические OHLCV'}
       </p>
       <div className="listing-queue-actions" aria-label="Интервал свечей">
         {['1m', '5m', '15m', '1h', '4h', '1d'].map((tf) => (

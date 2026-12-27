@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../lib/trainingListingLabel';
 import { useState } from 'react';
 import { useLanguage } from '../lib/i18n';
 import { useMarketTicker } from '../lib/useMarketData';
@@ -35,7 +36,8 @@ interface Stats {
  */
 export function TickerBar({ training, trainingPrice, trainingStats, pair, onSelectPair, spotPrecision = false }: { training?: { logo: string }; trainingPrice?: number | null; trainingStats?: Stats; pair: string; onSelectPair?: () => void; spotPrecision?: boolean }) {
   const { t } = useLanguage();
-  const [baseAsset, quoteAsset] = pair.split('/');
+  const label = training ? trainingPairLabel(pair) : pair;
+  const [baseAsset, quoteAsset] = label.split('/');
   const displayPrice = spotPrecision ? formatSpotBookNumber : formatPrice;
   const metadata = useAssetMetadata(training ? [] : [baseAsset]);
   const assetName = training ? null : metadata[baseAsset.toUpperCase()]?.name ?? null;
@@ -95,7 +97,7 @@ export function TickerBar({ training, trainingPrice, trainingStats, pair, onSele
         >
           <CryptoIcon symbol={baseAsset} size={24} imageUrl={training?.logo} metadataOnly={!!training} />
           <span className="pair-identity">
-            <span className="pair-name">{pair}</span>
+            <span className="pair-name">{label}</span>
             <span className="pair-asset">{assetName}</span>
           </span>
           <span className="pair-arrow" aria-hidden="true" />
