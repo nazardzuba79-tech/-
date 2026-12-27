@@ -1,3 +1,4 @@
+import * as trainingLabels from '../trainingListingLabel';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { createRequire } from 'module';
@@ -80,6 +81,7 @@ describe('upcoming listings in the Spot market rail', () => {
       };
       if (name === '../lib/useMarketData') return { useMarketTickers: () => ({ tickers, loading: false, error: false, stale: false, refresh: () => {} }) };
       if (name === '../lib/testMarketStore') return { useTestMarkets: () => ({ assets: listedAssets, loaded: true, error: false, clockOffsetMs: 0 }) };
+      if (name === '../lib/trainingListingLabel') return trainingLabels;
       if (name === '../lib/testMarkets') return testMarkets;
       if (name === '../lib/listingsOrder') return listingsOrder;
       if (name === '../lib/i18n') return { useLanguage: () => ({ t: (key: string) => key }) };

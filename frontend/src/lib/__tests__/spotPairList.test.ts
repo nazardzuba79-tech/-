@@ -1,3 +1,4 @@
+import * as trainingLabels from '../trainingListingLabel';
 import { filterAndSortPairs, TickerRow } from '../pairList';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
@@ -105,6 +106,7 @@ test('actual controls keep native favourite separate from pair selection and res
     if (name === '../lib/pairList') return pairHelpers;
     if (name === '../lib/marketColumnSort') return columnSort;
     if (name === '../lib/testMarketStore') return { useTestMarkets: () => ({ assets: [], loaded: true, error: false }) };
+    if (name === '../lib/trainingListingLabel') return trainingLabels;
     if (name === '../lib/testMarkets') return testMarkets;
     if (name === '../lib/listingsOrder') return listingsOrder;
     if (name === '../lib/i18n') return { useLanguage: () => ({ t: (key: string) => key }) };
