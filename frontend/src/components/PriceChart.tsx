@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../lib/trainingListingLabel';
 import { isBrowserInactive, browserSetInterval, browserClearInterval, addBrowserActivityListener, removeBrowserActivityListener } from '../lib/browserActivity';
 
 import { useEffect, useMemo, useRef, useState, useCallback, useId, type ReactNode } from 'react';
@@ -2216,6 +2217,7 @@ export function PriceChart({
             <ChartWorkspaceControls
               market={market}
               mainPair={pair}
+              mainPairLabel={isolated ? trainingPairLabel(pair) : undefined}
               compact={compactLayout}
               t={t}
               lang={lang}
@@ -2359,13 +2361,13 @@ export function PriceChart({
           {privateTrading?.enabled && chartReady && <PrivatePositionLines chart={chartRef.current} series={seriesRef.current} interaction={privateTrading} pair={pair}/>}
           {/* Phone (owner, 2026-11-02): the pair and interval already head the screen, so the plot does not repeat
               them over the candles; only the partial-candle disclosure stays, and only while it applies. */}
-          {terminal && !compactLayout && <div className="voltex-plot-title">{pair} · {interval}{partialLast && <span className="voltex-plot-note" data-cw-tf-partial> · {t('chart.ws.tf.partial')}</span>}</div>}
+          {terminal && !compactLayout && <div className="voltex-plot-title">{isolated ? trainingPairLabel(pair) : pair} · {interval}{partialLast && <span className="voltex-plot-note" data-cw-tf-partial> · {t('chart.ws.tf.partial')}</span>}</div>}
           {terminal && compactLayout && partialLast && <div className="voltex-plot-title is-compact"><span className="voltex-plot-note" data-cw-tf-partial>{t('chart.ws.tf.partial')}</span></div>}
 
           {terminal && <div className="chart-watermark">{pair.split('/')[0]}</div>}
 
           {workspaceOn && compareOn && <div className="cw-compare-legend" data-cw-compare-legend aria-hidden="true">
-            {compareLegend.map(item => <span key={item.pair} className={item.main ? 'is-main' : undefined}><i style={{ background: item.color }} />{item.pair}<em>{formatPercent(item.value, lang)}</em></span>)}
+            {compareLegend.map(item => <span key={item.pair} className={item.main ? 'is-main' : undefined}><i style={{ background: item.color }} />{isolated && item.main ? trainingPairLabel(item.pair) : item.pair}<em>{formatPercent(item.value, lang)}</em></span>)}
           </div>}
           {workspaceOn && workspace.view === 'data' && <ChartDataWindow
             stats={hoverStats} indicators={hoverIndicators}
@@ -2374,7 +2376,8 @@ export function PriceChart({
             onClose={() => updateChartWorkspace(market, { view: 'chart' })} />}
           {workspaceOn && workspace.view === 'analytics' && <ChartAnalyticsPanel
             candles={candlesRef.current} timeframe={interval} period={analyticsPeriod} onPeriod={setAnalyticsPeriod} visibleRange={visibleLogical}
-            mainPair={pair} compare={compareEntries.filter(e => e.visible).map(e => ({ pair: e.pair, color: e.color, candles: compareDataRef.current.get(e.pair) ?? [] }))}
+            mainPair={pair} mainPairLabel={isolated ? trainingPairLabel(pair) : undefined}
+            compare={compareEntries.filter(e => e.visible).map(e => ({ pair: e.pair, color: e.color, candles: compareDataRef.current.get(e.pair) ?? [] }))}
             sameQuote={compareEntries.every(e => quoteOf(e.pair) === quoteOf(pair))}
             formatPrice={formatPriceValue} formatVolume={formatVolumeValue} volume={volumeAvailable} lang={lang} t={t} nowMs={Date.now()}
             onClose={() => updateChartWorkspace(market, { view: 'chart' })} />}

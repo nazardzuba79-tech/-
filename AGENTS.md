@@ -18,8 +18,8 @@ features with an earlier build during an unrelated release.
   label in schedule order. Keep the date on the detail page and the row title.
 - Both /markets?listing=LQ-01 and /trade?listing=LQ-01 use the same terminal
   for each slot. Use the original countdown in the final ten days, UTC / МСК,
-  and opening price in SIMUSDT. Only a confirmed launch opens the chart.
-- Keep the training origin and SIMUSDT explicit. Never connect these sessions
+  and opening price. Only a confirmed launch opens the chart.
+- Per the owner request on 27 December 2026, show USDT without the SIM prefix in the 20 listing interfaces. Keep SIMUSDT for internal session identifiers and settlement. Never connect these sessions
   to real orders, balances or liquidity. Market and limit Buy/Sell controls
   remain enabled. Click and Enter keep drafts, with no orders or notifications.
 - Price and 24h change rank quoted pairs in both directions. Do not pin the

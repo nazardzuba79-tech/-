@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../../lib/trainingListingLabel';
 import './listingQueue.css';
 import { Link } from 'react-router-dom';
 import { formatListingMoment } from '../../lib/testMarkets';
@@ -160,7 +161,7 @@ function Contents() {
                   <strong>
                     <Link to={'/markets?listing=' + v.id}>{v.id} · {v.training.name}</Link>
                   </strong>{' '}
-                  · {v.pair}
+                  · {trainingPairLabel(v.pair)}
                   {v.reason ? <small>{reasonText(v.reason)}</small>
                     : v.status !== 'READY' && v.status !== 'ACTIVE' && <small>{v.status}</small>}
                 </div>

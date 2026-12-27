@@ -1,3 +1,4 @@
+import { trainingPairLabel } from '../../lib/trainingListingLabel';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { TrainingQueue } from './trainingSession';
@@ -36,7 +37,7 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
   const publicRows = assets.filter(asset => matchesTestAssetSearch(asset, search) && (!favoritesOnly || favorites.has(asset.pair)))
     .map(asset => ({ asset, state: asset.state, listingAt: asset.listingAt }));
   const privateRows = (favoritesOnly ? [] : training?.slots ?? [])
-    .filter(slot => matchesTestAssetSearch({ pair: slot.pair, symbol: slot.market, name: slot.training.name }, search))
+    .filter(slot => matchesTestAssetSearch({ pair: trainingPairLabel(slot.pair), symbol: slot.market, name: slot.training.name }, search))
     .map(slot => ({ slot, state: { phase: slot.startedAt === null ? 'pre-listing' : 'live' }, listingAt: new Date(slot.at).toISOString() }));
   const rows = orderListings([...publicRows, ...privateRows], order);
   if (rows.length === 0 && !error) return null;
@@ -69,7 +70,7 @@ export function TestMarketsStrip({ search, favoritesOnly, favorites, onToggleFav
             <Link className="test-market-open training-market-open" to={'/markets?listing=' + slot.id}>
               <span className="test-market-identity">
                 <img src={slot.training.logo} alt="" width="30" height="30" />
-                <span><strong>{slot.pair}</strong><small>{slot.training.name}</small></span>
+                <span><strong>{trainingPairLabel(slot.pair)}</strong><small>{slot.training.name}</small></span>
               </span>
               <span className="test-market-listing">
                 <time dateTime={row.listingAt}>{managedListingTime(row.listingAt, 'UTC', localeOf(lang))}</time>
